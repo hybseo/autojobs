@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-11-29 · 진행중 8992건 중 요약 있는 8118건을 훑어",
-  "8024건에 태그가 붙었습니다 (98.8%)."
+  "만든 날 2026-11-29 · 진행중 8992건 중 요약 있는 8122건을 훑어",
+  "8027건에 태그가 붙었습니다 (98.8%)."
  ],
  "tags": {
   "mobis-134813": [
@@ -9969,6 +9969,9 @@
    "정부과제·국책과제",
    "결제·PG"
   ],
+  "daewoong-6a02049eda871006": [
+   "제약영업·MR"
+  ],
   "daewoong-0386c6ed70f01005": [
    "신약·후보물질",
    "대외협력·대관",
@@ -13802,6 +13805,10 @@
    "프로덕트 디자인",
    "브랜드 마케팅"
   ],
+  "greenhouse-toss-5705787003": [
+   "사무보조·어시스턴트",
+   "공공사업·제안"
+  ],
   "greenhouse-toss-6659882003": [
    "광고 운영·세일즈",
    "어카운트·거래처 관리",
@@ -13843,6 +13850,11 @@
   "greenhouse-toss-7484077003": [
    "금융 규제·AML",
    "영어 업무 가능"
+  ],
+  "greenhouse-toss-8217446003": [
+   "문서 도구",
+   "Adobe 그래픽",
+   "콘텐츠·SNS 운영"
   ],
   "greenhouse-toss-8204582003": [
    "인사기획·보상",
@@ -49920,7 +49932,7 @@
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 500,
+   "count": 501,
    "link": true
   },
   "리눅스·서버 운영": {
@@ -49998,7 +50010,7 @@
   "공공사업·제안": {
    "slug": "public-sector-bid",
    "cat": "교육·공공",
-   "count": 321,
+   "count": 322,
    "link": true
   },
   "결산·세무": {
@@ -50046,7 +50058,7 @@
   "Adobe 그래픽": {
    "slug": "adobe-graphics",
    "cat": "디자인·툴",
-   "count": 270,
+   "count": 271,
    "link": true
   },
   "딥러닝·비전모델": {
@@ -50448,7 +50460,7 @@
   "사무보조·어시스턴트": {
    "slug": "office-assistant",
    "cat": "업무 영역 — 운영·지원",
-   "count": 108,
+   "count": 109,
    "link": true
   },
   "GPU·CUDA": {
@@ -50751,15 +50763,15 @@
    "count": 68,
    "link": true
   },
-  "머신비전": {
-   "slug": "machine-vision",
-   "cat": "로봇·비전",
-   "count": 67,
-   "link": true
-  },
   "제약영업·MR": {
    "slug": "pharma-sales",
    "cat": "바이오·제약·화학",
+   "count": 68,
+   "link": true
+  },
+  "머신비전": {
+   "slug": "machine-vision",
+   "cat": "로봇·비전",
    "count": 67,
    "link": true
   },
@@ -50877,6 +50889,12 @@
    "count": 59,
    "link": true
   },
+  "문서 도구": {
+   "slug": "documentation-tools",
+   "cat": "형상·협업 도구",
+   "count": 58,
+   "link": true
+  },
   "AMR·AGV": {
    "slug": "amr-agv",
    "cat": "로봇·비전",
@@ -50892,12 +50910,6 @@
   "매니퓰레이터·모션제어": {
    "slug": "motion-control",
    "cat": "로봇·비전",
-   "count": 57,
-   "link": true
-  },
-  "문서 도구": {
-   "slug": "documentation-tools",
-   "cat": "형상·협업 도구",
    "count": 57,
    "link": true
   },
