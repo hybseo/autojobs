@@ -161,6 +161,88 @@ const counts = (arr, pick) => {
 const topKeys = (m, n) => Object.keys(m)
   .sort((a, b) => m[b] - m[a] || a.localeCompare(b, 'ko')).slice(0, n || 99);
 
+/* ── 한눈에 보기 (2026-11-30 대표님 지시) ─────────────────
+ *
+ * 왜 만들었나
+ *   구글 서치콘솔에서 공고 상세 페이지가 2,900건 → 881건으로 색인에서
+ *   빠졌습니다(11월 24~25일). 공고 본문은 기업 공식 페이지와 겹치니
+ *   구글이 중복으로 보는 것으로 판단했습니다. 반면 산업·직무·기술·기업
+ *   모음 페이지는 서치잡에만 있는 내용인데, 칩과 카드뿐이고 글이 없었습니다.
+ *
+ *   그래서 모음 페이지 위에 그 페이지의 공고를 세어 만든 짧은 글을 둡니다.
+ *   숫자는 매 갱신마다 바뀌므로 페이지마다, 날마다 다른 글이 됩니다.
+ *   지어내는 문장은 없습니다 — 전부 진행중 공고를 센 값입니다.
+ *
+ * 산업 설명 한 줄은 대표님 분류 기준(어떤 회사를 넣는지)을 적은 것입니다.
+ */
+const IND_ABOUT = {
+  '자동차부품': '완성차와 자동차 부품·전장 기업의 공식 채용 공고를 모았습니다.',
+  '반도체': '반도체 설계·소자·장비·소재 기업의 공식 채용 공고를 모았습니다.',
+  '로봇': '산업용·서비스 로봇과 자동화 기업의 공식 채용 공고를 모았습니다.',
+  '전기전자': '전자부품·디스플레이·2차전지·전력기기 기업의 공식 채용 공고를 모았습니다.',
+  'IT': '인터넷·플랫폼·소프트웨어·IT 서비스 기업의 공식 채용 공고를 모았습니다.',
+  '게임·엔터·미디어': '게임사와 엔터테인먼트·미디어 기업의 공식 채용 공고를 모았습니다.',
+  '제약바이오': '제약·바이오·의료기기 기업의 공식 채용 공고를 모았습니다.',
+  '중공업·화학·소재': '조선·기계·화학·철강·소재 기업의 공식 채용 공고를 모았습니다.',
+  '금융': '은행·증권·보험·카드·캐피탈과 금융 공공기관의 공식 채용 공고를 모았습니다.',
+  '소비재·식품': '식품·생활용품·화장품·유통 기업의 공식 채용 공고를 모았습니다.',
+  '건설·운송·에너지': '건설·항공·해운·물류·에너지 기업과 관련 공공기관의 공식 채용 공고를 모았습니다.',
+};
+const pct = (a, b) => (b ? Math.round((a * 100) / b) : 0);
+const listN = (m, keys, label) => keys.map((k) => `${esc(label ? label(k) : k)} ${num(m[k])}건`).join(', ');
+const CAREER_OF = (k) => (k === '경력' ? '경력' : k === '신입' || k === '생산(신입)' ? '신입'
+  : k === '신입/경력' ? '신입/경력' : '무관');
+
+function overview(D, arr, o) {
+  const n = arr.length;
+  const at = D.meta.at;
+  const p = [];
+  if (o.about) p.push(esc(o.about));
+  if (!n) {
+    p.push(`${ymd(at)} 기준으로 진행중인 공고는 없습니다. 공고가 올라오면 하루 두 번 확인해 이 페이지에 바로 싣습니다.`);
+    return `<section class="sect"><div class="paper overview">${p.map((s) => `<p>${s}</p>`).join('')}</div></section>`;
+  }
+  const cos = counts(arr, (j) => (coOf(D, j.c).g && j.n ? j.n : coOf(D, j.c, j.n).n));
+  const coN = Object.keys(cos).length;
+  p.push(o.company
+    ? `${ymd(at)} 기준 ${esc(o.name)}의 진행중 공고는 ${num(n)}건입니다.`
+      + (coN > 1 ? ` 이 페이지에는 ${num(coN)}곳(계열사·기관)의 공고가 함께 올라와 있습니다.` : '')
+    : `${ymd(at)} 기준 ${esc(o.name)} 진행중 공고는 ${num(n)}건이고, ${num(coN)}개 기업이 채용 중입니다.`);
+  if (!o.company && coN > 1) {
+    const top = topKeys(cos, 3);
+    p.push(`공고가 가장 많은 곳은 ${listN(cos, top)}입니다.`);
+  }
+  if (o.roles) {
+    const rs = counts(arr, (j) => j.r);
+    const top = topKeys(rs, 3);
+    if (top.length) p.push(`많이 뽑는 직무는 ${listN(rs, top, (r) => roleName(D, r))}입니다.`);
+  }
+  if (o.inds) {
+    const is = counts(arr, (j) => j.i);
+    const top = topKeys(is, 3);
+    if (top.length > 1) p.push(`산업별로는 ${listN(is, top, indLabel)} 순입니다.`);
+  }
+  const car = counts(arr, (j) => CAREER_OF(j.k));
+  const parts = ['경력', '신입', '신입/경력', '무관'].filter((k) => car[k])
+    .map((k) => `${k === '무관' ? '경력 무관' : k} ${num(car[k])}건`);
+  if (parts.length) p.push(`경력 요건은 ${parts.join(', ')}이며, 경력 공고 비중은 ${pct(car['경력'] || 0, n)}%입니다.`);
+  const rg = counts(arr, (j) => regionOf(j.l));
+  const known = topKeys(rg, 99).filter((k) => k !== UNSET && k !== '지명 정리 대기').slice(0, 4);
+  if (known.length > 1) p.push(`근무지는 ${listN(rg, known)} 순으로 많습니다.`);
+  else if (known.length) p.push(`근무지는 ${listN(rg, known)}입니다.`);
+  const ago7 = new Date(Date.parse(`${at}T00:00:00Z`) - 7 * 86400000).toISOString().slice(0, 10);
+  const week = arr.filter((j) => j.f && j.f >= ago7).length;
+  const soon = arr.filter((j) => !j.al && j.d <= 3).length;
+  const always = arr.filter((j) => j.al).length;
+  const fresh = [`최근 7일 동안 새로 올라온 공고는 ${num(week)}건`];
+  if (soon) fresh.push(`3일 안에 마감되는 공고는 ${num(soon)}건`);
+  if (always) fresh.push(`상시 채용은 ${num(always)}건`);
+  p.push(`${fresh.join(', ')}입니다.`);
+  if (o.extra) p.push(o.extra);
+  return `<section class="sect"><div class="sect-h"><h2>한눈에 보기</h2></div>`
+    + `<div class="paper overview">${p.map((s) => `<p>${s}</p>`).join('')}</div></section>`;
+}
+
 /* 한 회사가 연달아 maxRun 건을 넘기지 않게 흩뜨립니다 (미리보기 주석 그대로). */
 export function spread(arr, maxRun) {
   const pool = arr.slice();
@@ -592,6 +674,7 @@ export function viewCompany(D, slug) {
     + `<div><span class="n">${num(c.w)}</span><span class="l">오늘 신규</span></div>`
     + `<div><span class="n">${num(c.x)}</span><span class="l">최근 마감 (60일 보관)</span></div>`
     + '</div>'
+    + overview(D, mine, { name: c.n, company: true, roles: true })
     /* 그룹 통합 채용은 계열사별로 바로 좁혀 볼 수 있게 합니다 (2026-11-26). */
     + (c.g && Object.keys(afs).length > 1 ? '<section class="sect"><div class="sect-h"><h2>계열사별로 보기</h2></div>'
       + foldChips(topKeys(afs, 9999).map((n) => `<a class="chip" href="${jobsHref({ co: c.s, af: n })}">${esc(n)}`
@@ -628,7 +711,7 @@ export function viewRoles(D) {
     + '<p class="sub">공고 제목에서 먼저 읽고, 제목에 없으면 본문에서 읽습니다</p>'
     + `<div class="rows" style="margin-top:16px">${rows}</div>`;
 }
-function scopeView(D, title, sub, arr, extra) {
+function scopeView(D, title, sub, arr, extra, ov) {
   const cTag = counts(arr, (j) => j.g);
   /* 「이 분야 기업」 칩. 그룹 통합 채용은 계열사마다 산업이 달라서, 그룹 이름 하나로
      묶으면 게임·엔터 페이지의 「CJ그룹」을 눌렀을 때 푸드빌·대한통운까지 나왔습니다
@@ -652,6 +735,7 @@ function scopeView(D, title, sub, arr, extra) {
     + `<div><span class="n">${num(fresh)}</span><span class="l">오늘 신규</span></div>`
     + `<div><span class="n">${num(soon)}</span><span class="l">3일 내 마감</span></div>`
     + '</div>'
+    + (ov || '')
     + (extra || '')
     + '<section class="sect"><div class="sect-h"><h2>기술로 좁히기</h2></div>'
     + foldChips(topKeys(cTag, 9999).map((t) => `<a class="chip" href="${tagHref(D, t)}">${esc(t)}<span class="n">${cTag[t]}</span></a>`).join(''))
@@ -668,13 +752,15 @@ export function viewIndustry(D, name) {
     + foldChips(topKeys(cRole, 9999).map((r) => `<a class="chip" href="${jobsHref({ ind: name, role: r })}">${esc(roleName(D, r))}`
       + `<span class="n">${cRole[r]}</span></a>`).join('')) + '</section>';
   return '<div class="crumb"><a href="/industry/">← 산업</a></div>'
-    + scopeView(D, `${indLabel(name)} 채용`, `진행중 공고 · ${esc(D.meta.at)} 기준`, arr, extra);
+    + scopeView(D, `${indLabel(name)} 채용`, `진행중 공고 · ${esc(D.meta.at)} 기준`, arr, extra,
+      overview(D, arr, { name: `${indLabel(name)} 분야`, about: IND_ABOUT[name], roles: true }));
 }
 export function viewRole(D, code) {
   const arr = D.jobs.filter((j) => j.r.indexOf(code) >= 0);
   return '<div class="crumb"><a href="/role/">← 직무</a></div>'
     + scopeView(D, `${roleName(D, code)} 채용`,
-      '제목에서 읽은 직무를 먼저 쓰고, 제목에 없으면 본문에서 읽었습니다', arr);
+      '제목에서 읽은 직무를 먼저 쓰고, 제목에 없으면 본문에서 읽었습니다', arr, '',
+      overview(D, arr, { name: `${roleName(D, code)} 직무`, inds: true }));
 }
 
 /* ── 기술 ───────────────────────────────────────────── */
@@ -702,7 +788,8 @@ export function viewTech(D, t) {
       + `<span class="nm">${esc(o)}</span><span class="rt"><span class="n">${withs[o]}</span>`
       + `<span class="z">${arr.length}건 중 겹침</span></span></a>`).join('')}</div></section>`;
   return `<div class="crumb"><a href="/tech/">← 기술 전체</a>${meta.c ? ` · ${esc(meta.c)}` : ''}</div>`
-    + scopeView(D, `${t} 채용공고`, '이 기술을 요구하는 진행중 공고', arr, extra);
+    + scopeView(D, `${t} 채용공고`, '이 기술을 요구하는 진행중 공고', arr, extra,
+      overview(D, arr, { name: `${t}${particle(t) || '를'} 요구하는`, roles: true, inds: true }));
 }
 
 /* ── 점검 기록 ─────────────────────────────────────── */

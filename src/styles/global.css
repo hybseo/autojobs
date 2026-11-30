@@ -254,6 +254,9 @@ main{padding-block:20px 60px}
 .crumb a:hover{color:var(--steel);text-decoration:underline}
 .paper{background:var(--paper);border:1px solid var(--line);padding:20px 18px}
 .paper + .paper{margin-top:8px}
+/* 모음 페이지 「한눈에 보기」 글 (2026-11-30) */
+.overview p{font-size:14px;line-height:1.75;color:var(--ink-2);margin:0}
+.overview p + p{margin-top:6px}
 .jhead h1{font-size:clamp(18px,4.2vw,25px);font-weight:600;line-height:1.35;letter-spacing:-.02em;
   text-wrap:balance}
 .jhead .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}

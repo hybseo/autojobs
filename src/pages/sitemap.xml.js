@@ -3,6 +3,22 @@ import { companyPages, industries, roles, techPages, JOBS, COLLECTED_AT, hasDeta
 // 마감 후 사이트맵에 남겨 두는 날 수. 아래 공고 상세 주석 참고.
 const GRACE_DAYS = 7;
 
+/*
+ * 공고 상세는 처음 확인한 지 이 날 수 안의 것만 사이트맵에 넣습니다 (2026-11-30 대표님 지시).
+ *
+ * 2026-11-30 구글 서치콘솔: 색인된 페이지가 11월 24~25일에 약 2,900 → 881 로 줄었고,
+ * 「크롤링됨 - 색인 안 됨」 2,170, 「발견됨 - 색인 안 됨」 4,396 이었습니다.
+ * 공고 상세는 본문이 기업 공식 페이지와 겹쳐 구글이 중복으로 보는 것으로 판단했습니다.
+ *
+ * 그래서 사이트맵에서는 서치잡에만 있는 모음 페이지(산업·직무·기술·기업)를 앞에 두고,
+ * 공고 상세는 새 공고(30일 이내, 약 2,700건)로 줄였습니다. 구글이 하루에 가져가는
+ * 몫을 새 공고와 모음 페이지에 쓰게 하려는 것입니다.
+ *
+ * 30일이 지난 공고 페이지는 그대로 있고 모음 페이지에서 링크로 이어집니다.
+ * 사이트맵에서만 빠질 뿐 색인을 막는 것(noindex)은 아닙니다.
+ */
+const FRESH_DAYS = 30;
+
 const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
 
 /**
@@ -107,10 +123,18 @@ export async function GET({ site }) {
         const shut = closedOn(j, today);
         return !shut || daysBetween(shut, today) <= GRACE_DAYS;
       })
+      .filter((j) => {
+        // 마감 후 7일 안의 공고는 나이와 상관없이 남깁니다. 이미 색인된 공고가
+        // 마감으로 바뀐 것을 구글이 확인해야 검색 결과에서 내리기 때문입니다.
+        if (closedOn(j, today)) return true;
+        // 처음 확인한 날이 없으면(옛 데이터) 게시일로 봅니다. 둘 다 없으면 뺍니다.
+        const seen = (j.firstSeenAt || '').slice(0, 10) || (isDate(j.postedAt) ? j.postedAt : '');
+        return isDate(seen) && daysBetween(seen, today) <= FRESH_DAYS;
+      })
       .map((j) => {
         const shut = closedOn(j, today);
         return {
-          loc: `${base}/job/${j.id}/`, pri: '0.6', freq: 'weekly',
+          loc: `${base}/job/${j.id}/`, pri: '0.5', freq: 'weekly',
           // 마감됐으면 마감한 날, 아니면 게시일. 게시일이 없으면 수집일.
           mod: shut || (/^\d{4}-\d{2}-\d{2}$/.test(j.postedAt || '') ? j.postedAt : today),
         };
