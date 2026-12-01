@@ -1,0 +1,61 @@
+name: 사이트 전수 점검
+
+# 2026-12-01 대표님 지시 「우리 사이트 점검 한번 하자 … 전부해」.
+# 버튼으로만 돌립니다(예약 없음). 세 일을 동시에 돌리고 결과를 내려받을 수 있게 올립니다.
+#   live    — 모든 페이지(약 1만 쪽)를 실제 사이트에서 열어 상태코드·응답시간·보안 머리글
+#   sources — 공고 원문 링크(기업 공식 채용페이지) 전부가 살아 있는지 (같은 회사 사이트엔 1초 간격)
+#   screens — PC·휴대폰 화면: 자바스크립트 오류, 가로 넘침, 화면 사진
+# 설명: scripts/audit_site.py
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: '돌릴 점검 (쉼표로): live,sources,screens'
+        default: 'live,sources,screens'
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    if: contains(github.event.inputs.parts, 'live')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci && npm run build
+      - run: pip install aiohttp
+      - run: python scripts/audit_site.py live
+      - uses: actions/upload-artifact@v4
+        with: { name: audit-live, path: audit_out }
+
+  sources:
+    if: contains(github.event.inputs.parts, 'sources')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install aiohttp
+      - run: python scripts/audit_site.py sources
+      - uses: actions/upload-artifact@v4
+        with: { name: audit-sources, path: audit_out }
+
+  screens:
+    if: contains(github.event.inputs.parts, 'screens')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/audit_site.py screens
+      - uses: actions/upload-artifact@v4
+        with: { name: audit-screens, path: audit_out }
