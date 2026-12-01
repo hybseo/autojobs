@@ -72,30 +72,63 @@ const isLocal = (origin) => /^http:\/\/(localhost|127\.0\.0\.1)/.test(origin);
  * 안 오기도 했습니다(구글은 항상 0.1초). 멈춘 연결은 1분쯤 지나야 풀려서, 대표님이 본
  * 「동의 화면까지 1분」이 이것이었습니다.
  *
- * 그래서 한 번에 5초까지만 기다리고, 안 오면 새 연결로 다시 묻습니다(최대 3번, 15초).
- * 정상일 때는 첫 번째에 1~4초 안에 끝납니다.
- * 주의: 토큰 요청은 같은 code 로 두 번 성공할 수 없습니다. 첫 요청이 업체에 닿고 응답만
- * 늦은 경우라면 재시도가 400 으로 끝나고 「다시 시도해 주세요」가 뜹니다(전보다 나쁘지 않음).
+ * 처음에는 5초씩 차례로 3번 묻게 했다가(같은 날) 아래 「겹쳐 묻기」로 바꿨습니다.
  */
-const TRY_MS = 5000;
-const TRIES = 3;
+/*
+ * 2026-12-01 두 번째 손질: 5초씩 차례로 3번 묻는 방식으로는 네이버가 계속 실패했습니다
+ * (카카오 프로필 12.7초, 네이버 토큰 15초 실패). 그래서 「겹쳐 묻기」로 바꿉니다.
+ *
+ *   0초에 첫 요청 → 1.5초 안에 답이 없으면 두 번째 요청을 새 연결로 추가 → 또 1.5초마다 추가
+ *   (최대 6개). 먼저 성공(200)한 답을 쓰고 나머지는 끊습니다. 전체 15초가 넘으면 포기.
+ *
+ * 멈춘 연결이 풀리기를 기다리지 않고 새 연결을 계속 열어 보는 것입니다.
+ * 토큰 요청은 같은 code 로 한 번만 성공하므로, 겹친 요청 중 하나만 200 이고 나머지는 400 이
+ * 됩니다. 그래서 200 을 하나라도 받으면 그것을 쓰고, 200 이 없을 때만 400 답을 돌려줍니다.
+ */
+const HEDGE_EVERY_MS = 1500;
+const HEDGE_MAX = 6;
+const HEDGE_TOTAL_MS = 15000;
 class SlowProvider extends Error {}
-async function fetchT(url, opts, info) {
-  for (let i = 1; i <= TRIES; i++) {
-    const ac = new AbortController();
-    const tm = setTimeout(() => ac.abort(), TRY_MS);
-    try {
-      const r = await fetch(url, { ...opts, signal: ac.signal });
-      if (info) info.tries = i;
-      return r;
-    } catch (e) {
-      if (!ac.signal.aborted && i === TRIES) throw e;
-    } finally {
-      clearTimeout(tm);
-    }
-  }
-  if (info) info.tries = TRIES;
-  throw new SlowProvider('timeout');
+function fetchT(url, opts, info) {
+  return new Promise((resolve, reject) => {
+    const acs = [];
+    let started = 0;
+    let pending = 0;
+    let done = false;
+    let lastBad = null;
+    let lastErr = null;
+    const timers = [];
+    const finish = (fn, v) => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      acs.forEach((ac) => { try { ac.abort(); } catch { /* 무시 */ } });
+      if (info) info.tries = started;
+      fn(v);
+    };
+    const launch = () => {
+      if (done || started >= HEDGE_MAX) return;
+      started++;
+      pending++;
+      const ac = new AbortController();
+      acs.push(ac);
+      // 답(성공이든 아니든)이 왔는데 기다리는 다른 요청이 없으면 그 답으로 끝냅니다.
+      // 진짜 오류(잘못된 code 등)를 6번씩 되묻지 않게 하려는 것입니다.
+      fetch(url, { ...opts, signal: ac.signal }).then((r) => {
+        pending--;
+        if (r.ok) { acs.splice(acs.indexOf(ac), 1); return finish(resolve, r); }
+        lastBad = r;
+        if (!pending) finish(resolve, r);
+      }, (e) => {
+        pending--;
+        if (!ac.signal.aborted) lastErr = e;
+        if (!pending && (lastBad || lastErr)) finish(lastBad ? resolve : reject, lastBad || lastErr);
+      });
+      if (started < HEDGE_MAX) timers.push(setTimeout(launch, HEDGE_EVERY_MS));
+    };
+    timers.push(setTimeout(() => finish(lastBad ? resolve : reject, lastBad || new SlowProvider('timeout')), HEDGE_TOTAL_MS));
+    launch();
+  });
 }
 
 /* 로그인 단계별 걸린 시간을 남깁니다 (2026-12-01). 개인정보는 넣지 않습니다.
