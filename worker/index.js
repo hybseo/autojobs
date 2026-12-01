@@ -559,6 +559,32 @@ async function stats(env) {
         .bind(t - 7 * 86400).all()).results,
     },
     level: await levelStats(db, t),
+    // 2026-12-01 점검: 이 서버(Cloudflare)에서 로그인 업체 주소까지 실제로 닿는지, 몇 ms 걸리는지.
+    // 가짜 값으로 묻기 때문에 업체는 400/401 을 돌려주는 게 정상입니다(응답이 오는지만 봅니다).
+    providerPing: await (async () => {
+      const targets = [
+        ['kakao_token', 'https://kauth.kakao.com/oauth/token', 'POST'],
+        ['kakao_me', 'https://kapi.kakao.com/v2/user/me', 'GET'],
+        ['naver_token', 'https://nid.naver.com/oauth2.0/token', 'POST'],
+        ['naver_me', 'https://openapi.naver.com/v1/nid/me', 'GET'],
+        ['google_token', 'https://oauth2.googleapis.com/token', 'POST'],
+        ['google_me', 'https://www.googleapis.com/oauth2/v3/userinfo', 'GET'],
+        ['example', 'https://example.com/', 'GET'],
+      ];
+      return Promise.all(targets.map(async ([name, url, method]) => {
+        const ac = new AbortController();
+        const tmr = setTimeout(() => ac.abort(), 8000);
+        const k = Date.now();
+        try {
+          const r = await fetch(url, method === 'POST'
+            ? { method, signal: ac.signal, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=authorization_code&client_id=x&code=x' }
+            : { method, signal: ac.signal, headers: { Authorization: 'Bearer x' } });
+          return { name, status: r.status, ms: Date.now() - k };
+        } catch (e) {
+          return { name, status: ac.signal.aborted ? 'timeout' : `error ${String(e && e.message || e).slice(0, 80)}`, ms: Date.now() - k };
+        } finally { clearTimeout(tmr); }
+      }));
+    })(),
     // 2026-12-01 로그인 단계별 걸린 시간(최근 7일, 최근 30건). 개인정보 없음.
     loginTimings: await (async () => {
       await db.prepare('DELETE FROM login_timings WHERE at < ?1').bind(t - 7 * 86400).run();
