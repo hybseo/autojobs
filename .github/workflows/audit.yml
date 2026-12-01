@@ -22,7 +22,7 @@ jobs:
   live:
     if: contains(github.event.inputs.parts, 'live')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

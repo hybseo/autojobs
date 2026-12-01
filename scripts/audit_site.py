@@ -41,7 +41,8 @@ def dist_urls():
 async def live():
     import aiohttp
     urls = dist_urls()
-    sem = asyncio.Semaphore(12)
+    # Cloudflare 속도 제한(같은 IP 10초 60건 초과 시 차단, 2026-10-27)에 안 걸리게 초당 4건 정도로 봅니다.
+    sem = asyncio.Semaphore(2)
     rows = []
     async with aiohttp.ClientSession(headers={'User-Agent': UA}) as s:
         async def one(u):
@@ -53,6 +54,7 @@ async def live():
                             await r.read()
                             rows.append({'u': u, 's': r.status, 'ms': int((time.time() - t) * 1000),
                                          'loc': r.headers.get('Location', ''), 'cache': r.headers.get('cf-cache-status', '')})
+                            await asyncio.sleep(0.5)
                             return
                     except Exception as e:
                         err = type(e).__name__
@@ -61,6 +63,7 @@ async def live():
         await asyncio.gather(*(one(u) for u in urls))
         # 보안 머리글·리디렉션 몇 가지
         extra = {}
+        await asyncio.sleep(15)
         for u in ['/', '/jobs/', 'http://searchjob.co.kr/', 'https://www.searchjob.co.kr/jobs/', '/없는-페이지-점검/', '/sitemap.xml', '/robots.txt']:
             full = u if u.startswith('http') else BASE + u
             try:
@@ -156,7 +159,7 @@ def screens():
                     load = int((time.time() - t) * 1000)
                     over = pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
                     small = pg.evaluate("""() => [...document.querySelectorAll('a,button')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 24 || r.width < 24) && getComputedStyle(e).display !== 'inline'; }).length""")
-                    name = re.sub(r'[^a-z0-9]+', '_', u.lower()).strip('_') or 'home'
+                    name = re.sub(r'[^a-z0-9]+', '_', u.lower()).strip('_') or ('home' if u == '/' else 'notfound')
                     pg.screenshot(path=f'{OUT}/{dev}_{name}.png', full_page=False)
                     out.append({'dev': dev, 'u': u, 'status': st, 'loadMs': load, 'overflowPx': over, 'smallTapTargets': small,
                                 'errors': errs[:8], 'failed': [f for f in failed if 'google' not in f and 'cloudflareinsights' not in f][:8]})
