@@ -173,6 +173,75 @@ def screens():
         print(r['dev'], r['u'], r.get('status'), r.get('loadMs'), 'over', r.get('overflowPx'), 'err', len(r.get('errors', [])), r.get('error', ''))
 
 
+GONE_RE = re.compile(r'(마감된 공고|채용이 마감|모집이 마감|존재하지 않는 공고|삭제된 공고|공고를 찾을 수 없|종료된 공고|This job is no longer|position has been filled|no longer accepting|job posting is closed|Page not found|페이지를 찾을 수 없)', re.I)
+BLOCK_RE = re.compile(r'(Access Denied|Just a moment|Attention Required|보안 확인|자동화된 접근|비정상적인 접근|captcha)', re.I)
+
+
+def browser():
+    """실제 브라우저로 회사마다 공고 2건(가장 오래된 것·가장 새 것)을 열어 봅니다.
+    sources(빠른 점검)는 데이터센터 주소라 회사 보안장치(403)에 많이 막혀서, 사람처럼 하나씩 천천히 다시 봅니다.
+    화면에 실제로 보이는 글자만 보고 '마감' 문구를 찾습니다."""
+    from playwright.sync_api import sync_playwright
+    jobs = json.load(open('src/data/jobs.json'))
+    jobs = jobs['jobs'] if isinstance(jobs, dict) else jobs
+    today = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 9 * 3600))
+    live_jobs = [j for j in jobs if not j.get('goneAt') and (not j.get('closesAt') or j['closesAt'] >= today) and j.get('sourceUrl')]
+    byco = collections.defaultdict(list)
+    for j in live_jobs:
+        byco[j['companySlug']].append(j)
+    picks = []
+    for co, js in sorted(byco.items()):
+        js = sorted(js, key=lambda j: j.get('firstSeenAt') or j.get('postedAt') or '')
+        picks += [js[0]] + ([js[-1]] if len(js) > 1 else [])
+    out = []
+    last_host_at = {}
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        ctx = br.new_context(locale='ko-KR', viewport={'width': 1366, 'height': 900},
+                             user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
+        pg = ctx.new_page()
+        for i, j in enumerate(picks):
+            h = urlparse(j['sourceUrl']).netloc
+            wait = 3 - (time.time() - last_host_at.get(h, 0))
+            if wait > 0:
+                time.sleep(wait)
+            last_host_at[h] = time.time()
+            row = {'id': j['id'], 'co': j['companySlug'], 'host': h, 'first': j.get('firstSeenAt', '')}
+            try:
+                resp = pg.goto(j['sourceUrl'], wait_until='domcontentloaded', timeout=30000)
+                pg.wait_for_timeout(2500)
+                txt = pg.evaluate('() => document.body ? document.body.innerText : ""')[:20000]
+                row['s'] = resp.status if resp else None
+                row['final'] = pg.url if urlparse(pg.url).netloc != h else ''
+                m = GONE_RE.search(txt)
+                b = BLOCK_RE.search(txt)
+                row['gone'] = m.group(0) if m else ''
+                row['blocked'] = b.group(0) if b else ''
+                row['len'] = len(txt.strip())
+                row['hasTitle'] = (j.get('title') or '')[:12] in txt
+            except Exception as e:
+                row['err'] = f'{type(e).__name__}: {str(e)[:120]}'
+            out.append(row)
+            if i % 50 == 0:
+                print(i, len(picks), flush=True)
+        br.close()
+    def kind(r):
+        if r.get('err'): return '열기 실패'
+        if r.get('blocked') or r.get('s') in (401, 403, 429): return '보안장치에 막힘'
+        if r.get('s') and r['s'] >= 400: return f"오류 {r['s']}"
+        if r.get('gone'): return '마감 문구'
+        if r.get('len', 0) < 80: return '빈 화면'
+        return '정상' if r.get('hasTitle') else '열림(제목 못 찾음)'
+    for r in out:
+        r['kind'] = kind(r)
+    by = collections.Counter(r['kind'] for r in out)
+    res = {'companies': len(byco), 'checked': len(out), 'byKind': by,
+           'problems': [r for r in out if r['kind'] not in ('정상', '열림(제목 못 찾음)')],
+           'noTitle': [r for r in out if r['kind'] == '열림(제목 못 찾음)'][:200]}
+    json.dump(res, open(f'{OUT}/browser.json', 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps({'companies': res['companies'], 'checked': res['checked'], 'byKind': by}, ensure_ascii=False))
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'live':
@@ -181,3 +250,5 @@ if __name__ == '__main__':
         asyncio.run(sources())
     elif mode == 'screens':
         screens()
+    elif mode == 'browser':
+        browser()
