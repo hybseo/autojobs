@@ -34,8 +34,9 @@ jobs:
       - run: python scripts/audit_site.py live
       - name: 결과를 audit-results 가지에 올리기
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat audit_out/*.json || true   # 올리기가 실패해도 기록(로그)에서 읽을 수 있게
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
               || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
@@ -57,8 +58,9 @@ jobs:
       - run: python scripts/audit_site.py sources
       - name: 결과를 audit-results 가지에 올리기
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat audit_out/*.json || true   # 올리기가 실패해도 기록(로그)에서 읽을 수 있게
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
               || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
@@ -80,8 +82,9 @@ jobs:
       - run: python scripts/audit_site.py screens
       - name: 결과를 audit-results 가지에 올리기
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat audit_out/*.json || true   # 올리기가 실패해도 기록(로그)에서 읽을 수 있게
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
               || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
