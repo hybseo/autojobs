@@ -1,0 +1,350 @@
+[
+ {
+  "dev": "pc",
+  "u": "/",
+  "status": 200,
+  "loadMs": 2062,
+  "overflowPx": 0,
+  "smallTapTargets": 6,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/jobs/",
+  "status": 200,
+  "loadMs": 1746,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/jobs/?q=%EB%B0%B1%EC%97%94%EB%93%9C",
+  "status": 200,
+  "loadMs": 1703,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/companies/",
+  "status": 200,
+  "loadMs": 2083,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/company/kakao/",
+  "status": 200,
+  "loadMs": 1898,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/industry/finance/",
+  "status": 200,
+  "loadMs": 1864,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/role/pm/",
+  "status": 200,
+  "loadMs": 1925,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/tech/aws/",
+  "status": 200,
+  "loadMs": 1875,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/my/",
+  "status": 200,
+  "loadMs": 1637,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/level/",
+  "status": 200,
+  "loadMs": 1759,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/request/",
+  "status": 200,
+  "loadMs": 1751,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/about/",
+  "status": 200,
+  "loadMs": 1813,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/scan/",
+  "status": 200,
+  "loadMs": 1799,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/privacy/",
+  "status": 200,
+  "loadMs": 1794,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/없는-페이지/",
+  "status": 404,
+  "loadMs": 1748,
+  "overflowPx": 0,
+  "smallTapTargets": 3,
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/job/mobis-134813/",
+  "status": 200,
+  "loadMs": 1760,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "pc",
+  "u": "/job/hlcompany-135457/",
+  "status": 404,
+  "loadMs": 1632,
+  "overflowPx": 0,
+  "smallTapTargets": 3,
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/",
+  "status": 200,
+  "loadMs": 1861,
+  "overflowPx": 0,
+  "smallTapTargets": 18,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/jobs/",
+  "status": 200,
+  "loadMs": 1668,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/jobs/?q=%EB%B0%B1%EC%97%94%EB%93%9C",
+  "status": 200,
+  "loadMs": 1662,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/companies/",
+  "status": 200,
+  "loadMs": 1901,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/company/kakao/",
+  "status": 200,
+  "loadMs": 1743,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/industry/finance/",
+  "status": 200,
+  "loadMs": 1702,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/role/pm/",
+  "status": 200,
+  "loadMs": 1747,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/tech/aws/",
+  "status": 200,
+  "loadMs": 1703,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/my/",
+  "status": 200,
+  "loadMs": 1630,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/level/",
+  "status": 200,
+  "loadMs": 1639,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/request/",
+  "status": 200,
+  "loadMs": 1645,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/about/",
+  "status": 200,
+  "loadMs": 1652,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/scan/",
+  "status": 200,
+  "loadMs": 1702,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/privacy/",
+  "status": 200,
+  "loadMs": 1675,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/없는-페이지/",
+  "status": 404,
+  "loadMs": 1641,
+  "overflowPx": 0,
+  "smallTapTargets": 3,
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/job/mobis-134813/",
+  "status": 200,
+  "loadMs": 1657,
+  "overflowPx": 0,
+  "smallTapTargets": 1,
+  "errors": [],
+  "failed": []
+ },
+ {
+  "dev": "mobile",
+  "u": "/job/hlcompany-135457/",
+  "status": 404,
+  "loadMs": 1665,
+  "overflowPx": 0,
+  "smallTapTargets": 3,
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failed": []
+ }
+]
