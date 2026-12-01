@@ -89,6 +89,30 @@ const HEDGE_EVERY_MS = 1500;
 const HEDGE_MAX = 6;
 const HEDGE_TOTAL_MS = 15000;
 class SlowProvider extends Error {}
+
+/*
+ * 2026-12-01 세 번째 손질 — 토큰 요청은 겹쳐 묻지 않습니다.
+ * 기록을 보니 겹쳐 물은 토큰 요청이 모두 400 으로 끝났습니다(카카오 10:15, 네이버 10:14).
+ * 첫 요청은 업체에 「닿아서」 code 를 써 버렸는데 그 답만 늦게 오는 것이었고, 뒤에 보낸
+ * 요청들은 「이미 쓴 code」라 400 이 됐습니다. 즉 멈추는 곳은 연결이 아니라 업체의 답이
+ * 돌아오는 길입니다. 그래서 토큰은 한 번만 보내고 답을 오래(60초) 기다립니다.
+ * 회원정보(프로필)는 몇 번 물어도 되는 요청이라 겹쳐 묻기를 그대로 씁니다.
+ */
+const TOKEN_WAIT_MS = 60000;
+async function fetchOnce(url, opts, info) {
+  const ac = new AbortController();
+  const tm = setTimeout(() => ac.abort(), TOKEN_WAIT_MS);
+  if (info) info.tries = 1;
+  try {
+    return await fetch(url, { ...opts, signal: ac.signal });
+  } catch (e) {
+    if (ac.signal.aborted) throw new SlowProvider('timeout');
+    throw e;
+  } finally {
+    clearTimeout(tm);
+  }
+}
+
 function fetchT(url, opts, info) {
   return new Promise((resolve, reject) => {
     const acs = [];
@@ -182,7 +206,7 @@ async function exchangeCode(cfg, provider, env, origin, code, state, info) {
     code,
   });
   if (provider === 'naver') body.set('state', state);
-  const r = await fetchT(cfg.token, {
+  const r = await fetchOnce(cfg.token, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
     body: body.toString(),
