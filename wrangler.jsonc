@@ -13,6 +13,13 @@
    * 사이트의 나머지는 전과 똑같이 동작합니다.
    */
   "main": "./worker/index.js",
+
+  /*
+   * Cloudflare 요청 기록 (2026-12-01 대표님 지시로 켬).
+   * 로그인 단계별 시간(console.log 의 login_timing)을 대시보드 Workers 로그에서 볼 수 있습니다.
+   * 회원 기능(/api/*, /auth/*) 요청만 Worker 를 거치므로 기록 양은 많지 않습니다.
+   */
+  "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/auth/*"],

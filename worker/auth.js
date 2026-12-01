@@ -61,6 +61,39 @@ export const originOf = (req, env) => (env.SITE_ORIGIN || new URL(req.url).origi
 
 const isLocal = (origin) => /^http:\/\/(localhost|127\.0\.0\.1)/.test(origin);
 
+/*
+ * 로그인 업체(카카오·네이버·구글)에 묻는 요청의 제한 시간 (2026-12-01 대표님 지시).
+ * 동의 화면까지 1분 정도 걸린다는 제보가 있었습니다. 업체 응답이 늦으면 방문자가
+ * 1분씩 빈 화면을 보게 되므로, 10초가 넘으면 끊고 「다시 시도해 주세요」로 보냅니다.
+ */
+const PROVIDER_TIMEOUT_MS = 10000;
+class SlowProvider extends Error {}
+async function fetchT(url, opts) {
+  const ac = new AbortController();
+  const tm = setTimeout(() => ac.abort(), PROVIDER_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...opts, signal: ac.signal });
+  } catch (e) {
+    if (ac.signal.aborted) throw new SlowProvider('timeout');
+    throw e;
+  } finally {
+    clearTimeout(tm);
+  }
+}
+
+/* 로그인 단계별 걸린 시간을 남깁니다 (2026-12-01). 개인정보는 넣지 않습니다.
+   Cloudflare 요청 기록(console)과 데이터베이스(login_timings) 두 곳에 남깁니다. */
+async function logTiming(env, row) {
+  try { console.log(JSON.stringify({ kind: 'login_timing', ...row })); } catch { /* 무시 */ }
+  try {
+    await env.DB.prepare(
+      `INSERT INTO login_timings (at, provider, outcome, at_provider_ms, token_ms, profile_ms, db_ms, total_ms, new_user)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`,
+    ).bind(now(), row.provider, row.outcome, row.atProviderMs ?? null, row.tokenMs ?? null,
+      row.profileMs ?? null, row.dbMs ?? null, row.totalMs ?? null, row.newUser == null ? null : (row.newUser ? 1 : 0)).run();
+  } catch { /* 기록 실패는 로그인에 영향 주지 않습니다 */ }
+}
+
 export function startLogin(req, env, provider) {
   const cfg = PROVIDERS[provider];
   const P = provider.toUpperCase();
@@ -82,7 +115,8 @@ export function startLogin(req, env, provider) {
   const headers = new Headers({ Location: `${cfg.authorize}?${params}` });
   headers.append(
     'Set-Cookie',
-    cookie('sj_oauth', JSON.stringify({ state, provider, next }), { maxAge: 600, secure: !isLocal(origin) }),
+    // t0: 업체 화면으로 보낸 시각(ms). 돌아왔을 때 업체 화면에서 머문 시간을 잽니다.
+    cookie('sj_oauth', JSON.stringify({ state, provider, next, t0: Date.now() }), { maxAge: 600, secure: !isLocal(origin) }),
   );
   headers.set('Cache-Control', 'no-store');
   return new Response(null, { status: 302, headers });
@@ -98,7 +132,7 @@ async function exchangeCode(cfg, provider, env, origin, code, state) {
     code,
   });
   if (provider === 'naver') body.set('state', state);
-  const r = await fetch(cfg.token, {
+  const r = await fetchT(cfg.token, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
     body,
@@ -109,9 +143,25 @@ async function exchangeCode(cfg, provider, env, origin, code, state) {
 }
 
 export async function finishLogin(req, env, provider) {
+  const T0 = Date.now();
+  const tm = {};
+  try {
+    return await finishLoginInner(req, env, provider, tm);
+  } catch (e) {
+    const origin = originOf(req, env);
+    const slow = e instanceof SlowProvider;
+    tm.outcome = slow ? 'timeout' : `error:${String(e && e.message || e).slice(0, 60)}`;
+    return Response.redirect(`${origin}/my/?err=${slow ? 'slow' : 'token'}`, 302);
+  } finally {
+    tm.totalMs = Date.now() - T0;
+    if (PROVIDERS[provider]) await logTiming(env, { provider, outcome: tm.outcome || 'ok', ...tm });
+  }
+}
+
+async function finishLoginInner(req, env, provider, tm) {
   const cfg = PROVIDERS[provider];
   const origin = originOf(req, env);
-  const back = (err) => Response.redirect(`${origin}/my/?err=${err}`, 302);
+  const back = (err) => { tm.outcome = err; return Response.redirect(`${origin}/my/?err=${err}`, 302); };
   if (!cfg) return back('bad_provider');
 
   const url = new URL(req.url);
@@ -120,15 +170,20 @@ export async function finishLogin(req, env, provider) {
   const state = url.searchParams.get('state');
   let saved = null;
   try { saved = JSON.parse(parseCookies(req).sj_oauth || 'null'); } catch { saved = null; }
+  if (saved && saved.t0) tm.atProviderMs = Math.max(0, Date.now() - saved.t0);
   if (!code || !state || !saved || saved.state !== state || saved.provider !== provider) return back('state');
 
+  let k = Date.now();
   const token = await exchangeCode(cfg, provider, env, origin, code, state);
+  tm.tokenMs = Date.now() - k;
   if (!token) return back('token');
-  const meRes = await fetch(cfg.me, { headers: { Authorization: `Bearer ${token}` } });
-  if (!meRes.ok) return back('profile');
-  const me = cfg.parse(await meRes.json().catch(() => ({})));
-  if (!me.uid) return back('profile');
+  k = Date.now();
+  const meRes = await fetchT(cfg.me, { headers: { Authorization: `Bearer ${token}` } });
+  const me = meRes.ok ? cfg.parse(await meRes.json().catch(() => ({}))) : {};
+  tm.profileMs = Date.now() - k;
+  if (!meRes.ok || !me.uid) return back('profile');
 
+  k = Date.now();
   const t = now();
   const nickname = (me.nickname || '').slice(0, 40) || '회원';
   await env.DB.prepare(
@@ -136,12 +191,15 @@ export async function finishLogin(req, env, provider) {
      VALUES (?1, ?2, ?3, ?4, ?4)
      ON CONFLICT (provider, provider_uid) DO UPDATE SET last_login_at = ?4`,
   ).bind(provider, me.uid, nickname, t).run();
-  const user = await env.DB.prepare('SELECT id FROM users WHERE provider = ?1 AND provider_uid = ?2')
+  const user = await env.DB.prepare('SELECT id, consent_at FROM users WHERE provider = ?1 AND provider_uid = ?2')
     .bind(provider, me.uid).first();
+  tm.newUser = !user.consent_at;
 
   const raw = randomToken(32);
   await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)')
     .bind(await sha256Hex(raw), user.id, t, t + SESSION_DAYS * 86400).run();
+  tm.dbMs = Date.now() - k;
+  tm.outcome = 'ok';
 
   const headers = new Headers({ Location: `${origin}${safeNext(saved.next)}` });
   headers.append('Set-Cookie', cookie('sj_sess', raw, { maxAge: SESSION_DAYS * 86400, secure: !isLocal(origin) }));

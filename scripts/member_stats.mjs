@@ -41,6 +41,16 @@ if (cr) {
 const lv = s.level;
 if (lv) console.log(`레벨 진단: 저장 동의 회원 ${lv.members}명 · 최근 24시간 진단 ${lv.runs24h}회 (전체 ${lv.runsTotal}회) · 결과 메일 등록 ${lv.emails}명 · 24시간 발송 ${lv.mails24h}통`);
 if (lv && Array.isArray(lv.byLevel)) console.log(`  레벨 분포(회원별 최근 진단): ${lv.byLevel.length ? lv.byLevel.map(([l, n]) => `레벨 ${l} ${n}명`).join(' · ') : '아직 없음'}`);
+// 2026-12-01 로그인 단계별 걸린 시간 (동의 화면까지 1분 걸림 점검)
+if (Array.isArray(s.loginTimings)) {
+  const P2 = { kakao: '카카오', naver: '네이버', google: '구글' };
+  const sec = (ms) => (ms == null ? '-' : `${(ms / 1000).toFixed(1)}초`);
+  console.log(`로그인 시간 기록(최근 7일 ${s.loginTimings.length}건, 최신순):`);
+  for (const r of s.loginTimings.slice(0, 15)) {
+    const d = new Date((r.at + 9 * 3600) * 1000).toISOString().slice(5, 16).replace('T', ' ');
+    console.log(`  · ${d} ${P2[r.provider] || r.provider} ${r.newUser ? '신규' : '기존'} ${r.outcome} — 업체화면 ${sec(r.atProvider)} · 토큰 ${sec(r.token)} · 프로필 ${sec(r.profile)} · 저장 ${sec(r.db)} · 서버 전체 ${sec(r.total)}`);
+  }
+}
 const er = s.errorReports;
 if (er) console.log(`오류 신고: 최근 24시간 버튼 ${er.manual24h}건 · 자동 기록 ${er.auto24h}건 · 보관 중 ${er.total}건 (내용은 「오류 신고」 작업으로 확인)`);
 console.log(`저장된 항목 — 팔로우 ${s.rows.follows} · 찜 ${s.rows.bookmarks} · 검색 ${s.rows.savedSearches} · 키워드 ${s.rows.keywords} · 새 소식 ${s.rows.alerts}`);

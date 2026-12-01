@@ -559,6 +559,13 @@ async function stats(env) {
         .bind(t - 7 * 86400).all()).results,
     },
     level: await levelStats(db, t),
+    // 2026-12-01 로그인 단계별 걸린 시간(최근 7일, 최근 30건). 개인정보 없음.
+    loginTimings: await (async () => {
+      await db.prepare('DELETE FROM login_timings WHERE at < ?1').bind(t - 7 * 86400).run();
+      return (await db.prepare(`SELECT at, provider, outcome, at_provider_ms AS atProvider, token_ms AS token,
+        profile_ms AS profile, db_ms AS db, total_ms AS total, new_user AS newUser
+        FROM login_timings ORDER BY at DESC LIMIT 30`).all()).results;
+    })(),
     errorReports: {
       manual24h: (await one("SELECT COUNT(*) AS n FROM error_reports WHERE kind = 'manual' AND created_at >= ?1", t - 86400)).n || 0,
       auto24h: (await one("SELECT COUNT(*) AS n FROM error_reports WHERE kind = 'auto' AND created_at >= ?1", t - 86400)).n || 0,

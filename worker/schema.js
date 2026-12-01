@@ -13,6 +13,21 @@
  * 표에 항목을 더하면 방침 글도 같이 고쳐야 합니다.
  */
 export const SCHEMA = [
+  // 2026-12-01 로그인 단계별 걸린 시간 (대표님 지시: 동의 화면까지 1분 걸림 점검).
+  // 회원번호·별명·IP 는 넣지 않습니다. 어느 업체로, 어느 단계에서, 몇 ms 걸렸는지만.
+  // 7일 지나면 회원 통계(stats) 때 지웁니다.
+  `CREATE TABLE IF NOT EXISTS login_timings (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     at INTEGER NOT NULL,
+     provider TEXT NOT NULL,
+     outcome TEXT NOT NULL,
+     at_provider_ms INTEGER,
+     token_ms INTEGER,
+     profile_ms INTEGER,
+     db_ms INTEGER,
+     total_ms INTEGER,
+     new_user INTEGER
+   )`,
   `CREATE TABLE IF NOT EXISTS users (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
      provider TEXT NOT NULL,
