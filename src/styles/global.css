@@ -507,6 +507,9 @@ footer b{color:var(--ink-2);font-weight:500}
 .mem-err{margin:12px 0;padding:10px 12px;background:var(--urgent-soft);color:var(--urgent);font-size:13.5px}
 .mem-login{display:flex;flex-direction:column;gap:10px;max-width:340px;margin-top:14px}
 .mem-prov{display:block;text-align:center;padding:13px 14px;font-size:14.5px;font-weight:600;border-radius:3px}
+.mem-prov{position:relative}
+.mem-last{position:absolute;top:-9px;right:10px;background:#a8261c;color:#fff;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:10px}
+.mem-same{max-width:340px}
 .mem-kakao{background:#FEE500;color:#191919}
 .mem-naver{background:#03A94D;color:#fff}
 .mem-google{background:#fff;color:#1f1f1f;border:1px solid #C9CFCB}

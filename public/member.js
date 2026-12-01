@@ -354,6 +354,10 @@
     }
     var box = el('div', { class: 'mem-login' });
     var all = [['kakao', '카카오'], ['naver', '네이버'], ['google', '구글']];
+    // 2026-12-01 대표님: 「최근 사용」 표시. 카카오·네이버·구글은 서로 다른 회원이라,
+    // 지난번에 쓴 방법을 이 기기에 기억해 두었다가 그 버튼에 표시합니다(로그인에 성공했을 때만 기억).
+    var last = lastProv();
+    var lastName = '';
     var on = {};
     var pre = {};
     ((s && s.providers) || []).forEach(function (x) { on[x.id] = true; });
@@ -366,6 +370,7 @@
         box.appendChild(el('span', { class: 'mem-prov mem-off', title: '업체의 승인 심사가 끝나면 열립니다' }, x[1] + ' (심사 중 · 곧 열립니다)'));
       } else if (on[id]) {
         var la = el('a', { class: 'mem-prov mem-' + id, href: '/auth/' + id + '/start?next=' + encodeURIComponent(next) }, x[1] + '로 시작하기');
+        if (last === id) { la.appendChild(el('span', { class: 'mem-last' }, '최근 사용')); lastName = x[1]; }
         la.addEventListener('click', function () { track('login_click', { provider: id }); });
         box.appendChild(la);
       } else {
@@ -373,6 +378,9 @@
       }
     });
     root.appendChild(box);
+    root.appendChild(el('p', { class: 'mem-fine mem-same' }, lastName
+      ? '이 기기에서는 지난번에 ' + lastName + '로 로그인하셨습니다. 카카오·네이버·구글은 서로 다른 계정이라, 처음 가입한 방법으로 로그인해야 찜·팔로우·알림 설정이 그대로 보입니다.'
+      : '카카오·네이버·구글은 서로 다른 계정입니다. 처음 가입한 방법으로 로그인해야 찜·팔로우·알림 설정이 그대로 보입니다.'));
     root.appendChild(el('p', { class: 'mem-privacy' }, '로그인할 때 성명, 이메일, 전화번호는 받지 않습니다.'));
     // 2026-11-20 레벨 진단: 진단 입력 내용은 처음 진단할 때 따로 동의를 받아 저장, 이메일은 「결과를 이메일로 받기」를 신청한 경우에만.
     root.appendChild(el('p', { class: 'mem-fine' }, '레벨 진단을 이용하시면 처음 진단할 때 따로 동의를 받아 입력 내용과 결과를 계정에 저장합니다. 이메일은 진단 결과를 메일로 받겠다고 신청하신 경우에만 받습니다.'));
@@ -433,7 +441,10 @@
     return (d.getMonth() + 1) + '/' + d.getDate();
   }
 
+  function lastProv() { try { return localStorage.getItem('sj_last_prov') || ''; } catch (e) { return ''; } }
+
   function renderHome(root, s) {
+    try { if (s.user && s.user.provider) localStorage.setItem('sj_last_prov', s.user.provider); } catch (e) { /* 저장 못 하면 표시만 안 함 */ }
     root.appendChild(el('h1', { class: 'h1' }, (s.user.nickname || '회원') + '님의 마이페이지'));
 
     // 알림
