@@ -85,13 +85,16 @@
   }
   var pending = takePending();
 
+  var meP = null;
   function loadMe() {
-    return api('/api/me').then(function (r) {
+    if (meP) return meP; // 한 페이지에서 여러 곳이 불러도 서버에는 한 번만 묻습니다.
+    meP = api('/api/me').then(function (r) {
       state = r.ok ? r.data : null;
       if (state && state.user) setFlag(true); else setFlag(false);
       headerLink();
       return state;
-    }).catch(function () { return null; });
+    }).catch(function () { meP = null; return null; });
+    return meP;
   }
 
   /* ── 머리줄 로그인 링크 ── */
@@ -121,6 +124,7 @@
     });
     b.addEventListener('click', function () {
       if (!flagged()) { setPending({ t: 'follow', slug: slug }); return toLogin(); }
+      if (!on) nudgePush();
       api('/api/follow', { slug: slug, name: coName, on: !on }).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
@@ -158,6 +162,7 @@
     });
     b.addEventListener('click', function () {
       if (!flagged()) { setPending({ t: 'bookmark', id: id }); return toLogin(); }
+      if (!on) nudgePush();
       api('/api/bookmark', { id: id, title: title, company: company, on: !on }).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
@@ -203,6 +208,7 @@
     b.addEventListener('click', function () {
       track('cta_follow_click', { company: slug, member: flagged() ? 'yes' : 'no' });
       if (!flagged()) { setPending({ t: 'follow', slug: slug }); return toLogin(); }
+      if (!on) nudgePush();
       go(false);
     });
     return {
@@ -260,6 +266,7 @@
       if (!c.q && !c.ind) return toast('먼저 위 검색창에 검색어를 입력하거나 산업을 골라 주세요.');
       if (!flagged()) return toLogin();
       var on = b.dataset.on === '1';
+      if (!on) nudgePush();
       api('/api/search', { q: c.q, ind: c.ind, on: !on }).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
@@ -304,6 +311,78 @@
         return sub.unsubscribe().then(function () { return api('/api/push/unsubscribe', { endpoint: ep }); });
       });
     });
+  }
+
+  /* ── 알림 켜기 권유 (2026-12-01 대표님 「설정을 하면 자동으로 알림이 켜지게」) ──
+     찜·팔로우·키워드·검색 알림을 켜는 바로 그 순간(누른 손가락 그대로) 브라우저의 「알림 허용」 창을 띄웁니다.
+     휴대폰·브라우저 규칙상 본인이 「허용」을 한 번 눌러야 하며, 사이트가 몰래 켤 수는 없습니다.
+     · 이미 켜져 있거나, 마이페이지에서 일부러 끈 사람(sj_push_off), 허용을 거절한 사람에게는 다시 묻지 않습니다.
+     · 아이폰 사파리(홈 화면에 추가 안 함)는 알림 자체가 안 되므로 설치 방법 안내만 띄웁니다(7일에 한 번). */
+  var PUSH_OFF = 'sj_push_off';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
+  function isIOS() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function standalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  function pushOn(s) { return !!(s && s.pushDevices > 0 && pushSupported() && Notification.permission === 'granted'); }
+
+  function iosHint() {
+    var last = Number(lsGet('sj_ios_hint') || 0);
+    if (Date.now() - last < 7 * 86400000) return;
+    lsSet('sj_ios_hint', String(Date.now()));
+    var bar = el('div', { class: 'mem-nudge', role: 'status' });
+    bar.appendChild(el('p', null, '아이폰은 사파리에서 「홈 화면에 추가」로 설치한 뒤 그 아이콘으로 열어야 새 공고 알림을 받을 수 있습니다.'));
+    var a = el('a', { href: '/app/', class: 'mem-btn on' }, '설치 방법 보기');
+    var x = el('button', { type: 'button', class: 'mem-btn' }, '닫기');
+    x.addEventListener('click', function () { bar.remove(); });
+    bar.appendChild(a); bar.appendChild(x);
+    document.body.appendChild(bar);
+    track('push_nudge_ios');
+  }
+
+  /* 설정을 켜는 클릭 안에서 부릅니다(허용 창은 클릭 직후에만 뜰 수 있어서 서버 응답을 기다리지 않습니다). */
+  function nudgePush() {
+    var s = state;
+    if (!s || !s.push || !s.vapid || pushOn(s) || lsGet(PUSH_OFF) === '1') return;
+    if (!pushSupported()) { if (isIOS() && !standalone()) iosHint(); return; }
+    if (Notification.permission === 'denied') return;
+    track('push_nudge_prompt');
+    enablePush(s.vapid).then(function (r) {
+      if (r && r.ok) {
+        s.pushDevices = 1;
+        setTimeout(function () { toast('알림을 켰습니다. 맞는 새 공고가 올라오면 바로 알려 드립니다.'); }, 2800);
+      }
+    }).catch(function () { /* 거절·실패 — 알림함에는 그대로 쌓입니다 */ });
+  }
+
+  /* 알림을 안 켠 회원에게, 쌓인 새 소식 수와 함께 「알림 켜기」를 하루 한 번 보여 줍니다(마이페이지 제외). */
+  function pushBanner(s) {
+    if (path === '/my/' || path === '/my') return;
+    if (!s || !s.user || !s.user.consented || !s.push || !s.vapid || pushOn(s)) return;
+    if (lsGet(PUSH_OFF) === '1' || !(s.alertCount > 0)) return;
+    var ios = isIOS() && !standalone();
+    if (!ios && (!pushSupported() || Notification.permission === 'denied')) return;
+    var today = new Date().toDateString();
+    if (lsGet('sj_push_banner') === today) return;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var bar = el('div', { class: 'mem-nudge mem-nudge-top', role: 'region', 'aria-label': '알림 켜기 안내' });
+    bar.appendChild(el('p', null, '등록하신 키워드·찜·팔로우에 맞는 새 소식이 ' + Number(s.alertCount).toLocaleString('ko-KR') + '건 쌓여 있습니다. 알림을 켜면 새 공고가 올라올 때 바로 받아 보실 수 있습니다.'));
+    var go = ios ? el('a', { href: '/app/', class: 'mem-btn on' }, '아이폰 알림 켜는 법')
+      : el('button', { type: 'button', class: 'mem-btn on' }, '🔔 알림 켜기');
+    var see = el('a', { href: '/my/', class: 'mem-btn' }, '쌓인 소식 보기');
+    var x = el('button', { type: 'button', class: 'mem-btn', 'aria-label': '닫기' }, '닫기');
+    function close() { lsSet('sj_push_banner', today); bar.remove(); }
+    x.addEventListener('click', close);
+    if (!ios) go.addEventListener('click', function () {
+      go.disabled = true;
+      enablePush(s.vapid).then(function (r) {
+        if (r && r.ok) { s.pushDevices = 1; close(); toast('알림을 켰습니다. 맞는 새 공고가 올라오면 바로 알려 드립니다.'); }
+        else { go.disabled = false; toast('알림을 켜지 못했습니다. 마이페이지에서 다시 시도해 주세요.'); }
+      }).catch(function () { close(); });
+    });
+    bar.appendChild(go); bar.appendChild(see); bar.appendChild(x);
+    main.insertBefore(bar, main.firstChild);
+    track('push_banner_view', { ios: ios ? 'yes' : 'no' });
   }
 
   /* ── 마이페이지 ── */
@@ -469,7 +548,7 @@
       var on = pbtn.dataset.on === '1';
       pbtn.disabled = true;
       var p = on ? disablePush() : enablePush(s.vapid);
-      p.then(function () { s.pushDevices = on ? 0 : 1; paintPush(s.pushDevices); toast(on ? '알림을 껐습니다.' : '알림을 켰습니다.'); })
+      p.then(function () { lsSet(PUSH_OFF, on ? '1' : null); s.pushDevices = on ? 0 : 1; paintPush(s.pushDevices); toast(on ? '알림을 껐습니다.' : '알림을 켰습니다.'); })
         .catch(function (e) { toast(e && e.message === 'denied' ? '브라우저에서 알림을 허용해 주세요.' : '알림을 켜지 못했습니다.'); })
         .then(function () { pbtn.disabled = false; });
     });
@@ -489,6 +568,7 @@
     function kwHas(kind, value) { return kws.some(function (k) { return k.kind === kind && k.value === value; }); }
     function kwToggle(kind, value, on) {
       if (on && kws.length >= KW_MAX) return toast('내 키워드는 ' + KW_MAX + '개까지 고를 수 있습니다. 하나를 빼 주세요.');
+      if (on) nudgePush();
       return api('/api/keyword', { kind: kind, value: value, on: on }).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
@@ -693,6 +773,8 @@
 
   headerLink();
   homePromo();
+  // 회원 표시가 있으면 페이지마다 한 번 서버에 확인합니다(로그인 기간 늘리기 + 알림 켜기 안내). 2026-12-01
+  if (flagged()) loadMe().then(pushBanner);
   if (path === '/my/' || path === '/my') myPage();
   else { companyButton(); jobButton(); searchButton(); }
 })();

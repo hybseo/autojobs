@@ -624,3 +624,8 @@ footer b{color:var(--ink-2);font-weight:500}
 .mem-cta-d{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--ink-2,#4B5158);word-break:keep-all}
 .mem-cta-b{width:100%;justify-content:center;background:#2D5F7C;color:#fff;border-color:#2D5F7C;font-weight:600}
 .mem-cta-b.on{background:#fff;color:#2D5F7C}
+/* 알림 켜기 안내 (2026-12-01) */
+.mem-nudge{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#eef4f8;border:1px solid #c9d9e4;border-left:4px solid #2d5f7c;padding:12px 14px;font-size:14px;line-height:1.55}
+.mem-nudge p{flex:1 1 260px;margin:0;color:#1a1a1a}
+.mem-nudge-top{margin:14px 0}
+body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.12)}

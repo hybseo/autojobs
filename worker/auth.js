@@ -47,7 +47,9 @@ export const PROVIDERS = {
   },
 };
 
-const SESSION_DAYS = 30;
+// 2026-12-01 대표님: 로그인 상태 유지. 1년짜리 로그인을 주고, 사이트에 올 때마다(하루 한 번) 다시 1년으로 늘립니다.
+// 그래서 1년 동안 한 번도 안 오지 않는 한 로그아웃을 누르기 전까지 로그인이 풀리지 않습니다. (전에는 처음 로그인부터 30일)
+const SESSION_DAYS = 365;
 
 export function enabledProviders(env) {
   return Object.keys(PROVIDERS).filter((p) => {
@@ -333,12 +335,26 @@ export async function currentUser(req, env) {
   if (!raw) return null;
   const hash = await sha256Hex(raw);
   const row = await env.DB.prepare(
-    `SELECT u.id, u.nickname, u.provider, u.consent_at, s.expires_at
+    `SELECT u.id, u.nickname, u.provider, u.consent_at, s.expires_at, s.token_hash
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ?1`,
   ).bind(hash).first();
   if (!row || row.expires_at < now()) return null;
-  return { id: row.id, nickname: row.nickname, provider: row.provider, consented: !!row.consent_at, hash };
+  return { id: row.id, nickname: row.nickname, provider: row.provider, consented: !!row.consent_at, hash, raw, exp: row.expires_at };
+}
+
+/* 로그인 늘리기 (2026-12-01). 마지막으로 늘린 지 하루가 지났으면 만료를 오늘부터 SESSION_DAYS 일로 다시 잡고,
+   회원의 last_login_at 도 오늘로 바꿉니다(1년 미접속 회원 정리가 「마지막으로 온 날」 기준이 되도록).
+   새 쿠키(Set-Cookie 값)를 돌려주고, 늘릴 필요가 없으면 null. */
+export async function renewSession(req, env, user) {
+  if (!user || !user.raw) return null;
+  const t = now();
+  if (user.exp - t > (SESSION_DAYS - 1) * 86400) return null;
+  await env.DB.batch([
+    env.DB.prepare('UPDATE sessions SET expires_at = ?1 WHERE token_hash = ?2').bind(t + SESSION_DAYS * 86400, user.hash),
+    env.DB.prepare('UPDATE users SET last_login_at = ?1 WHERE id = ?2').bind(t, user.id),
+  ]);
+  return cookie('sj_sess', user.raw, { maxAge: SESSION_DAYS * 86400, secure: !isLocal(originOf(req, env)) });
 }
 
 export async function logout(req, env) {

@@ -36,7 +36,7 @@
  */
 import { ensureSchema } from './schema.js';
 import {
-  PROVIDERS, enabledProviders, startLogin, finishLogin, currentUser, logout, originOf,
+  PROVIDERS, enabledProviders, startLogin, finishLogin, currentUser, renewSession, logout, originOf,
 } from './auth.js';
 import { pushReady, sendPush } from './push.js';
 import { json, fail, now, clean, safeEqual, allowedPushEndpoint, sha256Hex, randomToken } from './util.js';
@@ -134,10 +134,12 @@ async function me(req, env) {
   const base = { providers, preview, push: pushReady(env), vapid: env.VAPID_PUBLIC_KEY || null };
   const user = await currentUser(req, env);
   if (!user) return json({ ...base, user: null });
-  if (!user.consented) return json({ ...base, user: { nickname: user.nickname, provider: user.provider, consented: false } });
+  const renewed = await renewSession(req, env, user);
+  const hdr = renewed ? { 'Set-Cookie': renewed } : {};
+  if (!user.consented) return json({ ...base, user: { nickname: user.nickname, provider: user.provider, consented: false } }, 200, hdr);
 
   const db = env.DB;
-  const [follows, bookmarks, searches, alerts, subs, keywords] = await Promise.all([
+  const [follows, bookmarks, searches, alerts, subs, keywords, alertN] = await Promise.all([
     db.prepare('SELECT company_slug AS slug, name FROM follows WHERE user_id = ?1 ORDER BY created_at DESC').bind(user.id).all(),
     db.prepare('SELECT job_id AS id, title, company FROM bookmarks WHERE user_id = ?1 ORDER BY created_at DESC').bind(user.id).all(),
     db.prepare('SELECT q, ind FROM saved_searches WHERE user_id = ?1 ORDER BY created_at DESC').bind(user.id).all(),
@@ -147,6 +149,7 @@ async function me(req, env) {
     ).bind(user.id).all(),
     db.prepare('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?1').bind(user.id).first(),
     db.prepare('SELECT kind, value FROM keywords WHERE user_id = ?1 ORDER BY created_at').bind(user.id).all(),
+    db.prepare('SELECT COUNT(*) AS n FROM alerts WHERE user_id = ?1').bind(user.id).first(),
   ]);
   return json({
     ...base,
@@ -157,7 +160,8 @@ async function me(req, env) {
     keywords: keywords.results,
     alerts: alerts.results,
     pushDevices: subs ? subs.n : 0,
-  });
+    alertCount: alertN ? alertN.n : 0, // 알림함에 쌓인 소식 수(60일) — 알림을 안 켠 회원에게 「켜기」 안내에 씀
+  }, 200, hdr);
 }
 
 async function consent(env, user) {
