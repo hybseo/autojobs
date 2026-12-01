@@ -66,19 +66,36 @@ const isLocal = (origin) => /^http:\/\/(localhost|127\.0\.0\.1)/.test(origin);
  * 동의 화면까지 1분 정도 걸린다는 제보가 있었습니다. 업체 응답이 늦으면 방문자가
  * 1분씩 빈 화면을 보게 되므로, 10초가 넘으면 끊고 「다시 시도해 주세요」로 보냅니다.
  */
-const PROVIDER_TIMEOUT_MS = 10000;
+/*
+ * 2026-12-01 원인 확인: 서치잡 서버(Cloudflare)에서 카카오·네이버 주소로 보내는 요청이
+ * 가끔 응답 없이 멈춥니다. 같은 주소를 연달아 물어보면 1초 안에 오기도 하고 8초가 넘어도
+ * 안 오기도 했습니다(구글은 항상 0.1초). 멈춘 연결은 1분쯤 지나야 풀려서, 대표님이 본
+ * 「동의 화면까지 1분」이 이것이었습니다.
+ *
+ * 그래서 한 번에 5초까지만 기다리고, 안 오면 새 연결로 다시 묻습니다(최대 3번, 15초).
+ * 정상일 때는 첫 번째에 1~4초 안에 끝납니다.
+ * 주의: 토큰 요청은 같은 code 로 두 번 성공할 수 없습니다. 첫 요청이 업체에 닿고 응답만
+ * 늦은 경우라면 재시도가 400 으로 끝나고 「다시 시도해 주세요」가 뜹니다(전보다 나쁘지 않음).
+ */
+const TRY_MS = 5000;
+const TRIES = 3;
 class SlowProvider extends Error {}
-async function fetchT(url, opts) {
-  const ac = new AbortController();
-  const tm = setTimeout(() => ac.abort(), PROVIDER_TIMEOUT_MS);
-  try {
-    return await fetch(url, { ...opts, signal: ac.signal });
-  } catch (e) {
-    if (ac.signal.aborted) throw new SlowProvider('timeout');
-    throw e;
-  } finally {
-    clearTimeout(tm);
+async function fetchT(url, opts, info) {
+  for (let i = 1; i <= TRIES; i++) {
+    const ac = new AbortController();
+    const tm = setTimeout(() => ac.abort(), TRY_MS);
+    try {
+      const r = await fetch(url, { ...opts, signal: ac.signal });
+      if (info) info.tries = i;
+      return r;
+    } catch (e) {
+      if (!ac.signal.aborted && i === TRIES) throw e;
+    } finally {
+      clearTimeout(tm);
+    }
   }
+  if (info) info.tries = TRIES;
+  throw new SlowProvider('timeout');
 }
 
 /* 로그인 단계별 걸린 시간을 남깁니다 (2026-12-01). 개인정보는 넣지 않습니다.
@@ -122,7 +139,7 @@ export function startLogin(req, env, provider) {
   return new Response(null, { status: 302, headers });
 }
 
-async function exchangeCode(cfg, provider, env, origin, code, state) {
+async function exchangeCode(cfg, provider, env, origin, code, state, info) {
   const P = provider.toUpperCase();
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
@@ -135,8 +152,8 @@ async function exchangeCode(cfg, provider, env, origin, code, state) {
   const r = await fetchT(cfg.token, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-    body,
-  });
+    body: body.toString(),
+  }, info);
   if (!r.ok) return null;
   const j = await r.json().catch(() => null);
   return j && j.access_token ? j.access_token : null;
@@ -154,7 +171,8 @@ export async function finishLogin(req, env, provider) {
     return Response.redirect(`${origin}/my/?err=${slow ? 'slow' : 'token'}`, 302);
   } finally {
     tm.totalMs = Date.now() - T0;
-    if (PROVIDERS[provider]) await logTiming(env, { provider, outcome: tm.outcome || 'ok', ...tm });
+    const tries = [tm.tokenTries > 1 ? `토큰${tm.tokenTries}회` : '', tm.profileTries > 1 ? `프로필${tm.profileTries}회` : ''].filter(Boolean).join(',');
+    if (PROVIDERS[provider]) await logTiming(env, { provider, ...tm, outcome: (tm.outcome || 'ok') + (tries ? `(${tries})` : '') });
   }
 }
 
@@ -174,11 +192,13 @@ async function finishLoginInner(req, env, provider, tm) {
   if (!code || !state || !saved || saved.state !== state || saved.provider !== provider) return back('state');
 
   let k = Date.now();
-  const token = await exchangeCode(cfg, provider, env, origin, code, state);
+  const ti = {};
+  const token = await exchangeCode(cfg, provider, env, origin, code, state, ti).finally(() => { tm.tokenTries = ti.tries; });
   tm.tokenMs = Date.now() - k;
   if (!token) return back('token');
   k = Date.now();
-  const meRes = await fetchT(cfg.me, { headers: { Authorization: `Bearer ${token}` } });
+  const pi = {};
+  const meRes = await fetchT(cfg.me, { headers: { Authorization: `Bearer ${token}` } }, pi).finally(() => { tm.profileTries = pi.tries; });
   const me = meRes.ok ? cfg.parse(await meRes.json().catch(() => ({}))) : {};
   tm.profileMs = Date.now() - k;
   if (!meRes.ok || !me.uid) return back('profile');
