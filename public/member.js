@@ -397,9 +397,17 @@
       form.appendChild(lab);
       return inp;
     }
+    // 2026-12-01 대표님 지시: 「전체 동의」 하나로 세 칸을 한 번에 체크. 세 칸은 그대로 따로 보이고 따로 풀 수도 있습니다.
+    var all = check('c-all', '전체 동의 (아래 필수 항목 모두)');
+    all.parentNode.className = 'mem-chk mem-chk-all';
     var a = check('c-age', '(필수) 만 14세 이상입니다.');
     var b = check('c-terms', '(필수) 이용약관에 동의합니다.', '[보기]', '/terms/');
     var c = check('c-priv', '(필수) 개인정보 수집·이용에 동의합니다.', '[보기]', '/privacy/');
+    var each = [a, b, c];
+    all.addEventListener('change', function () { each.forEach(function (x) { x.checked = all.checked; }); });
+    each.forEach(function (x) {
+      x.addEventListener('change', function () { all.checked = each.every(function (y) { return y.checked; }); });
+    });
     var go = el('button', { type: 'submit', class: 'mem-btn on' }, '동의하고 시작하기');
     var no = el('button', { type: 'button', class: 'mem-btn' }, '동의하지 않고 로그아웃');
     var acts = el('div', { class: 'mem-acts' });
