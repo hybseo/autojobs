@@ -113,6 +113,37 @@ async function fetchOnce(url, opts, info) {
   }
 }
 
+/*
+ * 중계 서버로 묻기 (2026-12-01 대표님 지시 — 2번 방안).
+ * relay/api/relay.js (Vercel, 서울) 가 카카오·네이버에 대신 묻고 답을 그대로 돌려줍니다.
+ * env.RELAY_URL 이 없으면(스위치 꺼짐) 지금처럼 직접 묻습니다.
+ * 중계 서버가 답을 못 주면(꺼짐·오류·시간 초과) 그 자리에서 직접 묻기로 넘어갑니다.
+ * 회원 데이터베이스·쿠키·동의 화면은 전혀 관계없습니다 — 바뀌는 것은 통신하는 길뿐입니다.
+ */
+const RELAY_PROVIDERS = new Set(['kakao', 'naver']);
+const RELAY_WAIT_MS = 20000;
+async function relayFetch(env, url, opts, info) {
+  const ac = new AbortController();
+  const tm = setTimeout(() => ac.abort(), RELAY_WAIT_MS);
+  try {
+    const r = await fetch(env.RELAY_URL, {
+      method: 'POST',
+      signal: ac.signal,
+      headers: { 'Content-Type': 'application/json', ...(env.RELAY_KEY ? { 'x-relay-key': env.RELAY_KEY } : {}) },
+      body: JSON.stringify({ url, method: opts.method || 'GET', headers: opts.headers || {}, body: opts.body || '' }),
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.ok || typeof j.status !== 'number') return null;
+    if (info) info.via = 'relay';
+    return new Response(j.body, { status: j.status, headers: { 'Content-Type': 'application/json' } });
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(tm);
+  }
+}
+const useRelay = (env, provider) => !!env.RELAY_URL && RELAY_PROVIDERS.has(provider);
+
 function fetchT(url, opts, info) {
   return new Promise((resolve, reject) => {
     const acs = [];
@@ -197,6 +228,7 @@ export function startLogin(req, env, provider) {
 }
 
 async function exchangeCode(cfg, provider, env, origin, code, state, info) {
+  // (아래 요청 본문을 만든 뒤 중계 서버 → 직접 순서로 보냅니다)
   const P = provider.toUpperCase();
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
@@ -206,11 +238,13 @@ async function exchangeCode(cfg, provider, env, origin, code, state, info) {
     code,
   });
   if (provider === 'naver') body.set('state', state);
-  const r = await fetchOnce(cfg.token, {
+  const tokenOpts = {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
     body: body.toString(),
-  }, info);
+  };
+  const r = (useRelay(env, provider) && await relayFetch(env, cfg.token, tokenOpts, info))
+    || await fetchOnce(cfg.token, tokenOpts, info);
   if (!r.ok) return null;
   const j = await r.json().catch(() => null);
   return j && j.access_token ? j.access_token : null;
@@ -228,7 +262,7 @@ export async function finishLogin(req, env, provider) {
     return Response.redirect(`${origin}/my/?err=${slow ? 'slow' : 'token'}`, 302);
   } finally {
     tm.totalMs = Date.now() - T0;
-    const tries = [tm.tokenTries > 1 ? `토큰${tm.tokenTries}회` : '', tm.profileTries > 1 ? `프로필${tm.profileTries}회` : ''].filter(Boolean).join(',');
+    const tries = [tm.via ? `중계:${tm.via}` : '', tm.tokenTries > 1 ? `토큰${tm.tokenTries}회` : '', tm.profileTries > 1 ? `프로필${tm.profileTries}회` : ''].filter(Boolean).join(',');
     if (PROVIDERS[provider]) await logTiming(env, { provider, ...tm, outcome: (tm.outcome || 'ok') + (tries ? `(${tries})` : '') });
   }
 }
@@ -251,13 +285,21 @@ async function finishLoginInner(req, env, provider, tm) {
   let k = Date.now();
   const ti = {};
   const token = await exchangeCode(cfg, provider, env, origin, code, state, ti).finally(() => { tm.tokenTries = ti.tries; });
+  if (useRelay(env, provider)) tm.via = ti.via === 'relay' ? '토큰O' : '토큰X';
   tm.tokenMs = Date.now() - k;
   if (!token) return back('token');
   k = Date.now();
   const pi = {};
-  const meRes = await fetchT(cfg.me, { headers: { Authorization: `Bearer ${token}` } }, pi).finally(() => { tm.profileTries = pi.tries; });
+  const meOpts = { method: 'GET', headers: { Authorization: `Bearer ${token}` } };
+  let meRes;
+  try {
+    meRes = (useRelay(env, provider) && await relayFetch(env, cfg.me, meOpts, pi)) || await fetchT(cfg.me, meOpts, pi);
+  } finally {
+    tm.profileTries = pi.tries;
+  }
   const me = meRes.ok ? cfg.parse(await meRes.json().catch(() => ({}))) : {};
   tm.profileMs = Date.now() - k;
+  if (useRelay(env, provider)) tm.via += pi.via === 'relay' ? '·프로필O' : '·프로필X';
   if (!meRes.ok || !me.uid) return back('profile');
 
   k = Date.now();

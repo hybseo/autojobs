@@ -1,0 +1,7 @@
+{
+  "name": "searchjob-login-relay",
+  "private": true,
+  "description": "서치잡 로그인 중계 서버 (카카오·네이버 토큰·프로필 요청만 대신 보냄). 설명은 api/relay.js 맨 위.",
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
