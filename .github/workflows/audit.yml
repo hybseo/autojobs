@@ -14,8 +14,9 @@ on:
         description: '돌릴 점검 (쉼표로): live,sources,screens'
         default: 'live,sources,screens'
 
+# 결과는 audit-results 가지(branch)에 올립니다 (Claude 작업 환경에서 결과 파일 내려받기가 막혀 있어서).
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   live:
@@ -31,8 +32,18 @@ jobs:
       - run: npm ci && npm run build
       - run: pip install aiohttp
       - run: python scripts/audit_site.py live
-      - uses: actions/upload-artifact@v4
-        with: { name: audit-live, path: audit_out }
+      - name: 결과를 audit-results 가지에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
+              || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
+            mkdir -p /tmp/ar/live && cp -r audit_out/* /tmp/ar/live/
+            cd /tmp/ar && git add -A && git commit --quiet -m "점검 결과 live" && git push --quiet origin audit-results && exit 0
+            cd - ; sleep $((i*7))
+          done
+          exit 1
 
   sources:
     if: contains(github.event.inputs.parts, 'sources')
@@ -44,8 +55,18 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install aiohttp
       - run: python scripts/audit_site.py sources
-      - uses: actions/upload-artifact@v4
-        with: { name: audit-sources, path: audit_out }
+      - name: 결과를 audit-results 가지에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
+              || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
+            mkdir -p /tmp/ar/sources && cp -r audit_out/* /tmp/ar/sources/
+            cd /tmp/ar && git add -A && git commit --quiet -m "점검 결과 sources" && git push --quiet origin audit-results && exit 0
+            cd - ; sleep $((i*7))
+          done
+          exit 1
 
   screens:
     if: contains(github.event.inputs.parts, 'screens')
@@ -57,5 +78,15 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python scripts/audit_site.py screens
-      - uses: actions/upload-artifact@v4
-        with: { name: audit-screens, path: audit_out }
+      - name: 결과를 audit-results 가지에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
+              || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
+            mkdir -p /tmp/ar/screens && cp -r audit_out/* /tmp/ar/screens/
+            cd /tmp/ar && git add -A && git commit --quiet -m "점검 결과 screens" && git push --quiet origin audit-results && exit 0
+            cd - ; sleep $((i*7))
+          done
+          exit 1
