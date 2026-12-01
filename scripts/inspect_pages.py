@@ -98,6 +98,10 @@ def main(urls):
                     pass
 
             page.on("response", on_resp)
+            # 2026-12-01 회원가입 0명 점검 때 추가: 화면 자바스크립트 오류도 적습니다.
+            jserr = []
+            page.on("pageerror", lambda e, jserr=jserr: jserr.append(f"pageerror {str(e)[:300]}"))
+            page.on("console", lambda m, jserr=jserr: m.type == "error" and jserr.append(f"console {m.text[:300]}"))
             final, title, text, html, err = url, "", "", "", ""
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=30000)
@@ -126,6 +130,11 @@ def main(urls):
                 for r in reqs:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
             line = f"{i:02d} {url} -> {final} | 제목={title!r} | 글자={len(text)} | 요청={len(reqs)} | {err}"
+            for x in jserr[:10]:
+                line += f"\n    JS오류 {x}"
+            for r in reqs:
+                if r["type"] in ("xhr", "fetch"):
+                    line += f"\n    API {r['method']} {r['url'][:120]} -> {r['status']} {r['body'][:160]!r}"
             print(line, flush=True)
             summary.append(line)
             ctx.close()
