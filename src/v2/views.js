@@ -574,6 +574,15 @@ export function viewJob(D, j, opt = {}) {
     + (co.b ? `<div class="bio">${esc(co.b)}</div>` : '')
     + '</div></div>'
     + `<div class="mdd"><b class="${live && hot(j) ? 'hot' : ''}">${dLabel}</b><span>${when}</span></div>`
+    /* 폰 첫 화면 「한눈에」 (2026-12-02 시안): 마감·경력·근무지·직무를 이름표와 함께 2×2 로.
+       PC 는 오른쪽 상자(.dbox)와 위 칩이 같은 일을 해서 보이지 않습니다. */
+    + '<dl class="facts">'
+    + `<div><dt>마감</dt><dd class="${live && hot(j) ? 'hot' : ''}">${dLabel}`
+    + `${opt.gone ? '<small>내려감</small>' : j.cl ? `<small>${md(j.cl)}까지</small>` : ''}</dd></div>`
+    + `<div><dt>경력</dt><dd>${esc(j.k || UNSET)}</dd></div>`
+    + `<div><dt>근무지</dt><dd>${esc(j.l || UNSET)}</dd></div>`
+    + `<div><dt>직무</dt><dd>${esc(j.r[0] ? roleName(D, j.r[0]) : '-')}</dd></div>`
+    + '</dl>'
     + '</div>';
 
   if (s.g) body += `<p class="gist">${esc(s.g)}</p>`;
@@ -603,7 +612,7 @@ export function viewJob(D, j, opt = {}) {
   body += '</div>';
 
   /* 폰: 화면 아래에 붙는 지원 줄 (2026-11-03 폰 시안) */
-  const mbar = canGo ? `<div class="mbar"><span class="d${live && hot(j) ? ' hot' : ''}">${dLabel}</span>`
+  const mbar = canGo ? `<div class="mbar"><button type="button" class="mstar" aria-label="찜">♡</button>`
     + `<a class="go" href="${esc(j.u)}" target="_blank" rel="noopener nofollow">${goLabel}</a></div>` : '';
 
   return `<div class="detail">${body}${rail}</div>${mbar}`;

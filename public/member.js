@@ -149,7 +149,13 @@
     wrap.appendChild(b);
     h1.insertAdjacentElement('afterend', wrap);
     var on = false;
-    function paint() { b.textContent = on ? '♥ 찜한 공고' : '♡ 찜'; b.classList.toggle('on', on); }
+    // 폰: 아래 고정 줄의 ♡ 도 같은 찜 버튼입니다 (2026-12-02 시안).
+    var mstar = document.querySelector('.mbar .mstar');
+    if (mstar) mstar.addEventListener('click', function () { b.click(); });
+    function paint() {
+      b.textContent = on ? '♥ 찜한 공고' : '♡ 찜'; b.classList.toggle('on', on);
+      if (mstar) { mstar.textContent = on ? '♥' : '♡'; mstar.classList.toggle('on', on); }
+    }
     var cta = followCta(co);
     if (flagged() || pending) loadMe().then(function (s) {
       if (s && s.bookmarks) { on = s.bookmarks.some(function (x) { return x.id === id; }); paint(); }
@@ -184,17 +190,28 @@
     if (!name) return null;
     var box = el('div', { class: 'mem-cta' });
     var t = el('p', { class: 'mem-cta-t' }, name + ' 새 공고 알림 받기');
-    var d = el('p', { class: 'mem-cta-d' }, '이 회사 공식 채용페이지에 새 공고가 올라오면 알려 드립니다.' + (flagged() ? '' : ' · SNS 간편로그인 10초'));
-    var b = el('button', { type: 'button', class: 'mem-btn mem-cta-b' }, '＋ ' + name + ' 새 공고 알림 받기');
+    var mobQ = window.matchMedia && window.matchMedia('(max-width:1039px)').matches;
+    function desc(isOn) {
+      if (isOn) return '새 공고가 올라오면 알려 드립니다. 누르면 알림을 끕니다.';
+      return mobQ ? '새 공고가 올라오면 바로 알려 드립니다' + (flagged() ? '' : ' · 간편로그인 10초')
+        : '이 회사 공식 채용페이지에 새 공고가 올라오면 알려 드립니다.' + (flagged() ? '' : ' · SNS 간편로그인 10초');
+    }
+    var d = el('p', { class: 'mem-cta-d' }, desc(false));
+    var mob = window.matchMedia && window.matchMedia('(max-width:1039px)').matches;
+    function label() { return mob ? (on ? '✓ 받는 중' : '＋ 알림 받기') : (on ? '✓ ' + name + ' 새 공고 알림 받는 중' : '＋ ' + name + ' 새 공고 알림 받기'); }
+    var on = false;
+    var b = el('button', { type: 'button', class: 'mem-btn mem-cta-b' }, label());
     box.appendChild(t); box.appendChild(d); box.appendChild(b);
-    var anchor = document.querySelector('main .rail .dbox');
+    // 폰은 오른쪽 상자가 없어 맨 아래로 밀렸습니다. 한 줄 요약 바로 밑(첫 화면)에 둡니다 (2026-12-02 시안).
+    var anchor = mob ? (document.querySelector('main .gist') || document.querySelector('main .jhead'))
+      : document.querySelector('main .rail .dbox');
+    if (mob) box.classList.add('mem-cta-m');
     if (anchor) anchor.insertAdjacentElement('afterend', box);
     else { var h = document.querySelector('main h1'); if (!h) return null; h.insertAdjacentElement('afterend', box); }
-    var on = false;
     function paint() {
-      b.textContent = on ? '✓ ' + name + ' 새 공고 알림 받는 중' : '＋ ' + name + ' 새 공고 알림 받기';
+      b.textContent = label();
       b.classList.toggle('on', on);
-      d.textContent = on ? '새 공고가 올라오면 알려 드립니다. 누르면 알림을 끕니다.' : '이 회사 공식 채용페이지에 새 공고가 올라오면 알려 드립니다.' + (flagged() ? '' : ' · SNS 간편로그인 10초');
+      d.textContent = desc(on);
     }
     function go(auto) {
       api('/api/follow', { slug: slug, name: name, on: !on }).then(function (r) {
