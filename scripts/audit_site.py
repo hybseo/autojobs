@@ -242,6 +242,53 @@ def browser():
     print(json.dumps({'companies': res['companies'], 'checked': res['checked'], 'byKind': by}, ensure_ascii=False))
 
 
+def funnel():
+    """회원가입 길이 실제로 열려 있는지 사람처럼 눌러 봅니다 (2026-12-03 「며칠째 가입이 없다」 점검).
+    로그인 화면 → 카카오·네이버·구글 버튼 → 각 회사 로그인 화면까지 가는지,
+    공고 화면의 「알림 받기」 → 로그인 화면으로 가는지, 그 사이 자바스크립트 오류가 없는지 봅니다.
+    실제 로그인(아이디·비밀번호 입력)은 하지 않습니다."""
+    from playwright.sync_api import sync_playwright
+    jobs = json.load(open('src/data/jobs.json'))
+    jobs = jobs['jobs'] if isinstance(jobs, dict) else jobs
+    today = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 9 * 3600))
+    live = [j for j in jobs if not j.get('goneAt') and (not j.get('closesAt') or j['closesAt'] >= today)]
+    job = next((j for j in live if j['companySlug'] == 'hmc'), live[0])
+    out = []
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        for dev, opts in [('PC', {'viewport': {'width': 1366, 'height': 900}}), ('휴대폰', {**p.devices['iPhone 13']})]:
+            ctx = br.new_context(**opts, locale='ko-KR')
+            pg = ctx.new_page(); errs = []
+            pg.on('pageerror', lambda e, errs=errs: errs.append(str(e)[:200]))
+            pg.on('console', lambda m, errs=errs: m.type == 'error' and errs.append('console: ' + m.text[:200]))
+            r = pg.goto(BASE + '/my/', wait_until='load', timeout=45000); pg.wait_for_timeout(2500)
+            links = pg.eval_on_selector_all('a.mem-prov', 'els => els.map(e => [e.textContent.trim(), e.getAttribute("href")])')
+            out.append(f'[{dev}] /my/ {r.status} 로그인 버튼 {len(links)}개 {links} 오류 {errs[:3]}')
+            for name, href in links:
+                q = ctx.new_page(); t = time.time()
+                try:
+                    q.goto(BASE + href, wait_until='domcontentloaded', timeout=30000); q.wait_for_timeout(1500)
+                    out.append(f'[{dev}]   {name} → {urlparse(q.url).netloc}{urlparse(q.url).path} · 제목 「{q.title()[:40]}」 · {time.time() - t:.1f}초')
+                except Exception as e:
+                    out.append(f'[{dev}]   {name} → 실패 {type(e).__name__}: {str(e)[:120]} · 지금 주소 {q.url[:120]}')
+                q.close()
+            errs.clear()
+            pg.goto(BASE + f"/job/{job['id']}/", wait_until='load', timeout=45000); pg.wait_for_timeout(2500)
+            cta = pg.query_selector('.mem-cta-b'); star = pg.query_selector('.mem-bar .mem-btn, .mbar .mstar')
+            out.append(f"[{dev}] 공고 {job['id']} · 알림 받기 버튼 {'있음 「' + cta.inner_text().strip() + '」' if cta else '없음'} · 찜 버튼 {'있음' if star else '없음'} · 오류 {errs[:3]}")
+            if cta:
+                try:
+                    cta.click(); pg.wait_for_timeout(3000)
+                    n = len(pg.query_selector_all('a.mem-prov'))
+                    out.append(f'[{dev}]   알림 받기 누름 → {pg.url.replace(BASE, "")[:90]} · 로그인 버튼 {n}개 · 오류 {errs[:3]}')
+                except Exception as e:
+                    out.append(f'[{dev}]   알림 받기 누름 실패 {type(e).__name__}: {str(e)[:120]}')
+            ctx.close()
+        br.close()
+    open(f'{OUT}/funnel.txt', 'w').write('\n'.join(out))
+    print('\n'.join(out))
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'live':
@@ -252,3 +299,5 @@ if __name__ == '__main__':
         screens()
     elif mode == 'browser':
         browser()
+    elif mode == 'funnel':
+        funnel()

@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: '돌릴 점검 (쉼표로): live,sources,screens,browser'
+        description: '돌릴 점검 (쉼표로): live,sources,screens,browser,funnel'
         default: 'live,sources,screens'
 
 # 결과는 audit-results 가지(branch)에 올립니다 (Claude 작업 환경에서 결과 파일 내려받기가 막혀 있어서).
@@ -115,6 +115,30 @@ jobs:
               || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
             mkdir -p /tmp/ar/browser && cp -r audit_out/* /tmp/ar/browser/
             cd /tmp/ar && git add -A && git commit --quiet -m "점검 결과 browser" && git push --quiet origin audit-results && exit 0
+            cd - ; sleep $((i*7))
+          done
+          exit 1
+
+  funnel:
+    if: contains(github.event.inputs.parts, 'funnel')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/audit_site.py funnel
+      - name: 결과를 audit-results 가지에 올리기
+        run: |
+          cat audit_out/*.json || true   # 올리기가 실패해도 기록(로그)에서 읽을 수 있게
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/ar && git clone --quiet --depth 1 --branch audit-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ar 2>/dev/null \
+              || { git init --quiet /tmp/ar && cd /tmp/ar && git checkout --quiet -b audit-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -; }
+            mkdir -p /tmp/ar/funnel && cp -r audit_out/* /tmp/ar/funnel/
+            cd /tmp/ar && git add -A && git commit --quiet -m "점검 결과 funnel" && git push --quiet origin audit-results && exit 0
             cd - ; sleep $((i*7))
           done
           exit 1
