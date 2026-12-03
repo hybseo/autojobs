@@ -720,7 +720,7 @@ export function viewRoles(D) {
     + '<p class="sub">공고 제목에서 먼저 읽고, 제목에 없으면 본문에서 읽습니다</p>'
     + `<div class="rows" style="margin-top:16px">${rows}</div>`;
 }
-function scopeView(D, title, sub, arr, extra, ov) {
+function scopeView(D, title, sub, arr, extra, ov, kw) {
   const cTag = counts(arr, (j) => j.g);
   /* 「이 분야 기업」 칩. 그룹 통합 채용은 계열사마다 산업이 달라서, 그룹 이름 하나로
      묶으면 게임·엔터 페이지의 「CJ그룹」을 눌렀을 때 푸드빌·대한통운까지 나왔습니다
@@ -737,7 +737,10 @@ function scopeView(D, title, sub, arr, extra, ov) {
   const fresh = arr.filter((j) => j.f === D.meta.at).length;
   const soon = arr.filter((j) => !j.al && j.d <= 3).length;
   const sorted = arr.slice().sort(byDl);
-  return `<h1 class="h1">${esc(title)} <span class="mono">${num(arr.length)}</span></h1>`
+  /* data-kw-* : 이 페이지가 어떤 「내 키워드」에 해당하는지. public/member.js 가 읽어
+     「○○ 새 공고 알림 받기」 상자를 만듭니다 (2026-12-03 시안). */
+  const kwAttr = kw ? ` data-kw-kind="${esc(kw.kind)}" data-kw-value="${esc(kw.value)}" data-kw-label="${esc(kw.label)}"` : '';
+  return `<h1 class="h1"${kwAttr}>${esc(title)} <span class="mono">${num(arr.length)}</span></h1>`
     + `<p class="sub">${sub}</p>`
     + '<div class="statrow">'
     + `<div><span class="n">${num(Object.keys(cCo).length)}</span><span class="l">기업</span></div>`
@@ -762,14 +765,16 @@ export function viewIndustry(D, name) {
       + `<span class="n">${cRole[r]}</span></a>`).join('')) + '</section>';
   return '<div class="crumb"><a href="/industry/">← 산업</a></div>'
     + scopeView(D, `${indLabel(name)} 채용`, `진행중 공고 · ${esc(D.meta.at)} 기준`, arr, extra,
-      overview(D, arr, { name: `${indLabel(name)} 분야`, about: IND_ABOUT[name], roles: true }));
+      overview(D, arr, { name: `${indLabel(name)} 분야`, about: IND_ABOUT[name], roles: true }),
+      { kind: 'ind', value: name, label: `${indLabel(name)} 분야` });
 }
 export function viewRole(D, code) {
   const arr = D.jobs.filter((j) => j.r.indexOf(code) >= 0);
   return '<div class="crumb"><a href="/role/">← 직무</a></div>'
     + scopeView(D, `${roleName(D, code)} 채용`,
       '제목에서 읽은 직무를 먼저 쓰고, 제목에 없으면 본문에서 읽었습니다', arr, '',
-      overview(D, arr, { name: `${roleName(D, code)} 직무`, inds: true }));
+      overview(D, arr, { name: `${roleName(D, code)} 직무`, inds: true }),
+      { kind: 'role', value: roleName(D, code), label: `${roleName(D, code)} 직무` });
 }
 
 /* ── 기술 ───────────────────────────────────────────── */
@@ -798,7 +803,8 @@ export function viewTech(D, t) {
       + `<span class="z">${arr.length}건 중 겹침</span></span></a>`).join('')}</div></section>`;
   return `<div class="crumb"><a href="/tech/">← 기술 전체</a>${meta.c ? ` · ${esc(meta.c)}` : ''}</div>`
     + scopeView(D, `${t} 채용공고`, '이 기술을 요구하는 진행중 공고', arr, extra,
-      overview(D, arr, { name: `${t}${particle(t) || '를'} 요구하는`, roles: true, inds: true }));
+      overview(D, arr, { name: `${t}${particle(t) || '를'} 요구하는`, roles: true, inds: true }),
+      { kind: 'tag', value: t, label: `${t}${particle(t) || '를'} 요구하는 공고` });
 }
 
 /* ── 점검 기록 ─────────────────────────────────────── */

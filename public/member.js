@@ -104,7 +104,9 @@
 
   }
 
-  /* ── 기업 페이지: 팔로우 ── */
+  /* ── 기업 페이지: 새 공고 알림 받기 ──
+     2026-12-03 시안. 전에는 제목 밑에 「＋ 팔로우」 버튼 하나뿐이라 무엇을 해 주는 버튼인지
+     알 수 없었습니다(24일간 5번 눌림, 실제 이용 1명). 공고 상세와 같은 안내 상자로 바꿉니다. */
   function companyButton() {
     var m = path.match(/^\/company\/([^/]+)\/?$/);
     if (!m) return;
@@ -112,26 +114,87 @@
     var h1 = document.querySelector('main h1');
     if (!h1) return;
     var coName = (h1.textContent || '').trim();
-    var b = el('button', { type: 'button', class: 'mem-btn' }, '＋ 팔로우');
-    var wrap = el('div', { class: 'mem-bar' });
-    wrap.appendChild(b);
-    h1.insertAdjacentElement('afterend', wrap);
-    var on = false;
-    function paint() { b.textContent = on ? '✓ 팔로우 중' : '＋ 팔로우'; b.classList.toggle('on', on); }
-    if (flagged() || pending) loadMe().then(function (s) {
-      if (s && s.follows) { on = s.follows.some(function (x) { return x.slug === slug; }); paint(); }
-      if (pending && pending.t === 'follow' && pending.slug === slug && s && s.user && !on) { pending = null; b.click(); }
+    var c = ctaBox({
+      title: coName + ' 새 공고 알림 받기',
+      name: coName,
+      desc: '이 회사 공식 채용페이지에 새 공고가 올라오면 알려 드립니다.',
+      descOn: '새 공고가 올라오면 알려 드립니다. 누르면 알림을 끕니다.',
+      doneToast: coName + ' 새 공고가 올라오면 알려 드립니다.',
+      offToast: coName + ' 알림을 껐습니다.',
+      after: h1,
+      send: function (on) { return api('/api/follow', { slug: slug, name: coName, on: on }); },
+      onClick: function () { track('cta_follow_click', { company: slug, member: flagged() ? 'yes' : 'no' }); },
+      pending: { t: 'follow', slug: slug },
     });
-    b.addEventListener('click', function () {
-      if (!flagged()) { setPending({ t: 'follow', slug: slug }); return toLogin(); }
-      if (!on) nudgePush();
-      api('/api/follow', { slug: slug, name: coName, on: !on }).then(function (r) {
+    if (flagged() || pending) loadMe().then(function (st) {
+      if (st && st.follows) c.set(st.follows.some(function (x) { return x.slug === slug; }));
+      if (pending && pending.t === 'follow' && pending.slug === slug && st && st.user && !c.on()) { pending = null; c.click(); }
+    });
+  }
+
+  /* ── 산업·직무·기술 페이지: 이 조건 새 공고 알림 받기 ──
+     2026-12-03 시안. 방문의 17%가 이 세 종류로 들어오는데 8,000픽셀 길이의 화면에
+     가입을 권하는 말이 한 줄도 없었습니다. 「내 키워드」(최대 3개)로 저장합니다.
+     어떤 키워드인지는 화면(views.js)이 h1 에 data-kw-* 로 적어 둡니다. */
+  function scopeCta() {
+    if (!/^\/(industry|role|tech)\/[^/]+\/?$/.test(path)) return;
+    var h1 = document.querySelector('main h1[data-kw-kind]');
+    if (!h1) return;
+    var kind = h1.getAttribute('data-kw-kind');
+    var value = h1.getAttribute('data-kw-value');
+    var label = h1.getAttribute('data-kw-label') || value;
+    if (!kind || !value) return;
+    var c = ctaBox({
+      title: value + ' 새 공고 알림 받기',
+      name: value,
+      desc: label + ' 새 공고가 올라오면 알려 드립니다.',
+      descOn: '받는 중입니다. 누르면 알림을 끕니다. (마이페이지 「내 키워드」)',
+      doneToast: value + ' 새 공고가 올라오면 알려 드립니다.',
+      offToast: value + ' 알림을 껐습니다.',
+      after: document.querySelector('main .statrow') || h1,
+      send: function (on) { return api('/api/keyword', { kind: kind, value: value, on: on }); },
+      onClick: function () { track('cta_kw_click', { kind: kind, member: flagged() ? 'yes' : 'no' }); },
+      pending: { t: 'kw', kind: kind, value: value },
+    });
+    if (flagged() || pending) loadMe().then(function (st) {
+      if (st && st.keywords) c.set(st.keywords.some(function (k) { return k.kind === kind && k.value === value; }));
+      if (pending && pending.t === 'kw' && pending.kind === kind && pending.value === value && st && st.user && !c.on()) { pending = null; c.click(); }
+    });
+  }
+
+  /* 「○○ 새 공고 알림 받기」 상자 한 벌. 공고 상세·기업·산업·직무·기술이 같이 씁니다. */
+  function ctaBox(o) {
+    var mob = window.matchMedia && window.matchMedia('(max-width:1039px)').matches;
+    var on = false;
+    var box = el('div', { class: 'mem-cta' + (mob ? ' mem-cta-m' : '') });
+    var t = el('p', { class: 'mem-cta-t' }, o.title);
+    var d = el('p', { class: 'mem-cta-d' }, '');
+    var b = el('button', { type: 'button', class: 'mem-btn mem-cta-b' }, '');
+    box.appendChild(t); box.appendChild(d); box.appendChild(b);
+    if (o.after) o.after.insertAdjacentElement('afterend', box);
+    function paint() {
+      b.textContent = mob
+        ? (on ? '✓ 받는 중' : '＋ 알림 받기')
+        : (on ? '✓ ' + o.name + ' 새 공고 알림 받는 중' : '＋ ' + o.name + ' 새 공고 알림 받기');
+      b.classList.toggle('on', on);
+      d.textContent = on ? o.descOn : o.desc + (flagged() ? '' : mob ? ' 간편로그인 10초' : ' SNS 간편로그인 10초 · 이메일·전화번호는 받지 않습니다.');
+    }
+    paint();
+    function go() {
+      o.send(!on).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
         on = !on; paint();
-        toast(on ? '팔로우했습니다. 새 공고가 올라오면 알려 드립니다.' : '팔로우를 해제했습니다.');
+        toast(on ? o.doneToast : o.offToast);
       });
+    }
+    b.addEventListener('click', function () {
+      if (o.onClick) o.onClick();
+      if (!flagged()) { setPending(o.pending); return toLogin(); }
+      if (!on) nudgePush();
+      go();
     });
+    return { set: function (v) { on = !!v; paint(); }, on: function () { return on; }, click: function () { b.click(); } };
   }
 
   /* ── 공고 페이지: 찜 ── */
@@ -242,7 +305,8 @@
     var wrap = el('div', { class: 'mem-bar mem-search', hidden: '' });
     var b = el('button', { type: 'button', class: 'mem-btn' }, '🔔 이 검색 알림 받기');
     var hint = el('span', { class: 'mem-hint' }, '');
-    wrap.appendChild(b); wrap.appendChild(hint);
+    var link = el('a', { class: 'mem-btn', href: '/my/#kw', hidden: '' }, '🔔 내 키워드로 새 공고 알림 받기');
+    wrap.appendChild(b); wrap.appendChild(link); wrap.appendChild(hint);
     var saved = [];
     var wide = window.matchMedia ? window.matchMedia('(min-width:960px)') : { matches: false };
     function cur() {
@@ -260,7 +324,14 @@
       place();
       var c = cur();
       var empty = !c.q && !c.ind;
-      if (empty && !wide.matches) { wrap.hidden = true; return; }
+      /* 2026-12-03 시안: 검색어가 없으면 PC 는 빈 「이 검색 알림 받기」가, 폰은 아무것도 없었습니다.
+         양쪽 모두 「내 키워드로 알림 받기」 한 줄을 보여 줍니다. */
+      if (empty) {
+        wrap.hidden = false;
+        b.hidden = true; link.hidden = false; hint.textContent = '';
+        return;
+      }
+      b.hidden = false; link.hidden = true;
       wrap.hidden = false;
       var on = !empty && saved.some(function (s) { return s.q === c.q && s.ind === c.ind; });
       b.textContent = on ? '🔔 알림 받는 중 ✓ (누르면 해제)' : '🔔 이 검색 알림 받기';
@@ -522,14 +593,103 @@
       if (!(a.checked && b.checked && c.checked)) return toast('필수 항목에 모두 동의해 주세요.');
       api('/api/consent', {}).then(function (r) {
         if (!r.ok) return toast('저장하지 못했습니다. 다시 시도해 주세요.');
-        var next = new URLSearchParams(location.search).get('next');
-        if (next && next.charAt(0) === '/' && next.charAt(1) !== '/') location.href = next; else location.reload();
+        root.textContent = '';
+        renderOnboarding(root, s);
       });
     });
     no.addEventListener('click', function () {
       api('/auth/logout', {}).then(function () { setFlag(false); location.href = '/'; });
     });
     root.appendChild(form);
+  }
+
+  function finishSignup() {
+    var next = new URLSearchParams(location.search).get('next');
+    if (next && next.charAt(0) === '/' && next.charAt(1) !== '/') location.href = next; else location.reload();
+  }
+
+  /* 가입 직후 선호 설정 (2026-12-03 시안) ─────────────────────────────
+     전에는 동의만 하면 바로 텅 빈 마이페이지("아직 소식이 없습니다" 여섯 줄)로 보냈습니다.
+     그 자리에서 바로 관심 산업·직무·기술을 고르게 하면, 그 걸음에서 「내 키워드」가 채워진
+     채로 마이페이지를 처음 봅니다. 건너뛰어도 되고, 나중에 마이페이지에서 또 바꿀 수 있습니다. */
+  function renderOnboarding(root, s) {
+    var KW_MAX = 3;
+    var KW_LABEL = { ind: '산업', role: '직무', tag: '기술' };
+    root.appendChild(el('h1', { class: 'h1' }, '가입이 끝났습니다 🎉'));
+    root.appendChild(el('p', { class: 'mem-lede' },
+      '관심 있는 산업·직무·기술을 ' + KW_MAX + '개까지 골라 두시면, 그중 하나라도 맞는 새 공고가 올라올 때 알려 드립니다. 건너뛰어도 되고, 나중에 마이페이지에서 언제든 바꿀 수 있습니다.'));
+    var kws = [];
+    var chips = el('div', { class: 'mem-kw-sel' });
+    var panel = el('div', { class: 'mem-kw-panel' });
+    root.appendChild(chips); root.appendChild(panel);
+    var kwData = null, kwFilter = '';
+    var acts = el('div', { class: 'mem-acts' });
+    var go = el('button', { type: 'button', class: 'mem-btn on' }, '건너뛰기');
+    acts.appendChild(go);
+    function has(kind, value) { return kws.some(function (k) { return k.kind === kind && k.value === value; }); }
+    function toggle(kind, value, on) {
+      if (on && kws.length >= KW_MAX) return toast('최대 ' + KW_MAX + '개까지 고를 수 있습니다. 하나를 빼 주세요.');
+      if (on) kws.push({ kind: kind, value: value });
+      else kws = kws.filter(function (k) { return !(k.kind === kind && k.value === value); });
+      paint();
+    }
+    function paint() {
+      chips.textContent = '';
+      kws.forEach(function (k) {
+        var c = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', title: '누르면 뺍니다' }, KW_LABEL[k.kind] + ' · ' + k.value + ' ✕');
+        c.addEventListener('click', function () { toggle(k.kind, k.value, false); });
+        chips.appendChild(c);
+      });
+      go.textContent = kws.length ? ('이 ' + kws.length + '개로 알림 받기') : '건너뛰기';
+      paintPanel();
+    }
+    function paintPanel() {
+      panel.textContent = '';
+      if (!kwData) { panel.appendChild(el('p', { class: 'mem-fine' }, '불러오는 중…')); return; }
+      var find = el('input', { type: 'search', class: 'mem-kw-find', placeholder: '키워드 찾기 (예: 영업, Python)', value: kwFilter });
+      find.addEventListener('input', function () { kwFilter = find.value.trim(); paintList(); });
+      panel.appendChild(find);
+      var list = el('div', { class: 'mem-kw-list' });
+      panel.appendChild(list);
+      function group(title, items) {
+        var shown = items.filter(function (x) { return !kwFilter || x[0].toLowerCase().indexOf(kwFilter.toLowerCase()) >= 0; });
+        if (!shown.length) return;
+        list.appendChild(el('h3', null, title));
+        var box = el('div', { class: 'chips' });
+        shown.forEach(function (x) {
+          var on = has(x.kind, x[0]);
+          var c = el('button', { type: 'button', class: 'chip', 'aria-pressed': on ? 'true' : 'false' }, x[0]);
+          c.appendChild(el('span', { class: 'n' }, String(x.n)));
+          c.addEventListener('click', function () { toggle(x.kind, x[0], !on); });
+          box.appendChild(c);
+        });
+        list.appendChild(box);
+      }
+      function paintList() {
+        list.textContent = '';
+        group('산업', kwData.ind.map(function (x) { return Object.assign([x[0]], { kind: 'ind', n: x[1] }); }));
+        group('직무', kwData.role.map(function (x) { return Object.assign([x[0]], { kind: 'role', n: x[1] }); }));
+        var cats = [];
+        kwData.tag.forEach(function (x) { if (cats.indexOf(x[1]) < 0) cats.push(x[1]); });
+        cats.forEach(function (cat) {
+          group('기술 · ' + cat, kwData.tag.filter(function (x) { return x[1] === cat; })
+            .map(function (x) { return Object.assign([x[0]], { kind: 'tag', n: x[2] }); }));
+        });
+        if (!list.firstChild) list.appendChild(el('p', { class: 'mem-fine' }, '찾는 키워드가 없습니다.'));
+      }
+      paintList();
+    }
+    paint();
+    fetch('/keywords.json').then(function (r) { return r.json(); }).then(function (d) { kwData = d; paintPanel(); })
+      .catch(function () { panel.textContent = ''; panel.appendChild(el('p', { class: 'mem-fine' }, '목록을 불러오지 못했습니다. 건너뛰어도 됩니다.')); });
+    root.appendChild(acts);
+    go.addEventListener('click', function () {
+      go.disabled = true;
+      var jobs = kws.map(function (k) { return api('/api/keyword', { kind: k.kind, value: k.value, on: true }); });
+      if (!jobs.length) return finishSignup();
+      if (kws.length) nudgePush();
+      Promise.all(jobs).then(finishSignup);
+    });
   }
 
   function dateOf(sec) {
@@ -793,5 +953,5 @@
   // 회원 표시가 있으면 페이지마다 한 번 서버에 확인합니다(로그인 기간 늘리기 + 알림 켜기 안내). 2026-12-01
   if (flagged()) loadMe().then(pushBanner);
   if (path === '/my/' || path === '/my') myPage();
-  else { companyButton(); jobButton(); searchButton(); }
+  else { companyButton(); jobButton(); searchButton(); scopeCta(); }
 })();
