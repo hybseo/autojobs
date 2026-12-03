@@ -1,0 +1,12 @@
+[PC] /my/ 200 로그인 버튼 3개 [['카카오로 시작하기', '/auth/kakao/start?next=%2Fmy%2F'], ['네이버로 시작하기', '/auth/naver/start?next=%2Fmy%2F'], ['구글로 시작하기', '/auth/google/start?next=%2Fmy%2F']] 오류 []
+[PC]   카카오로 시작하기 → accounts.kakao.com/login/ · 제목 「카카오계정」 · 4.7초
+[PC]   네이버로 시작하기 → nid.naver.com/oauth2.0/authorize · 제목 「NAVER 로그인」 · 3.2초
+[PC]   구글로 시작하기 → accounts.google.com/v3/signin/identifier · 제목 「로그인 - Google 계정」 · 1.9초
+[PC] 공고 mobis-135181 · 알림 받기 버튼 있음 「＋ 현대모비스 새 공고 알림 받기」 · 찜 버튼 있음 · 오류 []
+[PC]   알림 받기 누름 → /my/?next=%2Fjob%2Fmobis-135181%2F · 로그인 버튼 3개 · 오류 []
+[휴대폰] /my/ 200 로그인 버튼 3개 [['카카오로 시작하기', '/auth/kakao/start?next=%2Fmy%2F'], ['네이버로 시작하기', '/auth/naver/start?next=%2Fmy%2F'], ['구글로 시작하기', '/auth/google/start?next=%2Fmy%2F']] 오류 []
+[휴대폰]   카카오로 시작하기 → accounts.kakao.com/login/ · 제목 「카카오계정」 · 4.7초
+[휴대폰]   네이버로 시작하기 → nid.naver.com/oauth2.0/authorize · 제목 「NAVER 로그인」 · 3.5초
+[휴대폰]   구글로 시작하기 → accounts.google.com/v3/signin/identifier · 제목 「로그인 - Google 계정」 · 2.1초
+[휴대폰] 공고 mobis-135181 · 알림 받기 버튼 있음 「＋ 알림 받기」 · 찜 버튼 있음 · 오류 []
+[휴대폰]   알림 받기 누름 → /my/?next=%2Fjob%2Fmobis-135181%2F · 로그인 버튼 3개 · 오류 []
