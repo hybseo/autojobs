@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-05 · 진행중 9176건 중 요약 있는 8260건을 훑어",
-  "8159건에 태그가 붙었습니다 (98.8%)."
+  "만든 날 2026-12-06 · 진행중 9173건 중 요약 있는 8257건을 훑어",
+  "8156건에 태그가 붙었습니다 (98.8%)."
  ],
  "tags": {
   "mobis-135181": [
@@ -35786,17 +35786,17 @@
    "AWS",
    "영어 업무 가능"
   ],
+  "greenhouse-coupang-8236155": [
+   "대용량 트래픽·서버",
+   "애자일·스크럼",
+   "MSA·아키텍처",
+   "Java·Spring"
+  ],
   "greenhouse-coupang-8345259": [
    "개발 리더십·테크리드",
    "애자일·스크럼",
    "MSA·아키텍처",
    "결제·PG",
-   "Java·Spring"
-  ],
-  "greenhouse-coupang-8236155": [
-   "대용량 트래픽·서버",
-   "애자일·스크럼",
-   "MSA·아키텍처",
    "Java·Spring"
   ],
   "greenhouse-coupang-8354858": [
@@ -36158,16 +36158,6 @@
    "생산·공정관리",
    "영어 업무 가능"
   ],
-  "daewoong-6a02049eda8710060743804a079b0000": [
-   "분석·이화학",
-   "GMP·밸리데이션"
-  ],
-  "daewoong-808727455e631001": [
-   "생산직·제조 현장",
-   "GMP·밸리데이션",
-   "수율·불량분석",
-   "생산·공정관리"
-  ],
   "greeting-rideflux-242771": [
    "운영 지원·오퍼레이션",
    "채용·HR 운영",
@@ -36310,11 +36300,6 @@
    "운영 지원·오퍼레이션",
    "조직문화·사내소통",
    "고객상담·CS"
-  ],
-  "hyvision-96319": [
-   "생산·공정관리",
-   "구매·SCM",
-   "SAP·ERP"
   ],
   "greeting-willog-246151": [
    "정산·수수료",
@@ -37806,8 +37791,8 @@
    "MD·상품기획"
   ],
   "greeting-interxlab-238769": [
-   "멀티모달·VLM",
    "수율·불량분석",
+   "멀티모달·VLM",
    "RAG·검색증강",
    "메시징·스트리밍",
    "AI 에이전트",
@@ -50704,7 +50689,7 @@
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 536,
+   "count": 535,
    "link": true
   },
   "콘텐츠·SNS 운영": {
@@ -50734,7 +50719,7 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 454,
+   "count": 453,
    "link": true
   },
   "C·C++": {
@@ -50776,7 +50761,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 360,
+   "count": 358,
    "link": true
   },
   "결산·세무": {
@@ -51253,12 +51238,6 @@
    "count": 106,
    "link": true
   },
-  "수율·불량분석": {
-   "slug": "yield-analysis",
-   "cat": "반도체 공정·장비",
-   "count": 105,
-   "link": true
-  },
   "회계사": {
    "slug": "cpa",
    "cat": "전문 자격",
@@ -51269,6 +51248,12 @@
    "slug": "vlm",
    "cat": "LLM 세부",
    "count": 105,
+   "link": true
+  },
+  "수율·불량분석": {
+   "slug": "yield-analysis",
+   "cat": "반도체 공정·장비",
+   "count": 104,
    "link": true
   },
   "ROS·로봇 SW": {
@@ -51283,12 +51268,6 @@
    "count": 103,
    "link": true
   },
-  "GMP·밸리데이션": {
-   "slug": "gmp",
-   "cat": "품질·안전·인증",
-   "count": 103,
-   "link": true
-  },
   "네트워크": {
    "slug": "networking",
    "cat": "클라우드·인프라",
@@ -51298,6 +51277,12 @@
   "사무보조·어시스턴트": {
    "slug": "office-assistant",
    "cat": "업무 영역 — 운영·지원",
+   "count": 101,
+   "link": true
+  },
+  "GMP·밸리데이션": {
+   "slug": "gmp",
+   "cat": "품질·안전·인증",
    "count": 101,
    "link": true
   },
@@ -51355,15 +51340,15 @@
    "count": 93,
    "link": true
   },
-  "생산직·제조 현장": {
-   "slug": "production-operator",
-   "cat": "업무 영역 — 생산·품질·설비",
-   "count": 92,
-   "link": true
-  },
   "변호사": {
    "slug": "lawyer",
    "cat": "전문 자격",
+   "count": 91,
+   "link": true
+  },
+  "생산직·제조 현장": {
+   "slug": "production-operator",
+   "cat": "업무 영역 — 생산·품질·설비",
    "count": 91,
    "link": true
   },
@@ -51985,15 +51970,15 @@
    "count": 30,
    "link": true
   },
-  "분석·이화학": {
-   "slug": "analytical-chemistry",
-   "cat": "바이오·제약·화학",
-   "count": 30,
-   "link": true
-  },
   "경로계획·판단": {
    "slug": "path-planning",
    "cat": "ADAS 세부",
+   "count": 29,
+   "link": true
+  },
+  "분석·이화학": {
+   "slug": "analytical-chemistry",
+   "cat": "바이오·제약·화학",
    "count": 29,
    "link": true
   },
