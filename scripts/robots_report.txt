@@ -1,323 +1,322 @@
-2026-11-30 17:50 기준
+2026-12-07 17:43 기준
 
-상대가 수집을 원하지 않는다고 밝힌 곳 3곳 · 공고 29건 (수집은 계속합니다 — 맨 위 주석의 2026-10-15 결정)
-확인하지 못한 곳 4곳 (판정 아님)
+상대가 수집을 원하지 않는다고 밝힌 곳 3곳 · 공고 37건 (수집은 계속합니다 — 맨 위 주석의 2026-10-15 결정)
+확인하지 못한 곳 17곳 (판정 아님)
 
-호스트 442개 점검 (공고 10,422건) · 파이썬 3.13.18
+호스트 443개 점검 (공고 10,767건) · 파이썬 3.13.18
 
     공고  판정            ATS             호스트
 ----------------------------------------------------------------------------------
-   390  허용            greenhouse      toss.im
-   355  허용            greenhouse      www.coupang.jobs
-   239  허용            ninehire        career.megazone.com
-   205  허용            greenhouse      job-boards.greenhouse.io
-   203  허용            greeting        www.musinsacareers.com
-   203  허용            greeting        oliveyoung.career.greetinghr.com
-   194  허용            lg              careers.lg.com
-   186  허용            greeting        careers.hybecorp.com
-   178  허용            nexon           careers.nexon.com
+   412  허용            greenhouse      toss.im
+   401  허용            greenhouse      www.coupang.jobs
+   246  허용            ninehire        career.megazone.com
+   209  허용            greenhouse      job-boards.greenhouse.io
+   207  허용            greeting        www.musinsacareers.com
+   205  허용            greeting        oliveyoung.career.greetinghr.com
+   195  허용            greeting        careers.hybecorp.com
+   181  허용            nexon           careers.nexon.com
+   180  허용            lg              careers.lg.com
+   156  허용            cj              recruit.cj.net
    142  허용            workday         kla.wd1.myworkdayjobs.com
-   141  허용            daewoong        career.daewoong.co.kr
-   140  허용            cj              recruit.cj.net
-   136  HTTP 401      kakao           careers.kakao.com
-   129  허용            workday         amat.wd1.myworkdayjobs.com
-   123  허용            hkmc            talent.hyundai.com
-   121  허용            successfactors  careers.gcbiopharma.com
-   120  허용            ashby           jobs.ashbyhq.com
-   112  허용            hanwha          www.hanwhain.com
-   107  robots없음      naver           recruit.navercorp.com
-   106  허용            greeting        dentium.career.greetinghr.com
-   106  허용            greeting        skshieldus.career.greetinghr.com
-   104  허용            nhn             careers.nhn.com
-   102  허용            greeting        kurly.career.greetinghr.com
+   137  HTTP 401      kakao           careers.kakao.com
+   136  허용            daewoong        career.daewoong.co.kr
+   134  허용            successfactors  careers.gcbiopharma.com
+   134  허용            hkmc            talent.hyundai.com
+   130  허용            workday         amat.wd1.myworkdayjobs.com
+   122  허용            ashby           jobs.ashbyhq.com
+   117  허용            hanwha          www.hanwhain.com
+   115  robots없음      naver           recruit.navercorp.com
+   110  허용            greeting        skshieldus.career.greetinghr.com
+   105  허용            greeting        dentium.career.greetinghr.com
+   101  허용            nhn             careers.nhn.com
+   101  허용            greeting        kurly.career.greetinghr.com
     99  허용            greeting        vatechnetworks.career.greetinghr.com
-    83  robots없음      nc              careers.ncsoft.com
-    80  허용            greeting_link   bucketplace.career.greetinghr.com
-    77  허용            greenhouse      about.daangn.com
+    82  허용            greeting_link   bucketplace.career.greetinghr.com
+    79  허용            greenhouse      about.daangn.com
+    74  허용            ninehire        recruit.boryung.co.kr
     73  허용            greeting        nextsecurities.career.greetinghr.com
-    71  허용            greeting        deepx.career.greetinghr.com
-    69  허용            ninehire        recruit.boryung.co.kr
-    66  허용            greeting        healingpaper.career.greetinghr.com
-    64  허용            greeting        career.nearthlab.com
-    62  허용            workday         iljini.wd102.myworkdayjobs.com
+    72  허용            greeting        deepx.career.greetinghr.com
+    71  허용            greeting        career.nearthlab.com
+    70  허용            greeting        healingpaper.career.greetinghr.com
+    67  오류 URLError   greeting        pharmaresearch_hr.career.greetinghr.com
+    65  허용            greeting        career.hyundai-autoever.com
+    65  허용            sk              www.skcareers.com
+    65  robots없음      nc              careers.ncsoft.com
+    63  허용            successfactors  careers.lscablebiz.com
+    63  허용            workday         iljini.wd102.myworkdayjobs.com
     61  허용            greeting        seojinsystem.career.greetinghr.com
-    60  허용            successfactors  careers.lscablebiz.com
     59  허용            greeting        interxlab.career.greetinghr.com
-    58  허용            greeting        career.hyundai-autoever.com
-    55  허용            greeting        hecto.career.greetinghr.com
+    57  허용            greeting        kakaopay.career.greetinghr.com
+    56  허용            greeting        supercent.career.greetinghr.com
+    55  허용            greeting        kstd-lezhin.career.greetinghr.com
     55  허용            greeting        innospace.career.greetinghr.com
     55  허용            workday         entegris.wd1.myworkdayjobs.com
-    53  허용            sk              www.skcareers.com
-    53  허용            greeting        kstd-lezhin.career.greetinghr.com
-    53  허용            greeting        kakaopay.career.greetinghr.com
-    53  허용            greeting        supercent.career.greetinghr.com
+    55  허용            ninehire        apr-careers.com
+    54  허용            greeting        hecto.career.greetinghr.com
+    54  허용            greeting        wrtn.career.greetinghr.com
     51  허용            greeting        cashwalk12.career.greetinghr.com
     51  허용            greeting        realworld.career.greetinghr.com
-    49  허용            neowiz          www.neowiz.com
-    49  허용            shiftup         shiftup.co.kr
-    49  허용            greeting        wrtn.career.greetinghr.com
-    49  허용            ninehire        apr-careers.com
-    48  허용            greeting        rebellions.career.greetinghr.com
-    45  robots없음      doosan          career.doosan.com
-    45  허용            greeting        estfamily.career.greetinghr.com
-    45  오류 URLError   greeting        pharmaresearch_hr.career.greetinghr.com
+    50  허용            shiftup         shiftup.co.kr
+    47  robots없음      doosan          career.doosan.com
+    47  허용            greeting        rebellions.career.greetinghr.com
+    46  허용            neowiz          www.neowiz.com
+    46  허용            greeting        finda.career.greetinghr.com
+    45  허용            greeting        oci.career.greetinghr.com
     45  허용            ninehire        recruit.livsmed.com
-    44  허용            greeting        stradvision.career.greetinghr.com
-    44  허용            greeting        finda.career.greetinghr.com
+    43  허용            greeting        stradvision.career.greetinghr.com
     43  허용            greeting        dno.career.greetinghr.com
+    43  허용            greeting        estfamily.career.greetinghr.com
     42  허용            greeting        gccompany.career.greetinghr.com
+    41  허용            greeting        xcena.career.greetinghr.com
+    41  허용            recruiter       taekwang.recruiter.co.kr
+    41  허용            greeting        autocrypt.career.greetinghr.com
     40  허용            greeting        mobilinthire.career.greetinghr.com
-    40  허용            greeting        pfct.career.greetinghr.com
     40  허용            greeting        hr-suprema.career.greetinghr.com
-    39  허용            greeting        oci.career.greetinghr.com
-    39  허용            recruiter       taekwang.recruiter.co.kr
-    39  허용            greeting        cmesairobotics.career.greetinghr.com
     39  허용            greeting        nice.career.greetinghr.com
-    38  허용            greeting        xcena.career.greetinghr.com
-    37  허용            recruiter       eubiologics.recruiter.co.kr
-    37  허용            workday         airliquidehr.wd3.myworkdayjobs.com
-    36  허용            greeting        wirobotics.career.greetinghr.com
-    36  허용            recruiter       cowayhr.recruiter.co.kr
-    36  허용            greeting        dongsung.career.greetinghr.com
-    36  허용            greeting        kakaomobility.career.greetinghr.com
-    36  허용            greeting        recruit-apply.jype.com
-    36  허용            greeting        shinwon.career.greetinghr.com
-    35  허용            greeting        autocrypt.career.greetinghr.com
+    39  HTTP 429      workday         airliquidehr.wd3.myworkdayjobs.com
+    38  허용            recruiter       eubiologics.recruiter.co.kr
+    38  허용            greeting        dongsung.career.greetinghr.com
+    38  허용            greeting        lululab.career.greetinghr.com
+    38  허용            greeting        pfct.career.greetinghr.com
+    37  허용            greeting        wirobotics.career.greetinghr.com
+    37  허용            greeting        recruit-apply.jype.com
+    37  허용            greeting        shinwon.career.greetinghr.com
+    36  허용            greeting        dalba.career.greetinghr.com
+    35  허용            greeting        makinarocks.career.greetinghr.com
+    35  허용            greeting        cmesairobotics.career.greetinghr.com
+    35  허용            greeting        seers.career.greetinghr.com
+    35  허용            greeting        kakaomobility.career.greetinghr.com
     34  허용            breezy          bear-robotics.breezy.hr
-    34  허용            greeting        makinarocks.career.greetinghr.com
-    34  허용            greeting        classyshr.career.greetinghr.com
-    34  허용            greeting        seers.career.greetinghr.com
+    34  허용            greeting        career.osstem.com
+    34  허용            recruiter       cowayhr.recruiter.co.kr
     33  허용            greeting        duksangroup.career.greetinghr.com
+    33  허용            greeting        classyshr.career.greetinghr.com
+    33  허용            greeting        lutronic.career.greetinghr.com
     33  허용            recruiter       hyvision.recruiter.co.kr
-    33  허용            greeting        lululab.career.greetinghr.com
+    33  허용            greeting        weavers.career.greetinghr.com
+    32  허용            greeting        enf-recruit.career.greetinghr.com
     32  허용            greeting        acryl.career.greetinghr.com
-    32  허용            netmarble       career.netmarble.com
-    32  허용            greeting        weavers.career.greetinghr.com
     32  허용            greeting        enki.career.greetinghr.com
-    32  허용            greeting        dalba.career.greetinghr.com
+    31  허용            recruiter       hlcompany.recruiter.co.kr
+    31  허용            greeting        solusadvancedmaterials.career.greetinghr.com
     31  허용            recruiter       webzen.recruiter.co.kr
+    31  HTTP 401      netmarble       career.netmarble.com
+    31  robots없음      soop            recruit.sooplive.com
     31  허용            greeting        hugel.career.greetinghr.com
-    31  허용            greeting        applydongasocio.career.greetinghr.com
-    30  허용            greeting        solusadvancedmaterials.career.greetinghr.com
-    30  robots없음      soop            recruit.sooplive.com
+    31  허용            greeting        epidgames.career.greetinghr.com
+    30  허용            greeting        applydongasocio.career.greetinghr.com
     30  허용            ninehire        robotisrecruiter.ninehire.site
-    29  허용            greeting        recruit.kakaogames.com
+    29  허용            greeting        snstech.career.greetinghr.com
     29  허용            greeting        echomarketing.career.greetinghr.com
-    29  허용            greeting        epidgames.career.greetinghr.com
-    28  허용            greeting        lutronic.career.greetinghr.com
-    28  허용            recruiter       huonsgroup.recruiter.co.kr
-    28  허용            greeting        medistream.career.greetinghr.com
-    28  허용            greeting        enf-recruit.career.greetinghr.com
-    27  허용            greeting        career.osstem.com
+    29  허용            greeting        medistream.career.greetinghr.com
+    29  허용            recruiter       hec.recruiter.co.kr
+    28  허용            greeting        mangoboost.career.greetinghr.com
+    28  허용            greeting        recruit.kakaogames.com
+    27  허용            greeting        111percent.career.greetinghr.com
     27  허용            workday         danaher.wd1.myworkdayjobs.com
-    26  허용            recruiter       hlcompany.recruiter.co.kr
+    26  허용            greeting        hyperaccel.career.greetinghr.com
     26  허용            greeting        crowdworks.career.greetinghr.com
-    26  robots없음      kolon           dream.kolon.com
-    26  허용            greeting        111percent.career.greetinghr.com
-    26  허용            hdec            recruit.hdec.co.kr
-    25  허용            greeting        mangoboost.career.greetinghr.com
-    25  허용            greeting        hyperaccel.career.greetinghr.com
+    26  허용            recruiter       kolmar.recruiter.co.kr
+    25  robots없음      kolon           dream.kolon.com
     25  허용            greeting        linqalpha.career.greetinghr.com
-    24  허용            recruiter       wonik.recruiter.co.kr
-    24  허용            greeting        neubility.career.greetinghr.com
+    25  허용            hkmc            career.kia.com
+    24  허용            greeting        aimed.career.greetinghr.com
     24  허용            greeting        jnpmedi.career.greetinghr.com
+    23  허용            mobis           mobis.recruiter.co.kr
+    23  허용            recruiter       hanonsystems.recruiter.co.kr
     23  허용            greeting        ex-em.career.greetinghr.com
-    23  허용            recruiter       kolmar.recruiter.co.kr
+    23  허용            recruiter       wonik.recruiter.co.kr
     23  허용            greeting        nuua.career.greetinghr.com
-    23  허용            greeting        aimed.career.greetinghr.com
     23  허용            greeting        onepredict.career.greetinghr.com
     23  허용            recruiter       kt.recruiter.co.kr
-    22  허용            recruiter       hanonsystems.recruiter.co.kr
+    23  허용            ninehire        manyo.ninehire.site
     22  허용            greeting        rideflux.career.greetinghr.com
     22  허용            hd              recruit.hd.com
-    22  허용            recruiter       ahnlab.recruiter.co.kr
-    22  허용            greeting        mycle.career.greetinghr.com
-    22  허용            workday         dongwha.wd3.myworkdayjobs.com
-    22  허용            workday         valeo.wd3.myworkdayjobs.com
-    21  허용            recruiter       hankooktire.recruiter.co.kr
-    21  허용            greeting        kccglass.career.greetinghr.com
+    22  허용            greeting        neubility.career.greetinghr.com
+    22  허용            greeting        bigfiregames.career.greetinghr.com
+    22  허용            greeting        storelink.career.greetinghr.com
+    22  허용            greeting        kcpartstech1.career.greetinghr.com
+    22  허용            greeting        megastudyedu.career.greetinghr.com
+    22  HTTP 429      workday         dongwha.wd3.myworkdayjobs.com
+    22  HTTP 429      workday         valeo.wd3.myworkdayjobs.com
     21  허용            greeting        careers.fadu.io
-    21  허용            greeting        recruit-hanwhaocean.com
-    21  허용            greeting        bigfiregames.career.greetinghr.com
-    21  허용            greeting        storelink.career.greetinghr.com
-    21  허용            greeting        kcpartstech1.career.greetinghr.com
-    21  허용            hkmc            career.kia.com
-    20  허용            workable        apply.workable.com
-    20  허용            greeting        buzzvil.career.greetinghr.com
+    21  허용            greeting        mycle.career.greetinghr.com
+    21  허용            greeting        buzzvil.career.greetinghr.com
+    21  허용            greeting        skylabs.career.greetinghr.com
+    20  허용            greeting        recruit-hanwhaocean.com
+    20  허용            greeting        kcp.career.greetinghr.com
     20  허용            greeting        featuring.career.greetinghr.com
-    20  허용            greeting        lawcompany.career.greetinghr.com
-    20  허용            greeting        skylabs.career.greetinghr.com
     20  허용            greeting        innogridhr.career.greetinghr.com
-    20  허용            workday         samyang.wd3.myworkdayjobs.com
+    20  HTTP 429      workday         samyang.wd3.myworkdayjobs.com
+    20  허용            recruiter       ahnlab.recruiter.co.kr
+    19  허용            recruiter       hankooktire.recruiter.co.kr
+    19  허용            greeting        haatz.career.greetinghr.com
     19  허용            greeting        xiilab.career.greetinghr.com
-    19  허용            greeting        kcp.career.greetinghr.com
-    19  허용            ninehire        manyo.ninehire.site
-    18  허용            greeting        kci.career.greetinghr.com
+    19  허용            workable        apply.workable.com
+    19  허용            ninehire        clobotroas-recruit.com
+    19  허용            recruiter       huonsgroup.recruiter.co.kr
+    19  허용            greeting        lawcompany.career.greetinghr.com
+    19  허용            greeting        orangesquare.career.greetinghr.com
+    19  허용            greeting        yypharm.career.greetinghr.com
+    19  허용            greeting        danbiedu.career.greetinghr.com
+    19  비허용           woorifg         recruit.incruit.com
+    19  허용            recruiter       fnf.recruiter.co.kr
+    19  허용            greeting        pulmuone.career.greetinghr.com
+    18  허용            greeting        kccglass.career.greetinghr.com
+    18  허용            greeting        hanamts.career.greetinghr.com
     18  허용            greeting        hyundaipharm.career.greetinghr.com
     18  허용            greeting        solum.career.greetinghr.com
     18  허용            coasia          www.coasiacareers.com
-    18  허용            greeting        yypharm.career.greetinghr.com
-    18  허용            greeting        danbiedu.career.greetinghr.com
-    18  허용            greeting        sionicai.career.greetinghr.com
+    18  허용            greeting        airfirst.career.greetinghr.com
     18  허용            greeting        masangsoft.career.greetinghr.com
+    18  허용            successfactors  careers.apgroup.com
     18  허용            greeting        chai.career.greetinghr.com
-    17  허용            mobis           mobis.recruiter.co.kr
-    17  허용            greeting        hanamts.career.greetinghr.com
-    17  허용            greeting        airfirst.career.greetinghr.com
+    17  허용            greeting        kci.career.greetinghr.com
+    17  비허용           posco           recruit.posco.com
+    17  허용            lotte           recruit.lotte.co.kr
+    17  허용            greeting        proteina.career.greetinghr.com
+    17  허용            greeting        sionicai.career.greetinghr.com
     17  허용            greeting        gintlab.career.greetinghr.com
-    17  비허용           woorifg         recruit.incruit.com
-    17  허용            workday         generalmotors.wd5.myworkdayjobs.com
-    17  허용            greeting        jahwa.career.greetinghr.com
-    16  허용            greeting        snstech.career.greetinghr.com
-    16  허용            greeting        konantec.career.greetinghr.com
-    16  허용            greeting        flitto.career.greetinghr.com
-    16  허용            greeting        orangesquare.career.greetinghr.com
+    17  HTTP 429      workday         generalmotors.wd5.myworkdayjobs.com
     16  허용            greeting        aceworks.career.greetinghr.com
-    16  허용            greeting        pulmuone.career.greetinghr.com
-    15  허용            greeting        samkee.career.greetinghr.com
-    15  허용            greeting        proteina.career.greetinghr.com
+    16  허용            recruiter       innocean.recruiter.co.kr
+    16  허용            ninehire        daewonmedia.ninehire.site
+    16  허용            greeting        jahwa.career.greetinghr.com
+    15  허용            greeting        konantec.career.greetinghr.com
     15  허용            greeting        travel-wallet.career.greetinghr.com
     15  허용            greeting        zigbang.career.greetinghr.com
     15  허용            greeting        allganize.career.greetinghr.com
     15  허용            greeting        ablelabs.career.greetinghr.com
-    15  허용            successfactors  careers.apgroup.com
+    15  허용            hdec            recruit.hdec.co.kr
     15  허용            greeting        samgent.career.greetinghr.com
-    15  허용            recruiter       hec.recruiter.co.kr
-    15  허용            greeting        haatz.career.greetinghr.com
     15  허용            greeting        cosmoslab.career.greetinghr.com
+    14  허용            greeting        samkee.career.greetinghr.com
     14  허용            recruiter       kpgroup.recruiter.co.kr
-    14  허용            recruiter       kc-group.recruiter.co.kr
     14  허용            greeting        q-semi.career.greetinghr.com
-    14  허용            greeting        spherecorp.career.greetinghr.com
-    14  robots없음      angel           www.angel-robotics.com
+    14  허용            greeting        flitto.career.greetinghr.com
+    14  허용            greeting        mobidoo.career.greetinghr.com
     14  허용            greeting        auton.career.greetinghr.com
     14  허용            greeting        modoodoc.career.greetinghr.com
-    14  허용            workday         alcon.wd5.myworkdayjobs.com
-    14  허용            ninehire        daewonmedia.ninehire.site
+    14  HTTP 429      workday         alcon.wd5.myworkdayjobs.com
     14  허용            greeting        aromatica.career.greetinghr.com
-    14  허용            recruiter       fnf.recruiter.co.kr
-    13  허용            greeting        phcgroup.career.greetinghr.com
+    14  허용            recruiter       kbank.recruiter.co.kr
     13  허용            greeting        hscatalysts.career.greetinghr.com
-    13  허용            recruiter       dbgroup.recruiter.co.kr
+    13  허용            recruiter       kc-group.recruiter.co.kr
+    13  허용            greeting        spherecorp.career.greetinghr.com
     13  허용            greeting        i-screammedia.career.greetinghr.com
     13  허용            greeting        s2w.career.greetinghr.com
-    13  허용            ninehire        clobotroas-recruit.com
-    13  허용            greeting        mobidoo.career.greetinghr.com
-    13  허용            greeting        riibotics.career.greetinghr.com
-    13  허용            greeting        sianalytics.career.greetinghr.com
-    13  허용            workday         philips.wd3.myworkdayjobs.com
+    13  허용            inhr            hansoliones.careerlink.kr
+    13  허용            greeting        duse.career.greetinghr.com
+    13  HTTP 429      workday         philips.wd3.myworkdayjobs.com
     13  허용            greeting        cnccosmetic.career.greetinghr.com
-    13  허용            recruiter       seohee.recruiter.co.kr
     13  허용            greeting        roboe.career.greetinghr.com
-    12  허용            inhr            hansoliones.careerlink.kr
+    12  허용            greeting        lsmaterials-recruit.career.greetinghr.com
     12  허용            greeting        willog.career.greetinghr.com
     12  허용            greeting        arobot4all.career.greetinghr.com
+    12  허용            greeting        olixpharma.career.greetinghr.com
+    12  허용            greeting        riibotics.career.greetinghr.com
     12  허용            greeting        emocog-hr.career.greetinghr.com
     12  허용            greeting        contec.career.greetinghr.com
-    12  허용            workday         bdx.wd1.myworkdayjobs.com
-    12  허용            workday         gsk.wd5.myworkdayjobs.com
-    12  허용            greeting        ifamilysc.career.greetinghr.com
+    12  허용            greeting        sianalytics.career.greetinghr.com
+    12  HTTP 429      workday         bdx.wd1.myworkdayjobs.com
+    12  HTTP 429      workday         gsk.wd5.myworkdayjobs.com
+    12  허용            recruiter       nhqv.recruiter.co.kr
+    12  허용            recruiter       bgf.recruiter.co.kr
+    11  허용            greeting        phcgroup.career.greetinghr.com
     11  허용            greeting        gaonchips.career.greetinghr.com
     11  허용            greeting        euvsol.career.greetinghr.com
-    11  허용            greeting        i3system.career.greetinghr.com
-    11  허용            greeting        lsmaterials-recruit.career.greetinghr.com
-    11  허용            greeting        vunohire.career.greetinghr.com
-    11  비허용           posco           recruit.posco.com
-    11  허용            recruiter       sdbiosensor.recruiter.co.kr
-    11  허용            greeting        olixpharma.career.greetinghr.com
     11  허용            greeting        mitech.career.greetinghr.com
     11  허용            greeting        igaworks.career.greetinghr.com
     11  허용            greeting        ctrl9.career.greetinghr.com
+    11  허용            greeting        zeus-recruit.career.greetinghr.com
     11  허용            greeting        autonics.career.greetinghr.com
     11  허용            greeting        bumjin.career.greetinghr.com
-    11  허용            greeting        duse.career.greetinghr.com
+    11  허용            greeting        huvitz.career.greetinghr.com
     11  허용            greeting        kbds.career.greetinghr.com
-    11  허용            recruiter       nhqv.recruiter.co.kr
-    11  허용            recruiter       kbank.recruiter.co.kr
+    11  허용            greeting        careers.smcultureandcontents.com
     11  허용            greeting        polarisofficerecruit.career.greetinghr.com
-    10  허용            recruiter       cmtx.recruiter.co.kr
+    10  허용            greeting        i3system.career.greetinghr.com
+    10  허용            greeting        vunohire.career.greetinghr.com
     10  허용            recruiter       golfzon.recruiter.co.kr
-    10  허용            recruiter       celltrion.recruiter.co.kr
     10  허용            rainbow         rainbow-robotics.com
+    10  robots없음      angel           www.angel-robotics.com
     10  허용            greeting        ahnlabcloudmate.career.greetinghr.com
-    10  허용            greeting        zeus-recruit.career.greetinghr.com
     10  허용            greeting        vacatio.career.greetinghr.com
     10  허용            greeting        analogai.career.greetinghr.com
+    10  허용            greeting        alvogenkorea.career.greetinghr.com
     10  허용            greeting        nextground.career.greetinghr.com
+    10  허용            greeting        vwsai.career.greetinghr.com
     10  허용            greeting        zimssa.career.greetinghr.com
     10  허용            greeting        opn.career.greetinghr.com
-    10  허용            recruiter       innocean.recruiter.co.kr
-    10  허용            recruiter       gsretail.recruiter.co.kr
-    10  허용            recruiter       bgf.recruiter.co.kr
+    10  허용            greeting        ifamilysc.career.greetinghr.com
+    10  허용            recruiter       dlenc.recruiter.co.kr
+    10  허용            recruiter       celltrion.recruiter.co.kr
     10  허용            greeting        hyperithm.career.greetinghr.com
-    10  허용            greeting        vwsai.career.greetinghr.com
-     9  허용            greeting        jusung.career.greetinghr.com
+     9  허용            greeting        hites.career.greetinghr.com
+     9  허용            greeting        kortek.career.greetinghr.com
      9  허용            greeting        neuromeka1.career.greetinghr.com
-     9  허용            greeting        dongkuk.career.greetinghr.com
      9  허용            greeting        dexlevo.career.greetinghr.com
      9  허용            greeting        portone.career.greetinghr.com
+     9  허용            greeting        linkareer.career.greetinghr.com
      9  허용            greeting        kidsnote.career.greetinghr.com
-     9  허용            greeting        carelabs.career.greetinghr.com
      9  허용            greeting        moreh.career.greetinghr.com
-     9  허용            greeting        huvitz.career.greetinghr.com
+     9  허용            greeting        sangjiship.career.greetinghr.com
+     9  허용            greeting        acrossb.career.greetinghr.com
      9  허용            workday         3m.wd1.myworkdayjobs.com
-     9  허용            greeting        careers.smcultureandcontents.com
-     8  허용            recruiter       psk.recruiter.co.kr
-     8  허용            greeting        wisol.career.greetinghr.com
-     8  허용            greeting        kortek.career.greetinghr.com
+     9  허용            recruiter       gsretail.recruiter.co.kr
+     9  허용            recruiter       seohee.recruiter.co.kr
+     9  robots없음      alio            job.alio.go.kr
+     8  허용            recruiter       thn.recruiter.co.kr
+     8  허용            greeting        jusung.career.greetinghr.com
+     8  허용            recruiter       cmtx.recruiter.co.kr
      8  허용            greeting        konai.career.greetinghr.com
      8  허용            hpsp            thehpsp.com
      8  허용            recruiter       hanmi.recruiter.co.kr
-     8  허용            recruiter       lx.recruiter.co.kr
      8  허용            workday         yanolja.wd102.myworkdayjobs.com
-     8  허용            greeting        linkareer.career.greetinghr.com
      8  허용            greeting        deepauto-ai.career.greetinghr.com
-     8  허용            greeting        alvogenkorea.career.greetinghr.com
+     8  허용            greeting        carelabs.career.greetinghr.com
      8  허용            greeting        deepsales.career.greetinghr.com
-     8  허용            greeting        altiall.career.greetinghr.com
      8  허용            greeting        theori.career.greetinghr.com
+     8  허용            greeting        gsitm.career.greetinghr.com
      8  허용            greeting        recruit-wisebirds.career.greetinghr.com
-     8  robots없음      alio            job.alio.go.kr
+     8  허용            recruiter       sempio.recruiter.co.kr
+     7  허용            recruiter       glovis.recruiter.co.kr
      7  허용            recruiter       slworld.recruiter.co.kr
-     7  허용            recruiter       yura.recruiter.co.kr
      7  허용            recruiter       sebang.recruiter.co.kr
-     7  허용            greeting        hites.career.greetinghr.com
-     7  허용            samsung         www.samsungcareers.com
+     7  허용            recruiter       psk.recruiter.co.kr
      7  허용            greeting_link   millie.career.greetinghr.com
      7  허용            recruiter       shinsegaeinc.recruiter.co.kr
-     7  허용            cha             recruit.chamc.co.kr
+     7  허용            recruiter       lx.recruiter.co.kr
+     7  허용            recruiter_v1    medytox.recruiter.co.kr
+     7  허용            greeting        dongkuk.career.greetinghr.com
      7  허용            greeting        cmslab.career.greetinghr.com
      7  허용            greeting        hurom.career.greetinghr.com
      7  허용            greeting        planet.career.greetinghr.com
-     7  허용            greeting        sangjiship.career.greetinghr.com
+     7  허용            greeting        altiall.career.greetinghr.com
+     7  허용            greeting        ckdhc.career.greetinghr.com
      7  허용            greeting        korgc.career.greetinghr.com
      7  허용            inhr            kbstar.careerlink.kr
-     7  허용            recruiter       sempio.recruiter.co.kr
-     6  허용            recruiter       glovis.recruiter.co.kr
+     6  허용            recruiter       yura.recruiter.co.kr
      6  허용            greeting        ket.career.greetinghr.com
-     6  허용            greeting        twinny.career.greetinghr.com
+     6  허용            greeting        wisol.career.greetinghr.com
      6  허용            greeting        meatbox.career.greetinghr.com
      6  허용            greeting        ecstel.career.greetinghr.com
-     6  허용            greeting        hancom.career.greetinghr.com
-     6  HTTP 403      ecopro          ecoprorecruit.co.kr
+     6  허용            inhr            hyundaielevator.careerlink.kr
      6  허용            greeting        lambda256.career.greetinghr.com
-     6  허용            greeting        ckdhc.career.greetinghr.com
-     6  허용            greeting        acrossb.career.greetinghr.com
      6  허용            greeting        rena.career.greetinghr.com
-     6  허용            greeting        gsitm.career.greetinghr.com
-     6  허용            recruiter       knbank.recruiter.co.kr
+     6  허용            greeting        recruit.smentertainment.com
      6  허용            greeting        revu.career.greetinghr.com
      6  허용            ninehire        career.kohyoung.com
      6  허용            greeting        medipixel.career.greetinghr.com
      5  허용            greeting        hlb-group.career.greetinghr.com
      5  허용            recruiter       hanamicron.recruiter.co.kr
+     5  허용            samsung         www.samsungcareers.com
      5  허용            greeting        axbis.career.greetinghr.com
-     5  허용            recruiter       landf.recruiter.co.kr
      5  허용            greeting        tovis.career.greetinghr.com
+     5  허용            greeting        hancom.career.greetinghr.com
+     5  허용            recruiter       dkpharm.recruiter.co.kr
      5  허용            curexo          career.curexo.com
-     5  허용            inhr            hyundaielevator.careerlink.kr
      5  허용            recruiter_v1    kwangdong.recruiter.co.kr
-     5  허용            recruiter       hyundai-steel.recruiter.co.kr
      5  허용            greeting        vdrobotics.career.greetinghr.com
      5  허용            greeting        vitzromt.career.greetinghr.com
      5  허용            greeting        cenacle.career.greetinghr.com
@@ -326,136 +325,138 @@
      5  허용            greeting        zep.career.greetinghr.com
      5  허용            greeting        dozn.career.greetinghr.com
      5  허용            greeting        aim.career.greetinghr.com
-     5  허용            workday         advantech.wd3.myworkdayjobs.com
-     5  허용            recruiter       cosmax.recruiter.co.kr
-     5  허용            recruiter       thn.recruiter.co.kr
-     5  허용            greeting        thinkware.career.greetinghr.com
-     4  허용            recruiter       hyundai-wia.recruiter.co.kr
+     5  허용            greeting        enerzai.career.greetinghr.com
+     5  HTTP 429      workday         advantech.wd3.myworkdayjobs.com
+     5  허용            greeting        kbsec.career.greetinghr.com
      4  허용            recruiter       sambomotors.recruiter.co.kr
-     4  허용            recruiter       nexentire.recruiter.co.kr
+     4  허용            greeting        twinny.career.greetinghr.com
      4  허용            greeting        blue-dot.career.greetinghr.com
      4  허용            greeting        deepnoid.career.greetinghr.com
-     4  허용            recruiter       dkpharm.recruiter.co.kr
-     4  허용            recruiter       ligdna.recruiter.co.kr
+     4  허용            recruiter       yuhan.recruiter.co.kr
      4  허용            recruiter_v1    hyosung.recruiter.co.kr
+     4  허용            recruiter_v1    jwholdings.recruiter.co.kr
      4  허용            ninehire        careers.ildong.com
+     4  허용            recruiter       hyundai-rotem.recruiter.co.kr
+     4  허용            recruiter       koreaaero.recruiter.co.kr
+     4  허용            greeting        hirose.career.greetinghr.com
+     4  허용            greeting        youngchemical.career.greetinghr.com
      4  허용            greeting        bepartoforchem.career.greetinghr.com
      4  허용            greeting        dwhale.career.greetinghr.com
      4  허용            greeting        readypost.career.greetinghr.com
-     4  허용            greeting        firson.career.greetinghr.com
      4  허용            greeting        spaceadd.career.greetinghr.com
      4  허용            greeting        carat.career.greetinghr.com
      4  허용            greeting        etaelec.career.greetinghr.com
      4  허용            greeting        thebackend.career.greetinghr.com
-     4  허용            greeting        enerzai.career.greetinghr.com
-     4  허용            workday         resmed.wd3.myworkdayjobs.com
-     4  허용            greeting        kbsec.career.greetinghr.com
-     4  허용            greeting        recruit.smentertainment.com
-     4  허용            recruiter       yg-entertainment.recruiter.co.kr
-     4  허용            recruiter       maeil.recruiter.co.kr
+     4  허용            greeting        voronoi.career.greetinghr.com
+     4  허용            recruiter       knbank.recruiter.co.kr
+     4  허용            recruiter       orion.recruiter.co.kr
+     4  허용            recruiter       kumhoenc.recruiter.co.kr
      4  허용            greeting        airpremia.career.greetinghr.com
-     4  허용            recruiter       woomi.recruiter.co.kr
-     4  허용            recruiter       dlenc.recruiter.co.kr
+     4  HTTP 429      workday         resmed.wd3.myworkdayjobs.com
+     4  허용            greeting        thinkware.career.greetinghr.com
      3  허용            recruiter       hwaseung.recruiter.co.kr
+     3  허용            recruiter       nexentire.recruiter.co.kr
      3  허용            recruiter       dy.recruiter.co.kr
+     3  허용            recruiter       dbgroup.recruiter.co.kr
      3  허용            greeting        surplusglobal.career.greetinghr.com
-     3  허용            greeting        dnautomotive.career.greetinghr.com
-     3  허용            recruiter_v1    jwholdings.recruiter.co.kr
+     3  허용            recruiter       landf.recruiter.co.kr
+     3  허용            recruiter       ligdna.recruiter.co.kr
      3  허용            recruiter       samjinpharm.recruiter.co.kr
      3  허용            greeting        ablbio.career.greetinghr.com
-     3  허용            recruiter       hyundai-rotem.recruiter.co.kr
-     3  허용            recruiter       koreaaero.recruiter.co.kr
+     3  허용            recruiter       hyundai-steel.recruiter.co.kr
+     3  허용            recruiter       kukdo.recruiter.co.kr
      3  허용            greeting        dable.career.greetinghr.com
      3  허용            greeting        umoh.career.greetinghr.com
-     3  허용            greeting        megastudyedu.career.greetinghr.com
+     3  허용            greeting        chokwang.career.greetinghr.com
      3  허용            greeting        tripbtoz.career.greetinghr.com
      3  허용            greeting        forbiz.career.greetinghr.com
-     3  허용            greeting        voronoi.career.greetinghr.com
      3  허용            greeting        catalyze.career.greetinghr.com
      3  허용            greeting        cclime.career.greetinghr.com
+     3  허용            recruiter       shinhan.recruiter.co.kr
+     3  허용            recruiter       busanbank.recruiter.co.kr
+     3  허용            recruiter       cosmax.recruiter.co.kr
+     3  허용            recruiter       maeil.recruiter.co.kr
      3  허용            recruiter       trinityairways.recruiter.co.kr
-     3  허용            recruiter       kumhoenc.recruiter.co.kr
-     3  허용            greeting        hirose.career.greetinghr.com
+     3  허용            recruiter       woomi.recruiter.co.kr
+     3  허용            greeting        cswind.career.greetinghr.com
+     3  허용            greeting        dnautomotive.career.greetinghr.com
      3  허용            recruiter       kyungshinhr.recruiter.co.kr
-     3  허용            greeting        youngchemical.career.greetinghr.com
      3  허용            greeting        boryeonglng.career.greetinghr.com
+     2  허용            recruiter       hyundai-kefico.recruiter.co.kr
+     2  허용            recruiter       hyundai-transys.recruiter.co.kr
+     2  허용            recruiter       hyundai-wia.recruiter.co.kr
+     2  허용            recruiter       apsystems.recruiter.co.kr
      2  허용            recruiter_v1    koreazinc.recruiter.co.kr
      2  허용            greeting        micube.career.greetinghr.com
+     2  허용            recruiter_v1    motionncontrol.recruiter.co.kr
+     2  허용            recruiter       ckd.recruiter.co.kr
      2  허용            ninehire        ligachembio.ninehire.site
+     2  허용            cha             recruit.chamc.co.kr
+     2  허용            recruiter       kyongbo.recruiter.co.kr
+     2  허용            inhr            hyundaimovex.careerlink.kr
+     2  허용            recruiter       sdbiosensor.recruiter.co.kr
      2  허용            greeting        alsemy.career.greetinghr.com
      2  허용            greeting        lncbio.career.greetinghr.com
+     2  허용            greeting        kcindustrial.career.greetinghr.com
      2  허용            greeting        radexel-hr.career.greetinghr.com
-     2  허용            greeting        inavisys.career.greetinghr.com
-     2  허용            greeting        chokwang.career.greetinghr.com
-     2  허용            workday         dupont.wd5.myworkdayjobs.com
-     2  허용            recruiter       busanbank.recruiter.co.kr
-     2  허용            recruiter       orion.recruiter.co.kr
+     2  HTTP 429      workday         dupont.wd5.myworkdayjobs.com
+     2  오류 URLError   woorifg         www.woorifg.com
+     2  허용            greeting        thepinkfongcompany.career.greetinghr.com
+     2  허용            recruiter       yg-entertainment.recruiter.co.kr
      2  허용            recruiter_v1    dhflour.recruiter.co.kr
+     2  허용            recruiter_v1    jinair.recruiter.co.kr
      2  허용            recruiter       heerim.recruiter.co.kr
-     2  허용            recruiter       gsenc.recruiter.co.kr
      2  허용            recruiter       doosanenc.recruiter.co.kr
-     2  허용            recruiter       bando.recruiter.co.kr
-     2  허용            recruiter       scg.recruiter.co.kr
-     2  허용            greeting        isdongseo.career.greetinghr.com
-     2  허용            workday         viatris.wd5.myworkdayjobs.com
+     2  허용            ninehire        daol.ninehire.site
+     2  허용            recruiter       ssyenc.recruiter.co.kr
+     2  허용            greeting        inavisys.career.greetinghr.com
+     2  HTTP 429      workday         viatris.wd5.myworkdayjobs.com
      2  허용            recruiter       lsmtron.recruiter.co.kr
      2  허용            greeting        samhwapaint.career.greetinghr.com
      2  허용            workday         pfizer.wd1.myworkdayjobs.com
      2  허용            recruiter       swhitech.recruiter.co.kr
-     1  허용            recruiter       hyundai-transys.recruiter.co.kr
      1  허용            recruiter       lselectric.recruiter.co.kr
-     1  허용            recruiter       apsystems.recruiter.co.kr
+     1  허용            greeting        unitushr.career.greetinghr.com
+     1  허용            greeting        poscomobility.career.greetinghr.com
      1  허용            greeting        sapien-semicon.career.greetinghr.com
-     1  허용            recruiter       yc-exicon-semcnsgroup.recruiter.co.kr
+     1  허용            recruiter       samickthk.recruiter.co.kr
      1  허용            greeting        syntekabio.career.greetinghr.com
-     1  허용            recruiter_v1    motionncontrol.recruiter.co.kr
-     1  허용            recruiter       yuhan.recruiter.co.kr
-     1  허용            recruiter       ckd.recruiter.co.kr
-     1  허용            recruiter_v1    medytox.recruiter.co.kr
      1  허용            angel           www.youtube.com
-     1  허용            recruiter       kyongbo.recruiter.co.kr
      1  허용            recruiter       daewonpharm.recruiter.co.kr
-     1  robots없음      sfa             recruit.sfa.co.kr
-     1  허용            inhr            hyundaimovex.careerlink.kr
      1  허용            inhr            hansolchemical.careerlink.kr
      1  비허용           cuckoo          recruit.cuckoo.co.kr
      1  허용            recruiter       seahsteel.recruiter.co.kr
+     1  허용            greeting        husteel.career.greetinghr.com
      1  robots없음      victek          www.victek.co.kr
-     1  허용            lotte           recruit.lotte.co.kr
-     1  허용            recruiter       kukdo.recruiter.co.kr
      1  허용            daejoo          www.daejoo.co.kr
      1  허용            ninehire        aimmo.ninehire.site
+     1  허용            greeting        hwasungenc.career.greetinghr.com
      1  허용            greeting        tidesquare.career.greetinghr.com
      1  허용            greeting        hwam-recruit.career.greetinghr.com
+     1  허용            greeting        firson.career.greetinghr.com
      1  허용            greeting        seahsp.career.greetinghr.com
-     1  허용            greeting        kcindustrial.career.greetinghr.com
-     1  허용            greeting        cncityenergy.career.greetinghr.com
-     1  허용            greeting        samsin-rhabo.career.greetinghr.com
+     1  허용            greeting        tekville.career.greetinghr.com
      1  허용            workday         boeing.wd1.myworkdayjobs.com
-     1  오류 URLError   woorifg         www.woorifg.com
-     1  허용            recruiter       ktng.recruiter.co.kr
      1  허용            recruiter       koreanair.recruiter.co.kr
-     1  허용            greeting        thepinkfongcompany.career.greetinghr.com
+     1  허용            recruiter       giantstepcorp.recruiter.co.kr
      1  허용            ninehire        gradiant.ninehire.site
-     1  허용            recruiter       lotteins.recruiter.co.kr
+     1  허용            recruiter       gsenc.recruiter.co.kr
+     1  허용            recruiter       bando.recruiter.co.kr
+     1  허용            recruiter       iprovest.recruiter.co.kr
+     1  허용            recruiter       yc-exicon-semcnsgroup.recruiter.co.kr
+     1  허용            greeting        samsin-rhabo.career.greetinghr.com
      1  허용            recruiter       careerhyundai.recruiter.co.kr
-     1  허용            recruiter       ssyenc.recruiter.co.kr
-     1  허용            greeting        cswind.career.greetinghr.com
-     1  허용            recruiter       shinhan.recruiter.co.kr
      1  허용            greeting        lottebiologics.career.greetinghr.com
      1  허용            greeting        daedongagtech.career.greetinghr.com
      1  허용            greeting        selvasai.career.greetinghr.com
      1  허용            greeting        crscube.career.greetinghr.com
-     1  허용            greeting        husteel.career.greetinghr.com
-     1  허용            greeting        rnd.career.greetinghr.com
-     1  허용            recruiter_v1    ezcaretech.career.greetinghr.com
 
 ==================================================================================
 
-비허용 3곳 · 공고 29건
+비허용 3곳 · 공고 37건
 
-      17건  recruit.incruit.com   (브라우저형 User-Agent 기준)
-          막힌 주소 예: https://recruit.incruit.com/wooribank/job/2610210004
+      19건  recruit.incruit.com   (브라우저형 User-Agent 기준)
+          막힌 주소 예: https://recruit.incruit.com/wooribank/job/2511280009
           받아온 robots.txt:
             | User-agent: Google
             | Disallow: /_lc/
@@ -484,8 +485,8 @@
             | Disallow: /signIn.asp
             | … (이하 생략)
 
-      11건  recruit.posco.com   (브라우저형 User-Agent 기준)
-          막힌 주소 예: https://recruit.posco.com/h22a01-front/H22A1001.html?id=752001
+      17건  recruit.posco.com   (브라우저형 User-Agent 기준)
+          막힌 주소 예: https://recruit.posco.com/h22a01-front/H22A1001.html?id=754001
           받아온 robots.txt:
             | User-agent: *
             | Disallow: /
@@ -503,9 +504,22 @@
   수집을 멈추지는 않습니다(2026-10-15 결정). 이 목록은 상대가
   무엇이라고 밝혀두었는지 기록해 두기 위한 것입니다.
 
- robots.txt 를 못 받은 곳 4곳 — 판정이 아닙니다.
+ robots.txt 를 못 받은 곳 17곳 — 판정이 아닙니다.
  그 파일을 못 받았다는 뜻일 뿐, 공고 수집과는 상관없습니다.
-     136건  careers.kakao.com                            HTTP 401
-      45건  pharmaresearch_hr.career.greetinghr.com      오류 URLError
-       6건  ecoprorecruit.co.kr                          HTTP 403
-       1건  www.woorifg.com                              오류 URLError
+     137건  careers.kakao.com                            HTTP 401
+      67건  pharmaresearch_hr.career.greetinghr.com      오류 URLError
+      39건  airliquidehr.wd3.myworkdayjobs.com           HTTP 429
+      31건  career.netmarble.com                         HTTP 401
+      22건  dongwha.wd3.myworkdayjobs.com                HTTP 429
+      22건  valeo.wd3.myworkdayjobs.com                  HTTP 429
+      20건  samyang.wd3.myworkdayjobs.com                HTTP 429
+      17건  generalmotors.wd5.myworkdayjobs.com          HTTP 429
+      14건  alcon.wd5.myworkdayjobs.com                  HTTP 429
+      13건  philips.wd3.myworkdayjobs.com                HTTP 429
+      12건  bdx.wd1.myworkdayjobs.com                    HTTP 429
+      12건  gsk.wd5.myworkdayjobs.com                    HTTP 429
+       5건  advantech.wd3.myworkdayjobs.com              HTTP 429
+       4건  resmed.wd3.myworkdayjobs.com                 HTTP 429
+       2건  dupont.wd5.myworkdayjobs.com                 HTTP 429
+       2건  www.woorifg.com                              오류 URLError
+       2건  viatris.wd5.myworkdayjobs.com                HTTP 429
