@@ -655,7 +655,6 @@ body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-
   .jhead .ch,.jhead .mdd,main.jobpage .jhead + .mem-bar,main.jobpage .jhead .mem-bar{display:none}
   .jhead .coline{margin-top:10px;padding-top:10px}
   .jhead .coline .av{width:26px;height:26px;font-size:12px}
-  .jhead .coline .bio{display:none}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:12px 0 0;background:var(--line);border:1px solid var(--line)}
   .facts>div{background:var(--paper);padding:6px 10px 7px;min-width:0}
   .facts dt{font-size:11px;color:var(--ink-3);margin-bottom:1px}
