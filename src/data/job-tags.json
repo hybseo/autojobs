@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-08 · 진행중 9076건 중 요약 있는 8188건을 훑어",
-  "8088건에 태그가 붙었습니다 (98.8%)."
+  "만든 날 2026-12-08 · 진행중 9076건 중 요약 있는 8204건을 훑어",
+  "8104건에 태그가 붙었습니다 (98.8%)."
  ],
  "tags": {
   "mobis-136403": [
@@ -104,6 +104,11 @@
   ],
   "hlcompany-46525": [
    "안전·보건 관리"
+  ],
+  "hyundai-wia-136856": [
+   "차량 음향·NVH",
+   "차량 시험·평가",
+   "CATIA·3D CAD"
   ],
   "hyundai-wia-136581": [
    "데이터 거버넌스",
@@ -1021,8 +1026,8 @@
    "AMR·AGV",
    "애자일·스크럼",
    "React·Next.js",
-   "중국어",
    "딥러닝·비전모델",
+   "중국어",
    "일본어",
    "머신러닝",
    "Azure·GCP",
@@ -2300,6 +2305,10 @@
    "RAG·검색증강",
    "LLM·생성형 AI"
   ],
+  "sk-R262658": [
+   "안전·보건 관리",
+   "중국어"
+  ],
   "sk-R262629": [
    "5G·통신 모뎀",
    "Kubernetes·Docker"
@@ -2956,6 +2965,10 @@
    "보안 자격증",
    "ISMS·인증",
    "계약·컴플라이언스"
+  ],
+  "dbgroup-136858": [
+   "사무보조·어시스턴트",
+   "영업기획·영업관리"
   ],
   "greeting-gaonchips-245729": [
    "부동산·임대차",
@@ -3617,8 +3630,8 @@
    "추론 서빙·최적화",
    "NPU·AI 반도체",
    "SoC·IP 설계",
-   "중국어",
    "딥러닝·비전모델",
+   "중국어",
    "임베디드·펌웨어",
    "머신러닝",
    "장비 셋업·필드"
@@ -9749,6 +9762,12 @@
    "번역·로컬라이제이션",
    "중국어"
   ],
+  "neowiz-1a198c09-25d9-4318-9fa1-42ed8cc92a00": [
+   "사무보조·어시스턴트",
+   "총무·사무환경",
+   "물류·창고 운영",
+   "고객상담·CS"
+  ],
   "neowiz-2f718f75-1e42-45b8-8697-ac264657782b": [
    "사내 복지 서비스",
    "보훈·장애인 채용"
@@ -13150,8 +13169,8 @@
   "greenhouse-toss-4695176003": [
    "객체 스토리지",
    "디지털 헬스케어",
-   "AI 에이전트",
    "BI·대시보드",
+   "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
    "Java·Spring",
@@ -15854,8 +15873,8 @@
    "LLM·생성형 AI"
   ],
   "greeting-musinsa-235784": [
-   "AI 에이전트",
    "BI·대시보드",
+   "AI 에이전트",
    "데이터 파이프라인",
    "SQL·데이터 추출"
   ],
@@ -17739,6 +17758,10 @@
    "LLM·생성형 AI",
    "Python"
   ],
+  "kakao-S4802": [
+   "보험 계리",
+   "서비스 기획·PO"
+  ],
   "kakao-P14583": [
    "운영 지원·오퍼레이션",
    "고객상담·CS"
@@ -17904,6 +17927,10 @@
    "블록체인·가상자산",
    "서비스 기획·PO",
    "계약·컴플라이언스"
+  ],
+  "kakao-P14603": [
+   "데이터 라벨링",
+   "LLM·생성형 AI"
   ],
   "kakao-P14599": [
    "사무보조·어시스턴트",
@@ -21086,6 +21113,14 @@
    "의료기기 설계",
    "장비 셋업·필드"
   ],
+  "greeting-emocog-hr-239217": [
+   "디지털 헬스케어",
+   "회계사",
+   "투자·M&A",
+   "재무·자금",
+   "결산·세무",
+   "SAP·ERP"
+  ],
   "greeting-lululab-247433": [
    "중국어",
    "고객상담·CS",
@@ -21723,8 +21758,8 @@
    "SQL·데이터 추출"
   ],
   "greeting-aimed-224022": [
-   "AI 에이전트",
    "BI·대시보드",
+   "AI 에이전트",
    "LLM·생성형 AI"
   ],
   "greeting-autonics-244329": [
@@ -21774,6 +21809,11 @@
    "영업기획·영업관리",
    "계약·컴플라이언스",
    "영어 업무 가능"
+  ],
+  "greeting-alvogenkorea-123920": [
+   "재무·자금",
+   "공공사업·제안",
+   "구매·SCM"
   ],
   "greeting-alvogenkorea-115972": [
    "GMP·밸리데이션"
@@ -25724,8 +25764,8 @@
    "서비스 QA·검수",
    "이커머스 운영",
    "Jira·협업툴",
-   "AI 에이전트",
    "Figma·UI 툴",
+   "AI 에이전트",
    "MD·상품기획",
    "SQL·데이터 추출",
    "LLM·생성형 AI"
@@ -29479,6 +29519,10 @@
    "회로설계·PCB",
    "임상·인허가"
   ],
+  "greeting-hybe-247732": [
+   "시공·현장관리",
+   "일본어"
+  ],
   "greeting-hybe-247679": [
    "이커머스 운영",
    "서비스 기획·PO",
@@ -30461,6 +30505,9 @@
    "브랜드 마케팅",
    "콘텐츠·SNS 운영"
   ],
+  "cj-J20261208041156": [
+   "안전·보건 관리"
+  ],
   "cj-J20261207040662": [
    "정산·수수료",
    "결산·세무",
@@ -31077,6 +31124,32 @@
   "greeting-sment-245734": [
    "데이터 거버넌스",
    "영어 업무 가능"
+  ],
+  "greeting-jype1-247724": [
+   "AI 에이전트",
+   "LLM·생성형 AI"
+  ],
+  "greeting-jype1-247721": [
+   "파인튜닝·정렬",
+   "RAG·검색증강",
+   "AI 에이전트",
+   "REST API 설계",
+   "머신러닝",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "greeting-jype1-247716": [
+   "CRM 마케팅",
+   "서비스 기획·PO",
+   "LLM·생성형 AI"
+  ],
+  "greeting-jype1-247714": [
+   "프롬프트 엔지니어링",
+   "게임 시나리오·내러티브",
+   "AI 에이전트",
+   "콘텐츠·SNS 운영",
+   "LLM·생성형 AI",
+   "Python"
   ],
   "greeting-jype1-247197": [
    "영상·모션",
@@ -33197,8 +33270,8 @@
   ],
   "greeting-dalba-245830": [
    "기타 외국어",
-   "사무보조·어시스턴트",
    "해외영업",
+   "사무보조·어시스턴트",
    "물류·창고 운영"
   ],
   "greeting-dalba-244285": [
@@ -33324,8 +33397,8 @@
   ],
   "greeting-dalba-204439": [
    "기타 외국어",
-   "사무보조·어시스턴트",
    "해외영업",
+   "사무보조·어시스턴트",
    "물류·창고 운영"
   ],
   "greeting-dalba-190966": [
@@ -33467,6 +33540,10 @@
   ],
   "greenhouse-coupang-8302678": [
    "CRM 마케팅"
+  ],
+  "greenhouse-coupang-8455797": [
+   "물리보안·출입통제",
+   "구매·SCM"
   ],
   "greenhouse-coupang-8287891": [
    "부동산·임대차",
@@ -34052,8 +34129,8 @@
   ],
   "greenhouse-coupang-8354675": [
    "사무보조·어시스턴트",
-   "AI 에이전트",
    "BI·대시보드",
+   "AI 에이전트",
    "계약·컴플라이언스",
    "SQL·데이터 추출",
    "Python"
@@ -34086,8 +34163,8 @@
   "greenhouse-coupang-8222171": [
    "게임 기획·레벨",
    "RAG·검색증강",
-   "AI 에이전트",
    "BI·대시보드",
+   "AI 에이전트",
    "서비스 기획·PO",
    "고객상담·CS",
    "SQL·데이터 추출",
@@ -35486,6 +35563,10 @@
    "금융 오퍼레이션"
   ],
   "iprovest-136651": [
+   "계약·컴플라이언스"
+  ],
+  "ninehire-e1a0aba0-efad-11": [
+   "보안관제·SOC",
    "계약·컴플라이언스"
   ],
   "greeting-cswind-227421": [
@@ -39499,8 +39580,8 @@
    "RAG·검색증강",
    "React·Next.js",
    "Node.js·TypeScript",
-   "AI 에이전트",
    "Figma·UI 툴",
+   "AI 에이전트",
    "Git·형상관리",
    "CI/CD·IaC",
    "LLM·생성형 AI"
@@ -42524,8 +42605,8 @@
    "특허·IP",
    "자산운용·트레이딩",
    "인사기획·보상",
-   "투자·M&A",
    "NPU·AI 반도체",
+   "투자·M&A",
    "SoC·IP 설계",
    "계약·컴플라이언스"
   ],
@@ -45610,8 +45691,8 @@
   ],
   "kakao-P14453": [
    "애드테크·광고 플랫폼",
-   "AI 에이전트",
    "BI·대시보드",
+   "AI 에이전트",
    "광고 운영·세일즈",
    "공공사업·제안",
    "제휴·사업개발",
@@ -50284,13 +50365,13 @@
   "Python": {
    "slug": "python",
    "cat": "백엔드·언어",
-   "count": 938,
+   "count": 940,
    "link": true
   },
   "LLM·생성형 AI": {
    "slug": "llm-ai",
    "cat": "데이터·AI",
-   "count": 851,
+   "count": 856,
    "link": true
   },
   "경영기획·전략": {
@@ -50320,13 +50401,13 @@
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 541,
+   "count": 542,
    "link": true
   },
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 517,
+   "count": 518,
    "link": true
   },
   "리눅스·서버 운영": {
@@ -50344,13 +50425,13 @@
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 483,
+   "count": 484,
    "link": true
   },
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 443,
+   "count": 445,
    "link": true
   },
   "C·C++": {
@@ -50374,13 +50455,13 @@
   "계약·컴플라이언스": {
    "slug": "contract-compliance",
    "cat": "재무·회계·법무",
-   "count": 374,
+   "count": 375,
    "link": true
   },
   "서비스 기획·PO": {
    "slug": "po",
    "cat": "업무 영역 — 제품·서비스",
-   "count": 371,
+   "count": 373,
    "link": true
   },
   "장비 셋업·필드": {
@@ -50398,7 +50479,7 @@
   "결산·세무": {
    "slug": "accounting-closing",
    "cat": "재무·회계·법무",
-   "count": 335,
+   "count": 336,
    "link": true
   },
   "제휴·사업개발": {
@@ -50410,13 +50491,13 @@
   "공공사업·제안": {
    "slug": "public-sector-bid",
    "cat": "교육·공공",
-   "count": 323,
+   "count": 324,
    "link": true
   },
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 318,
+   "count": 320,
    "link": true
   },
   "Azure·GCP": {
@@ -50428,7 +50509,7 @@
   "머신러닝": {
    "slug": "machine-learning",
    "cat": "데이터·AI",
-   "count": 282,
+   "count": 283,
    "link": true
   },
   "Git·형상관리": {
@@ -50452,7 +50533,7 @@
   "일본어": {
    "slug": "japanese",
    "cat": "어학",
-   "count": 271,
+   "count": 272,
    "link": true
   },
   "임베디드·펌웨어": {
@@ -50467,16 +50548,16 @@
    "count": 260,
    "link": true
   },
+  "중국어": {
+   "slug": "chinese",
+   "cat": "어학",
+   "count": 253,
+   "link": true
+  },
   "딥러닝·비전모델": {
    "slug": "deep-learning-vision",
    "cat": "데이터·AI",
    "count": 253,
-   "link": true
-  },
-  "중국어": {
-   "slug": "chinese",
-   "cat": "어학",
-   "count": 252,
    "link": true
   },
   "RDBMS": {
@@ -50488,19 +50569,19 @@
   "REST API 설계": {
    "slug": "rest-api",
    "cat": "웹·API",
-   "count": 238,
+   "count": 239,
    "link": true
   },
   "물류·창고 운영": {
    "slug": "warehouse-logistics",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 237,
+   "count": 238,
    "link": true
   },
   "영업기획·영업관리": {
    "slug": "sales-planning",
    "cat": "업무 영역 — 영업·고객",
-   "count": 234,
+   "count": 235,
    "link": true
   },
   "GA·퍼포먼스 마케팅": {
@@ -50533,6 +50614,12 @@
    "count": 211,
    "link": true
   },
+  "AI 에이전트": {
+   "slug": "ai-agent",
+   "cat": "LLM 세부",
+   "count": 206,
+   "link": true
+  },
   "Figma·UI 툴": {
    "slug": "figma-ui",
    "cat": "디자인·툴",
@@ -50543,12 +50630,6 @@
    "slug": "bi-dashboard",
    "cat": "데이터·AI",
    "count": 204,
-   "link": true
-  },
-  "AI 에이전트": {
-   "slug": "ai-agent",
-   "cat": "LLM 세부",
-   "count": 203,
    "link": true
   },
   "PLC·산업제어": {
@@ -50590,7 +50671,7 @@
   "총무·사무환경": {
    "slug": "general-affairs",
    "cat": "업무 영역 — 운영·지원",
-   "count": 174,
+   "count": 175,
    "link": true
   },
   "ISMS·인증": {
@@ -50605,16 +50686,16 @@
    "count": 173,
    "link": true
   },
+  "투자·M&A": {
+   "slug": "m-a",
+   "cat": "업무 영역 — 인사·경영",
+   "count": 170,
+   "link": true
+  },
   "NPU·AI 반도체": {
    "slug": "npu",
    "cat": "반도체 설계",
    "count": 170,
-   "link": true
-  },
-  "투자·M&A": {
-   "slug": "m-a",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 169,
    "link": true
   },
   "채용·HR 운영": {
@@ -50644,7 +50725,7 @@
   "RAG·검색증강": {
    "slug": "rag",
    "cat": "LLM 세부",
-   "count": 163,
+   "count": 164,
    "link": true
   },
   "MSA·아키텍처": {
@@ -50683,6 +50764,12 @@
    "count": 149,
    "link": true
   },
+  "CATIA·3D CAD": {
+   "slug": "catia-3d-cad",
+   "cat": "기구·해석",
+   "count": 145,
+   "link": true
+  },
   "MLOps": {
    "slug": "mlops",
    "cat": "데이터·AI",
@@ -50693,12 +50780,6 @@
    "slug": "monitoring-observability",
    "cat": "클라우드·인프라",
    "count": 145,
-   "link": true
-  },
-  "CATIA·3D CAD": {
-   "slug": "catia-3d-cad",
-   "cat": "기구·해석",
-   "count": 144,
    "link": true
   },
   "보안 자격증": {
@@ -50716,7 +50797,7 @@
   "보안관제·SOC": {
    "slug": "security-operations",
    "cat": "보안",
-   "count": 137,
+   "count": 138,
    "link": true
   },
   "정산·수수료": {
@@ -50734,7 +50815,7 @@
   "시공·현장관리": {
    "slug": "construction-management",
    "cat": "건설·플랜트",
-   "count": 130,
+   "count": 131,
    "link": true
   },
   "서비스 QA·검수": {
@@ -50743,16 +50824,16 @@
    "count": 128,
    "link": true
   },
+  "안전·보건 관리": {
+   "slug": "safety-health",
+   "cat": "품질·안전·인증",
+   "count": 127,
+   "link": true
+  },
   "모의해킹·취약점진단": {
    "slug": "penetration-testing",
    "cat": "보안",
    "count": 126,
-   "link": true
-  },
-  "안전·보건 관리": {
-   "slug": "safety-health",
-   "cat": "품질·안전·인증",
-   "count": 125,
    "link": true
   },
   "RTOS·MCU": {
@@ -50767,15 +50848,15 @@
    "count": 123,
    "link": true
   },
-  "기사 자격": {
-   "slug": "engineer-license",
-   "cat": "품질·안전·인증",
-   "count": 122,
-   "link": true
-  },
   "CRM 마케팅": {
    "slug": "crm",
    "cat": "마케팅·커머스",
+   "count": 123,
+   "link": true
+  },
+  "기사 자격": {
+   "slug": "engineer-license",
+   "cat": "품질·안전·인증",
    "count": 122,
    "link": true
   },
@@ -50860,7 +50941,13 @@
   "회계사": {
    "slug": "cpa",
    "cat": "전문 자격",
-   "count": 105,
+   "count": 106,
+   "link": true
+  },
+  "사무보조·어시스턴트": {
+   "slug": "office-assistant",
+   "cat": "업무 영역 — 운영·지원",
+   "count": 103,
    "link": true
   },
   "ROS·로봇 SW": {
@@ -50890,12 +50977,6 @@
   "수율·불량분석": {
    "slug": "yield-analysis",
    "cat": "반도체 공정·장비",
-   "count": 101,
-   "link": true
-  },
-  "사무보조·어시스턴트": {
-   "slug": "office-assistant",
-   "cat": "업무 영역 — 운영·지원",
    "count": 101,
    "link": true
   },
@@ -51139,6 +51220,12 @@
    "count": 70,
    "link": true
   },
+  "파인튜닝·정렬": {
+   "slug": "fine-tuning",
+   "cat": "LLM 세부",
+   "count": 69,
+   "link": true
+  },
   "품질검사·QC": {
    "slug": "quality-inspection",
    "cat": "업무 영역 — 생산·품질·설비",
@@ -51149,12 +51236,6 @@
    "slug": "medical-device-sales",
    "cat": "업무 영역 — 영업·고객",
    "count": 69,
-   "link": true
-  },
-  "파인튜닝·정렬": {
-   "slug": "fine-tuning",
-   "cat": "LLM 세부",
-   "count": 68,
    "link": true
   },
   "품질경영 ISO": {
@@ -51187,22 +51268,28 @@
    "count": 66,
    "link": true
   },
+  "데이터 라벨링": {
+   "slug": "data-labeling",
+   "cat": "업무 영역 — 디자인·콘텐츠 (2026-11-02 추가)",
+   "count": 66,
+   "link": true
+  },
   "산업보건·간호": {
    "slug": "occupational-health-nurse",
    "cat": "업무 영역 — 의료·바이오",
    "count": 66,
    "link": true
   },
-  "데이터 라벨링": {
-   "slug": "data-labeling",
-   "cat": "업무 영역 — 디자인·콘텐츠 (2026-11-02 추가)",
-   "count": 65,
-   "link": true
-  },
   "게임 원화·컨셉아트": {
    "slug": "game-concept-art",
    "cat": "업무 영역 — 게임 제작",
    "count": 65,
+   "link": true
+  },
+  "게임 시나리오·내러티브": {
+   "slug": "game-narrative",
+   "cat": "업무 영역 — 게임 제작",
+   "count": 64,
    "link": true
   },
   "개발 리더십·테크리드": {
@@ -51233,12 +51320,6 @@
    "slug": "etch",
    "cat": "반도체 공정·장비",
    "count": 64,
-   "link": true
-  },
-  "게임 시나리오·내러티브": {
-   "slug": "game-narrative",
-   "cat": "업무 영역 — 게임 제작",
-   "count": 63,
    "link": true
   },
   "PR·홍보": {
@@ -51310,7 +51391,7 @@
   "디지털 헬스케어": {
    "slug": "digital-health",
    "cat": "의료기기·헬스케어",
-   "count": 55,
+   "count": 56,
    "link": true
   },
   "iOS·Swift": {
@@ -51322,13 +51403,13 @@
   "물리보안·출입통제": {
    "slug": "physical-security",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
-   "count": 53,
+   "count": 54,
    "link": true
   },
   "프롬프트 엔지니어링": {
    "slug": "prompt-engineering",
    "cat": "LLM 세부",
-   "count": 53,
+   "count": 54,
    "link": true
   },
   "고객 성공·온보딩": {
@@ -51793,6 +51874,12 @@
    "count": 17,
    "link": true
   },
+  "차량 시험·평가": {
+   "slug": "vehicle-testing",
+   "cat": "자동차·전장",
+   "count": 16,
+   "link": true
+  },
   "레이더": {
    "slug": "radar",
    "cat": "ADAS 세부",
@@ -51845,12 +51932,6 @@
    "slug": "diffusion-implant",
    "cat": "반도체 공정·장비",
    "count": 16,
-   "link": true
-  },
-  "차량 시험·평가": {
-   "slug": "vehicle-testing",
-   "cat": "자동차·전장",
-   "count": 15,
    "link": true
   },
   "건축·토목 설계": {
@@ -52063,6 +52144,12 @@
    "count": 5,
    "link": true
   },
+  "차량 음향·NVH": {
+   "slug": "nvh",
+   "cat": "자동차 부품·시스템 (추가)",
+   "count": 4,
+   "link": true
+  },
   "5G·통신 모뎀": {
    "slug": "5g-modem",
    "cat": "운영체제·하드웨어",
@@ -52081,6 +52168,12 @@
    "count": 4,
    "link": true
   },
+  "보험 계리": {
+   "slug": "actuarial",
+   "cat": "금융·핀테크",
+   "count": 4,
+   "link": true
+  },
   "웨이퍼 본딩·WLP": {
    "slug": "wlp",
    "cat": "반도체 후공정",
@@ -52093,21 +52186,9 @@
    "count": 3,
    "link": true
   },
-  "차량 음향·NVH": {
-   "slug": "nvh",
-   "cat": "자동차 부품·시스템 (추가)",
-   "count": 3,
-   "link": true
-  },
   "차량 제어 알고리즘": {
    "slug": "vehicle-control",
    "cat": "ADAS 세부",
-   "count": 3,
-   "link": true
-  },
-  "보험 계리": {
-   "slug": "actuarial",
-   "cat": "금융·핀테크",
    "count": 3,
    "link": true
   },
