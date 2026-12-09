@@ -571,7 +571,11 @@ export function viewJob(D, j, opt = {}) {
   body += `<div class="paper jhead"><h1>${esc(j.t)}</h1><div class="ch">${ch.join('')}</div>`
     + `<div class="coline"><span class="av">${esc(initial(coLabel(co, j)))}</span><div>`
     + `<div class="nm"><a href="${coHref(j.c)}">${esc(coLabel(co, j))}</a></div>`
-    + (co.b ? `<div class="bio">${esc(co.b)}</div>` : '')
+    /* 그룹 통합 채용은 공고 자신의 계열사 소개(j.ab)를 우선 보여주고,
+       계열사 소개가 아직 없으면 그룹 전체 소개(co.b)로 돌아갑니다
+       (2026-12-09 대표님 지적: 계열사마다 다른 회사인데 그룹 전체
+       소개 한 줄만 뜨는 건 틀렸다는 지적). */
+    + (((co.g && j.ab) || co.b) ? `<div class="bio">${esc((co.g && j.ab) || co.b)}</div>` : '')
     + '</div></div>'
     + `<div class="mdd"><b class="${live && hot(j) ? 'hot' : ''}">${dLabel}</b><span>${when}</span></div>`
     /* 폰 첫 화면 「한눈에」 (2026-12-02 시안): 마감·경력·근무지·직무를 이름표와 함께 2×2 로.

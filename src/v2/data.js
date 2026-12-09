@@ -23,6 +23,11 @@ import introDoc from '../data/company-intro.json';
 import tagDoc from '../data/job-tags.json';
 
 const INTRO = introDoc.intro || {};
+/* 그룹 통합 채용(삼성·한화 등)은 공고마다 계열사가 달라 그룹 전체 소개 한
+   줄로는 그 계열사를 제대로 설명할 수 없습니다(2026-12-09 대표님 지적:
+   한화투자증권·한화자산운용이 같은 "한화그룹 지주회사" 소개로 보임).
+   계열사명(공고의 회사명 원문) → 그 계열사 자체를 소개하는 한 줄. */
+const AFFILIATE_INTRO = introDoc.affiliateIntro || {};
 const REG = registry.companies || [];
 const REG_BY_SLUG = Object.fromEntries(REG.map((c) => [c.slug, c]));
 const TAG_INDEX = tagDoc.index || {};
@@ -64,6 +69,8 @@ export const toRow = (j, full = true) => {
   if (alias) row.a = alias;
   if (isAlways(j)) row.al = 1;
   else row.d = daysLeft(j);
+  const abio = AFFILIATE_INTRO[j.company];
+  if (abio) row.ab = abio;
   if (s) {
     row.s = full
       ? { g: s.gist || '', d: s.duties || [], q: s.quals || [], p: s.prefs || [], l: s.loc || '' }
