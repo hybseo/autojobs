@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-12 · 진행중 9287건 중 요약 있는 8436건을 훑어",
-  "8328건에 태그가 붙었습니다 (98.7%)."
+  "만든 날 2026-12-13 · 진행중 9278건 중 요약 있는 8427건을 훑어",
+  "8319건에 태그가 붙었습니다 (98.7%)."
  ],
  "tags": {
   "mobis-135535": [
@@ -6765,8 +6765,8 @@
   "greeting-ex-em-245013": [
    "GraphQL·gRPC",
    "대용량 트래픽·서버",
-   "데이터 모델링",
    "네트워크",
+   "데이터 모델링",
    "메시징·스트리밍",
    "NoSQL·캐시",
    "REST API 설계",
@@ -11077,8 +11077,8 @@
    "결산·세무"
   ],
   "greeting-dentium-226095": [
-   "기타 외국어",
    "인사기획·보상",
+   "기타 외국어",
    "재무·자금",
    "결산·세무",
    "SAP·ERP"
@@ -27865,8 +27865,8 @@
    "영어 업무 가능"
   ],
   "hmc-2026N2341": [
-   "SDV·차량 SW 플랫폼",
    "회로설계·PCB",
+   "SDV·차량 SW 플랫폼",
    "정부과제·국책과제",
    "NPU·AI 반도체",
    "SoC·IP 설계",
@@ -29060,8 +29060,8 @@
    "콘텐츠·SNS 운영"
   ],
   "greeting-hybe-229108": [
-   "기타 외국어",
    "인사기획·보상",
+   "기타 외국어",
    "일본어"
   ],
   "greeting-hybe-229106": [
@@ -34710,39 +34710,19 @@
    "Java·Spring",
    "SQL·데이터 추출"
   ],
-  "daewoong-a8d277160e1f100ca367f412f93d0000": [
-   "변리사",
-   "세포·항체",
-   "신약·후보물질",
-   "특허·IP",
-   "자산운용·트레이딩"
-  ],
   "daewoong-87b44f6f405e100bd09b0ba034520000": [
    "디지털 헬스케어",
    "기타 외국어",
    "제휴·사업개발",
    "계약·컴플라이언스"
   ],
-  "daewoong-87b44f6f405e100bd94ef0381ec30000": [
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
   "daewoong-6a02049eda8710065caeaa378fcb0000": [
    "재무·자금",
    "SAP·ERP",
    "경영기획·전략"
   ],
-  "daewoong-6a02049eda871006075b997b55310000": [
-   "채용·HR 운영",
-   "총무·사무환경",
-   "생산·공정관리"
-  ],
   "greenhouse-toss-7609570003": [
    "비서·임원지원"
-  ],
-  "greeting-alvogenkorea-247093": [
-   "생산직·제조 현장",
-   "GMP·밸리데이션"
   ],
   "workday-samyang-XMLNAME--POOL---Global-Talent_R403": [
    "급여·노무",
@@ -35036,22 +35016,6 @@
    "총무·사무환경",
    "결산·세무",
    "SAP·ERP"
-  ],
-  "hyvision-86473": [
-   "매니퓰레이터·모션제어",
-   "네트워크",
-   "C·C++"
-  ],
-  "hyvision-86475": [
-   "카메라 모듈",
-   "카메라·이미지 센서",
-   "회로설계·PCB",
-   "CATIA·3D CAD"
-  ],
-  "hyvision-101833": [
-   "수출입·통관",
-   "기술영업",
-   "영어 업무 가능"
   ],
   "greeting-arobot4all-162017": [
    "인지(Perception)",
@@ -35865,10 +35829,6 @@
    "3D 그래픽 툴",
    "유니티"
   ],
-  "daewoong-ff6554627f8c1000": [
-   "이커머스 운영",
-   "MD·상품기획"
-  ],
   "greeting-lutronic-241611": [
    "해외영업",
    "수출입·통관",
@@ -35984,11 +35944,6 @@
    "디지털 헬스케어",
    "어카운트·거래처 관리",
    "고객상담·CS"
-  ],
-  "workday-dongwha-XMLNAME-----HRBP-----5-12-_R1457": [
-   "인사기획·보상",
-   "채용·HR 운영",
-   "영어 업무 가능"
   ],
   "workday-dongwha-XMLNAME---------5-10-_R1430": [
    "심사·리스크 운영",
@@ -51557,7 +51512,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1026,
+   "count": 1023,
    "link": true
   },
   "Python": {
@@ -51587,7 +51542,7 @@
   "MD·상품기획": {
    "slug": "merchandising",
    "cat": "마케팅·커머스",
-   "count": 597,
+   "count": 596,
    "link": true
   },
   "AWS": {
@@ -51635,7 +51590,7 @@
   "C·C++": {
    "slug": "c-cpp",
    "cat": "백엔드·언어",
-   "count": 424,
+   "count": 423,
    "link": true
   },
   "CI/CD·IaC": {
@@ -51671,7 +51626,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 370,
+   "count": 368,
    "link": true
   },
   "결산·세무": {
@@ -51803,7 +51758,7 @@
   "기술영업": {
    "slug": "technical-sales",
    "cat": "영업·사업개발",
-   "count": 217,
+   "count": 216,
    "link": true
   },
   "Figma·UI 툴": {
@@ -51869,7 +51824,7 @@
   "총무·사무환경": {
    "slug": "general-affairs",
    "cat": "업무 영역 — 운영·지원",
-   "count": 178,
+   "count": 177,
    "link": true
   },
   "Node.js·TypeScript": {
@@ -51899,7 +51854,7 @@
   "채용·HR 운영": {
    "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 170,
+   "count": 168,
    "link": true
   },
   "RAG·검색증강": {
@@ -51971,7 +51926,7 @@
   "이커머스 운영": {
    "slug": "ecommerce-operations",
    "cat": "물류·유통 운영",
-   "count": 148,
+   "count": 147,
    "link": true
   },
   "시공·현장관리": {
@@ -51992,16 +51947,16 @@
    "count": 146,
    "link": true
   },
-  "CATIA·3D CAD": {
-   "slug": "catia-3d-cad",
-   "cat": "기구·해석",
-   "count": 145,
-   "link": true
-  },
   "정산·수수료": {
    "slug": "settlement",
    "cat": "업무 영역 — 인사·경영",
    "count": 145,
+   "link": true
+  },
+  "CATIA·3D CAD": {
+   "slug": "catia-3d-cad",
+   "cat": "기구·해석",
+   "count": 144,
    "link": true
   },
   "보안관제·SOC": {
@@ -52070,12 +52025,6 @@
    "count": 122,
    "link": true
   },
-  "회로설계·PCB": {
-   "slug": "circuit-design",
-   "cat": "임베디드·제어",
-   "count": 121,
-   "link": true
-  },
   "SDV·차량 SW 플랫폼": {
    "slug": "sdv",
    "cat": "자동차·전장",
@@ -52085,6 +52034,12 @@
   "WMS·창고관리": {
    "slug": "wms",
    "cat": "물류·유통 운영",
+   "count": 120,
+   "link": true
+  },
+  "회로설계·PCB": {
+   "slug": "circuit-design",
+   "cat": "임베디드·제어",
    "count": 120,
    "link": true
   },
@@ -52145,7 +52100,7 @@
   "수출입·통관": {
    "slug": "trade-customs",
    "cat": "인사·구매·운영",
-   "count": 107,
+   "count": 106,
    "link": true
   },
   "GPU·CUDA": {
@@ -52157,7 +52112,7 @@
   "GMP·밸리데이션": {
    "slug": "gmp",
    "cat": "품질·안전·인증",
-   "count": 106,
+   "count": 105,
    "link": true
   },
   "ROS·로봇 SW": {
@@ -52202,27 +52157,27 @@
    "count": 102,
    "link": true
   },
-  "인사기획·보상": {
-   "slug": "hr-compensation",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 101,
-   "link": true
-  },
   "기타 외국어": {
    "slug": "other-languages",
    "cat": "어학",
    "count": 101,
    "link": true
   },
-  "네트워크": {
-   "slug": "networking",
-   "cat": "클라우드·인프라",
-   "count": 101,
-   "link": true
-  },
   "데이터 모델링": {
    "slug": "data-modeling",
    "cat": "데이터 엔지니어링 세부",
+   "count": 100,
+   "link": true
+  },
+  "인사기획·보상": {
+   "slug": "hr-compensation",
+   "cat": "업무 영역 — 인사·경영",
+   "count": 100,
+   "link": true
+  },
+  "네트워크": {
+   "slug": "networking",
+   "cat": "클라우드·인프라",
    "count": 100,
    "link": true
   },
@@ -52244,12 +52199,6 @@
    "count": 99,
    "link": true
   },
-  "생산직·제조 현장": {
-   "slug": "production-operator",
-   "cat": "업무 영역 — 생산·품질·설비",
-   "count": 95,
-   "link": true
-  },
   "웹툰·웹소설 편집": {
    "slug": "webtoon-editing",
    "cat": "업무 영역 — 콘텐츠·언어",
@@ -52259,6 +52208,12 @@
   "영어 점수": {
    "slug": "english-score",
    "cat": "어학",
+   "count": 94,
+   "link": true
+  },
+  "생산직·제조 현장": {
+   "slug": "production-operator",
+   "cat": "업무 영역 — 생산·품질·설비",
    "count": 94,
    "link": true
   },
@@ -52340,12 +52295,6 @@
    "count": 79,
    "link": true
   },
-  "자산운용·트레이딩": {
-   "slug": "asset-management",
-   "cat": "금융·핀테크",
-   "count": 79,
-   "link": true
-  },
   "Salesforce·CRM": {
    "slug": "salesforce-crm",
    "cat": "업무 시스템",
@@ -52355,6 +52304,12 @@
   "수요예측·재고최적화": {
    "slug": "demand-planning",
    "cat": "물류·유통 운영",
+   "count": 78,
+   "link": true
+  },
+  "자산운용·트레이딩": {
+   "slug": "asset-management",
+   "cat": "금융·핀테크",
    "count": 78,
    "link": true
   },
@@ -52586,12 +52541,6 @@
    "count": 57,
    "link": true
   },
-  "매니퓰레이터·모션제어": {
-   "slug": "motion-control",
-   "cat": "로봇·비전",
-   "count": 56,
-   "link": true
-  },
   "디지털 헬스케어": {
    "slug": "digital-health",
    "cat": "의료기기·헬스케어",
@@ -52602,6 +52551,12 @@
    "slug": "ios-swift",
    "cat": "프론트·모바일",
    "count": 56,
+   "link": true
+  },
+  "매니퓰레이터·모션제어": {
+   "slug": "motion-control",
+   "cat": "로봇·비전",
+   "count": 55,
    "link": true
   },
   "차량통신 CAN·LIN": {
@@ -52646,15 +52601,15 @@
    "count": 52,
    "link": true
   },
-  "특허·IP": {
-   "slug": "patent-ip",
-   "cat": "재무·회계·법무",
-   "count": 50,
-   "link": true
-  },
   "배송·운전": {
    "slug": "delivery-driving",
    "cat": "업무 영역 — 서비스·운영 (2026-11-02 추가)",
+   "count": 49,
+   "link": true
+  },
+  "특허·IP": {
+   "slug": "patent-ip",
+   "cat": "재무·회계·법무",
    "count": 49,
    "link": true
   },
@@ -52796,12 +52751,6 @@
    "count": 38,
    "link": true
   },
-  "신약·후보물질": {
-   "slug": "drug-discovery",
-   "cat": "바이오·제약·화학",
-   "count": 38,
-   "link": true
-  },
   "증착(CVD·PVD·ALD)": {
    "slug": "cvd-pvd-ald",
    "cat": "반도체 공정·장비",
@@ -52829,6 +52778,12 @@
   "블록체인·가상자산": {
    "slug": "blockchain",
    "cat": "금융·핀테크",
+   "count": 37,
+   "link": true
+  },
+  "신약·후보물질": {
+   "slug": "drug-discovery",
+   "cat": "바이오·제약·화학",
    "count": 37,
    "link": true
   },
@@ -53024,12 +52979,6 @@
    "count": 19,
    "link": true
   },
-  "세포·항체": {
-   "slug": "cell-antibody",
-   "cat": "바이오·제약·화학",
-   "count": 19,
-   "link": true
-  },
   "의료기기 설계": {
    "slug": "medical-device-design",
    "cat": "의료기기·헬스케어",
@@ -53063,6 +53012,12 @@
   "세무사": {
    "slug": "tax-accountant",
    "cat": "전문 자격",
+   "count": 18,
+   "link": true
+  },
+  "세포·항체": {
+   "slug": "cell-antibody",
+   "cat": "바이오·제약·화학",
    "count": 18,
    "link": true
   },
@@ -53162,12 +53117,6 @@
    "count": 14,
    "link": true
   },
-  "변리사": {
-   "slug": "patent-attorney",
-   "cat": "전문 자격",
-   "count": 13,
-   "link": true
-  },
   "원자력": {
    "slug": "nuclear",
    "cat": "항공·방산·조선",
@@ -53182,6 +53131,12 @@
   },
   "의사": {
    "slug": "physician",
+   "cat": "전문 자격",
+   "count": 12,
+   "link": true
+  },
+  "변리사": {
+   "slug": "patent-attorney",
    "cat": "전문 자격",
    "count": 12,
    "link": true
@@ -53216,12 +53171,6 @@
    "count": 10,
    "link": true
   },
-  "카메라·이미지 센서": {
-   "slug": "camera-image-sensor",
-   "cat": "ADAS 세부",
-   "count": 10,
-   "link": true
-  },
   "사내 복지 서비스": {
    "slug": "workplace-services",
    "cat": "업무 영역 — 서비스·운영 (2026-11-02 추가)",
@@ -53243,6 +53192,12 @@
   "통신 현장·선로": {
    "slug": "telecom-field",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
+   "count": 9,
+   "link": true
+  },
+  "카메라·이미지 센서": {
+   "slug": "camera-image-sensor",
+   "cat": "ADAS 세부",
    "count": 9,
    "link": true
   },
@@ -53360,12 +53315,6 @@
    "count": 4,
    "link": true
   },
-  "카메라 모듈": {
-   "slug": "camera-module",
-   "cat": "디스플레이·광학",
-   "count": 4,
-   "link": true
-  },
   "보험 계리": {
    "slug": "actuarial",
    "cat": "금융·핀테크",
@@ -53387,6 +53336,12 @@
   "차량 제어 알고리즘": {
    "slug": "vehicle-control",
    "cat": "ADAS 세부",
+   "count": 3,
+   "link": true
+  },
+  "카메라 모듈": {
+   "slug": "camera-module",
+   "cat": "디스플레이·광학",
    "count": 3,
    "link": true
   },
