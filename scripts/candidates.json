@@ -2,5 +2,17 @@
  "_readme": [
   "새 기업 시험 후보 (scripts/try_adapters.py). 확인되면 companies.json 으로 옮깁니다."
  ],
- "companies": []
+ "companies": [
+  {
+   "name": "NC",
+   "slug": "nc",
+   "ats": "nc",
+   "code": "nc",
+   "industry": [
+    "게임·엔터·미디어"
+   ],
+   "enabled": true,
+   "note": "엔씨소프트 그룹 통합 채용. NC·NC AI·퍼스트스파크게임즈·77ST. Games 가 한 사이트에 섞여 있고 companyNm 이 정확해 그대로 씁니다. API 호출에 CSRF 토큰이 필요해 목록 페이지를 먼저 읽습니다. 목록에 본문이 없어 원문 링크만 제공합니다"
+  }
+ ]
 }

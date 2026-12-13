@@ -246,7 +246,74 @@ def _collect(loose):
     })
 
     with _open(op, req) as r:
-        return json.load(r)
+        j = json.load(r)
+    _SESSION["op"], _SESSION["token"] = op, token
+    return j
+
+
+# ── 시험 브랜치 전용 (nc-detail-test) ─────────────────────────────
+# 상세 화면이 본문을 불러오는 경로를 브라우저 없이 재현해 봅니다.
+# 2026-12-14 「채용 페이지 조사」에서 브라우저가 이렇게 부르는 것을 봤습니다.
+#   POST /template/html//apply/view?companyId=NCH   본문 jopenId=101547&regOpId=NCH
+_SESSION = {}
+DETAIL_API = BASE + "/template/html//apply/view"
+TEST_LIMIT = 4
+
+
+def _detail_try(op, token, jid, corp, label):
+    url = f"{DETAIL_API}?companyId={urllib.parse.quote(str(corp))}"
+    body = urllib.parse.urlencode({"jopenId": jid, "regOpId": corp}).encode()
+    req = urllib.request.Request(url, method="POST", data=body, headers={
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "Accept": "text/html, */*; q=0.01",
+        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+        "X-Requested-With": "XMLHttpRequest",
+        "X-CSRF-TOKEN": token,
+        "Origin": BASE,
+        "Referer": f"{BASE}/apply/view/{jid}?companyId={corp}",
+        "Connection": "close",
+        "User-Agent": UA,
+    })
+    try:
+        with _open(op, req, tries=2) as r:
+            page = r.read().decode("utf-8", "replace")
+            print(f"NCTEST {jid} [{label}] status {r.status} · {len(page)}자")
+            return page
+    except urllib.error.HTTPError as e:
+        print(f"NCTEST {jid} [{label}] HTTP {e.code}")
+    except Exception as e:
+        print(f"NCTEST {jid} [{label}] 오류 {type(e).__name__}: {str(e)[:200]}")
+    return ""
+
+
+def _detail_test(jid, corp, show):
+    op, token = _SESSION.get("op"), _SESSION.get("token")
+    # 방법 A: 목록에서 받은 토큰·쿠키 그대로
+    page = _detail_try(op, token, jid, corp, "A 목록 토큰")
+    if not page:
+        # 방법 B: 상세 화면을 먼저 GET 해서 그 토큰으로
+        try:
+            req = urllib.request.Request(f"{BASE}/apply/view/{jid}?companyId={corp}", headers={
+                "User-Agent": UA, "Accept": "text/html,*/*", "Connection": "close",
+                "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8"})
+            with _open(op, req, tries=2) as r:
+                shell = r.read().decode("utf-8", "replace")
+            m = CSRF.search(shell) or CSRF_ALT.search(shell)
+            print(f"NCTEST {jid} 상세 화면 GET {len(shell)}자 · 토큰 {'있음' if m else '없음'}")
+            if m:
+                page = _detail_try(op, m.group(1), jid, corp, "B 상세 토큰")
+        except Exception as e:
+            print(f"NCTEST {jid} 상세 화면 GET 오류 {type(e).__name__}: {str(e)[:200]}")
+    if not page:
+        return ""
+    clean = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", "", page)
+    clean = re.sub(r"(?is)<!--.*?-->", "", clean)
+    clean = re.sub(r"[ \t\r]*\n\s*", "\n", clean)
+    if show:
+        flat = clean.replace("\n", " ")
+        for i in range(0, min(len(flat), 40000), 2500):
+            print("NCHTML " + flat[i:i + 2500])
+    return clean
 
 
 def list_open():
@@ -292,10 +359,12 @@ def fetch(company):
     rows = list_open()
 
     jobs = []
-    for x in rows:
+    for n, x in enumerate(rows):
         jid = x.get("jopenId")
         if not jid:
             continue
+        if n == 0:
+            print("NCROW " + json.dumps(x, ensure_ascii=False)[:2500])
         # 상세 주소에 법인 코드가 필요합니다. 없으면 목록으로 보냅니다.
         corp = (x.get("regOpId") or "").strip()
         url = (f"{BASE}/apply/view/{jid}?companyId={corp}"
@@ -318,8 +387,9 @@ def fetch(company):
             "multiRole": False,
             "sourceTitle": "",
             "sourceUrl": url,
-            # 목록에 본문이 없고 상세는 자바스크립트로 그려집니다. 원문으로 보냅니다.
-            "description": "",
+            "description": (_detail_test(jid, corp, n < 2) if (corp and n < TEST_LIMIT) else ""),
         })
+        if n < TEST_LIMIT:
+            time.sleep(1.5)
 
     return jobs
