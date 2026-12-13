@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-13 · 진행중 9176건 중 요약 있는 8403건을 훑어",
-  "8295건에 태그가 붙었습니다 (98.7%)."
+  "만든 날 2026-12-13 · 진행중 9176건 중 요약 있는 8405건을 훑어",
+  "8297건에 태그가 붙었습니다 (98.7%)."
  ],
  "tags": {
   "mobis-135535": [
@@ -31428,6 +31428,12 @@
   "hec-137248": [
    "품질검사·QC"
   ],
+  "hec-137252": [
+   "전기공사·전계장",
+   "대외협력·대관",
+   "시공·현장관리",
+   "생산·공정관리"
+  ],
   "hec-136331": [
    "소비자보호·민원",
    "기사 자격",
@@ -32238,6 +32244,13 @@
    "프로덕트 디자인",
    "브랜드 마케팅",
    "Adobe 그래픽"
+  ],
+  "greenhouse-coupang-8455844": [
+   "부동산·임대차",
+   "자산운용·트레이딩",
+   "회계사",
+   "재무·자금",
+   "영어 업무 가능"
   ],
   "greenhouse-coupang-8118957": [
    "회계사",
@@ -51359,7 +51372,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1021,
+   "count": 1022,
    "link": true
   },
   "Python": {
@@ -51473,7 +51486,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 367,
+   "count": 368,
    "link": true
   },
   "결산·세무": {
@@ -51491,7 +51504,7 @@
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 329,
+   "count": 330,
    "link": true
   },
   "공공사업·제안": {
@@ -51770,16 +51783,16 @@
    "count": 151,
    "link": true
   },
+  "시공·현장관리": {
+   "slug": "construction-management",
+   "cat": "건설·플랜트",
+   "count": 147,
+   "link": true
+  },
   "이커머스 운영": {
    "slug": "ecommerce-operations",
    "cat": "물류·유통 운영",
    "count": 147,
-   "link": true
-  },
-  "시공·현장관리": {
-   "slug": "construction-management",
-   "cat": "건설·플랜트",
-   "count": 146,
    "link": true
   },
   "MLOps": {
@@ -51827,7 +51840,7 @@
   "대외협력·대관": {
    "slug": "government-relations",
    "cat": "업무 영역 — 인사·경영",
-   "count": 131,
+   "count": 132,
    "link": true
   },
   "서비스 QA·검수": {
@@ -51926,6 +51939,12 @@
    "count": 113,
    "link": true
   },
+  "회계사": {
+   "slug": "cpa",
+   "cat": "전문 자격",
+   "count": 112,
+   "link": true
+  },
   "사무보조·어시스턴트": {
    "slug": "office-assistant",
    "cat": "업무 영역 — 운영·지원",
@@ -51936,12 +51955,6 @@
    "slug": "game-design",
    "cat": "게임",
    "count": 112,
-   "link": true
-  },
-  "회계사": {
-   "slug": "cpa",
-   "cat": "전문 자격",
-   "count": 111,
    "link": true
   },
   "GPU·CUDA": {
@@ -52142,15 +52155,15 @@
    "count": 79,
    "link": true
   },
-  "수요예측·재고최적화": {
-   "slug": "demand-planning",
-   "cat": "물류·유통 운영",
-   "count": 78,
-   "link": true
-  },
   "자산운용·트레이딩": {
    "slug": "asset-management",
    "cat": "금융·핀테크",
+   "count": 79,
+   "link": true
+  },
+  "수요예측·재고최적화": {
+   "slug": "demand-planning",
+   "cat": "물류·유통 운영",
    "count": 78,
    "link": true
   },
@@ -52508,6 +52521,12 @@
    "count": 45,
    "link": true
   },
+  "부동산·임대차": {
+   "slug": "real-estate-leasing",
+   "cat": "업무 영역 — 기타",
+   "count": 45,
+   "link": true
+  },
   "MATLAB·Simulink": {
    "slug": "matlab-simulink",
    "cat": "임베디드·제어",
@@ -52523,12 +52542,6 @@
   "보훈·장애인 채용": {
    "slug": "veterans-disability-hiring",
    "cat": "업무 영역 — 채용 구분 (2026-11-02 추가)",
-   "count": 44,
-   "link": true
-  },
-  "부동산·임대차": {
-   "slug": "real-estate-leasing",
-   "cat": "업무 영역 — 기타",
    "count": 44,
    "link": true
   },
@@ -52778,6 +52791,12 @@
    "count": 21,
    "link": true
   },
+  "전기공사·전계장": {
+   "slug": "electrical-construction",
+   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
+   "count": 21,
+   "link": true
+  },
   "화학합성·소재": {
    "slug": "chemical-synthesis",
    "cat": "바이오·제약·화학",
@@ -52794,12 +52813,6 @@
    "slug": "credit-underwriting",
    "cat": "금융·핀테크",
    "count": 21,
-   "link": true
-  },
-  "전기공사·전계장": {
-   "slug": "electrical-construction",
-   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
-   "count": 20,
    "link": true
   },
   "변속기·구동계": {
