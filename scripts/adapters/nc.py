@@ -4,6 +4,7 @@ NC Careers(careers.ncsoft.com) 수집기. 엔씨소프트 그룹 통합 채용�
 
 목록  POST https://careers.ncsoft.com/interface/apply/list
 상세  https://careers.ncsoft.com/apply/view/{jopenId}?companyId={regOpId}
+본문  POST https://careers.ncsoft.com/template/html//apply/view?companyId={regOpId}
 
 robots.txt 는 404 입니다. 규칙이 없으면 제한 없음이 표준 해석입니다.
 
@@ -50,14 +51,53 @@ job_group_cd 를 빈 문자열로 두면 네 영역이 한 번에 옵니다.
 2026-09-09 확인 기준 76 + 14 + 3 + 0 = 93건이 그대로 나왔습니다.
 직군별로 네 번 부르지 마세요.
 
-본문에 대하여
-------------
-목록에는 본문이 없습니다. 상세 페이지는 자바스크립트로 그려지고,
-본문을 불러오는 내부 경로(POST /template/html//apply/view)는 재현에
-실패했습니다(404). 그래서 description 을 비우고 원문 링크로 보냅니다.
+본문에 대하여 — 상세를 한 번 더 받습니다 (2026-12-14 고침)
+----------------------------------------------------------
+목록에는 본문이 없습니다. 상세 페이지는 자바스크립트로 그려집니다.
+예전에는 본문을 불러오는 내부 경로(POST /template/html//apply/view)를
+재현하지 못해(404) description 을 비우고 원문 링크로만 보냈습니다.
+무엇이 빠져서 404 였는지는 기록이 없습니다.
 
-삼성·한화·SK 어댑터와 같은 방침입니다. 본문이 없으면 자체 상세 페이지와
-JobPosting 스키마도 만들어지지 않습니다. 그게 구글 정책에 맞습니다.
+2026-12-14 「채용 페이지 조사」(inspect.yml)로 상세 화면을 진짜 브라우저로
+열어, 화면이 실제로 보내는 요청을 봤습니다.
+
+    POST /template/html//apply/view?companyId=NCH
+    본문  jopenId=101547&regOpId=NCH      (form-urlencoded)
+    헤더  X-CSRF-TOKEN, X-Requested-With: XMLHttpRequest
+
+주소의 슬래시 두 개(html//apply)는 오타가 아닙니다. 화면이 그대로 부릅니다.
+목록을 받을 때 쓴 토큰과 세션 쿠키를 그대로 쓰면 브라우저 없이 200 이
+옵니다(같은 날 try.yml 로 확인). 응답은 화면 조각 HTML 이고 본문이
+서버에서 채워져 옵니다.
+
+    <article class="contents">
+      <section class="display">
+        <h3 class="title">[ 업무내용 ]</h3>
+        <div><p class="text">- …<BR />- …</p></div>
+      </section>
+      <section class="display">
+        <h3 class="title-find-required">이런 역량을 … (필수)</h3> <div>…</div>
+        <h3 class="title-find-optional">이런 역량도 … (우대)</h3> <div>…</div>
+      </section>
+      …
+    </article>
+
+h3 가 절 제목이고 다음 h3 전까지가 그 절의 내용입니다. 절은
+팀/프로젝트 소개 · 업무내용 · 지원자격 · 필수 · 우대 · 제출서류 ·
+전형단계 · 도움말 순으로 옵니다. 뒤의 셋은 모든 공고에 똑같이 붙는
+안내라 버립니다(SK 어댑터의 DROP_LABEL 과 같은 생각입니다).
+
+지키는 것
+  - 응답에 data-jopenid="<공고번호>" 가 없으면 버립니다. 다른 공고의
+    본문을 붙이느니 비워 두는 편이 낫습니다.
+  - 공고당 0.4초 쉽니다. 접속이 느린 곳이라 상세는 25초·2번만 시도하고,
+    세 건이 잇달아 실패하면 나머지는 받지 않습니다. 목록은 그대로 나갑니다.
+  - 403 이면 토큰을 한 번 다시 받아 봅니다.
+  - 본문을 못 받은 공고는 예전처럼 빈 값으로 두고 원문 링크로 보냅니다.
+    본문이 없으면 자체 상세 페이지와 JobPosting 스키마도 만들어지지
+    않습니다. 그게 구글 정책에 맞습니다.
+
+근무지는 상세에도 없습니다. 지어내지 않습니다.
 
 계열사에 대하여
 --------------
@@ -78,6 +118,7 @@ result.State == "0" 이면 성공, result.data.record 가 공고 배열입니다
     endDt        2026.09.25    접수 마감
     dday         16            남은 일수. 숫자로 옵니다
 """
+import html
 import http.cookiejar
 import json
 import re
@@ -90,6 +131,8 @@ import urllib.request
 BASE = "https://careers.ncsoft.com"
 LIST_PAGE = BASE + "/apply/list"
 LIST_API = BASE + "/interface/apply/list"
+# 슬래시 두 개가 맞습니다. 상세 화면이 이대로 부릅니다.
+DETAIL_API = BASE + "/template/html//apply/view"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 "
@@ -98,6 +141,19 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # 접속이 느린 곳이라 다른 어댑터보다 넉넉히 둡니다.
 TIMEOUT = 60
 TRIES = 4
+
+# 상세(본문)는 공고 수만큼 부르므로 목록처럼 오래 붙들지 않습니다.
+DETAIL_TIMEOUT = 25
+DETAIL_TRIES = 2
+DETAIL_PAUSE = 0.4     # 공고 사이 간격
+DETAIL_GIVEUP = 3      # 잇달아 이만큼 실패하면 나머지 본문은 받지 않습니다
+
+# 본문 조각에서 쓰는 식.
+ARTICLE = re.compile(
+    r'(?is)<article[^>]*class\s*=\s*["\'][^"\']*\bcontents\b[^"\']*["\'][^>]*>(.*)</article>')
+H3 = re.compile(r"(?is)<h3\b[^>]*>(.*?)</h3\s*>")
+# 모든 공고에 똑같이 붙는 안내 절. 본문에 넣지 않습니다.
+DROP_HEAD = re.compile(r"제출\s*서류|전형|도움말")
 
 # channelNm 이 한글로 그대로 옵니다.
 # "단기" 는 단기계약직이라 신입/경력 구분이 아닙니다. "무관" 으로 접습니다.
@@ -158,7 +214,7 @@ def _opener(loose=False):
     return urllib.request.build_opener(*handlers)
 
 
-def _open(op, req, tries=TRIES):
+def _open(op, req, tries=TRIES, timeout=TIMEOUT):
     """끈질기게 시도합니다.
 
     403 은 재시도해도 같으므로 바로 올립니다. 토큰이나 쿠키가 거부된
@@ -167,7 +223,7 @@ def _open(op, req, tries=TRIES):
     last = None
     for i in range(tries):
         try:
-            return op.open(req, timeout=TIMEOUT)
+            return op.open(req, timeout=timeout)
         except urllib.error.HTTPError as e:
             if e.code == 403:
                 raise
@@ -221,7 +277,10 @@ def _dday(v):
 
 
 def _collect(loose):
-    """토큰을 받고 목록을 가져옵니다. loose 면 TLS 를 완화해 붙습니다."""
+    """토큰을 받고 목록을 가져옵니다. loose 면 TLS 를 완화해 붙습니다.
+
+    (응답, opener, 토큰)을 돌려줍니다. 본문을 받을 때 같은 세션을 씁니다.
+    """
     op = _opener(loose=loose)
     token = _token(op)
     time.sleep(0.5)
@@ -246,11 +305,16 @@ def _collect(loose):
     })
 
     with _open(op, req) as r:
-        return json.load(r)
+        return json.load(r), op, token
 
 
 def list_open():
-    """접수중 공고 목록. probe 용으로 밖에서도 씁니다.
+    """접수중 공고 목록. probe 용으로 밖에서도 씁니다."""
+    return _list_open()[0]
+
+
+def _list_open():
+    """(공고 목록, opener, 토큰). 목록이 비면 ([], opener, 토큰) 입니다.
 
     직군(job_group_cd)을 비워 네 영역을 한 번에 받습니다.
 
@@ -258,7 +322,7 @@ def list_open():
     2026-09-09 실행에서 핸드셰이크 시간초과가 났기 때문입니다.
     """
     try:
-        j = _collect(loose=False)
+        j, op, token = _collect(loose=False)
     except urllib.error.HTTPError as e:
         if e.code == 403:
             raise RuntimeError(
@@ -270,7 +334,7 @@ def list_open():
               f"TLS 를 완화해 다시 시도합니다.")
         time.sleep(3)
         try:
-            j = _collect(loose=True)
+            j, op, token = _collect(loose=True)
         except Exception:
             # 원래 오류를 올립니다. 두 번째 오류보다 원인에 가깝습니다.
             raise first
@@ -278,18 +342,124 @@ def list_open():
     res = j.get("result") or {}
     if str(res.get("State")) != "0":
         print(f"  ! NC: 응답이 성공이 아닙니다. {res.get('StateMsg')}")
-        return []
+        return [], op, token
 
     rows = (res.get("data") or {}).get("record") or []
     if not rows:
         print(f"  ! NC: 공고 목록이 비어 있습니다. {LIST_API} 를 확인하세요.")
-    return rows
+    return rows, op, token
+
+
+def _text(fragment):
+    """태그를 지우고 글자만. 본문이 비었는지 볼 때 씁니다."""
+    t = re.sub(r"(?s)<[^>]+>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
+
+
+def _body(page, jid):
+    """본문 조각 HTML 에서 일과 자격에 해당하는 절만 골라 돌려줍니다.
+
+    구조가 예상과 다르면 빈 값을 돌려줍니다. 지어내지 않습니다.
+    """
+    # 이 공고의 조각이 맞는지 먼저 봅니다. 「지원하기」 단추에 번호가 있습니다.
+    if not re.search(r'data-jopenid\s*=\s*["\']%s["\']' % re.escape(str(jid)), page, re.I):
+        return ""
+    page = re.sub(r"(?is)<(script|style)\b.*?</\1\s*>", "", page)
+    page = re.sub(r"(?s)<!--.*?-->", "", page)
+    m = ARTICLE.search(page)
+    if not m:
+        return ""
+    art = m.group(1)
+    # 끝의 「채용공고 목록 가기」 단추부터는 본문이 아닙니다.
+    cut = re.search(r'(?i)<a\b[^>]*class\s*=\s*["\'][^"\']*btn-apply-list', art)
+    if cut:
+        art = art[:cut.start()]
+
+    heads = list(H3.finditer(art))
+    out = []
+    for i, h in enumerate(heads):
+        label = _text(h.group(1)).strip("[] \t")
+        if not label or DROP_HEAD.search(label):
+            continue
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(art)
+        piece = art[h.end():end]
+        # 껍데기 태그는 지우고 문단·줄바꿈·목록만 남깁니다.
+        piece = re.sub(r"(?is)</?(section|div|article|aside|span|a|img|iframe)\b[^>]*>", " ", piece)
+        piece = re.sub(r"[ \t\r\n]+", " ", piece).strip()
+        if not _text(piece):
+            continue
+        out.append(f"<h3>{html.escape(label)}</h3>{piece}")
+
+    body = "".join(out)
+    # 50자 미만이면 상세 페이지를 만들지 않는 것이 규약입니다. 아예 비웁니다.
+    return body if len(_text(body)) >= 50 else ""
+
+
+def _detail(op, token, jid, corp):
+    """공고 하나의 본문 조각을 받습니다. 실패하면 예외를 올립니다."""
+    body = urllib.parse.urlencode({"jopenId": jid, "regOpId": corp}).encode()
+    req = urllib.request.Request(
+        f"{DETAIL_API}?companyId={urllib.parse.quote(corp)}",
+        method="POST", data=body, headers={
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+            "Accept": "text/html, */*; q=0.01",
+            "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": token,
+            "Origin": BASE,
+            "Referer": f"{BASE}/apply/view/{jid}?companyId={corp}",
+            "Connection": "close",
+            "User-Agent": UA,
+        })
+    with _open(op, req, tries=DETAIL_TRIES, timeout=DETAIL_TIMEOUT) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def _bodies(op, token, rows):
+    """{공고번호: 본문 HTML}. 못 받은 공고는 들어가지 않습니다."""
+    got, fails, renewed = {}, 0, False
+    for x in rows:
+        jid = x.get("jopenId")
+        corp = (x.get("regOpId") or "").strip()
+        if not jid or not corp:
+            continue
+        try:
+            page = _detail(op, token, jid, corp)
+        except urllib.error.HTTPError as e:
+            page = ""
+            if e.code == 403 and not renewed:
+                # 토큰이 거부됐습니다. 한 번만 다시 받아 같은 공고를 다시 부릅니다.
+                renewed = True
+                try:
+                    token = _token(op)
+                    page = _detail(op, token, jid, corp)
+                except Exception as e2:
+                    print(f"      ! NC 본문: 토큰을 다시 받아도 실패했습니다 {jid}: {e2}")
+            else:
+                print(f"      ! NC 본문을 받지 못했습니다 {jid}: HTTP {e.code}")
+        except Exception as e:
+            page = ""
+            print(f"      ! NC 본문을 받지 못했습니다 {jid}: {type(e).__name__}: {str(e)[:120]}")
+
+        if page:
+            fails = 0
+            b = _body(page, jid)
+            if b:
+                got[jid] = b
+        else:
+            fails += 1
+            if fails >= DETAIL_GIVEUP:
+                print(f"      ! NC 본문: {fails}건이 잇달아 실패해 나머지는 받지 않습니다.")
+                break
+        time.sleep(DETAIL_PAUSE)
+    return got
 
 
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     slug = company["slug"]
-    rows = list_open()
+    rows, op, token = _list_open()
+    bodies = _bodies(op, token, rows) if rows else {}
 
     jobs = []
     for x in rows:
@@ -318,8 +488,15 @@ def fetch(company):
             "multiRole": False,
             "sourceTitle": "",
             "sourceUrl": url,
-            # 목록에 본문이 없고 상세는 자바스크립트로 그려집니다. 원문으로 보냅니다.
-            "description": "",
+            # 상세 화면이 부르는 경로에서 받은 본문입니다. 못 받았으면 빈 값이고,
+            # 그때는 예전처럼 원문 링크로만 보냅니다.
+            "description": bodies.get(jid, ""),
         })
 
+    got = sum(1 for j in jobs if j["description"])
+    if jobs and not got:
+        print(f"  ! NC: {len(jobs)}건 모두 본문이 비었습니다. "
+              f"본문 조각의 구조나 경로가 바뀌었는지 확인하세요.")
+    elif jobs:
+        print(f"      · NC: {len(jobs)}건 중 본문 {got}건")
     return jobs
