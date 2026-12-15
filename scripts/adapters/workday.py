@@ -72,14 +72,14 @@ facets 에 한국이 없으면
     공고가 SAFE_TOTAL 보다 많으면 요청을 쏟지 않고 멈추고 로그에 남깁니다.
     일진·야놀자·동화기업처럼 한국 기업 테넌트는 공고가 적어 이 길로 갑니다.
 """
-import gzip
 import json
 import re
 import html
 import time
 import urllib.parse
 import urllib.request
-import zlib
+
+import relay_client
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 "
@@ -142,74 +142,29 @@ def _parts(code):
     return host, tenant, parts[0]
 
 
-# 브라우저가 이 API 를 부를 때 보내는 머리글 (2026-12-15 추가)
-# ------------------------------------------------------------------
-# 2026-12-02 무렵부터 wd1·wd3·wd5 테넌트가 0건이 됐습니다. 12-15 접속 진단
-# (block.yml, 깃허브 러너)에서 3M·화이자는 User-Agent 만 보내면 Cloudflare
-# 보안 확인(429)에 걸리고, 브라우저가 보내는 머리글을 다 채우면 꼬리표를
-# 단 채로 200 이 나왔습니다(GSK 는 둘 다 200). 나라 차단이 아니라 머리글이
-# 모자랐던 것입니다. 그래서 채용 화면이 이 API 를 부를 때 크롬이 보내는
-# 머리글을 채웁니다. User-Agent 의 집계기 꼬리표는 그대로 둡니다.
-# 검색봇 흉내는 하지 않습니다.
-#
-# Accept-Encoding 을 적으면 압축된 본문이 옵니다. urllib 은 풀어 주지
-# 않으므로 _read() 에서 직접 풉니다. br(brotli)은 기본 파이썬에 해제기가
-# 없어 적지 않습니다.
-def _headers(url, post=False):
-    p = urllib.parse.urlsplit(url)
-    origin = f"{p.scheme}://{p.netloc}"
-    h = {
-        "User-Agent": UA,
-        "Accept": "application/json",
-        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
-        "Accept-Encoding": "gzip, deflate",
-        "Referer": origin + "/",
-        "Sec-Fetch-Dest": "empty",
-        "Sec-Fetch-Mode": "cors",
-        "Sec-Fetch-Site": "same-origin",
-        "Cache-Control": "no-cache",
-        "Pragma": "no-cache",
-    }
-    if post:
-        h["Content-Type"] = "application/json"
-        h["Origin"] = origin
-    return h
-
-
-def _read(r):
-    raw = r.read()
-    enc = (r.headers.get("Content-Encoding") or "").lower()
-    if "gzip" in enc:
-        raw = gzip.decompress(raw)
-    elif "deflate" in enc:
-        try:
-            raw = zlib.decompress(raw)
-        except zlib.error:
-            raw = zlib.decompress(raw, -zlib.MAX_WBITS)
-    return json.loads(raw.decode("utf-8"))
-
-
 def _post(url, body):
-    headers = _headers(url, post=True)
-    # 서울 중계를 쓰지 않습니다 (2026-12-15)
-    # ---------------------------------------
-    # 한때 해외 접속 차단으로 보고 서울 중계(scripts/relay_client.py)를
-    # 거치게 했습니다. 그 뒤 머리글을 채워 깃허브 러너에서 직접 시험하니
-    # (try.yml) wd1·wd3·wd5·wd503 26곳 전부 정상으로 읽혔습니다. 대표님
-    # 지시대로 "머리글로 안 될 때만 국내 서버" 이므로 워크데이는 직접
-    # 읽습니다. 중계 서버는 sec-fetch·origin 머리글을 넘기지 않아, 거치면
-    # 오히려 다시 막힐 수 있습니다. 더존·다우기술만 중계를 씁니다.
+    headers = {"Content-Type": "application/json",
+               "Accept": "application/json", "User-Agent": UA}
+    if relay_client.relay_enabled():
+        # 2026-12-15: 일부 워크데이 서버(wd1·wd3·wd5)가 해외(깃허브 액션)
+        # 접속만 막는 것을 대표님이 국내 접속으로 확인했습니다. 헤더는
+        # 그대로 두고 보내는 위치만 서울로 옮깁니다 (relay_client.py 참고).
+        _, raw = relay_client.relay_post(url, headers, json.dumps(body).encode())
+        return json.loads(raw)
     req = urllib.request.Request(
         url, method="POST", data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=25) as r:
-        return _read(r)
+        return json.load(r)
 
 
 def _get(url):
-    headers = _headers(url)
+    headers = {"Accept": "application/json", "User-Agent": UA}
+    if relay_client.relay_enabled():
+        _, raw = relay_client.relay_get(url, headers)
+        return json.loads(raw)
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=25) as r:
-        return _read(r)
+        return json.load(r)
 
 
 def strip_html(s):

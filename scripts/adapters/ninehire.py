@@ -93,6 +93,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import relay_client
+
 API = "/_backend/identity-access/homepage/recruitments"
 
 # 왜 429 가 나는가 — 2026-10-06 확정
@@ -243,6 +245,13 @@ def _get(url):
     TRIES = 2
     for i in range(TRIES):
         try:
+            if relay_client.relay_enabled():
+                # 2026-12-15 대표님 지시: 헤더는 위 그대로 두고 보내는 위치만
+                # 서울 중계(relay/api/collect.js)로 옮깁니다. 중계 값이
+                # 없으면 예전처럼 직접 읽습니다.
+                _, raw = relay_client.relay_get(
+                    url, {k: v for k, v in req.header_items() if v})
+                return json.loads(raw)
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
