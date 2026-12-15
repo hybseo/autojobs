@@ -82,6 +82,14 @@ def main():
         only = {s.strip() for s in args[args.index("--only") + 1].split(",") if s.strip()}
     src = Path(__file__).resolve().parent / "candidates.json"
     cands = json.loads(src.read_text(encoding="utf-8"))["companies"]
+    # --only 에 적은 slug 가 후보에 없으면 이미 등록된 기업(companies.json)에서
+    # 찾습니다 (2026-12-15). 등록 기업의 어댑터를 고친 뒤 공고갱신 전에
+    # 시험해 보려고 넣었습니다. 후보 쪽이 먼저입니다.
+    if only:
+        have = {c["slug"] for c in cands}
+        reg = Path(__file__).resolve().parent.parent / "src" / "data" / "companies.json"
+        cands = cands + [c for c in json.loads(reg.read_text(encoding="utf-8"))["companies"]
+                         if c["slug"] in only and c["slug"] not in have]
     total = 0
     for c in cands:
         if only and c["slug"] not in only:

@@ -82,6 +82,13 @@ CAREER = {"경력": "경력", "신입": "신입", "신입/경력": "신입/경�
           "무관": "무관", "인턴": "무관"}
 
 
+# 다시 시도할 HTTP 상태 (2026-12-15 추가)
+# 502·503·504 는 상대 서버 앞단(게이트웨이)이 잠깐 못 받은 것이라 몇 초 뒤
+# 다시 물으면 대개 됩니다. 404·403 같은 나머지는 다시 물어도 같으니 바로
+# 실패로 넘깁니다. 서울 중계를 거칠 때도 똑같이 적용됩니다.
+RETRY_STATUS = {502, 503, 504}
+
+
 def _get(url):
     """일시적 실패만 몇 초 쉬었다 다시 시도합니다."""
     headers = {
@@ -98,8 +105,12 @@ def _get(url):
             try:
                 _, raw = relay_client.relay_get(url, headers)
                 return json.loads(raw)
-            except urllib.error.HTTPError:
-                raise
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRY_STATUS:
+                    raise
+                last = e
+                if i < 2:
+                    time.sleep(2 + i * 2)
             except Exception as e:
                 last = e
                 if i < 2:
@@ -112,8 +123,12 @@ def _get(url):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.load(r)
-        except urllib.error.HTTPError:
-            raise
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_STATUS:
+                raise
+            last = e
+            if i < 2:
+                time.sleep(2 + i * 2)
         except Exception as e:
             last = e
             if i < 2:
