@@ -75,8 +75,16 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(+https://searchjob.co.kr job aggregator)")
 
 
+# 다시 시도할 HTTP 상태 (2026-12-15 추가)
+# 502·503·504 는 상대 서버 앞단(게이트웨이)이 잠깐 못 받은 것이라 몇 초 뒤
+# 다시 물으면 대개 됩니다. 404·403 같은 나머지는 다시 물어도 같으니 바로
+# 실패로 넘깁니다. 전에는 HTTP 오류면 무조건 바로 포기해서, 쿠쿠·에코프로가
+# 502 한 번에 그날 수집을 통째로 놓쳤습니다.
+RETRY_STATUS = {502, 503, 504}
+
+
 def _get():
-    """일시적 실패만 몇 초 쉬었다 다시 시도합니다."""
+    """일시적 실패(연결 오류·502·503·504)만 몇 초 쉬었다 다시 시도합니다."""
     req = urllib.request.Request(LIST_API, headers={
         "User-Agent": UA,
         "Accept": "application/json, text/plain, */*",
@@ -84,16 +92,18 @@ def _get():
         "Referer": BASE + "/",
     })
     last = None
-    for i in range(2):
+    for i in range(3):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
-        except urllib.error.HTTPError:
-            raise
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_STATUS:
+                raise
+            last = e
         except Exception as e:
             last = e
-            if i < 1:
-                time.sleep(3)
+        if i < 2:
+            time.sleep(3 + i * 4)
     raise last
 
 

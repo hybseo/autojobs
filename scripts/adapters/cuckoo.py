@@ -69,8 +69,16 @@ SPAN = re.compile(r'<span[^>]*class="[^"]*\b{}\b[^"]*"[^>]*>(.*?)</span>', re.S 
 DATE = re.compile(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})")
 
 
+# 다시 시도할 HTTP 상태 (2026-12-15 추가)
+# 502·503·504 는 상대 서버 앞단(게이트웨이)이 잠깐 못 받은 것이라 몇 초 뒤
+# 다시 물으면 대개 됩니다. 404·403 같은 나머지는 다시 물어도 같으니 바로
+# 실패로 넘깁니다. 전에는 HTTP 오류면 무조건 바로 포기해서, 쿠쿠·에코프로가
+# 502 한 번에 그날 수집을 통째로 놓쳤습니다.
+RETRY_STATUS = {502, 503, 504}
+
+
 def _get(url):
-    """일시적 실패만 몇 초 쉬었다 다시 시도합니다."""
+    """일시적 실패(연결 오류·502·503·504)만 몇 초 쉬었다 다시 시도합니다."""
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
         "Accept": "text/html,application/xhtml+xml",
@@ -81,12 +89,14 @@ def _get(url):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError:
-            raise
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_STATUS:
+                raise
+            last = e
         except Exception as e:
             last = e
-            if i < 2:
-                time.sleep(2 + i * 2)
+        if i < 2:
+            time.sleep(3 + i * 4)
     raise last
 
 
