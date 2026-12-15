@@ -22,7 +22,7 @@
   "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/auth/*"],
+    "run_worker_first": ["/api/*", "/auth/*", "/job/*"],
     "directory": "./dist",
 
     /*

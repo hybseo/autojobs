@@ -1316,6 +1316,8 @@ export const SCHEMA_MIN = 150;
 
 export const jobPostingSchema = (j, pageUrl) => {
   if (!hasDetail(j)) return null;
+  // 회사가 내린 공고는 채용공고로 알리지 않습니다 (2026-12-15, job/[id].astro 주석 참고).
+  if (isGone(j)) return null;
   const datePosted = pickDatePosted(j);
   if (!datePosted) return null;
   /*

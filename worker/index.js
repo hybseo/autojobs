@@ -1,7 +1,7 @@
 /*
  * 서치잡 회원 기능 서버 (Cloudflare Worker)
  * =====================================================================
- * 이 서버는 /api/* 와 /auth/* 주소의 요청만 받습니다.
+ * 이 서버는 /api/* · /auth/* 주소와 공고 상세 /job/* 요청만 받습니다.
  * wrangler.jsonc 의 assets.run_worker_first 가 그 두 갈래만 서버로 보내고,
  * 나머지(공고·기업·산업 페이지 전부)는 예전처럼 서버를 거치지 않고 정적
  * 파일로 나갑니다. 그래서 일반 방문이 Worker 무료 한도(하루 10만 건)에
@@ -33,6 +33,13 @@
  *   POST /api/internal/error-reports             (비밀키) 최근 오류 신고 내용 — 매일 점검용
  *
  * 필요한 설정은 docs 의 「회원기능 설정 안내」 에 있습니다.
+ *
+ * 공고 상세 /job/* (2026-12-15 추가, 대표님 승인)
+ *   정적 페이지를 먼저 그대로 돌려줍니다. 페이지가 없어 404 일 때만
+ *   dist/job-moves.json(scripts/build_redirects.mjs 가 만듦)을 보고, 보관 기간이
+ *   끝나 지운 공고면 그 회사 페이지로 301 을 보냅니다. 전에는 _redirects 에
+ *   한 줄씩 넣었는데 클라우드플레어 한도(2,000줄)를 곧 넘어서 옮겼습니다.
+ *   공고 상세 방문은 이제 Worker 요청으로 셉니다(무료 하루 10만 건).
  */
 import { ensureSchema } from './schema.js';
 import {
@@ -52,6 +59,8 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const path = url.pathname;
+    // 공고 상세 — 정적 페이지가 있으면 그대로, 없으면 넘겨보내기 표를 봅니다 (2026-12-15).
+    if (path.startsWith('/job/')) return jobPage(req, env, url);
     try {
       if (!env.DB) return fail(503, '회원 기능이 아직 켜지지 않았습니다.');
       await ensureSchema(env.DB);
@@ -718,4 +727,44 @@ async function errorReportsDump(env, b) {
     total: (await db.prepare('SELECT COUNT(*) AS n FROM error_reports').first()).n || 0,
     reports: rows.map((r) => ({ ...r, errors: parse(r.errors), actions: parse(r.actions) })),
   });
+}
+
+
+/* ── 공고 상세: 지운 공고 넘겨보내기 (2026-12-15) ─────────────────────── */
+let JOB_MOVES = null;
+let JOB_MOVES_AT = 0;
+const JOB_MOVES_TTL = 10 * 60 * 1000;
+
+async function loadJobMoves(env, url) {
+  const t = Date.now();
+  if (JOB_MOVES && t - JOB_MOVES_AT < JOB_MOVES_TTL) return JOB_MOVES;
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/job-moves.json', url).toString()));
+    if (r.ok) {
+      JOB_MOVES = await r.json();
+      JOB_MOVES_AT = t;
+    }
+  } catch (e) {
+    console.error('job-moves load', e && e.stack ? e.stack : e);
+  }
+  return JOB_MOVES;
+}
+
+async function jobPage(req, env, url) {
+  const res = await env.ASSETS.fetch(req);
+  if (res.status !== 404) return res;
+  try {
+    const m = url.pathname.match(/^\/job\/([A-Za-z0-9._~-]+)\/?$/);
+    if (!m) return res;
+    const moves = await loadJobMoves(env, url);
+    const to = moves && Object.prototype.hasOwnProperty.call(moves, m[1]) ? moves[m[1]] : '';
+    if (typeof to !== 'string' || !to.startsWith('/') || to.startsWith('//')) return res;
+    return new Response(null, {
+      status: 301,
+      headers: { Location: new URL(to, url).toString(), 'Cache-Control': 'public, max-age=86400' },
+    });
+  } catch (e) {
+    console.error('job redirect', e && e.stack ? e.stack : e);
+    return res;
+  }
 }

@@ -2,8 +2,14 @@
  * 마감 공고 영구 이동 (2026-11-13)
  * ============================================================
  * src/data/job-redirects.json 에 적힌 "이 공고 id → 이 회사" 기록을 읽어,
- * dist/_redirects 에 301 줄로 더합니다. astro build 뒤에 돌립니다
- * (package.json 의 build 스크립트 참고).
+ * dist/job-moves.json 으로 내보냅니다. astro build 뒤에 돌립니다
+ * (package.json 의 build 스크립트 참고). 실제 301 은 Worker(worker/index.js
+ * 의 jobPage)가 /job/{id}/ 페이지가 없을 때 이 표를 보고 보냅니다.
+ *
+ * 2026-12-15 바꾼 점: 전에는 dist/_redirects 에 한 줄씩 더했습니다. 그런데
+ * 클라우드플레어 _redirects 는 정적 규칙 2,000줄 한도가 있고, 이 기록은
+ * 하루 수십 건씩 늘어 몇 주 안에 넘습니다. 그래서 표 파일 + Worker 로 옮겼습니다.
+ * 아래 「_redirects 규칙 수 한도」 는 그 사정을 적은 옛 설명입니다.
  *
  * 왜 필요한가
  * -----------
@@ -34,14 +40,14 @@
  * 직접 처리)으로 옮겨야 할 수 있습니다. 지금은 그 한도에 한참 못
  * 미치므로 당장은 이 방식이 가장 가볍고 확실합니다.
  */
-import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REDIRECTS_JSON = path.join(ROOT, 'src/data/job-redirects.json');
 const COMPANIES_JSON = path.join(ROOT, 'src/data/companies.json');
-const DIST_REDIRECTS = path.join(ROOT, 'dist/_redirects');
+const DIST_MOVES = path.join(ROOT, 'dist/job-moves.json');
 
 function readJson(p, fallback) {
   try {
@@ -74,28 +80,24 @@ const livePages = new Set(companies.filter((c) => c && c.slug && c.enabled !== f
 let toCompany = 0;
 let toHome = 0;
 let skippedRevived = 0;
-const lines = [];
+const moves = {};
 for (const [id, slug] of entries) {
-  if (!id) continue;
+  if (!id || !/^[A-Za-z0-9._~-]+$/.test(id)) continue;
   if (existsSync(path.join(ROOT, 'dist/job', id, 'index.html'))) {
     skippedRevived++;
     continue;
   }
   const target = livePages.has(slug) ? `/company/${slug}/` : '/';
   if (livePages.has(slug)) toCompany++; else toHome++;
-  lines.push(`/job/${id}/  ${target}  301`);
+  moves[id] = target;
 }
 
-if (!existsSync(path.dirname(DIST_REDIRECTS))) {
+if (!existsSync(path.dirname(DIST_MOVES))) {
   console.log('[build_redirects] dist 가 없습니다. astro build 를 먼저 돌리세요.');
   process.exit(1);
 }
 
-const header = '\n# 마감 뒤 완전히 빠진 공고의 영구 넘겨보내기 (scripts/build_redirects.mjs 가 자동 생성, 손으로 고치지 마세요)\n';
-appendFileSync(DIST_REDIRECTS, header + lines.join('\n') + '\n', 'utf-8');
+writeFileSync(DIST_MOVES, JSON.stringify(moves), 'utf-8');
 
-console.log(`[build_redirects] ${lines.length}건 추가 (회사로 ${toCompany}건 · 홈으로 ${toHome}건`
-  + `${skippedRevived ? ` · 되살아나서 건너뜀 ${skippedRevived}건` : ''}) → ${DIST_REDIRECTS}`);
-if (lines.length > 1800) {
-  console.log(`[build_redirects] 주의: ${lines.length}건은 클라우드플레어 _redirects 한도(약 2,000줄)에 가깝습니다. 위 주석 참고.`);
-}
+console.log(`[build_redirects] ${Object.keys(moves).length}건 (회사로 ${toCompany}건 · 홈으로 ${toHome}건`
+  + `${skippedRevived ? ` · 되살아나서 건너뜀 ${skippedRevived}건` : ''}) → ${DIST_MOVES}`);
