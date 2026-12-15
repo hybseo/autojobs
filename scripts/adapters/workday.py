@@ -81,8 +81,6 @@ import urllib.parse
 import urllib.request
 import zlib
 
-import relay_client
-
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 "
       "(+https://searchjob.co.kr job aggregator)")
@@ -193,12 +191,14 @@ def _read(r):
 
 def _post(url, body):
     headers = _headers(url, post=True)
-    if relay_client.relay_enabled():
-        # 2026-12-15: 일부 워크데이 서버(wd1·wd3·wd5)가 해외(깃허브 액션)
-        # 접속만 막는 것을 대표님이 국내 접속으로 확인했습니다. 헤더는
-        # 그대로 두고 보내는 위치만 서울로 옮깁니다 (relay_client.py 참고).
-        _, raw = relay_client.relay_post(url, headers, json.dumps(body).encode())
-        return json.loads(raw)
+    # 서울 중계를 쓰지 않습니다 (2026-12-15)
+    # ---------------------------------------
+    # 한때 해외 접속 차단으로 보고 서울 중계(scripts/relay_client.py)를
+    # 거치게 했습니다. 그 뒤 머리글을 채워 깃허브 러너에서 직접 시험하니
+    # (try.yml) wd1·wd3·wd5·wd503 26곳 전부 정상으로 읽혔습니다. 대표님
+    # 지시대로 "머리글로 안 될 때만 국내 서버" 이므로 워크데이는 직접
+    # 읽습니다. 중계 서버는 sec-fetch·origin 머리글을 넘기지 않아, 거치면
+    # 오히려 다시 막힐 수 있습니다. 더존·다우기술만 중계를 씁니다.
     req = urllib.request.Request(
         url, method="POST", data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=25) as r:
@@ -207,9 +207,6 @@ def _post(url, body):
 
 def _get(url):
     headers = _headers(url)
-    if relay_client.relay_enabled():
-        _, raw = relay_client.relay_get(url, headers)
-        return json.loads(raw)
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=25) as r:
         return _read(r)
