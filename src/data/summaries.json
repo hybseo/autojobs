@@ -230124,6 +230124,1794 @@
     "Vision/센서 기반 자동화, 데이터 분석 및 AI 툴 활용 능력 우수자"
    ],
    "loc": ""
+  },
+  "cowayhr-137441": {
+   "gist": "코웨이 유구공장에서 생산 설비·공정·제조 시스템 기술의 기획·개발과 양산 적용을 맡을 생산기술 경력자",
+   "duties": [
+    "생산 설비 운영 계획·예산 관리, 유지보수·효율화, 신규 자동화 설비 도입·셋업",
+    "제품·부품 조립/검사/적재 기술 업무 및 공정 설계·최적화",
+    "제조 관리 시스템 기획·구축·운영 및 설비·기술 과제 기획·운영",
+    "제품·부품 기구 설계와 구조 검토·분석"
+   ],
+   "quals": [
+    "산업공학, 기계·전기전자, 자동화 공학 등 관련 전공 학위",
+    "2D/3D 기구 설계 툴 활용, 기구 도면(CAD)·전기 회로도 해독 역량",
+    "PLC 제어·운용 및 모터·센서류 등 제어 기술 이해·활용 역량",
+    "통계 분석 툴 활용 및 데이터 기반 분석 역량"
+   ],
+   "prefs": [
+    "제조업 생산기술·설비기술 관련 업무 경험",
+    "기계기사, 전기기사, 설비보전기사, 자동화기능사 등 직무 관련 자격증"
+   ],
+   "loc": "유구공장"
+  },
+  "greenhouse-coupang-8472776": {
+   "gist": "이천2 풀필먼트 센터의 재고 정확도 개선·Cycle Count·감사 대응 등 재고관리(ICQA)를 기획·운영할 선임 재고관리자 (관련 직무 4년 이상)",
+   "duties": [
+    "재고 데이터 결함 분석과 재고 정확도 개선 인사이트 도출·액션 플랜 수립, 재고 Cycle Count 운영",
+    "재고 품질 확보를 위한 FC 공정별 프로세스 준수 점검 및 교육",
+    "풀필먼트 센터 재고업무 기획·운영과 현장인력 관리, Audit 기획 및 감사 대응",
+    "Aging·판매불가 재고 모니터링과 데이터 분석·기획·운영 적용, 센터 Capacity 관리",
+    "자동화물류·설비자동화 센터 현장운영 데이터 분석·기획 및 운영"
+   ],
+   "quals": [
+    "관련 직무 경험 4년 이상",
+    "PM·PI 이력 기반의 데이터 분석·인사이트 도출 프로젝트 리딩 경험",
+    "WMS 사용 경험",
+    "인력관리 및 팀 리딩 역량"
+   ],
+   "prefs": [
+    "SQL 또는 태블로 등 활용 가능",
+    "물류센터 운영 또는 유관 경력"
+   ],
+   "loc": "이천2 센터 - 경기도 이천시 마장면 이장로 329-38"
+  },
+  "greenhouse-coupang-8486705": {
+   "gist": "쿠팡이츠 Quick Commerce의 마케팅 디자인 전략과 키비주얼을 주도하고 디자인 시스템을 구축할 Senior Marketing Designer (7년 이상)",
+   "duties": [
+    "Quick Commerce 비즈니스 목표와 고객 이해 기반의 마케팅 디자인 전략 및 크리에이티브 방향성 수립",
+    "인앱 배너·프로모션 페이지·서비스 소개 콘텐츠·외부 채널 디자인 기획, 주요 캠페인 비주얼 콘셉트와 키비주얼 개발",
+    "고객 인사이트와 성과 지표 기반 디자인 실험으로 인지·탐색·구매 전환 개선",
+    "마케팅 디자인 시스템·가이드라인·제작 체계 구축, AI·자동화 기술로 업무 프로세스 개선",
+    "디자인 프로젝트 리드 및 디자인 리뷰로 팀 크리에이티브 품질 향상"
+   ],
+   "quals": [
+    "온라인 서비스·커머스·브랜드 환경에서 마케팅·콘텐츠 디자인 실무 7년 이상 및 디자인 프로젝트 리드 경험",
+    "고객 인사이트·A/B 테스트·성과 데이터 기반으로 디자인을 개선해 비즈니스 성과를 낸 경험",
+    "Figma, Photoshop, After effect 등 주요 디자인 툴 전문 활용 역량",
+    "디자인 의도를 논리적으로 전달하고 이해관계자와 협업하는 역량",
+    "AI 및 새로운 디자인 기술을 실무에 활용해 크리에이티브·효율을 개선한 경험"
+   ],
+   "prefs": [
+    "eCommerce 환경 마케팅 디자인 경험",
+    "모션 그래픽, 3D 디자인(Cinema 4D) 등 차별화된 전문성",
+    "AI 기반 디자인 워크플로우 구축 또는 마케팅 디자인 시스템·템플릿 구축 경험",
+    "디자인 방향성 제시·멘토링·지식 공유로 팀 역량 향상에 기여한 경험"
+   ],
+   "loc": ""
+  },
+  "greenhouse-coupang-8486844": {
+   "gist": "실험·인과추론·고급 통계로 쿠팡 고객 행동과 제품 성과를 분석하고 재사용 가능한 분석 체계를 만들 Staff Data Scientist, Product Analytics (관련 경력 8년 이상)",
+   "duties": [
+    "제품 성공 지표·KPI 프레임워크·측정 전략 정의 및 PM·사업 조직과 모호한 질문을 가설·분석 계획으로 구체화",
+    "복잡한 사용자 행동·고객 여정 심층 분석으로 성장 기회와 pain point 발굴·정량화",
+    "A/B 테스트 설계·평가와 causal inference·quasi-experimental 방법으로 incremental impact 추정",
+    "panel data·longitudinal·Bayesian·hierarchical modeling 등 고급 통계 및 ML 모델 적용",
+    "검증된 분석 방법론·모델을 재사용 가능한 도구·자동화 워크플로로 전환해 조직 전반 확산"
+   ],
+   "quals": [
+    "Statistics, Economics, Data Science, CS, Applied Mathematics 등 정량 분야 학사·석사 또는 동등 경험",
+    "Product Analytics·Data Science·Applied Statistics 등 관련 경력 통상 8년 이상",
+    "통계적 추론·실험 설계·가설 검정 역량과 제품 KPI·측정 프레임워크 정의 경험",
+    "대규모 데이터 분석을 위한 SQL·Python 고급 활용, 재현 가능한 분석 워크플로 구축 경험",
+    "기술·비기술 이해관계자 대상 커뮤니케이션 역량과 AI 도구 실무 활용 경험"
+   ],
+   "prefs": [
+    "고객 행동 심층 분석으로 고임팩트 제품·성장 기회를 발굴·규모화·우선순위화한 성과",
+    "타 팀에서 재사용된 분석 방법론·모델·측정 프레임워크 개발 경험",
+    "causal inference, 실험 설계, panel data·longitudinal 등 고급 통계 방법 적용 전문성",
+    "비즈니스 가치를 낸 통계·ML 모델 개발·운영 경험, 분석 표준·self-service 역량 구축 경험"
+   ],
+   "loc": ""
+  },
+  "greeting-cswind-239816": {
+   "gist": "풍력타워 제조사 CS WIND에서 신사업 발굴과 M&A·지분투자·JV 거래를 수행할 Business Development 경력자 (8년 이상)",
+   "duties": [
+    "신규 사업 및 투자기회 발굴과 초기 검토",
+    "M&A·지분투자·JV 등 투자 거래 구조 설계, 계약 협상 및 실행",
+    "사업성 분석, 재무모델 검토 및 가치평가, 투자심의·경영진 보고자료 작성",
+    "그룹 내 지분·사업 구조재편 및 세무·회계 영향 검토, 기존 투자자산 관리와 Exit 전략 검토·실행",
+    "회계법인·법무법인·금융기관 등 외부 자문사 및 거래 상대방과의 협업"
+   ],
+   "quals": [
+    "전략/신사업, 투자, M&A, Corporate Finance, PE/IB, 회계법인 Deal Advisory 등 관련 경력 8년 이상",
+    "M&A 또는 지분투자 거래를 Closing까지 수행한 경험",
+    "산업·시장 분석 기반 투자 논리 수립, 재무모델·투자수익성 분석 역량",
+    "거래구조·주요 계약조건 분석으로 핵심 리스크와 대응방안 도출 역량",
+    "비즈니스 영어 업무 수행 가능"
+   ],
+   "prefs": [
+    "CPA, CFA 등 관련 자격 보유",
+    "Cross-border 거래 또는 구조재편 실무 경험",
+    "에너지·인프라 분야 투자 경험"
+   ],
+   "loc": ""
+  },
+  "greeting-gccompany-248504": {
+   "gist": "여기어때 앱·웹의 홈과 숙소 탐색 흐름을 개선하고 교차 판매를 설계할 CX Lab Product Owner (B2C PO·PM·기획 3년 이상)",
+   "duties": [
+    "홈·숙소 탐색 리스트 중심으로 발견→비교→상세 페이지 이동 흐름 개선, 제품 목표·로드맵 수립",
+    "전시 영역 구성, 숙소 노출 기준, 카드에 표시할 가격·혜택·예약 가능 여부 등 정보 설계",
+    "고객 여행지·일정·탐색 행동 기반 항공·패키지 등 관련 상품 교차 판매 설계 및 효과 검증",
+    "디자인·개발·데이터·사업·운영과 협업해 실험 설계부터 출시·후속 개선 주도",
+    "A/B 테스트로 예약 전환율·매출 효과 검증 후 확대·추가 실험·원복 판단"
+   ],
+   "quals": [
+    "모바일 앱·웹 기반 B2C 서비스 PO·PM·서비스 기획 3년 이상",
+    "고객 행동 데이터와 피드백으로 문제 정의, 개선 가설·성공 지표 설정 경험",
+    "유관 직군과 제품 개선을 주도하고 출시 후 결과를 측정해 의사결정에 반영한 경험",
+    "고객 가치·사업 효과·구현 비용 기반 우선순위·범위 조율 역량"
+   ],
+   "prefs": [
+    "여행·숙박 플랫폼, 커머스 또는 O2O에서 탐색~예약·구매 전환 퍼널 개선 경험",
+    "A/B 테스트 직접 설계·분석 또는 SQL·제품 분석 도구로 고객 행동 분석 경험",
+    "생성형 AI로 고객 피드백 분석·프로토타입 제작 등 가설 검증을 빠르게 진행한 경험"
+   ],
+   "loc": ""
+  },
+  "greeting-healingpaper-204702": {
+   "gist": "WhatsApp·LINE·WeChat 등으로 들어오는 해외 고객 문의를 미용의료 예약·내원·사후 케어까지 이끌 힐링페이퍼 신사업 채팅 상담 세일즈 컨설턴트 (6개월 계약직)",
+   "duties": [
+    "영어권·중화권 해외 고객 문의를 받아 고민을 해소하고 예약으로 연결",
+    "캔슬 신호를 미리 읽고 선제 팔로업해 예약 고객의 실제 내원 관리",
+    "시술·수술 후 사후 케어 소통으로 만족도·재방문·소개로 이어지는 신뢰 관계 구축",
+    "번역·응대 초안 작성 등 반복 업무에 ChatGPT·Claude 등 AI 도구 활용"
+   ],
+   "quals": [
+    "Type A(상담 유경험자): 피부과·성형외과 상담실장 또는 해외 고객 채팅상담 경력",
+    "Type B(외국어 가능자): 영어 또는 중국어 원어민 수준 커뮤니케이션",
+    "내부 팀·매니저와 한국어 소통 가능, WhatsApp·Instagram·LINE·WeChat 등 메신저·SNS 소통에 익숙한 분",
+    "AI 도구 업무 활용에 거부감이 없고 주도적으로 실행하는 분"
+   ],
+   "prefs": [
+    "피부과·성형외과 근무 경험, 영어·중국어 상담 가능 (Type A)",
+    "MSO 또는 의료관광 에이전시 근무 경험, 업종 무관 세일즈·고객 상담 경험",
+    "다양한 국적 고객 응대 또는 다문화 환경 근무 경험",
+    "외국 국적자의 경우 TOPIK 6급, F-2 비자 등 취업 가능 체류 자격"
+   ],
+   "loc": ""
+  },
+  "greeting-kakaomobility-248084": {
+   "gist": "전기자전거 런칭센터에서 신규 기기의 점검·검수 앱 확인·출고 준비 등 현장 운영을 지원할 계약직 담당자 (5개월, 경력 무관)",
+   "duties": [
+    "신규 전기자전거 점검과 통신 상태 확인, 출고 준비 등 현장 업무",
+    "기능점검·주행테스트 이상 항목 재점검과 수리 완료 기기 재검수",
+    "검수 앱으로 시스템 연결 상태·블루투스(BLE) 작동 여부 확인, 고장 증상·원인 점검 결과 기록",
+    "출고 대상 기기번호와 출고 명단 대조, 차량별 출고 리스트 정리",
+    "입고 수량 확인, 자전거 이동·정렬, 상차 지원, 작업 공간 정리 등 창고 현장 업무 지원"
+   ],
+   "quals": [
+    "스마트폰 앱을 설치하고 안내에 따라 검수 결과를 꼼꼼히 입력할 수 있는 분",
+    "검수표 항목과 기기번호를 확인하고 점검 결과를 정확하게 기록할 수 있는 분",
+    "화성 동탄·안성 보개 런칭센터 중 한 곳 이상 출퇴근 가능하고 계약기간 5개월 근무 가능한 분",
+    "해외여행에 결격사유가 없는 분 (남자는 군필 또는 면제)"
+   ],
+   "prefs": [
+    "카카오 T 바이크 등 모빌리티 서비스와 현장 운영에 관심이 있는 분",
+    "앱과 운영 시스템으로 기기 연결 상태 확인과 검수~출고 진행 관리를 배워보고 싶은 분",
+    "자전거를 직접 만지며 점검하거나 공구를 사용하는 작업을 좋아하는 분"
+   ],
+   "loc": "화성 동탄 런칭센터(경기도 화성시 동탄구 경기동로 348), 안성 보개 런칭센터(경기도 안성시 보개면 서동대로 5844)"
+  },
+  "greeting-kurly-248478": {
+   "gist": "건강관리 서비스 루션의 유입부터 활성·재방문까지 성장 퍼널을 설계하고 개선할 그로스 마케터 (5년 이상)",
+   "duties": [
+    "유입·가입·활성·재방문 퍼널 지표 정의와 목표 관리, 데이터 기반 성장 병목 발굴 및 그로스 과제 수립",
+    "SNS·검색·커뮤니티 등 오가닉 채널 전략 수립·운영, 서포터즈·크리에이터 협업 기획",
+    "온보딩·푸시·앱 내 이벤트 등 CRM 캠페인 기획·실행, 공유·초대 바이럴 구조 설계",
+    "가설 수립 및 A/B 테스트 설계·운영, 결과를 기획·디자인·개발 직군과 공유해 제품 개선으로 연결"
+   ],
+   "quals": [
+    "그로스 또는 퍼포먼스 마케팅 실무 경력 5년 이상",
+    "채널 전략을 직접 세우고 실행해 성과를 낸 경험",
+    "데이터로 성과를 분석하고 근거를 들어 의견을 제시하는 역량",
+    "정해진 답이 없는 환경에서의 주도성, 다양한 직군과의 소통·협업"
+   ],
+   "prefs": [
+    "앱 서비스 초기 성장 단계의 사용자 확보·리텐션 개선 경험",
+    "Amplitude, AppsFlyer, Airbridge 등 분석·어트리뷰션 도구 경험, SQL 데이터 추출·분석",
+    "푸시·인앱 메시지 등 CRM 마케팅, 인플루언서·서포터즈·커뮤니티 마케팅 운영 경험",
+    "헬스케어·웰니스·식품 분야 마케팅 경험"
+   ],
+   "loc": ""
+  },
+  "greeting-phcgroup-248484": {
+   "gist": "피에이치씨발레오써멀시스템스의 생산 현장 기계 보전을 맡을 경력직",
+   "duties": [
+    "현장 기계 보전 (원문에 세부 업무 기재 없음)"
+   ],
+   "quals": [],
+   "prefs": [],
+   "loc": ""
+  },
+  "greeting-phcgroup-248485": {
+   "gist": "피에이치씨발레오써멀시스템스 현장의 전기 보전을 맡을 경력직",
+   "duties": [
+    "피에이치씨발레오써멀시스템스 현장 전기 보전"
+   ],
+   "quals": [],
+   "prefs": [],
+   "loc": ""
+  },
+  "greeting-pulmuone-248528": {
+   "gist": "풀무원 가전마케팅팀에서 주방가전의 상품 기획부터 개발·출시·운영까지 전 과정을 맡을 계약직 Product Manager (1년)",
+   "duties": [
+    "주방가전 상품 기획 및 개발",
+    "시장·산업·기술 트렌드와 고객·경쟁사 분석을 통한 상품 전략 수립, 신제품 사업성·가격 경쟁력 분석",
+    "OEM 제조사 발굴·제품 소싱과 협력업체 관리",
+    "개발·프로젝트 일정 관리와 유관부서 협업",
+    "제품별 가격 전략 수립·수익성 분석, 출시 전후 상품 운영 및 개선 지원"
+   ],
+   "quals": [
+    "학사 이상",
+    "주방가전에 대한 관심과 이해",
+    "원활한 커뮤니케이션·협업 역량과 데이터 분석 기반 문제 해결·인사이트 도출 능력",
+    "MS Office(Excel, PowerPoint 등) 활용 가능"
+   ],
+   "prefs": [
+    "영어 또는 중국어 등 외국어 활용 가능",
+    "온·오프라인 시장 조사 및 데이터 분석 경험"
+   ],
+   "loc": "서울시 강남구 수서동"
+  },
+  "greeting-s2w-248465": {
+   "gist": "S2W 데이터 엔지니어링실에서 데이터 수집 모니터링·운영을 맡고 그 경험을 AI 에이전트 자동화에 반영할 수집 운영 엔지니어 인턴",
+   "duties": [
+    "주요 수집 대상 상태 확인, 수집 결과 대조·요청 및 모니터링 기록",
+    "수집용 외부 자원 현황 파악·관리, 수집기·파서 이상 알림 1차 분류·처리 및 자동 복구 결과 검토",
+    "수집 요청 대응과 수집 주기·우선순위 등 운영 정책 조정",
+    "문제 유형·처리 방법을 정리해 AI 에이전트의 자동 감지·자동 복구에 반영, 반복 확인 작업의 에이전트 이관"
+   ],
+   "quals": [
+    "AI 코딩 도구나 LLM으로 직접 도구를 만들거나 반복 작업을 자동화해 본 경험 (과제·개인 프로젝트 포함)",
+    "HTTP·브라우저·로그인과 세션 등 웹 동작 방식에 대한 기본 이해",
+    "로그와 지표로 문제 원인을 좁혀 가는 역량, 확인 내용과 판단 근거 정리 능력",
+    "정해진 보안 규칙과 업무 환경 준수"
+   ],
+   "prefs": [
+    "프로그래밍 언어로 데이터를 다뤄 본 경험, QA·IT 시스템 운영·모니터링 경험",
+    "웹 크롤링·데이터 파이프라인 동작 이해",
+    "사이버 보안·위협 인텔리전스 분야 관심, 영어 웹 페이지·기술 문서 독해",
+    "Linux, Docker, Kubernetes 사용 경험"
+   ],
+   "loc": "수내역 도보 3분 거리 오피스"
+  },
+  "greeting-skshieldus-247195": {
+   "gist": "주·야간 긴급 신호 출동과 ATM 장애 처리, 보안시스템 점검을 맡을 SK쉴더스 BluePatrol 출동 보안직 신입 (인턴 6개월 후 정규직 전환)",
+   "duties": [
+    "주/야간 긴급상황 신호 출동",
+    "금융권 365코너 출동 및 ATM기 장애 처리",
+    "보안시스템 정기점검 및 유지보수",
+    "고객서비스(A/S, 고객 방문, 관리 등)"
+   ],
+   "quals": [
+    "고등학교 졸업 이상 또는 동등학력(검정고시) 인정자",
+    "2종 보통 이상 운전면허 소지(운전경력 1년 이상)",
+    "남성의 경우 군필 또는 면제확정자",
+    "경비업법 제10조 경비원 결격사유, 총포·도검·화약류 법률 제13조 결격사유에 해당하지 않는 자"
+   ],
+   "prefs": [
+    "경비지도사(일반 또는 기계) 자격증 소지자",
+    "네트워크관리사, 영상정보관리사, 전기·통신분야 자격증 소지자"
+   ],
+   "loc": "전국(일부 지역) 제주지역 제외"
+  },
+  "greeting-snstech-248390": {
+   "gist": "주요 고객사(S사) 영업과 영업전략·실적 관리를 맡을 에스앤에스텍 시니어 영업관리자 (B2B 제조업 영업 10년 이상)",
+   "duties": [
+    "영업전략 수립 및 실적 관리",
+    "주요 고객사(S사) 영업 및 전략 파트너십 강화",
+    "경쟁사·고객사 등 시장동향 분석",
+    "고객 요구사항 및 이슈 대응, 유관부서 협업 주도"
+   ],
+   "quals": [
+    "공학·상경계열 학사 이상",
+    "B2B 제조업 영업 경력 10년 이상",
+    "영어 필수"
+   ],
+   "prefs": [
+    "반도체 업계 경력자"
+   ],
+   "loc": "용인"
+  },
+  "hanwha-20290": {
+   "gist": "리서치센터 기업분석팀에서 시니어 애널리스트의 산업·기업분석과 NDR 등 외부 행사, 내부 공통 업무를 지원할 RA(Research Assistant)",
+   "duties": [
+    "시니어 애널리스트 담당 산업 및 기업분석 업무 보조",
+    "NDR, Corp.day 등 외부 행사 지원",
+    "모닝미팅 세팅 등 내부 공통 지원 업무"
+   ],
+   "quals": [
+    "리서치센터 RA 산업계 직무 경험"
+   ],
+   "prefs": [
+    "영어 능통"
+   ],
+   "loc": "서울 여의도(본사)"
+  },
+  "hec-137489": {
+   "gist": "발전플랜트 소방전기(Fire Detection & Alarm System) 설계·제도와 인허가 도면 작성을 맡을 현대엔지니어링 플랜트전기설계 계약직 경력자",
+   "duties": [
+    "소방시설법·화재안전기준(NFSC)에 따른 자동화재탐지·경보·유도등설비 등 소방전기설비 설계 및 기술검토",
+    "Riser & Block Diagram, Layout Drawing, Wiring Diagram, Cable Schedule & Interconnection Wiring Diagram 작성",
+    "소방전원·비상전원 및 소방 기계와의 인터페이스 설계, 소방 인허가 도면 작성",
+    "Material Take off(BOM), MR 작성 및 Technical Bid Evaluation, Vendor 도서 검토, As Built Drawing 작성",
+    "발주처 및 유관기관 기술협의"
+   ],
+   "quals": [
+    "전문학사 이상",
+    "국내 소방관계법령·화재안전기준에 따른 소방전기 설계 실무경험 (설계 및 제도)",
+    "CAD로 소방전기 상세설계 도면을 직접 작성·수정 가능"
+   ],
+   "prefs": [
+    "국내 발전소·석유화학 플랜트 소방전기설비 설계 경력 3년 이상",
+    "소방설비기사(전기분야) 자격 보유",
+    "전기기사/전기공사기사 자격 보유"
+   ],
+   "loc": "국내현장(서울)"
+  },
+  "hmc-2026N2433": {
+   "gist": "차량 기능 사양과 SW 기능 할당의 정합성을 검토하고 통합 평가 환경에서 구현 가능성과 시스템 성능을 검증할 차량 SW 통합 경력자 (5년 이상)",
+   "duties": [
+    "차량 기능 사양과 SW Function Allocation 간 정합성 검토, 모듈 간 의존성·인터페이스 연계 이슈 분석",
+    "기능 사양의 SW 모듈·프로토타입 구체화를 통한 통합 기능 사양 평가 환경에서의 구현 가능성 및 모듈 간 연동 검증",
+    "성능 지표 기준 통합 기능 성능 측정·분석 — End-to-end latency·timing, 네트워크·노드별 데이터 용량과 병목, 확장성·동기화 특성",
+    "ECU 초기화, 네트워크 형성, wake-up 및 Sleep/Power-down 등 시스템 동작 특성 검증",
+    "통합 평가·실차 검증 결과를 활용한 기능 사양·아키텍처 개선 사항 도출"
+   ],
+   "quals": [
+    "전기/전자, 컴퓨터/소프트웨어, 자동차공학 등 관련 분야 학사 이상",
+    "기능 사양 기반 SW 모듈 개발, 시스템 통합, 임베디드 SW 또는 시스템 성능 분석 경력 5년 이상",
+    "기존 기능 아키텍처·기능 사양·SW 기능 분배 기준을 해석하고 정합성을 평가한 경험",
+    "SW 모듈 개발·시뮬레이션, 요구사항·사양 관리 및 데이터 분석 도구 활용 역량"
+   ],
+   "prefs": [
+    "기능 사양을 SW 모듈로 구체화하고 통합 환경에서 구현 가능성을 평가한 경험",
+    "임베디드 SW 개발·프로토타이핑, 기능 할당·사양 관리 또는 차량 통신·성능 측정 도구 활용 경험"
+   ],
+   "loc": ""
+  },
+  "hmc-2026N2434": {
+   "gist": "차량 요구사항을 바탕으로 기능 아키텍처와 SW Function Assignment 기준을 정의하고 사양 정합성 분석 체계를 구축할 현대자동차 차량 SW 기능 아키텍처 설계 경력자 (2년 이상)",
+   "duties": [
+    "기능을 시스템·SW 구성요소에 할당하고 SW Function Assignment 기준·근거·제약사항 수립 및 관리",
+    "계층·모듈별 책임과 인터페이스/API 사양 정의, 요구사항·기능 사양·기능 할당 간 추적성 관리",
+    "중복·누락·추적성 점검 규칙 정의 및 대규모 사양 데이터 정합성 분석 방법론·AI 기반 분석 모델 개발",
+    "기능 사양 데이터 관리·분석 도구 개발, 통합 기능 평가 결과 분석으로 개선 사항 도출"
+   ],
+   "quals": [
+    "전기/전자, 컴퓨터/소프트웨어, 시스템공학 등 관련 분야 학사 이상",
+    "차량 기능 아키텍처, SDV SW 아키텍처, SW 기능 할당 또는 기능 사양 개발 경력 2년 이상",
+    "차량·시스템 요구사항 분석과 기능 아키텍처 또는 SW 구조 정의 경험"
+   ],
+   "prefs": [
+    "차량용 SDV SW 아키텍처 및 Function Assignment 기준 수립 경험",
+    "데이터 처리·분석, 요구사항 관리, AI 기반 분석 보조, 대시보드 또는 사양 관리 도구 개발 경험"
+   ],
+   "loc": ""
+  },
+  "hmc-2026N2435": {
+   "gist": "새 전기전자·SW 아키텍처에 맞춰 차량 레벨 기능 사양을 개발하고 SW 기능 할당·End-to-End 추적성과 통합 검증을 맡을 차량 SW 기능 사양 개발 경력자 (5년 이상)",
+   "duties": [
+    "차량 레벨 기능 사양 개발 및 정합성 종합 검토·관리",
+    "상세 기능 단위 End-to-end 추적성 관리와 기능 재분배를 통한 효율적 차량 기능 구현 지원",
+    "변경되는 시스템 요구사항을 반영한 시스템·기능 사양 개선",
+    "시스템·차량 통합 시험/평가 단계의 통합 기능 검증 및 결과 기반 기능 사양·아키텍처 개선 지원"
+   ],
+   "quals": [
+    "전기/전자, 컴퓨터/소프트웨어, 자동차공학 등 관련 분야 학사 이상",
+    "기능 사양 기반 SW 모듈 개발, 시스템 통합, 임베디드 SW 또는 시스템 개발 경력 5년 이상",
+    "차량 시스템별 요구사항 분석을 통한 하위 시스템 구성 경험",
+    "SW 모듈 개발·시뮬레이션, 요구사항·사양 관리 및 데이터 분석 도구 활용 역량"
+   ],
+   "prefs": [
+    "SW Function Allocation 정합성·연계성 분석 경험",
+    "차량 양산·시작차 개발, SIL/HIL 또는 통합 기능 사양 평가 환경 활용 경험",
+    "Connectivity, 인포테인먼트·Cluster, 충방전, Thermal·Climate Control 개발 경험",
+    "임베디드 SW 개발·프로토타이핑, 기능 할당·사양 관리, 차량 통신·성능 개발 도구 활용 경험"
+   ],
+   "loc": ""
+  },
+  "kolon-KPC202612140001": {
+   "gist": "신제품 급여 등재·약가 협상 전략과 약가 사후관리, 정책·대관 대응을 맡을 코오롱제약 약사팀 약가 담당 경력자",
+   "duties": [
+    "신제품 급여 등재 전략 수립·실행 및 약가 협상 전략 수립·협상 수행",
+    "재평가, 사용량-약가 연동제 등 약가 사후관리 대응",
+    "약가·급여·건강보험 정책 변화 모니터링 및 사업 영향 분석",
+    "보건복지부·심평원·건보공단 등 유관기관 동향 파악 및 제약바이오협회 등 단체 활동",
+    "약가 표준 프로세스 구축 및 규정·정책 변화 Knowledge Management 체계 구축"
+   ],
+   "quals": [],
+   "prefs": [],
+   "loc": ""
+  },
+  "nc-101531": {
+   "gist": "리니지2 2027년 신규 업데이트에서 기존 3D 캐릭터 리소스 수정과 리깅·스키닝 수정을 맡을 단기계약직 3D 캐릭터 아티스트 (경력 1~2년)",
+   "duties": [
+    "기존 3D 캐릭터 리소스(의상, 갑옷, 장신구 등) 수정 작업",
+    "캐릭터 리깅(Rigging)·스키닝(Skinning) 관련 간단한 수정 작업",
+    "엔진 내 적용 상태 확인"
+   ],
+   "quals": [
+    "3ds Max를 활용한 3D 캐릭터 모델링 및 기본적인 리깅·스키닝 수정 가능",
+    "캐릭터 텍스처 수정·보완 작업 가능",
+    "<리니지2>와 아트 스타일에 대한 이해",
+    "포토샵 사용 가능"
+   ],
+   "prefs": [
+    "BodyPaint 3D 및 3D 페인팅 tool 사용 가능"
+   ],
+   "loc": ""
+  },
+  "ninehire-a12bacb0-f385-11": {
+   "gist": "스마트팩토리 솔루션 기업에서 솔루션 품질보증과 구축사업 QA, 프로젝트 방법론 관리를 맡을 QA/PMO 경력자 (5~15년)",
+   "duties": [
+    "솔루션 품질 기준 및 QA 프로세스 수립·운영, 테스트 케이스 설계·실행, 결함 등록·추적 및 조치 확인",
+    "스마트팩토리 구축사업 산출물 작성 지원 및 품질 점검, 주요 사업 품질관리 지원",
+    "프로젝트 수행 방법론 정립·관리 및 사내 방법론 교육",
+    "AI를 활용한 개발 프로세스·방법론 설계와 사내 적용·확산"
+   ],
+   "quals": [
+    "경력 5년 이상 15년 이하",
+    "학사 이상 (공학, 산업공학, 경영학, IT 관련 전공 우대)",
+    "IT/SI 사업 또는 소프트웨어 제품 개발 경험, 품질 기준·프로세스 수립 경험",
+    "테스트 케이스 설계·실행 및 결함 관리 경험, 또는 SI 산출물 품질 점검 경험"
+   ],
+   "prefs": [
+    "제품 QA와 SI 사업 QA를 모두 경험한 분",
+    "AI 관련 자격 또는 활용 경험",
+    "PMP 자격증 보유",
+    "제조/생산 도메인 이해"
+   ],
+   "loc": "서울특별시 서초구 효령로55길 23 동산빌딩"
+  },
+  "ninehire-cb1cbd20-f826-11": {
+   "gist": "제약 신제품 기획부터 과제 승인·공동개발 계약·프로젝트 모니터링까지 전사 포트폴리오를 관리할 포트폴리오개발 담당자 (신입 또는 관련 경력 3~10년)",
+   "duties": [
+    "핵심 전략에 맞는 사업별·질환별·제품군 발굴 및 중장기 전사 포트폴리오 구축·관리",
+    "의약품 시장·개발 동향 파악, 자체 개발 과제 제안 및 외부 위탁·도입 제품 발굴·타당성 검토",
+    "제제·임상·특허·허가 전략과 비용·일정 검토, 개발·투자 손익 평가, gate 평가 및 프로젝트 승인 절차 진행",
+    "공동개발·외부 위탁과제 계약 조건 검토·협상 및 체결·변경 관리",
+    "진행 프로젝트 변동성 모니터링과 지속·중단 평가 및 대안 수립"
+   ],
+   "quals": [
+    "학사 이상",
+    "영어를 활용한 비즈니스 커뮤니케이션 가능",
+    "신입 또는 제약산업 내 개발기획·사업개발·연구기획·포트폴리오 전략 등 관련 직무 경력 3년 이상 10년 이하"
+   ],
+   "prefs": [
+    "석사 이상, MBA, 약사 등 보건의료자격증",
+    "약학·화학·생명과학 또는 관련 전공"
+   ],
+   "loc": "보령 본사(서울특별시 종로구 창경궁로 136 보령빌딩)"
+  },
+  "sf-amorepacific-1362546766": {
+   "gist": "글로벌 마케팅 전략 수립과 캠페인을 End-to-End로 이끌 아모레퍼시픽 글로벌 마케팅 커뮤니케이션 담당 (관련 경험 8년 이상)",
+   "duties": [
+    "글로벌 마케팅 전략 수립 및 실행",
+    "캠페인 End-to-End 리딩 — 전략 수립, 크리에이티브 기획, 실행, 매체 성과분석",
+    "글로벌 주요 파트너 리테일러·시장·경쟁사 활동 조사 및 인사이트 도출",
+    "해외 법인·유통사 등과 Cross-functional 협업 및 커뮤니케이션"
+   ],
+   "quals": [
+    "관련 경험 8년 이상, 학사 이상(전공 무관)",
+    "브랜드 비주얼·컨텐츠 디자인 개발 유경험자",
+    "뷰티 브랜드 MC 실무 경험 (캠페인 기획, 바이럴, 오프라인행사, 콘텐츠 제작 등)",
+    "비즈니스 영어 가능자 (프레젠테이션 가능)"
+   ],
+   "prefs": [
+    "아마존, 틱톡 등 북미 시장 마케팅 경험 보유자"
+   ],
+   "loc": "서울"
+  },
+  "taekwang-137438": {
+   "gist": "HK금융파트너스 원주·김해·춘천·순천·천안 사업단에서 GA 직영 영업점과 설계사 조직을 총괄 운영할 위임직 사업단장 (경력)",
+   "duties": [
+    "직영 영업점 및 사업단 운영 총괄",
+    "설계사 조직 관리 및 영업활동 지원, 조직 리크루팅 및 효율·정착 관리",
+    "신계약 매출 및 생산성 관리",
+    "사업단 운영 전략 수립 및 실적 분석 등 GA 대리점 운영 전반"
+   ],
+   "quals": [],
+   "prefs": [
+    "법인보험대리점(GA) 사업단장·지점장 경력자, 생명·손해보험 영업 관리자 경력자",
+    "리크루팅 및 조직 확장 경험 우수자",
+    "영업조직 동반 위촉 가능자",
+    "영업교육 운영 경험자"
+   ],
+   "loc": "원주, 김해, 춘천, 순천, 천안 (HK금융파트너스 해당 사업단)"
+  },
+  "wonik-137375": {
+   "gist": "원익머트리얼즈 오창 사업장에서 플랜트 공정 엔지니어링 또는 전기계장·기계배관 설비 유지보수·엔지니어링을 맡을 공정기술/설비기술 경력자 (공정·기계배관 4~10년, 전기계장 4~6년)",
+   "duties": [
+    "[공정기술] Design Basis·PFD·P&ID·Heat & Material Balance 등 플랜트 공정 엔지니어링, HAZOP·Commissioning 수행",
+    "[공정기술] 공정 최적화·수율 개선·원가 절감, 공정 이상 대응 및 공정 표준·안전 관리",
+    "[설비기술-전기계장] 생산설비 예방보전·정기점검·고장 대응, 전기·계장 설비 유지보수와 가동률 개선, 신규 설비 셋업·시운전 지원",
+    "[설비기술-기계배관] Rotating Machine·Stationary Equipment 등 플랜트 기계/장치 설비 Full-Cycle 엔지니어링 (Data Sheet, TBE, Inspection, Installation, Commissioning)",
+    "[설비기술-기계배관] 공정개선에 따른 기계/장치 기술 검토와 설비 가동 안정화를 위한 유지보수"
+   ],
+   "quals": [
+    "[공정기술] 4년제 학사 이상 화학공학 관련 전공, 경력 4~10년, 플랜트 관련 Code·Standard·인허가 대응 및 위험성 평가 가능자",
+    "[전기계장] 학사 이상 전기공학 관련 전공, 경력 4~6년, 전기기사 또는 전기산업기사 보유, Auto Cad·Excel·Power Point 활용 가능",
+    "[기계배관] 4년제 학사 이상 기계공학 등 관련 전공, 관련 경력 4~10년, Auto Cad 활용 가능"
+   ],
+   "prefs": [
+    "[공정기술] 공정 설계 경험, Aspen One·Aspen HYSIS Dynamic 등 공정 Simulation, HTRI 등 H/E Thermal Rating, 화공기사·가스기사 등 자격증",
+    "[설비기술] 플랜트(화공/산업/발전 등) 설비 프로젝트 수행 경험, 반도체 특수가스 또는 케미컬 유경험자",
+    "[기계배관] 강도계산프로그램·3D Modeling 활용 가능자"
+   ],
+   "loc": "충청북도 청주시 청원구 오창읍 양청3길 30 (원익머트리얼즈 양청사업장)"
+  },
+  "workday-airliquidehr-------CPAP-Consultant-_R10106602": {
+   "gist": "수도권에서 처방의 관리와 수면양압기 세팅·마스크 피팅·환자 교육을 맡을 바이탈에어코리아 수면 헬스케어 컨설턴트",
+   "duties": [
+    "주요 처방의 관리 및 신규 의료진 발굴 (서울·인천·경기도 담당)",
+    "현장 수면양압기 전문 세팅, 마스크 피팅 및 환자 맞춤 교육",
+    "수면양압기 임대 계약·서류 작성과 고객 보험 청구 서류(처방전, 등록신청서 등) 관리",
+    "고객 상담 제공 및 수시 응급 방문"
+   ],
+   "quals": [
+    "운전 가능자 (운전면허증 필수)",
+    "학사 이상 졸업자"
+   ],
+   "prefs": [
+    "헬스케어 관련 경력 보유자 (수면기사, 임상병리사, 응급구조사 등)"
+   ],
+   "loc": "서울, 인천, 경기도"
+  },
+  "workday-airliquidehr-CPAP-Consultant_R10107108": {
+   "gist": "서울·경기·인천 지역 병원과 환자 자택을 방문해 수면양압기 설치·교육과 임대 계약·보험 청구 서류를 관리할 CPAP 컨설턴트 (신입 가능)",
+   "duties": [
+    "서울·경기·인천 지역 병원 또는 환자 자택 방문",
+    "현장에서 수면양압기 설치·회수 및 사용법·관리 방법 교육",
+    "수면양압기 고객 관리·상담 및 수시·정기 응급 방문",
+    "수면양압기 임대 계약 및 서류 작성, 고객 보험 청구 서류(처방전, 등록신청서 등) 관리"
+   ],
+   "quals": [
+    "신입 가능, 초대졸 이상",
+    "운전 가능자 (운전면허증 필수)"
+   ],
+   "prefs": [
+    "헬스케어 경력 보유자"
+   ],
+   "loc": "서울/ 경기/ 인천 지역"
+  },
+  "workday-airliquidehr-Local-Sourcing-Specialist--Technical-_R10106715": {
+   "gist": "전기·계장, 기계, 탱크 등 플랜트 핵심 설비 카테고리의 소싱·구매·공급사 관리를 맡을 에어리퀴드 Technical Local Sourcing Specialist (소싱 5년 이상)",
+   "duties": [
+    "전기·계장(E&I), 기계, 탱크 등 주요 플랜트 설비 카테고리의 전체 소싱 및 P2P 프로세스 수행",
+    "공급시장 조사·공급사 서베이와 공급사 선정·qualification, COUPA를 통한 RFx(RFI·RFP·RFQ) 진행",
+    "공급사 협상과 계약 체결·종결 관리 (필요 시 법무 지원)",
+    "구매 시스템·카탈로그 활용 구매 효율화와 공급사 대금 지급 이슈 해결",
+    "공급사 성과 관리·신규 공급사 도입 등 공급사 관계 관리와 원가·가치 분석 지원"
+   ],
+   "quals": [
+    "공학 학위 (경영학 학위 보유 시 이상적)",
+    "소싱 경력 5년 이상 (화학·O&G 또는 엔지니어링·구매·제조 등 유사 산업 선호)",
+    "한국어·영어 비즈니스 수준",
+    "설비·부품·MRO 지식과 매트릭스 조직에서의 전략 구매 경험",
+    "다양한 이해관계자와의 대인관계·커뮤니케이션 및 관계 관리 역량"
+   ],
+   "prefs": [],
+   "loc": ""
+  },
+  "workday-alcon-Surgical-Sales---_R-2026-51672": {
+   "gist": "부산 담당 지역에서 Alcon 수술 장비·제품 영업과 수술실 데모, 거래처 관리를 맡을 Surgical Sales (경력 무관)",
+   "duties": [
+    "담당 지역 내 Alcon 전체 매출 책임 및 배정 제품 sales quota 달성",
+    "수술실(O.R.) 스태프 대상 장비·제품 데모",
+    "마케팅 플랜 실행, 사전 계획에 따른 거래처 방문과 적정 빈도 커버, 고객 문의 대응",
+    "영업 시스템 보고서 적시·정확 제출 및 거래처 전략 기획",
+    "법규·윤리 및 사내 절차 준수"
+   ],
+   "quals": [
+    "학사 학위 (경력 무관)",
+    "해외 출장에 결격 사유가 없는 분 (남자는 병역필 또는 면제)"
+   ],
+   "prefs": [],
+   "loc": "부산"
+  },
+  "workday-alcon-VC-Digital-Experience-Manager--Project-Manager-_R-2026-51235": {
+   "gist": "알콘 비전케어 브랜드 디지털 플랫폼의 UX/UI·CRM·AI 챗봇 개발을 이끌 Digital Experience Manager (디지털 마케팅·플랫폼 관리 7년 이상)",
+   "duties": [
+    "에이전시·브랜드팀과 협업해 브랜드 디지털 플랫폼 개발·최적화",
+    "소비자 피드백과 이용 데이터 기반 UX/UI 개선",
+    "대시보드·리포트 구축과 retention·ROI 등 디지털 KPI 분석으로 의사결정 지원",
+    "CO·W&D·QA와 협업한 AI 챗봇 개발 리딩",
+    "CRM 기반 타기팅·맞춤 프로모션, 경쟁사 디지털 활동 벤치마킹, 개인정보·보안 등 규정 준수 관리"
+   ],
+   "quals": [
+    "경영학 등 관련 분야 학사 이상",
+    "영어·한국어 모두 유창",
+    "UX/UI 개선·CRM·데이터 분석을 포함한 디지털 마케팅 및 디지털 플랫폼 관리 7년 이상, IT 프로젝트 관리(PM) 실적",
+    "외부 에이전시 또는 개발 업체 관리 경험",
+    "해외 출장에 결격 사유가 없는 분 (남자는 병역필 또는 면제)"
+   ],
+   "prefs": [
+    "AI 챗봇 개발 경험"
+   ],
+   "loc": ""
+  },
+  "workday-amat-AGS-Account-Sales---Semiconductor-Service-Business_R2635527": {
+   "gist": "반도체 고객사의 account owner로서 Applied Global Services(AGS) 서비스 영업 전략을 세우고 계약을 성사시킬 Account Sales (엔지니어링·영업 5~20년)",
+   "duties": [
+    "Primary account owner로서 고객을 대표·관리하고 고객 니즈를 사내에 전달, 장기적 파트너십 구축",
+    "tool·module·fab 레벨 고객 니즈 파악 및 고객별 서비스 영업 전략 수립, AGS 포트폴리오(performance contracts, parts and labor, FabVantage analytics 등) 제안",
+    "Field Organization, Service Business Units, FabVantage, Legal, Contract Management 등과 협업해 솔루션·서비스 계약 추진",
+    "가격 제안서 작성과 협상, order-booking 및 매출채권 follow-up",
+    "고객 방문 기록·opportunity pipeline·strategic account plan 관리 및 forecast 업데이트"
+   ],
+   "quals": [
+    "엔지니어링 및/또는 영업 관련 분야 5~20년 경력",
+    "고객사 엔지니어링·구매·경영진과 효과적으로 소통하는 커뮤니케이션 역량",
+    "Field Service, Product Groups, Legal 등 cross-functional 협업 역량",
+    "고객 이슈 분석과 솔루션·비즈니스 가치 제시, 복잡한 다자간 상업 협상을 closing까지 이끈 경험"
+   ],
+   "prefs": [],
+   "loc": "Icheon-Gwango, KOR"
+  },
+  "workday-amat-Advanced-Packaging-Process-Support-Engineer_R2635361": {
+   "gist": "KINEX·MPP·PPC 등 Applied Materials advanced packaging 장비의 hybrid bonding 등 공정을 리드하고 고객 현장을 지원할 Senior Process Support Engineer (반도체 10년 이상)",
+   "duties": [
+    "KINEX, MPP, PPC 등 advanced packaging·bonding 플랫폼의 기술 리더십과 고객 현장 지원",
+    "Hybrid Bonding, TCV Bonding, Die-to-Wafer·Wafer-to-Wafer Bonding, Heterogeneous Integration 공정 책임 및 최적화",
+    "FEOL·BEOL부터 패키징까지 아우르는 process integration 전문가 역할, process characterization·DOE·yield 개선·qualification 리드",
+    "공정·장비·소재·integration 이슈의 root cause 분석 주도 및 고객·R&D·제조팀과 양산 솔루션 구축",
+    "주니어 엔지니어 멘토링과 NTI·고객 데모·product ramp 지원"
+   ],
+   "quals": [
+    "process engineering, process integration, advanced packaging 또는 기술개발 분야 반도체 경력 10년 이상",
+    "반도체 소자 구조, Front-End·Back-End 제조 흐름, process integration, yield 향상 전략 이해",
+    "고객 대면 반도체 제조 환경 지원 경험과 DOE·통계 분석·Failure Analysis·Root Cause Analysis 경험",
+    "유창한 영어 커뮤니케이션, 필요 시 fab 교대 근무 포함 고객 지원 가능"
+   ],
+   "prefs": [
+    "Hybrid Bonding, TSV, Chiplet Integration, 2.5D/3D Packaging 등 advanced packaging 기술 전문성",
+    "KINEX·MPP·PPC 등 Applied Materials 플랫폼 실무 경험",
+    "Master's 또는 Ph.D., Samsung·SK hynix·TSMC·Intel·OSAT 등 주요 반도체 제조사와 협업 경험",
+    "고객 기술 대응 및 기술 이전 리드 경험"
+   ],
+   "loc": "Hwaseong-Lucestar, KOR"
+  },
+  "workday-amat-FEP-Epitaxy-R-D-Customer-Engineer_R2635698": {
+   "gist": "고객사 현장에서 시니어 엔지니어와 함께 FEP/Epitaxy 장비를 설치·유지보수·업그레이드할 R&D Customer Engineer (관련 경력 1~2년)",
+   "duties": [
+    "시니어 Field Service Engineer와 협업해 고객 장비 설치·유지보수·업그레이드",
+    "digital analytics를 활용한 트러블슈팅 및 기본 진단 기법으로 장비 기술 이슈 대응",
+    "전기·진공·기계·plasma·유압·가스 시스템의 예방·사후 정비 (교육 제공)",
+    "고객과 직접 소통·조율"
+   ],
+   "quals": [
+    "Associate degree, 군 기술교육, field service 경력 또는 기술 자격 중 하나",
+    "customer/field service 지원 또는 관련 기술 분야 경력 1~2년",
+    "전기·기계 회로도 해석 및 기본 기술 문제 진단·해결 경험, 공압·유압·전자·진공·열역학 기초 역량",
+    "hand tool·디지털 멀티미터 사용, MS Excel·Word·PowerPoint 기본 활용",
+    "유효한 운전면허 및 필요 시 여권 발급 가능"
+   ],
+   "prefs": [
+    "customer/field service 지원 또는 관련 기술 분야 경력 2~4년"
+   ],
+   "loc": "Hwaseong-Lucestar,KOR"
+  },
+  "workday-amat-Global-Software-Support-Engineer_R2635291": {
+   "gist": "Etch 장비 포트폴리오의 소프트웨어 관련 고객 이슈를 분석·해결하고 SW 품질 개선을 이끌 Global Software Support Engineer (반도체 장비 업계 5년 이상)",
+   "duties": [
+    "Etch 제품의 소프트웨어 관련 고객 escalation 1차 기술 창구",
+    "Product·Process·Software Engineering 팀과 협업해 복잡한 SW·시스템·공정 이슈 트러블슈팅, 근본 원인 분석과 개선 조치",
+    "고객 사이트 SW 성능 추적과 필드 피드백을 제품 개선·향후 릴리스에 반영",
+    "SW 릴리스 검증, 고객 시나리오 테스트, NPI 지원 및 SW·필드 준비 계획 수립",
+    "고객 요구사항 수집·우선순위화, 기술 교육 프로그램 운영과 주니어 엔지니어 멘토링"
+   ],
+   "quals": [
+    "Engineering, Computer Science, Physics, Materials Science 등 관련 분야 학사",
+    "반도체 장비 업계 경력 5년 이상 (반도체 공정 배경 무관, Etch/FEP/EPI 선호)",
+    "고객 대면 환경에서 복잡한 SW·HW·공정 이슈 트러블슈팅 및 반도체 고객 기술 escalation 관리 경험",
+    "디지털 도구를 활용한 트러블슈팅·데이터 분석 역량, 글로벌 협업·커뮤니케이션 역량"
+   ],
+   "prefs": [
+    "반도체 장비 플랫폼 경험",
+    "장비 SW 아키텍처, tool control system, diagnostics, SW 검증 방법론 지식",
+    "NPI 및 SW 릴리스 배포 지원 경험, 기술 리더십·멘토링 경험"
+   ],
+   "loc": "Hwaseong-Lucestar, KOR"
+  },
+  "workday-amat-Non-Technical-Project---Program-Manager-IV_R2631925-1": {
+   "gist": "프로젝트·프로그램의 목표 설정부터 일정·비용·자원 관리와 신규 프로세스 개발까지 이끌 Non-Technical Project/Program Manager",
+   "duties": [
+    "담당 프로젝트·프로그램의 목표 정의 및 outcomes·milestones·타당성 검토·resource planning 등 사전 활동 수행",
+    "사양·비용·자원 활용·일정 등 사전 요구사항에 맞춘 프로젝트·프로그램 완수",
+    "전 단계 문서화 및 유관 부서 보고·전달, 회사 정책(Engineering/Lab notebook, 특허, 보안, 안전) 준수 관리",
+    "신규 프로세스·리포팅 체계 개발을 주도하고 제품·서비스 및 타 부서로 확산"
+   ],
+   "quals": [
+    "관련 분야 Bachelor's Degree",
+    "program/project management 경험",
+    "불확실한 환경에서의 의사결정, 경영진 대상 프레젠테이션 준비·발표 역량",
+    "Tableau/Power BI 등 시각화 도구, CoPilot/Claude 등 AI 도구, 데이터 분석 활용 역량",
+    "SAP 지식 및 ERP 시스템 경험"
+   ],
+   "prefs": [],
+   "loc": "Austin, TX / Bundang, KOR / Chandler, AZ / Hsinchu, TWN / Rehovot, ISR / Santa Clara, CA / Tokyo, JPN"
+  },
+  "workday-amat-Senior-Solution-Consultant---Pre-Sales_R2635271": {
+   "gist": "국내 반도체·첨단 제조 고객에게 Smart Manufacturing·Factory Automation·AI 제조 솔루션을 제안하고 수주까지 리드할 Senior Solution Consultant & Pre-Sales (반도체·제조 경력 15년 내외)",
+   "duties": [
+    "국내 반도체·첨단 제조 고객 대상 신규 사업 기회 발굴 및 고객사 경영진·제조·품질·DX 조직과 관계 구축",
+    "Smart Manufacturing·Factory Automation 기반 기술 컨설팅과 Digital Transformation Roadmap 제안",
+    "Solution Architecture·Value Proposition 개발, 제안서 작성, 고객 워크숍·PoC·기술 프레젠테이션 리드",
+    "Scheduling, FDC, SPC, APC/R2R, Predictive Analytics, AI/ML 등 도메인 전문성으로 고객 과제 해결",
+    "글로벌 제품·개발·영업 조직과 협업해 고객 요구사항 전달 및 사업 기회 확대"
+   ],
+   "quals": [
+    "공학·반도체·산업공학·컴퓨터공학 등 관련 전공 학사 이상",
+    "반도체 또는 제조 산업 경력 15년 내외, Smart Manufacturing·Factory Automation·Quality·Scheduling·Process Data 관련 경험",
+    "Technical Pre-Sales 또는 Solution Consulting 경험, Executive Level 고객 대응 및 Stakeholder Management 경험",
+    "우수한 발표·커뮤니케이션·협상 역량과 영어 글로벌 커뮤니케이션"
+   ],
+   "prefs": [
+    "국내 반도체 고객사 또는 Smart Manufacturing 관련 기업 경험",
+    "AI 기반 제조혁신 프로젝트, Manufacturing Analytics·Data Science·AI/ML 경험",
+    "Semiconductor MES, Scheduling, Yield Management 경험",
+    "해외 고객 또는 글로벌 프로젝트 수행 경험"
+   ],
+   "loc": "Bundang, KOR"
+  },
+  "workday-amat-Technical-Product-Support--TPS--Engineer_R2633929": {
+   "gist": "특정 고객사의 escalation·fleet 성능·설치·업그레이드 등 기술 지원 전반을 책임지고 고객과 Division을 잇는 Technical Product Support Engineer",
+   "duties": [
+    "특정 고객사의 escalation, fleet performance, 시스템 설치, 개선 프로그램·업그레이드 등 기술 지원 전반 책임",
+    "고객과 Division 간 field escalation focal point로서 진단·트러블슈팅·수리 중인 field engineer 등에게 기술 지원·문서 제공",
+    "신규 HW·SW·공정의 Alpha Site(사내/엔지니어링 tool) 및 Beta Site(고객 tool) 설치·운영·calibration·테스트 지원",
+    "ECO 발의·검토 및 MTBF·MTBI·Availability 등 시스템 성능 데이터와 I/W spending 분석 보고",
+    "CEN·BKM 등 문서 작성 지원, 기술 개선·업그레이드·지원 계획 문서화 및 고객 대상 발표, 현장 적용 확인"
+   ],
+   "quals": [
+    "자기 분야의 개념적·실무적 전문성과 관련 분야 기본 지식",
+    "복잡한 문제를 해결하고 다양한 정보 분석에 기반해 판단하는 역량",
+    "경험이 적은 동료의 리소스 역할 및 소규모 프로젝트 리딩 가능",
+    "어렵거나 민감한 정보를 설명하고 합의를 이끄는 대인관계 역량",
+    "업무 시간의 50% 출장 가능"
+   ],
+   "prefs": [],
+   "loc": "Hwaseong-Lucestar,KOR"
+  },
+  "workday-bdx-HR-Business-Partner_R-561050-1": {
+   "gist": "지정 사업 영역 리더십의 HR 파트너로 조직·인재·성과 관리를 지원하고 한국 L&D 어젠다를 이끌 HR Business Partner (HR 경력 8~12년)",
+   "duties": [
+    "지정 사업 영역 매니저·리더십의 HR 파트너로서 조직 효과성, workforce planning, talent·succession planning, 성과 관리, employee engagement, change management 지원",
+    "매니저 대상 사람·조직·리더십 이슈 코칭 및 자문, HR 데이터 기반 트렌드 파악과 HR intervention 제안",
+    "talent review, succession planning, career development 등 핵심 인재 의사결정 지원",
+    "한국 Learning & Development 어젠다 총괄 — 리더십·매니저 개발, 코칭, 조직 역량 강화 프로그램 추진과 효과 평가",
+    "HR CoE 및 local·regional HR팀, 지역·글로벌 이해관계자와 협업해 통합 HR 솔루션 제공"
+   ],
+   "quals": [
+    "8~12년 HR 경력, 그중 HR Business Partner 역할 경험이 충분한 분",
+    "매니저·리더십 팀과 다양한 인사·조직 이슈를 파트너링한 경험, 강한 business acumen과 영향력·코칭 역량",
+    "matrix 환경에서 local·regional·global 팀과 협업하는 stakeholder management 역량",
+    "한국어·영어 모두 능숙한 작문·구두 커뮤니케이션",
+    "HR, 경영, 조직심리 등 관련 분야 학사 학위"
+   ],
+   "prefs": [
+    "Learning & Development, 리더십 개발, talent management, 조직개발 경험 (strongly preferred)",
+    "MedTech, healthcare 등 관련 산업 경험",
+    "석사 이상 학위"
+   ],
+   "loc": "KOR South Korea - Seoul HQ"
+  },
+  "workday-bdx-Sr-Market-Development-Specialist--BPS_R-561670-1": {
+   "gist": "Biopharma·백신·HA(히알루론산) 시장에서 신규 고객과 애플리케이션을 발굴해 매출을 키울 BD 신규사업 개발(Market Development) 담당자",
+   "duties": [
+    "Biopharma·Vaccine·HA 시장의 신규 고객 및 애플리케이션 발굴·개발로 시장 확대와 매출 성장 견인",
+    "시장 분석과 시장 트렌드·고객 니즈·경쟁사 동향 모니터링을 통한 신규 성장 기회 발굴",
+    "리드 발굴부터 고객 검증, 제품 평가, 상업 협상, 사업 전환까지 신규 사업 파이프라인 구축·관리",
+    "R&D·마케팅·Technical Service·Supply Chain·글로벌/지역 팀과 협업해 고객에게 기술·상업·규제 정보 제공",
+    "기회 관리, sales forecasting, 가격·계약 협상, 프로젝트 실행으로 연간 매출 목표 달성"
+   ],
+   "quals": [
+    "제약·바이오제약·의료기기·생명과학 산업의 B2B 영업 또는 신규사업 개발 경력",
+    "신규 시장·고객 발굴과 신규 사업 기회의 매출 전환 역량, 영업 사이클 전 과정을 독립적으로 관리하는 능력",
+    "바이오의약품 생산 등 제약·바이오제약 산업과 제조 공정에 대한 깊은 이해",
+    "비즈니스 수준의 영어 (작문·회화)"
+   ],
+   "prefs": [
+    "HA(Hyaluronic Acid), Pharmaceutical Systems, 의료기기 등 관련 생명과학 애플리케이션 지식 또는 사업 경험"
+   ],
+   "loc": "South Korea - Seoul HQ"
+  },
+  "workday-bdx-Sr-Service-Engineer--BD-Biosciences-_R-562143-1": {
+   "gist": "BD Biosciences 장비를 고객 현장에서 설치·PMI·수리하고 서비스 계약을 관리할 Sr. Service Engineer",
+   "duties": [
+    "고객 현장에서 BD 장비 설치, PMI(Preventive Maintenance Inspection), 수리 및 트러블슈팅",
+    "필드 설치 장비의 PMI 계약 개발 및 기존 서비스 계약 account 관리",
+    "불량 PCB·spare parts 관련 이슈 재현, 긴급 서비스 콜 신속 대응",
+    "주요 고객 정기 방문과 관계 유지, market intelligence 활동 및 Sr. Service Manager에 피드백",
+    "재무 성과 지원을 위한 로컬 전략 수립, 보고서 적기 제출"
+   ],
+   "quals": [
+    "Engineering(Biomedical, Electrical/Electronic, Mechanical 또는 관련 분야) bachelor's degree",
+    "우수한 고객 관계 역량",
+    "우수한 영어 구두·서면 커뮤니케이션"
+   ],
+   "prefs": [
+    "기술 장비 유지보수·설치·트러블슈팅·수리 등 field service 경험",
+    "Application programming 역량 및 laboratory information systems 경험"
+   ],
+   "loc": "Seoul HQ"
+  },
+  "workday-bdx-Technical-Application-Specialist--BDB--16yr--Contractor-_R-562147-1": {
+   "gist": "국내 고객에게 BD 기기·시약·소프트웨어 기술 지원과 설치·교육, 고급 application 지원을 제공할 BD Biosciences Technical Application Specialist (1.6년 계약직)",
+   "duties": [
+    "BD 제품군(기기·시약·소프트웨어)에 대한 국내 고객 기술 지원 및 트러블슈팅",
+    "제품 설치와 신규·기존 고객 대상 사용자 교육 진행",
+    "고객의 workflow 최적화·결과 해석 등 고급 application 지원",
+    "영업·마케팅팀과 협업해 고객 니즈 파악 및 맞춤 솔루션 개발 기여",
+    "기술 문서·교육 자료·FAQ 작성 및 업데이트"
+   ],
+   "quals": [
+    "고객, KOL, 사내 cross-functional 팀과 강한 관계 구축 역량",
+    "지역·글로벌 이해관계자와 협업 가능한 비즈니스 영어 커뮤니케이션"
+   ],
+   "prefs": [
+    "Life Sciences, Immunology, Cell Biology, Biotechnology, Biomedical Sciences 등 관련 분야 Master's 또는 Ph.D.",
+    "flow cytometry, cell analysis 기술 또는 관련 연구 application 경험"
+   ],
+   "loc": "South Korea - Seoul HQ"
+  },
+  "workday-danaher-Accountant_R1323764": {
+   "gist": "다나허 계열 Masimo에서 경비 정산·GL·매출채권·월결산과 US GAAP–K-GAAP 대사를 맡을 Accountant (회계 경력 3년 이상)",
+   "duties": [
+    "직원 경비 보고서 검토·대사, 월별 GL 업무(분개, accrual) 수행",
+    "고객 입금 처리, 연체 채권 회수 follow-up, 세금계산서·수기 invoice·credit note 발행",
+    "월 결산 및 재무 분석, 담당 재무상태표 계정 reconciliation, U.S. GAAP–K-GAAP 재무제표 대사",
+    "외부 감사 대응, 법정 보고·세무 신고·규제 컴플라이언스 지원",
+    "OUS Finance팀 및 India Shared Services Center와 협업, 회계 프로세스·통제 개선"
+   ],
+   "quals": [
+    "회계 경력 최소 3년",
+    "분석·문제 해결 역량과 높은 정확성, 다수 업무 동시 관리 능력",
+    "주도적이고 독립적으로 일하는 hands-on 성향",
+    "영어·한국어 능통"
+   ],
+   "prefs": [
+    "CPA 또는 동등 회계 자격",
+    "국내 법정 보고·세무·K-GAAP 지식",
+    "상장사 회계·감사 경력 2~3년, 다국적 기업 및 shared service center 협업 경험"
+   ],
+   "loc": ""
+  },
+  "workday-danaher-People-Partner--Korea-Diagnostics-Platform_R1323984": {
+   "gist": "다나허 한국 진단(Dx) 플랫폼의 전략적 HR 리더로서 조직 효과성·인재 전략·노사 관계·HR 거버넌스를 이끌 People Partner (HR 12년 이상)",
+   "duties": [
+    "Korea Dx 플랫폼 리더의 HR 자문 — 인재·성과·조직 효과성·리더십·인력 계획 코칭",
+    "글로벌·지역 인재 전략과 HR 프로그램을 한국 실정에 맞게 실행 (HRBP·COE·HR Service Delivery 협업)",
+    "Dx Korea의 HR 거버넌스와 정책 준수 책임, Legal·LER과 함께 복잡한 노사·직원 관계 이슈와 조사 대응",
+    "talent review·승계 계획·몰입도·조직문화 활동 및 조직 변화·구조조정 지원",
+    "노사협의회 운영 및 people data를 활용한 트렌드·리스크 분석"
+   ],
+   "quals": [
+    "학사 학위",
+    "HR business partnering 또는 people advisory 직무를 포함한 HR 경력 12년 이상",
+    "employee relations·talent management·조직 효과성 전문성과 고위 리더 코칭·설득 역량",
+    "노사 관계·컴플라이언스·인재·변화관리를 아우르는 HR generalist 역량, 글로벌 기준을 한국 법규에 맞게 적용하는 능력",
+    "국내외 출장 가능"
+   ],
+   "prefs": [
+    "ASEAN 또는 다국가 HR 환경 경험",
+    "규제 산업에서 HR 거버넌스·감사·위기 대응 경험",
+    "디지털·분석·AI 도구를 활용한 HR 의사결정, lean·지속적 개선 원칙에 대한 이해"
+   ],
+   "loc": "Seoul Korea (on-site)"
+  },
+  "workday-dongwha-XMLNAME--------------_R1460": {
+   "gist": "동화그룹 사원관계팀에서 기술직 인사노무 관리와 노사관계, 사내 협력업체 운영을 맡을 담당자 (학사 이상, 신입/경력 무관)",
+   "duties": [
+    "생산성과 조직 효율을 고려한 기술직 인력 배치 및 운영 전략 수립",
+    "노동조합과의 정기·비정기 협의 및 갈등 예방 커뮤니케이션",
+    "임단협 및 노사협의체 운영 — 협상 전략 수립, 회의 진행, 합의사항 관리",
+    "근태·징계 관리, 직원 고충처리 및 Best Practice 공유",
+    "노동부 점검 대응(법령 준수 점검 및 대응 문서 작성), 사내 협력업체 운영관리"
+   ],
+   "quals": [
+    "학사 학위 이상 (신입/경력 무관)",
+    "다양한 이해관계자와의 커뮤니케이션·조율·설득 역량",
+    "오피스 프로그램을 활용한 문서 작성 및 분석 능력, 협상 스킬"
+   ],
+   "prefs": [
+    "제조업 노무 업무 경험",
+    "노동관계법령에 대한 높은 이해",
+    "노동조합 커뮤니케이션 및 노사협의회·임금단체협상 실무 경력",
+    "공인노무사 자격증 보유 또는 시험 응시 경험"
+   ],
+   "loc": "인천 북성동"
+  },
+  "workday-dongwha-XMLNAME---------6-11-_R1469-7": {
+   "gist": "고객사 영업과 시장·파트너사 조사로 동화일렉트로라이트의 국내 B2B 영업을 맡을 국내영업담당 (국내 영업 6~11년)",
+   "duties": [
+    "고객사 대상 국내 영업",
+    "시장 정보 확보",
+    "파트너사 조사 및 마케팅 전략 수립"
+   ],
+   "quals": [
+    "학사 이상 학위 소지자",
+    "국내 영업 경력 6년 이상 11년 이하, B2B 영업 경험",
+    "뛰어난 의사소통·협상력, 전략적 사고와 문제 해결 능력",
+    "해외여행에 결격 사유가 없는 분 (남성은 병역필 또는 면제)"
+   ],
+   "prefs": [
+    "화학·소재·배터리 관련 산업 경력",
+    "국내 대기업 영업 경험 보유자",
+    "영어 회화 우수자"
+   ],
+   "loc": "동화일렉트로라이트 여의도 사업장"
+  },
+  "workday-entegris-Commercial-Finance-Director--Korea_REQ-16227-1": {
+   "gist": "한국 영업 조직의 재무 파트너로서 매출 예측·수익성·가격 분석과 의사결정을 지원할 인테그리스 Commercial Finance Director (FP&A 등 7~10년)",
+   "duties": [
+    "한국 영업 리더십의 재무 비즈니스 파트너로서 성장 전략과 매출·수익 목표 달성 지원",
+    "월·분기·연간 매출 예측 주도, bookings·backlog·book-to-bill 등 지표 분석과 계획 대비 차이 분석",
+    "영업 비용 예산·인력 계획·투자 지출 관리, 글로벌 sales analytics 팀과 KPI 대시보드 구축",
+    "가격 실현율·마진·고객 수익성 분석으로 가격 결정과 매출총이익 개선 지원",
+    "BI·자동화 도구를 활용한 재무 프로세스·리포팅 개선, 전사 재무 혁신 과제의 현지 도입 지원"
+   ],
+   "quals": [
+    "Finance, Accounting, Economics, Business 등 관련 분야 학사",
+    "FP&A, Commercial Finance, Sales Finance, BU Finance 또는 Corporate Finance 경력 7~10년",
+    "영업 조직 및 매출 성장 과제 지원 경험",
+    "재무 모델링·예측을 포함한 고급 PowerPoint·Excel 역량",
+    "한국어 유창, 비즈니스 수준 영어 커뮤니케이션"
+   ],
+   "prefs": [
+    "고성장 기술·반도체·첨단 제조·산업재 비즈니스 지원 경험",
+    "글로벌 매트릭스 조직 근무 경험",
+    "가격·수익성·sales analytics 지식, Power BI·SAP·OneStream·SAC 등 플랫폼 경험"
+   ],
+   "loc": ""
+  },
+  "workday-entegris-Director--Global-Field-Serivces_REQ-16340": {
+   "gist": "아시아·북미·유럽에 걸친 반도체 fab 대상 Field Service 조직을 구축·확장하고 글로벌 서비스 성과를 책임질 Director (리더십 경력 10년 이상)",
+   "duties": [
+    "글로벌 Field Service 전략 수립·실행 및 KPI·operating review·escalation framework 구축",
+    "installed-base 성장에 맞춘 다년간 서비스 capacity·자원 계획, 예산 및 parts·spares 전략 수립",
+    "서비스 관련 고객 escalation의 글로벌 책임자로서 Product Management, Sales, Engineering, Quality, Supply Chain 등과 협업",
+    "신제품 Field Service 배포 준비와 design-for-service·maintainability 피드백 제공",
+    "지역 서비스 리더 육성, FSE 역량·인증 표준 수립, EHS와 안전 문화 강화"
+   ],
+   "quals": [
+    "Engineering, Operations 또는 관련 분야 Bachelor's degree, 또는 동등 경력",
+    "반도체 capital equipment·sub-fab 시스템 등 Field Service·서비스 운영 리더십 10년 이상 (관리자 및 지역 분산 조직 리드 경험 포함)",
+    "KPI·대시보드·capacity planning·escalation 프로세스 기반 서비스 운영 구축·관리 경험",
+    "다문화·다지역 리더십 및 경영진·주요 고객 커뮤니케이션 역량",
+    "서비스 예산·forecast 책임, 계약 기반 서비스 제공 관리 등 service-commercial 역량"
+   ],
+   "prefs": [
+    "반도체 fab 운영·장비 uptime 요구사항에 대한 깊은 이해",
+    "주요 반도체 고객 대응 리더십 — escalation 관리, containment, RCA/8D 참여",
+    "필드 성능·serviceability 데이터로 신뢰성·design-for-service 개선을 이끈 경험",
+    "반도체 fab 환경의 EHS 및 compliance 요구사항에 대한 지식"
+   ],
+   "loc": ""
+  },
+  "workday-entegris-Engineer-II--Field-Services_REQ-16330": {
+   "gist": "Entegris Scientific Instrument 장비와 Purification Systems의 시운전·교육·수리·예방정비를 현장에서 지원할 Field Service Engineer",
+   "duties": [
+    "현장 방문 및 전화·이메일로 장비 트러블슈팅·수리·업그레이드 지원 (주로 국내 출장)",
+    "Entegris SI 장비·gas purification 제품 고객 교육, product start-up 및 commissioning",
+    "Preventative Maintenance Agreement 추진·수행",
+    "schematics·P&ID 등 기술 문서를 읽고 전기·기계 시스템 트러블슈팅 및 수리",
+    "현장 서비스 기록 관리, 견적용 부품·인력 요건 제공, Engineering·Quality 부서에 피드백"
+   ],
+   "quals": [
+    "기술·공학·과학 학위 또는 동등한 field service 경험",
+    "전자·화학공학·기계 시스템 이해, 공장 교육 후 기술 이슈를 책임지고 해결할 역량",
+    "독립·팀 업무 및 내외부 고객과 효과적인 커뮤니케이션, 우수한 컴퓨터 활용 능력",
+    "유효한 여권(해외 사이트 출장용)과 운전면허"
+   ],
+   "prefs": [
+    "반도체 산업 경험",
+    "product start-up, 수리, 업그레이드, 교육, 기술 지원, 예방정비 경험"
+   ],
+   "loc": ""
+  },
+  "workday-entegris-Engineer-II--Manufacturing-Engineering_REQ-16346": {
+   "gist": "문막 사이트에서 제조 공정 개선과 작업표준·capacity 모델링·Lean CI를 함께 수행할 주니어 Manufacturing Engineer (신입~초기 경력)",
+   "duties": [
+    "담당 제조 공정의 사양서·작업지침·SAP routing 관리, 8D·5-Why 기반 공정·설비·품질 이슈 해결, DOE·SPC로 수율·scrap 개선",
+    "NPI·ECN 지원, 신규 설비·지그·fixture 사양 정의·설치·qualification, Quality와 PFMEA·control plan 수립",
+    "cycle·setup·labor time 측정과 표준공수 설정, capacity·utilization 모델로 병목 파악 및 CAPEX·인력 계획 지원, VSM·레이아웃·WIP 흐름 최적화",
+    "사이트 CI 프로젝트 추진, Lean 도구로 노동 생산성·OEE·cycle time 개선 및 Standard Work 정착",
+    "OEE·생산성·capacity 대시보드 개발 등 제조 데이터 가시화와 스마트팩토리·자동화 프로젝트 지원"
+   ],
+   "quals": [
+    "기계·제조·산업·재료공학 등 관련 학사 학위",
+    "제조·공정·산업공학 분야 신입~초기 경력 (인턴·프로젝트 경험 인정)",
+    "제조 공정, 도면·GD&T, SPC·PFMEA 및 작업측정·capacity 분석·VSM·Standard Work·5S 등 Lean 개념 이해",
+    "Excel 데이터 분석 역량과 현장에서 작업자·기술자와 함께 일할 의지",
+    "글로벌 팀과 문서·보고·협업을 위한 영어 커뮤니케이션"
+   ],
+   "prefs": [
+    "machining, injection molding, 기계 조립 등 제조 공정 경험",
+    "SolidWorks 등 3D CAD 또는 AutoCAD, Power BI·SQL·Python 데이터 분석 경험",
+    "Lean 또는 Six Sigma 교육·자격 (예: Green Belt)",
+    "반도체·고순도 등 고도로 통제된 제조 환경 경험"
+   ],
+   "loc": "Munmak site, Korea"
+  },
+  "workday-entegris-Engineering-Technician-I_REQ-16345": {
+   "gist": "문막 사이트 사출 금형의 교체·예방정비·수리를 직접 맡아 생산을 지원할 금형 엔지니어링 테크니션 (사출 금형 실무 1~3년)",
+   "duties": [
+    "금형 세팅, 냉각·핫러너 라인 연결, 시동 점검 등 금형 교체를 독립적으로 수행하고 체크리스트로 생산 투입 여부 확인",
+    "주간·교대·주말·비근무 시간 금형 이슈 대응으로 신속하고 안전한 생산 복구",
+    "금형 PM(분해·조립·세척·윤활·마모 점검·부품 교체) 수행과 플래시·미성형·핫러너 불량 등 1차 진단·수리",
+    "신규 금형 트라이얼 지원, 금형 교체·PM·수리·shot count 기록, 핵심 예비부품 관리",
+    "LOTO·크레인·PPE 등 안전 규정 준수, 5S 유지와 SMED 등 교체 시간 단축 개선 주도"
+   ],
+   "quals": [
+    "금형·기계·가공·메카트로닉스 등 관련 기술 분야 전문학사(또는 직업 학위) 이상",
+    "사출 금형 유지보수, 금형 셋업·교체 또는 금형 수리 실무 경험 1~3년",
+    "2D 기계 도면 판독, 캘리퍼·마이크로미터·게이지 사용 능숙, 사상·연마·드릴링·탭핑·금형 분해조립 실무 역량",
+    "사출 성형 불량, 금형 부품, 핫러너·냉각 시스템에 대한 실무 지식",
+    "교대·잔업·주말·비근무 시간 근무 가능"
+   ],
+   "prefs": [
+    "고성능 폴리머·정밀 사출 금형, 핫러너·멀티캐비티 금형 경험",
+    "금형·기계가공 관련 기능사 자격, 천장크레인·호이스트·지게차·LOTO 관련 자격 또는 교육",
+    "CMMS/SAP 정비 기록, shot count 기반 금형 수명 관리, SMED·TPM·5S 활동 경험",
+    "기본 CAD 뷰어 활용 능력과 기초 기술 영어"
+   ],
+   "loc": "Munmak site (문막)"
+  },
+  "workday-entegris-Lead-Account-Manager_REQ-16401": {
+   "gist": "Samsung·SK Hynix 등 국내 반도체 고객 대상으로 Entegris 공정 솔루션의 매출과 점유율을 키울 Lead Account Manager (7~10년 이상)",
+   "duties": [
+    "Entegris 한국 사업 매출·시장점유율 성장 계획 수립 및 실행",
+    "value selling process로 영업 기회 발굴·개발·우선순위화, Samsung·SK Hynix 담당 account manager와 협력해 평가를 수주로 연결",
+    "고객 evaluation 및 qualification 기간 기술·application 지원 주도",
+    "Product Marketing, FAE, R&D 등과 협업해 신제품 고객 침투 및 고객 사이트 Continuous Improvement 추진",
+    "정기 고객 리뷰로 account penetration 계획 수립, 고객·동료 대상 공정 솔루션 교육"
+   ],
+   "quals": [
+    "Chemistry, Chemical Engineering 또는 관련 분야 Bachelor's degree",
+    "7~10년 이상 경력, sales·project manager·application engineer 경력 5년 이상",
+    "우수한 영어 서면·구두 커뮤니케이션",
+    "프로젝트 관리 및 내부·외부 고객 대상 프레젠테이션 역량"
+   ],
+   "prefs": [
+    "Master's degree",
+    "반도체 Liquid chemical filter 경험",
+    "국내 반도체 제조사 인맥, memory와 LSI에 대한 지식"
+   ],
+   "loc": "Suwon, Korea"
+  },
+  "workday-entegris-Principal--Program-Manager_REQ-16385": {
+   "gist": "제품개발·고객 qualification·양산 준비·공급망·상업화를 아우르는 Entegris 전략 프로그램을 이끌 Principal Program Manager (12년 이상)",
+   "duties": [
+    "대규모 cross-functional 전략 이니셔티브를 기획부터 실행까지 리드",
+    "통합 실행 계획과 governance 수립, 리스크·의존성·자원 충돌 해결",
+    "broad market launch를 위한 제품·고객 qualification·제조·공급망·상업 준비 조율, 대체 소재·기술 적용 시점 결정",
+    "직접 권한 없이 진행 상황·리스크·의사결정 가시화 및 부서 간 책임 추진",
+    "사업부 operating mechanism, 성과 지표, governance 프로세스 개발·개선"
+   ],
+   "quals": [
+    "Engineering, Science 또는 관련 분야 학사",
+    "제조·기술·엔지니어링·운영·제품개발 환경에서 복잡한 cross-functional 이니셔티브 리드 경력 12년 이상",
+    "상업화, 양산 준비, 제품 출시, operational scale-up 또는 기술 도입 프로그램 경험",
+    "강한 executive presence와 직접 권한 없이 의사결정을 이끄는 영향력, 다중 우선순위 관리"
+   ],
+   "prefs": [
+    "MBA, MS, PhD 등 상위 학위",
+    "PMP, PgMP 등 프로그램 관리 자격",
+    "주요 제품 출시 및 고객 qualification 프로그램 지원 경험",
+    "CMP, 반도체, 첨단소재, specialty chemicals 등 관련 산업 경험"
+   ],
+   "loc": "한국, 대만, 일본 또는 싱가포르 사업장"
+  },
+  "workday-entegris-Principal-Account-Manager--Enablement-Partner_REQ-15904": {
+   "gist": "반도체 고객의 기존 사업을 관리·성장시키며 forecast·allocation·납기·PCN·AR 이슈를 조율하고 일부 신규 사업도 이끌 Principal Account Manager (반도체 영업 5년 이상, 총 경력 10년 이상)",
+   "duties": [
+    "Entegris 제품 포트폴리오 전반의 기존 고객 사업 관리 — 매출 보호, 반복 수요 가시성, 고객 만족, share-of-wallet 확대",
+    "제품 forecast·allocation·납기·expedite 관리 및 고객·BU·Supply Chain 등과 rolling 18개월 forecast 운영",
+    "Account Management팀과 협업해 신규 사업 기회 발굴·리딩 및 매출 목표 달성",
+    "allocation 제약, order block, DOI, PCN 준비, AR 이슈 등 핵심 고객 enablement 관리 및 PCN 적용 기술 지원",
+    "마진·ASP 보호, 견적 제공·PO 수주·판매 확정, cross-functional 팀 협업"
+   ],
+   "quals": [
+    "학사 학위, 반도체 산업 영업 경력 5년 이상 및 IDM·케미컬·장비 공급사 근무 경력 10년 이상",
+    "매출 목표·BU 목표 달성 및 마케팅 전략 end-to-end 실행 실적",
+    "matrix 조직에서 다수 우선순위를 관리하는 대인관계·커뮤니케이션 역량과 협상 리딩 능력",
+    "영어·한국어 bilingual",
+    "기술과 비즈니스 감각을 겸비한 technical sales 역량"
+   ],
+   "prefs": [],
+   "loc": ""
+  },
+  "workday-gsk-Oncology-Scientific-Advsior--Lung-Cancer-_452368": {
+   "gist": "폐암 영역에서 필드 메디컬 활동과 외부 전문가 engagement, RWE 생성·EAP를 이끌 Oncology Scientific Advisor (Medical affairs 경력 8년 이상)",
+   "duties": [
+    "Oncology Medical Lead 보고, 필드 기반 Medical Affairs로서 HCP·학회 등 외부 전문가와 peer-to-peer 과학적 관계 구축 및 mVOC·medical insight 수집",
+    "Medical Affairs 계획 수립·실행, 데이터 gap 분석 및 evidence generation 계획 실행 — 국내 real-world evidence 생성 주도",
+    "scientific advisory board 미팅과 medical education 등 비판촉 메디컬 활동 기획·운영",
+    "expanded access program 등 출시 전 활동 관리, 임상시험 site 선정·평가 등 지원",
+    "사내 GSK 직원 대상 제품·질환 관련 trainer 및 medical/scientific expert 역할"
+   ],
+   "quals": [
+    "전략·프로젝트 관리 역할을 포함한 Medical affairs 경력 최소 8년",
+    "의학 또는 생명과학 관련 학위",
+    "임상·의학·약학 지식과 oncology 기본 개념, 통계 개념·분석에 대한 이해",
+    "외부 이해관계자와 신뢰 관계 구축 및 복잡한 과학 데이터를 쉽게 전달하는 커뮤니케이션 역량",
+    "영어 능통"
+   ],
+   "prefs": [
+    "제약업계 oncology 치료 영역 경험"
+   ],
+   "loc": ""
+  },
+  "workday-gsk-Vaccine-Brand-Manager_453275": {
+   "gist": "대상포진 백신 Shingrix의 클리닉 채널 사업계획과 멀티채널·소비자 마케팅을 이끌 GSK 백신 브랜드 매니저 (제약 마케팅 5년 이상)",
+   "duties": [
+    "고객·소비자 니즈와 시장 이해를 바탕으로 Clinic 채널 Shingrix 사업계획 수립·실행, 매출 예측과 수요 계획 수립",
+    "A&P 예산 관리와 디지털 채널을 포함한 멀티채널 마케팅 운영, 브랜드 전략에 맞춘 미디어 플랜 수립",
+    "질환 인지도 제고와 비판촉성 소비자 행동을 이끄는 소비자 마케팅 계획 수립·실행, DAC 활동 지원",
+    "영업 조직·Alliance 팀 및 외부 이해관계자와 협업",
+    "소비자 대상 규제를 포함한 관련 법규·윤리 기준 준수"
+   ],
+   "quals": [
+    "제약 업계 마케팅 경력 5년 이상",
+    "다면적인 마케팅·사업 계획을 구상하고 실행하는 전략 기획 역량, 복잡한 환경에서 일하는 능력",
+    "뛰어난 분석 역량",
+    "우수한 영어 작문·구두 커뮤니케이션 및 프레젠테이션 능력"
+   ],
+   "prefs": [
+    "국내 백신 시장의 특성과 동향에 대한 이해",
+    "DAC 등 소비자 캠페인 경험 (필수 아님)",
+    "이해관계자 관리 및 영향력 있는 커뮤니케이션 역량, 리더십 잠재력"
+   ],
+   "loc": ""
+  },
+  "workday-kla-GSS-SPTS-Product-Installation-Engineer_2644506": {
+   "gist": "SPTS의 Etch·PVD·CVD 진공 장비를 고객 현장에서 설치·개조·수리할 Product Installation Engineer (BS+2년, 신입 지원 가능)",
+   "duties": [
+    "SPTS 제품(Etch, PVD, CVD) 담당 — 고객 현장에서 복잡한 장비의 설치·개조·트러블슈팅·진단·수리",
+    "진공 시스템 및 하위 부품 관련 기술 이슈를 원격·현장에서 평가·분석·해결",
+    "고객과 협의해 downtime 최소화 및 장비 운영 품질 보장",
+    "field service report 작성, 반복 문제 문서화 및 타 부서 공유",
+    "다른 field service engineer 지원·멘토링과 지식 축적·공유"
+   ],
+   "quals": [
+    "Mechanical/Electrical/Electronic Engineering BS 또는 동등 학력",
+    "BS(+2Y) 진공 기반 장비 서비스·설치 경험 (신입 지원자도 지원 가능, 교육·멘토링 제공)",
+    "진공 기술 중심의 강한 기술·트러블슈팅 역량",
+    "한국어·영어 모두 능통, 50% 이상 해외 출장 가능"
+   ],
+   "prefs": [
+    "반도체 웨이퍼 제조, 특히 CVD·Etch·PVD 경험"
+   ],
+   "loc": ""
+  },
+  "workday-kla-Intern_2644106": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·정비·트러블슈팅을 배우며 지원할 학부·석사 재학생 인턴",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical·Mechanical Engineering, Materials Science, Physics 등 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "효과적인 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-KLAS-ADE-Product-Installation-Engineer_2644256": {
+   "gist": "고객사 현장에 KLA 신규 장비를 설치하고 설치 관련 기술 이슈를 트러블슈팅할 Product Installation Engineer (경력 1~3년 우대, 신입 졸업생 지원 가능)",
+   "duties": [
+    "정해진 절차에 따라 고객사 site에 신규 tool 설치 — 예측 가능한 warranty 시작일 확보 (주 6일 설치 근무)",
+    "설치 관련 장비 이슈 분석·진단·해결, 기본 system-level 트러블슈팅 및 수리, 복잡한 이슈는 Senior Engineer·관리자에게 escalation",
+    "field service report와 일일 pass-down 작성, Quality Feedback Report 작성 기여",
+    "Senior Engineer·TSE·Manager와 협력해 Plan of Action(POA) 수립·실행",
+    "잦은 국내외 출장 및 고객사 장기 파견 근무"
+   ],
+   "quals": [
+    "Mechanical/Electrical/Electronic Engineering 학사 또는 동등 학력",
+    "높은 수준의 기술 지식과 트러블슈팅 역량",
+    "기본적인 업무 커뮤니케이션(인사, 업무 설명, 진행·적합성 시험 보고) 가능",
+    "해외 출장과 다양한 근무 환경에 대한 유연성, 주 6일 근무 및 초과근무 가능"
+   ],
+   "prefs": [
+    "반도체 capital equipment 서비스·설치 경력 1~3년",
+    "반도체 웨이퍼 제조, 특히 stepper 또는 Metrology 관련 지식·경험",
+    "laser microscopy 경험"
+   ],
+   "loc": ""
+  },
+  "workday-kla-PCB-ICOS-Technical-Engagement-Manager_2638408": {
+   "gist": "PCB·ICOS 핵심 고객의 기술 창구로서 KLA 검사·계측 솔루션의 도입과 성능 최적화를 이끌 Technical Engagement Manager (관련 업계 10년 이상)",
+   "duties": [
+    "주요 PCB·ICOS 고객의 1차 기술 창구로서 기술 요구사항·과제·로드맵 파악",
+    "제품 데모, 기술 발표, 공동 개발 프로젝트 등 고객과의 기술 협업 주도",
+    "고객 피드백과 기술 요구사항을 정리해 KLA 제품 개발 로드맵에 반영",
+    "고객 기술 지원·트러블슈팅·시스템 성능 최적화와 KLA 솔루션 통합 지원",
+    "고객·내부 대상 기술 교육 자료와 워크숍 개발, white paper·application note 작성, 업계 컨퍼런스 발표"
+   ],
+   "quals": [
+    "Electrical Engineering, Physics, Materials Science 등 관련 기술 분야 학사 또는 석사",
+    "반도체·PCB 또는 관련 장비 업계 경력 10년 이상 (검사·계측·공정 관리 중심)",
+    "PCB 제조 공정·검사·계측에 대한 깊은 기술 이해 또는 ICOS 제조·검사 요구사항에 대한 지식",
+    "applications engineering, technical sales, field service 등 고객 대면 기술 직무 경험",
+    "우수한 커뮤니케이션·프레젠테이션 역량, 국내외 출장 가능"
+   ],
+   "prefs": [],
+   "loc": ""
+  },
+  "workday-kla-Product-Relocation-Supervisor_2644253-2": {
+   "gist": "전 세계 고객사의 KLA 장비 이전(relocation)을 이끌고 Relocation Engineer 팀을 관리할 Product Relocation Supervisor",
+   "duties": [
+    "전 세계 고객 사이트의 KLA 제품 relocation 추진 및 Relocation Engineer 팀 직·간접 리드",
+    "필드 팀과 일정·사이트 준비 조율, Relocation Engineer 글로벌 배치 및 자원 조정",
+    "decommissioning부터 re-installation까지 관리해 적기 requalification과 고객 만족 확보",
+    "relocation escalation 처리 및 Field 팀, Product Support, Spares Planning, Manufacturing Operations와 협업",
+    "KLA 지역 조직과 성능 requalification 및 장비 책임 이관"
+   ],
+   "quals": [
+    "Associate's degree",
+    "반도체 capital equipment 서비스 또는 제조 경험",
+    "영어 구두·서면 능숙, 15% 출장",
+    "자원·자재 master scheduling, 프로젝트·프로그램 관리, 매트릭스 조직 내 협업, MS Office 활용 역량"
+   ],
+   "prefs": [
+    "Bachelor of Science Degree",
+    "반도체 capital equipment 서비스·설치 경험",
+    "Project management 경험",
+    "Master scheduling 숙련"
+   ],
+   "loc": ""
+  },
+  "workday-kla-RAPID-Product-Development-Engineer_2643244-5": {
+   "gist": "reticle 검사용 electron beam 시스템의 성능을 calibration·검증하고 고객 cleanroom에서 기술 지원할 RAPID Product Development Engineer (학사 5년·석사 3년 이상)",
+   "duties": [
+    "electron beam 시스템 calibration·characterization 및 사양 충족 여부 검증",
+    "장비 이슈 진단과 root cause 규명·해결",
+    "사내 엔지니어링팀과 장비 활동 계획·조율, 고객 cleanroom 현장·원격 기술 지원",
+    "시스템·성능 데이터 분석 후 엔지니어링·고객에 결과와 권고 발표",
+    "글로벌 팀 협업 및 신규 엔지니어 온보딩·육성 (국내외 출장 최대 25%)"
+   ],
+   "quals": [
+    "BS +5년 또는 MS 이상 +3년 관련 경력",
+    "charged particle dynamics 이론, 기초 image processing/computer vision, electron gun/HV design 지식",
+    "optics·physics 등 관련 분야 배경",
+    "반도체 검사·계측 또는 유사 정밀 광학/전자 시스템 경험, sensor characterization 및 signal/data 분석 지식",
+    "우수한 서면·구두 커뮤니케이션"
+   ],
+   "prefs": [],
+   "loc": ""
+  },
+  "workday-kla-Senior-Cybersecurity-Governance-Analyst---Vulnerability-Management_2641917": {
+   "gist": "KLA 전 환경의 취약점을 식별·분류하고 리스크 기반 조치와 보안 거버넌스를 이끌 Senior Cybersecurity Governance Analyst (관련 경력 5년 이상)",
+   "duties": [
+    "tooling을 활용해 KLA 전 환경의 취약점 식별·분류·보고",
+    "Vulnerability Management 도구와 자동화 룰 개발·튜닝으로 high fidelity alerting 확보",
+    "IT·현업 파트너와 협업해 리스크 완화 및 remediation 계획 수립",
+    "시스템·네트워크·소프트웨어 취약점 감사·평가·검증 테스트, 정보시스템 리스크 평가 및 컴플라이언스 문서·인증 지원",
+    "정책 예외 요청 검토 및 IT 인프라 관련 보안 정책 문의 대응"
+   ],
+   "quals": [
+    "cybersecurity, IT, 리스크 관리, 취약점 관리 등 관련 분야 5년 이상 경력",
+    "여러 기술·현업 팀에 걸친 취약점 조치·사이버 리스크·보안 거버넌스 이니셔티브 리딩 경험",
+    "발견·분류·우선순위화·조치·검증·risk acceptance·보고 등 취약점 관리 life cycle 이해와 데이터 분석·인사이트 도출 경험",
+    "endpoint·서버·네트워크·클라우드·애플리케이션 등 엔터프라이즈 기술 도메인 지원·평가 실무 경험",
+    "미국 중심 다국적 팀 협업, 리포트·대시보드·발표 작성 및 이해관계자 관리 역량"
+   ],
+   "prefs": [
+    "엔터프라이즈 취약점 평가·exposure management·자산 인벤토리·클라우드 보안·거버넌스 플랫폼 경험, API·스크립팅·쿼리 언어로 보안 워크플로 자동화 경험",
+    "클라우드·컨테이너·오픈소스 의존성·software supply chain 취약점 관리, DevSecOps 및 CI/CD 연계 이해",
+    "NIST CSF, ISO/IEC 27001, CIS Controls, EU Cyber Resilience Act 등 프레임워크·규제 지식, 감사·컴플라이언스 대응 경험",
+    "CISSP, CISM, CRISC, Security+ 등 관련 자격증"
+   ],
+   "loc": ""
+  },
+  "workday-kla-Technical-Instructor_2643960": {
+   "gist": "담당 반도체 장비의 기술을 익혀 필드 엔지니어·고객 대상 서비스 교육 과정을 개발하고 진행할 KLA Technical Instructor",
+   "duties": [
+    "장비 서비스·유지보수·설치·수리·트러블슈팅 기술 교육 과정 개발",
+    "field service engineer, technical support engineer, install engineer 및 외부 고객 대상 서비스 교육 진행",
+    "tool building·제조·필드 지원·업그레이드·설치 참여로 담당 제품 기술 습득, 교육 장비 유지보수",
+    "엔지니어링 문서·절차 검토와 서비스 절차 검증, 교육 문서·영상·원격 교육·AR 모델 등 콘텐츠 제작",
+    "교육 프로젝트 리딩 및 이해관계자 리뷰, 오후·저녁 교육 일정 지원 (출장 15~20%)"
+   ],
+   "quals": [
+    "optical, mechanical, electrical 또는 electronic engineering 학위, 또는 반도체 검사·계측 장비 실무 경험 3년 이상",
+    "반도체 시스템의 설치·서비스·tool building·제조·기술 지원 활동 경험",
+    "영어로 해외 인원과 원활하게 소통 가능"
+   ],
+   "prefs": [
+    "공식·비공식 기술 교육 진행 또는 주니어 엔지니어 멘토링 경험"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2643951": {
+   "gist": "KLA 장비의 설치·유지보수·트러블슈팅을 선배 CSE와 함께 수행하며 배우는 CSE 겨울 인턴 (학사·석사 재학생)",
+   "duties": [
+    "고객사 현장에서 선배 Customer Service Engineer(CSE)의 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단·해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 대응 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화 및 사내 knowledge base 기여"
+   ],
+   "quals": [
+    "Electrical/Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·electronics·mechanics·optics에 대한 기초 이해, 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2643973": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·정비·트러블슈팅을 배우며 지원할 학부·석사 재학생 인턴",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical·Mechanical Engineering, Materials Science, Physics 등 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "효과적인 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2643974": {
+   "gist": "고객사 현장에서 시니어 CSE를 보조하며 KLA 장비 설치·유지보수·트러블슈팅을 배울 동계 인턴 (학사·석사 재학생)",
+   "duties": [
+    "시니어 Customer Service Engineer의 KLA 장비 설치·유지보수·트러블슈팅·수리 보조",
+    "기술 문서·회로도·서비스 매뉴얼을 해석해 장비 이슈를 진단·해결하는 방법 학습",
+    "장비 성능 모니터링과 예방정비를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 shadowing, 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical Engineering, Mechanical Engineering, Materials Science, Physics 등 관련 분야 학사 또는 석사 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "원활한 작문·구두 커뮤니케이션, 독립·협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 사용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2643992": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·유지보수·트러블슈팅을 배우며 지원할 CSE 동계 인턴 (학사·석사 재학생)",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단 및 해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE의 고객 대응 shadowing, 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical Engineering, Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 학사 또는 석사 재학 중",
+    "공학 원리·전자·기계·광학에 대한 탄탄한 기초 이해와 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2643996": {
+   "gist": "KLA 장비의 설치·유지보수·트러블슈팅을 선배 CSE와 함께 수행하며 배우는 CSE 겨울 인턴 (학사·석사 재학생)",
+   "duties": [
+    "고객사 현장에서 선배 Customer Service Engineer(CSE)의 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단·해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 대응 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화 및 사내 knowledge base 기여"
+   ],
+   "quals": [
+    "Electrical/Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·electronics·mechanics·optics에 대한 기초 이해, 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644009": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·정비·트러블슈팅을 배우며 지원할 학부·석사 재학생 인턴",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical·Mechanical Engineering, Materials Science, Physics 등 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "효과적인 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644011": {
+   "gist": "고객사 현장에서 시니어 CSE를 보조하며 KLA 장비 설치·유지보수·트러블슈팅을 배울 동계 인턴 (학사·석사 재학생)",
+   "duties": [
+    "시니어 Customer Service Engineer의 KLA 장비 설치·유지보수·트러블슈팅·수리 보조",
+    "기술 문서·회로도·서비스 매뉴얼을 해석해 장비 이슈를 진단·해결하는 방법 학습",
+    "장비 성능 모니터링과 예방정비를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 shadowing, 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical Engineering, Mechanical Engineering, Materials Science, Physics 등 관련 분야 학사 또는 석사 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "원활한 작문·구두 커뮤니케이션, 독립·협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 사용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644012": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·유지보수·트러블슈팅을 배우며 지원할 CSE 동계 인턴 (학사·석사 재학생)",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단 및 해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE의 고객 대응 shadowing, 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical Engineering, Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 학사 또는 석사 재학 중",
+    "공학 원리·전자·기계·광학에 대한 탄탄한 기초 이해와 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644016": {
+   "gist": "KLA 장비의 설치·유지보수·트러블슈팅을 선배 CSE와 함께 수행하며 배우는 CSE 겨울 인턴 (학사·석사 재학생)",
+   "duties": [
+    "고객사 현장에서 선배 Customer Service Engineer(CSE)의 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단·해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 대응 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화 및 사내 knowledge base 기여"
+   ],
+   "quals": [
+    "Electrical/Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·electronics·mechanics·optics에 대한 기초 이해, 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644020": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·정비·트러블슈팅을 배우며 지원할 학부·석사 재학생 인턴",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical·Mechanical Engineering, Materials Science, Physics 등 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "효과적인 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644024": {
+   "gist": "고객사 현장에서 시니어 CSE를 보조하며 KLA 장비 설치·유지보수·트러블슈팅을 배울 동계 인턴 (학사·석사 재학생)",
+   "duties": [
+    "시니어 Customer Service Engineer의 KLA 장비 설치·유지보수·트러블슈팅·수리 보조",
+    "기술 문서·회로도·서비스 매뉴얼을 해석해 장비 이슈를 진단·해결하는 방법 학습",
+    "장비 성능 모니터링과 예방정비를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 shadowing, 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical Engineering, Mechanical Engineering, Materials Science, Physics 등 관련 분야 학사 또는 석사 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "원활한 작문·구두 커뮤니케이션, 독립·협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 사용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644074": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·유지보수·트러블슈팅을 배우며 지원할 CSE 동계 인턴 (학사·석사 재학생)",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단 및 해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE의 고객 대응 shadowing, 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical Engineering, Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 학사 또는 석사 재학 중",
+    "공학 원리·전자·기계·광학에 대한 탄탄한 기초 이해와 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644098": {
+   "gist": "KLA 장비의 설치·유지보수·트러블슈팅을 선배 CSE와 함께 수행하며 배우는 CSE 겨울 인턴 (학사·석사 재학생)",
+   "duties": [
+    "고객사 현장에서 선배 Customer Service Engineer(CSE)의 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단·해결",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 대응 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화 및 사내 knowledge base 기여"
+   ],
+   "quals": [
+    "Electrical/Mechanical Engineering, Materials Science, Physics 등 관련 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·electronics·mechanics·optics에 대한 기초 이해, 문제 해결·분석 역량",
+    "원활한 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 지역·국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-kla-XMLNAME-2027-CSE-Winter-Internship_2644105": {
+   "gist": "고객사 현장에서 선임 CSE를 도와 KLA 장비 설치·정비·트러블슈팅을 배우며 지원할 학부·석사 재학생 인턴",
+   "duties": [
+    "선임 Customer Service Engineer(CSE)를 도와 고객사 현장에서 KLA 장비 설치·유지보수·트러블슈팅·수리 지원",
+    "기술 문서·schematics·service manual 해석을 익혀 장비 이슈 진단",
+    "장비 성능 모니터링과 preventive maintenance를 위한 데이터 수집·분석 지원",
+    "CSE 고객 응대 동행(shadowing), 교육·워크숍 참여, 서비스 활동 문서화"
+   ],
+   "quals": [
+    "Electrical·Mechanical Engineering, Materials Science, Physics 등 기술 분야 Bachelor's 또는 Master's 재학 중",
+    "공학 원리·전자·기계·광학에 대한 기초 이해와 문제 해결·분석 역량",
+    "효과적인 서면·구두 커뮤니케이션, 독립 및 협업 업무 가능",
+    "필요 시 국내 출장 가능"
+   ],
+   "prefs": [
+    "Excel, Python 등 데이터 분석 도구 활용 경험",
+    "반도체 장비 또는 cleanroom 환경 경험 (필수 아님)"
+   ],
+   "loc": ""
+  },
+  "workday-pfizer-Director--Real-World-Evidence-Scientist---Epidemiologist-for-MED-Oncology_4968742-2": {
+   "gist": "종양(Oncology) 분야 RWE·역학 연구를 설계·주도해 질병 부담·치료 패턴·약효·안전성 근거를 만들 화이자 RWE Scientist/Epidemiologist Director (MD·PhD 4년, 석사 7년 이상)",
+   "duties": [
+    "claims·EHR 등 대규모 real-world 데이터와 전향적 현장 역학 연구를 활용한 질병 부담·자연경과·치료 패턴·약효·안전성 관찰연구 주도",
+    "허가 전후 단계의 연구 방법·설계 품질 확보, cross-functional 자산팀과 RWE 프로토콜 공동 개발",
+    "데이터 분석·해석 및 내외부 전문가 대상 발표, 문제별 적합한 데이터·방법론 가이드",
+    "Oncology franchise의 RWE subject matter expert로서 프로젝트 독립 수행과 외부 데이터 파트너십 기회 발굴",
+    "요청 사항 문서화와 프로젝트 진척·지표 관리"
+   ],
+   "quals": [
+    "Epidemiology, Health Outcomes Research, Data Science 등 관련 분야 석사 이상 — MD 4년, PhD/PharmD 4년, Master's/MPH 7년 이상 제약·학계·의료·공중보건 경력",
+    "Oncology 연구를 기획부터 결과 해석·보고까지 수행한 전문성, solid 및/또는 혈액암 경험",
+    "관찰·비중재 연구의 역학·통계 방법론 역량과 NI 연구를 프로토콜 설계부터 CSR까지 이끈 실무 경험",
+    "RWE 활용·제출에 관한 글로벌 규제 가이드 이해, 매트릭스 환경 협업 및 복잡한 프로젝트 리딩 역량",
+    "유창한 영어, 출장(5~10%) 가능"
+   ],
+   "prefs": [
+    "Oncology RWE·역학·Health Outcomes Research 지식",
+    "글로벌 HTA·payer의 RWE 수용 기준 지식과 value-based agreement·value-based care 경험",
+    "초기 임상개발에 RWE를 통합한 경험"
+   ],
+   "loc": ""
+  },
+  "workday-pfizer-Hub-Labeling-and-Artwork---SrAssociate_4968492": {
+   "gist": "허가 라벨링 문서 작성·관리와 포장 artwork 변경 관리를 허브에서 수행할 Labeling and Artwork Sr. Associate (1년 계약직)",
+   "duties": [
+    "LPD·LLD·PLD 및 1·2차 포장 텍스트 문서 등 라벨링 문서를 검토·작성해 규제기관 제출용으로 제공",
+    "ePALMS Market Coordinator 역할 — artwork 업로드·버전 관리, 시장 승인자 라우팅 및 라벨링 기록 관리",
+    "Pfizer Artwork Request(PAR) 생성과 artwork change control 조율로 규제 이행 일정 준수 및 공급 차질 방지",
+    "PGS Artwork Center와 협업해 Editor's Copy 정확성 확보, proofreading 보고서 검토 및 rework 관리",
+    "artwork KPI 추적, ePALMS·GDMS 등 시스템 SME 역할과 자동화·데이터 분석 등 프로세스 개선 참여"
+   ],
+   "quals": [
+    "Life sciences·약학 또는 관련 분야 학위, 또는 동등한 실무 경력(학사 + Regulatory Labeling·Artwork Change Control 관련 경력)",
+    "Regulatory Affairs 내 허가 관련 실무 경험",
+    "라벨링 원칙·규제 개념·로컬 규정 및 biopharmaceutical 규제 환경·cGMP에 대한 이해",
+    "ePALMS, GLAMS, GDMS, Agile 등 라벨링·artwork 관리 시스템 사용 경험",
+    "프로젝트 관리·꼼꼼함·문제 해결 역량, 글로벌 협업을 위한 우수한 영어 커뮤니케이션"
+   ],
+   "prefs": [
+    "Spotfire, Tableau, Business Objects 등 business analytics 도구 경험",
+    "Docu Proof, TVT 등 문서 검토·proofreading 도구 경험",
+    "국가 오피스 또는 Regional Regulatory Strategy 관점의 허가 업무 경험"
+   ],
+   "loc": "Hybrid"
+  },
+  "workday-pfizer-Senior-Manager--I-I-Real-World-Evidence-Scientist-Epidemiologist-_4969187": {
+   "gist": "화이자 I&I 파이프라인·승인 제품의 글로벌 real-world evidence·역학 연구를 설계·수행하고 보고할 Senior Manager, RWE Scientist/Epidemiologist (PhD 2년 이상 또는 석사 6년 이상)",
+   "duties": [
+    "질병 역학·치료 패턴·유효성·안전성 결과 등 RWE 연구 발굴·설계·수행 지원 또는 리드",
+    "문헌 종합과 내외부 근거를 실행 가능한 RWE insight로 전환",
+    "적합한 연구 설계·데이터 소스 선정 및 강점·한계·bias 설명, FDA·EMA 등 규제 제출 지원",
+    "protocol, analysis plan, study report, 논문, 학회 발표 등 작성·검토",
+    "RWE/Epi peer review 참여 및 다수 프로젝트 진행 관리"
+   ],
+   "quals": [
+    "Epidemiology, Biostatistics, Health Outcomes Research, Public Health 등 PhD와 제약·학계·의료 환경 2년 이상, 또는 MPH 등 관련 석사와 6년 이상(제약업계 1년 이상 포함)",
+    "real-world/observational 데이터 기반 정량 분석·방법론 역량",
+    "peer-reviewed 저널 게재와 학회 발표 실적이 있는 기술 작문·발표 역량",
+    "RWE 규제 환경 이해와 ChatGPT·Microsoft Copilot 등 AI 도구 활용 경험"
+   ],
+   "prefs": [
+    "rapid real-world data 분석 플랫폼 활용 능력",
+    "EMR, claims, survey 등 RWD 활용 경험",
+    "senior management 및 이해관계자와 협업·영향력 발휘 역량",
+    "다수 프로젝트 동시 관리 역량"
+   ],
+   "loc": ""
+  },
+  "workday-pfizer-Senior-Manager--Internal-Medicine-Real-World-Evidence-Scientist---Epidemiologist_4969222": {
+   "gist": "Internal Medicine 파이프라인·승인 제품의 글로벌 역학·RWE 연구 설계와 수행·보고를 맡을 RWE Scientist/Epidemiologist (PhD 2년 이상 또는 석사 6년 이상)",
+   "duties": [
+    "Integrated Evidence Plan의 일환으로 질병 역학, 치료 패턴, 유효성·안전성 결과 등 RWE 연구 발굴·설계·지원 또는 리딩",
+    "문헌 종합 및 내·외부 근거를 파이프라인·승인 제품의 실행 가능한 RWE insight로 전환, 적합한 데이터 소스와 연구 설계 선정",
+    "Chief Medical Office와 협력해 FDA·EMA 등 글로벌 규제 제출 지원 및 regulatory response 작성",
+    "protocol, 분석 계획, study report, 논문, 발표 등 산출물 작성·검토와 RWE/Epi peer review 참여",
+    "산출물 품질·일정·효율 관리, 내부 이해관계자 네트워크와 외부 데이터 파트너십 구축"
+   ],
+   "quals": [
+    "역학·통계·보건의료성과연구·보건학 등 정량 분야 PhD와 관련 경력 2년 이상, 또는 MPH 등 석사와 경력 6년 이상(그중 제약업계 1년 이상)",
+    "real-world/observational 데이터로 신속한 insight를 도출하는 정량 분석·방법론 역량",
+    "peer-reviewed 논문 게재·학회 발표 실적 등 technical writing과 발표 역량",
+    "matrix 환경에서 높은 자율성으로 연구 프로젝트를 이끌고 협업하는 역량, RWE 규제 환경 이해",
+    "ChatGPT·Microsoft Copilot 등 AI 도구 활용 경험과 responsible AI 이해"
+   ],
+   "prefs": [
+    "rapid real-world data 분석 플랫폼 활용 역량",
+    "EMR, claims, survey 등 RWD 활용 경험",
+    "senior management·이해관계자 대상 영향력과 협업, 다수 프로젝트 동시 관리 역량"
+   ],
+   "loc": ""
+  },
+  "workday-pfizer-Senior-Manager--Real-World-Evidence-Scientist---Epidemiologist-for-MED-Oncology_4968747-1": {
+   "gist": "화이자 종양 파이프라인·승인 제품의 글로벌 역학·RWE 연구 설계와 수행·보고를 맡을 RWE Scientist/Epidemiologist Senior Manager (PhD 1년 또는 석사 5년 이상)",
+   "duties": [
+    "문헌 종합과 Oncology 파이프라인·승인 제품에 대한 글로벌 역학 연구의 설계·수행·보고",
+    "연구 프로토콜·보고서·발표 자료 작성 및 검토, 규제기관·의료진 대상 커뮤니케이션",
+    "담당 제품·질환 영역 RWE/Epi 산출물의 품질·일정·효율 책임, FDA·EMA 등 글로벌 허가 제출 지원",
+    "real-world·관찰 데이터 기반 신속 인사이트 도출과 외부 데이터 파트너십 개발",
+    "RWE 인사이트·문헌 리뷰·규제 대응 등 비연구 산출물 수행, 프로토콜·보고서 peer review 참여"
+   ],
+   "quals": [
+    "역학·(생물)통계·Health Outcomes Research·보건학·보건경제 등 정량 분야 PhD와 관련 경력 1년 이상, 또는 MPH 등 관련 석사와 경력 5년 이상(그중 제약 업계 1년 이상)",
+    "real-world·관찰 데이터에서 신속하게 인사이트를 도출하는 정량 분석·방법론 역량",
+    "peer-reviewed 저널 게재와 학회 발표 실적을 갖춘 기술 문서 작성·발표 역량",
+    "복잡한 정형·비정형 RWE 데이터 분석과 시각화, 매트릭스 환경에서 자율적으로 연구를 이끄는 능력",
+    "RWE 관련 외부 규제 환경과 역학·의학·기술(AI 등) 발전에 대한 이해"
+   ],
+   "prefs": [
+    "신속 real-world 데이터 분석 플랫폼 활용 능력",
+    "EMR·claims·survey 등 RWD 활용 경험",
+    "시니어 경영진·이해관계자와의 협업·영향력, 다중 프로젝트를 다루는 프로젝트 관리 역량"
+   ],
+   "loc": ""
+  },
+  "workday-pfizer-XMLNAME--Sr--Medical-Manager_4968843": {
+   "gist": "담당 치료영역의 메디컬 전략 수립·실행과 로컬 데이터 생성을 이끌 사내 메디컬 전문가 (Sr.) Medical Manager",
+   "duties": [
+    "담당 TA 제품의 승인·접근·상업화를 위한 메디컬 전략 수립 및 실행",
+    "자문위원회·학술교류 모임·심포지엄 등 메디컬 활동 기획·실행, 의료기관·학회·KOL과 학술 파트너십 구축",
+    "제품 lifecycle 관리 및 안전성 관련 risk management, 판촉물·보도자료 메디컬 리뷰",
+    "데이터 생성 계획 수립과 NIS·PMS·RMP·ISR 등 로컬 데이터 생성 활동 주도",
+    "사내 학술·메디컬 교육 제공 및 Glocal Medical 회의 등에 국가 대표로 참여"
+   ],
+   "quals": [
+    "의학 학위 또는 해당 치료영역 전문성을 갖춘 관련 과학 학위",
+    "제약업계 Medical Affairs 경력 (5년 이상 선호)",
+    "담당 치료영역·의약품 및 임상연구·허가·약가·약물감시 등 의약품 개발 전 과정에 대한 이해",
+    "메디컬 활동 관련 compliance 및 국내 보건의료 정책·환경에 대한 이해, 임상 프로토콜·논문 평가 역량",
+    "한국어 및 비즈니스 영어 능통, 대인관계·커뮤니케이션·협업 역량"
+   ],
+   "prefs": [],
+   "loc": ""
+  },
+  "workday-philips-Clinical-Application-Specialist--CT-South-_595975": {
+   "gist": "충청·경상·전라 지역 고객을 담당하며 필립스 CT의 임상 응용 지원과 병원·영업팀 교육을 맡을 Clinical Application Specialist (CT 임상 2년 이상)",
+   "duties": [
+    "고객 확보 단계에서 Account Manager의 의사결정·영업 프레젠테이션·제품 데모를 임상 전문가로 지원",
+    "시장 점유 확대를 위한 임상 영업 전략 개발·실행, 영업팀과 임상 평가·데모 진행",
+    "신규 임상 이슈·솔루션에 대한 영업팀 교육",
+    "신제품 출시 및 장비 업그레이드·운영 절차 변경 시 병원 고객 교육·재교육",
+    "고객 방문 일정 조정·방문 후 보고, 교육 품질·고객 만족 피드백 수집 및 장비 사용 이슈 보고"
+   ],
+   "quals": [
+    "CT 스캐너 임상 분야 경험 2년 이상",
+    "업무상 출장 가능",
+    "프레젠테이션 및 커뮤니케이션 능력, 헬스케어 산업에 대한 지식"
+   ],
+   "prefs": [
+    "영상의학과/방사선학과 등 유관 전공 졸업자",
+    "필립스 CT 제품 경험",
+    "3차 병원(상급 종합 병원) CT 경력 또는 CT Clinical Application Specialist 경력"
+   ],
+   "loc": "부산, 대전, 대구 혹은 광주 (지원자 거주지에 따라)"
+  },
+  "workday-philips-Strategic-Account-Manager_592538": {
+   "gist": "주요 종합병원 등 전략 고객과의 관계와 C-level 협업으로 신규 사업 기회를 발굴하고 딜을 이끌 필립스코리아 Health Systems Strategic Account Manager (총 경력 10년 이상)",
+   "duties": [
+    "전략 고객사와의 end-to-end 관계 관리 및 고위 의사결정권자·C-level 관계 구축",
+    "value proposition 개발, 신규 사업 기회 평가와 신사업 실행·타당성 계획 수립",
+    "고객 가격 목표·경쟁사 제안 분석으로 가격 전략 조율",
+    "고객 운영 모델·과제 조사, 계약 현황·install base 분석으로 성장 funnel 발굴 및 딜 실행 주도",
+    "CRM opportunity·pipeline·forecast 관리 및 account management 팀 멘토링"
+   ],
+   "quals": [
+    "학사 이상, 총 경력 최소 10년",
+    "사업 전략 수립, 성장 기회 발굴, 대규모 복합 사업 프로젝트 관리 경험",
+    "전략적 value proposition 개발과 다수 이해관계자 관리, 기획부터 실행까지 딜 주도 역량",
+    "우수한 커뮤니케이션·협상·협업 역량 (국내·지역·글로벌 팀)"
+   ],
+   "prefs": [
+    "Business Development, 전략기획, 대규모 프로젝트·Enterprise Solution 프로그램 관리, Product Management 또는 경영 컨설팅 경험",
+    "의료기기 또는 헬스케어 산업 경험",
+    "상급종합병원·대학병원 C-level 및 핵심 의사결정권자 대응 경험"
+   ],
+   "loc": "Seoul"
+  },
+  "workday-samyang--CQC------_R1450": {
+   "gist": "삼양바이오팜 CQC 분석개발팀에서 HPLC 분석과 실험실 운영을 지원할 계약직 분석지원 담당자 (12개월)",
+   "duties": [
+    "HPLC 등 분석 업무",
+    "실험실 운영 지원"
+   ],
+   "quals": [
+    "화학·생물학 기반 학사 이상",
+    "해외여행에 결격사유가 없는 분"
+   ],
+   "prefs": [
+    "동종 업계 QC·분석 경험 1년 이상",
+    "전처리 숙달, LC 등 분석 장비 운용 경험"
+   ],
+   "loc": "삼양바이오팜 CQC (판교)"
   }
  }
 }
