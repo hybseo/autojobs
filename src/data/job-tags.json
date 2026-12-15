@@ -13,44 +13,10 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-15 · 진행중 9131건 중 요약 있는 8371건을 훑어",
-  "8266건에 태그가 붙었습니다 (98.7%)."
+  "만든 날 2026-12-15 · 진행중 9257건 중 요약 있는 8381건을 훑어",
+  "8277건에 태그가 붙었습니다 (98.8%)."
  ],
  "tags": {
-  "mobis-135849": [
-   "차량 음향·NVH",
-   "차량 시험·평가",
-   "전력변환·인버터",
-   "열·유동 해석",
-   "CAE·구조해석",
-   "매니퓰레이터·모션제어",
-   "AMR·AGV",
-   "회로설계·PCB",
-   "RTOS·MCU",
-   "CATIA·3D CAD"
-  ],
-  "mobis-135851": [
-   "생산·공정관리",
-   "구매·SCM",
-   "경영기획·전략"
-  ],
-  "mobis-135859": [
-   "공차·GD&T",
-   "변속기·구동계",
-   "모터 설계·제어",
-   "매니퓰레이터·모션제어",
-   "AMR·AGV",
-   "3D 그래픽 툴",
-   "CATIA·3D CAD"
-  ],
-  "mobis-135863": [
-   "모터 설계·제어",
-   "CATIA·3D CAD",
-   "투자·M&A"
-  ],
-  "mobis-135866": [
-   "모터 설계·제어"
-  ],
   "mobis-136194": [
    "전력반도체",
    "전력변환·인버터",
@@ -113,6 +79,12 @@
   "hyundai-wia-137197": [
    "물리보안·출입통제",
    "보안관제·SOC"
+  ],
+  "glovis-134143": [
+   "치공구·자동화설비",
+   "클린룸·설비",
+   "재무·자금",
+   "생산·공정관리"
   ],
   "glovis-137250": [
    "수출입·통관",
@@ -528,15 +500,6 @@
    "제휴·사업개발",
    "경영기획·전략"
   ],
-  "greeting-hyundai-autoever-226439": [
-   "전기공사·전계장",
-   "물리보안·출입통제",
-   "시설관리·FM",
-   "기사 자격",
-   "안전·보건 관리",
-   "설비보전·정비",
-   "ISMS·인증"
-  ],
   "greeting-hyundai-autoever-225007": [
    "공공사업·제안",
    "장비 셋업·필드",
@@ -676,6 +639,18 @@
    "Java·Spring",
    "SAP·ERP",
    "SQL·데이터 추출"
+  ],
+  "lg-1002368": [
+   "전기공사·전계장",
+   "기사 자격",
+   "공공사업·제안",
+   "생산·공정관리"
+  ],
+  "lg-1002369": [
+   "공조·열관리",
+   "기사 자격",
+   "공공사업·제안",
+   "생산·공정관리"
   ],
   "lg-1002513": [
    "시설관리·FM",
@@ -4326,8 +4301,8 @@
    "메모리·스토리지",
    "HBM·메모리 설계",
    "고속 인터페이스",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "서비스 QA·검수",
    "Jira·협업툴",
    "Git·형상관리",
@@ -5733,8 +5708,8 @@
    "FPGA",
    "머신비전",
    "네트워크",
-   "계측·검사장비",
    "GPU·CUDA",
+   "계측·검사장비",
    "회로설계·PCB",
    "RDBMS",
    "임베디드·펌웨어",
@@ -5844,16 +5819,6 @@
    "정산·수수료",
    "결산·세무",
    "SAP·ERP"
-  ],
-  "glink-millie-219340": [
-   "웹 성능 최적화",
-   "웹 표준·접근성",
-   "프론트엔드 개발",
-   "테스트 자동화",
-   "React·Next.js",
-   "AI 에이전트",
-   "임베디드·펌웨어",
-   "LLM·생성형 AI"
   ],
   "glink-millie-216589": [
    "모니터링·관측",
@@ -7609,8 +7574,8 @@
   ],
   "greeting-nearthlab-243647": [
    "Slack·사내 협업",
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "총무·사무환경",
    "재무·자금",
    "결산·세무"
@@ -7832,20 +7797,6 @@
    "RTOS·MCU",
    "C·C++"
   ],
-  "greeting-nearthlab-203629": [
-   "경로계획·판단",
-   "MATLAB·Simulink",
-   "메모리·스토리지",
-   "드론·UAV",
-   "디바이스 드라이버",
-   "머신비전",
-   "SLAM·측위",
-   "ROS·로봇 SW",
-   "딥러닝·비전모델",
-   "임베디드·펌웨어",
-   "C·C++",
-   "Python"
-  ],
   "greeting-nearthlab-11096": [
    "경로계획·판단",
    "MATLAB·Simulink",
@@ -7861,15 +7812,6 @@
    "C·C++",
    "리눅스·서버 운영",
    "Python"
-  ],
-  "greeting-nearthlab-186220": [
-   "경로계획·판단",
-   "인지(Perception)",
-   "드론·UAV",
-   "ROS·로봇 SW",
-   "REST API 설계",
-   "C·C++",
-   "리눅스·서버 운영"
   ],
   "greeting-nearthlab-209099": [
    "경로계획·판단",
@@ -9133,9 +9075,6 @@
    "유니티",
    "Adobe 그래픽"
   ],
-  "nexon-10737": [
-   "3D 그래픽 툴"
-  ],
   "nexon-10719": [
    "데이터 파이프라인",
    "LLM·생성형 AI",
@@ -9705,15 +9644,14 @@
    "C·C++",
    "AWS"
   ],
+  "nexon-10737": [
+   "3D 그래픽 툴"
+  ],
   "neowiz-34114fc5-fccd-4d2c-8823-af07045e759e": [
    "웹 표준·접근성",
    "유니티",
    "일본어",
    "콘텐츠·SNS 운영"
-  ],
-  "neowiz-68355078-9d46-4455-9bbd-34802a9a02a7": [
-   "게임 이펙트·애니메이션",
-   "3D 그래픽 툴"
   ],
   "neowiz-905b13a3-4d12-43ad-833f-3cd641be2968": [
    "게임 원화·컨셉아트",
@@ -9804,14 +9742,6 @@
   "shiftup-71b0f6e1eb": [
    "언리얼 엔진"
   ],
-  "shiftup-250a0a555f": [
-   "Slack·사내 협업",
-   "게임 운영·라이브서비스",
-   "Jira·협업툴",
-   "중국어",
-   "Git·형상관리",
-   "영어 업무 가능"
-  ],
   "shiftup-67cd9b2515": [
    "웹 표준·접근성",
    "영상·모션",
@@ -9832,12 +9762,13 @@
    "언리얼 엔진",
    "콘텐츠·SNS 운영"
   ],
-  "shiftup-250a0a555f-2": [
+  "shiftup-250a0a555f": [
    "Slack·사내 협업",
+   "게임 운영·라이브서비스",
    "Jira·협업툴",
    "중국어",
-   "일본어",
-   "콘텐츠·SNS 운영"
+   "Git·형상관리",
+   "영어 업무 가능"
   ],
   "shiftup-d02cd56154": [
    "게임 원화·컨셉아트",
@@ -10007,10 +9938,6 @@
   "soop-ALWAYS-2390-112": [
    "일본어",
    "제휴·사업개발"
-  ],
-  "soop-ALWAYS-2372-112": [
-   "C·C++",
-   "리눅스·서버 운영"
   ],
   "soop-ALWAYS-2402-112": [
    "네트워크",
@@ -10567,16 +10494,16 @@
   ],
   "greeting-pharmaresearch_hr-248350": [
    "수요예측·재고최적화",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "임상·인허가",
    "MD·상품기획",
    "영어 업무 가능"
   ],
   "greeting-pharmaresearch_hr-248343": [
    "심사·리스크 운영",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "어카운트·거래처 관리",
    "중국어",
@@ -10659,8 +10586,8 @@
   ],
   "greeting-pharmaresearch_hr-246774": [
    "심사·리스크 운영",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "어카운트·거래처 관리",
    "제휴·사업개발",
@@ -10769,10 +10696,6 @@
    "해외영업",
    "어카운트·거래처 관리"
   ],
-  "greeting-pharmaresearch_hr-240596": [
-   "제약영업·MR",
-   "의료기기 영업"
-  ],
   "greeting-pharmaresearch_hr-236618": [
    "의료기기 인허가",
    "임상·인허가",
@@ -10787,14 +10710,6 @@
   "greeting-pharmaresearch_hr-236316": [
    "GMP·밸리데이션"
   ],
-  "greeting-pharmaresearch_hr-236314": [
-   "브랜드 마케팅",
-   "재무·자금",
-   "제휴·사업개발",
-   "콘텐츠·SNS 운영",
-   "경영기획·전략",
-   "영어 업무 가능"
-  ],
   "greeting-pharmaresearch_hr-236306": [
    "대외협력·대관",
    "임상·인허가",
@@ -10808,9 +10723,6 @@
    "구매·SCM",
    "SAP·ERP",
    "Python"
-  ],
-  "greeting-pharmaresearch_hr-230765": [
-   "의료기기 영업"
   ],
   "greeting-pharmaresearch_hr-228115": [
    "데이터 라벨링",
@@ -10835,9 +10747,6 @@
   "greeting-pharmaresearch_hr-220738": [
    "세포·항체",
    "생산·공정관리"
-  ],
-  "greeting-pharmaresearch_hr-216073": [
-   "어카운트·거래처 관리"
   ],
   "greeting-pharmaresearch_hr-208757": [
    "의학부·학술 MSL",
@@ -10930,8 +10839,8 @@
    "임베디드·펌웨어"
   ],
   "greeting-classyshr-215386": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "임상·인허가"
   ],
   "greeting-classyshr-191634": [
@@ -11495,8 +11404,8 @@
    "시공·현장관리"
   ],
   "workday-iljini-XMLNAME---------_R-442": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "물류·창고 운영",
    "영어 업무 가능"
   ],
@@ -11541,8 +11450,8 @@
    "구매·SCM"
   ],
   "workday-iljini-XMLNAME-----_R-364": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "물류·창고 운영",
    "영어 업무 가능"
   ],
@@ -12129,9 +12038,9 @@
    "SAP·ERP"
   ],
   "greeting-wirobotics-234990": [
-   "시설관리·FM",
    "IT 헬프데스크·자산",
    "네트워크",
+   "시설관리·FM",
    "기사 자격",
    "네트워크 보안·접근통제",
    "보안 자격증",
@@ -12387,6 +12296,14 @@
   "eubiologics-137062": [
    "임상·인허가",
    "영어 업무 가능"
+  ],
+  "eubiologics-135765": [
+   "GMP·밸리데이션",
+   "설비보전·정비"
+  ],
+  "eubiologics-135794": [
+   "GMP·밸리데이션",
+   "설비보전·정비"
   ],
   "eubiologics-137154": [
    "사내 복지 서비스",
@@ -12731,13 +12648,6 @@
   "ninehire-d80625e0-531b-11": [
    "생산·공정관리",
    "SAP·ERP",
-   "경영기획·전략"
-  ],
-  "ninehire-36fbc6a0-3ca0-11": [
-   "약가·급여 등재",
-   "신약·후보물질",
-   "자산운용·트레이딩",
-   "제휴·사업개발",
    "경영기획·전략"
   ],
   "ninehire-52984a00-29a9-11": [
@@ -13262,10 +13172,6 @@
    "결산·세무",
    "계약·컴플라이언스",
    "SQL·데이터 추출"
-  ],
-  "greenhouse-toss-6624660003": [
-   "고객 성공·온보딩",
-   "영업기획·영업관리"
   ],
   "greenhouse-toss-6079748003": [
    "결제·PG",
@@ -13997,10 +13903,6 @@
    "CI/CD·IaC",
    "LLM·생성형 AI"
   ],
-  "greenhouse-toss-7746633003": [
-   "금융 규제·AML",
-   "서비스 기획·PO"
-  ],
   "greenhouse-toss-7992209003": [
    "금융 규제·AML",
    "계약·컴플라이언스"
@@ -14057,6 +13959,10 @@
   "greenhouse-toss-7993808003": [
    "심사·리스크 운영",
    "계약·컴플라이언스"
+  ],
+  "greenhouse-toss-8002139003": [
+   "결제·PG",
+   "B2B 영업"
   ],
   "greenhouse-toss-5811686003": [
    "게임 기획·레벨",
@@ -14504,8 +14410,8 @@
   ],
   "greeting-kurly-243969": [
    "물리보안·출입통제",
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "보안관제·SOC",
    "ISMS·인증",
    "총무·사무환경"
@@ -15034,10 +14940,6 @@
    "SDV·차량 SW 플랫폼",
    "서비스 기획·PO"
   ],
-  "greeting-gccompany-241216": [
-   "이커머스 운영",
-   "서비스 기획·PO"
-  ],
   "greeting-gccompany-204410": [
    "애자일·스크럼",
    "SDV·차량 SW 플랫폼",
@@ -15560,11 +15462,6 @@
    "경영기획·전략",
    "영어 업무 가능"
   ],
-  "greeting-musinsa-245083": [
-   "이커머스 운영",
-   "구매·SCM",
-   "MD·상품기획"
-  ],
   "greeting-musinsa-245389": [
    "수출입·통관",
    "제휴·사업개발",
@@ -15825,18 +15722,6 @@
   "greeting-musinsa-246974": [
    "CI/CD·IaC",
    "Kubernetes·Docker",
-   "AWS"
-  ],
-  "greeting-musinsa-235686": [
-   "이커머스 운영",
-   "MSA·아키텍처",
-   "메시징·스트리밍",
-   "RDBMS",
-   "CI/CD·IaC",
-   "Java·Spring",
-   "구매·SCM",
-   "Kubernetes·Docker",
-   "SAP·ERP",
    "AWS"
   ],
   "greeting-musinsa-239873": [
@@ -18012,13 +17897,13 @@
    "경영기획·전략",
    "영어 업무 가능"
   ],
-  "greeting-dongsung-247880": [
-   "심사·리스크 운영",
-   "영어 업무 가능"
-  ],
   "greeting-dongsung-238146": [
    "시설관리·FM",
    "총무·사무환경",
+   "영어 업무 가능"
+  ],
+  "greeting-dongsung-247880": [
+   "심사·리스크 운영",
    "영어 업무 가능"
   ],
   "greeting-dongsung-248359": [
@@ -18027,20 +17912,6 @@
   ],
   "greeting-dongsung-248345": [
    "채용·HR 운영",
-   "영어 업무 가능"
-  ],
-  "greeting-dongsung-227852": [
-   "화학합성·소재",
-   "패키징·기판",
-   "투자·M&A",
-   "제휴·사업개발",
-   "경영기획·전략",
-   "영어 업무 가능"
-  ],
-  "greeting-dongsung-215027": [
-   "화학합성·소재",
-   "투자·M&A",
-   "제휴·사업개발",
    "영어 업무 가능"
   ],
   "greeting-dongsung-248298": [
@@ -18052,6 +17923,11 @@
    "정밀가공·용접",
    "안전·보건 관리",
    "시공·현장관리",
+   "영어 업무 가능"
+  ],
+  "greeting-dongsung-232722": [
+   "기사 자격",
+   "안전·보건 관리",
    "영어 업무 가능"
   ],
   "greeting-dongsung-220729": [
@@ -18886,14 +18762,6 @@
    "AWS",
    "Python"
   ],
-  "greeting-ahnlabcloudmate-236383": [
-   "기사 자격",
-   "Azure·GCP",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영",
-   "AWS",
-   "Python"
-  ],
   "greeting-ahnlabcloudmate-224807": [
    "Azure·GCP",
    "공공사업·제안",
@@ -18917,17 +18785,6 @@
    "어카운트·거래처 관리",
    "공공사업·제안",
    "AWS"
-  ],
-  "greeting-ahnlabcloudmate-199633": [
-   "네트워크",
-   "모니터링·관측",
-   "네트워크 보안·접근통제",
-   "Azure·GCP",
-   "공공사업·제안",
-   "CI/CD·IaC",
-   "리눅스·서버 운영",
-   "AWS",
-   "Python"
   ],
   "greeting-ahnlabcloudmate-184690": [
    "Azure·GCP",
@@ -19865,6 +19722,9 @@
   "greeting-seers-219594": [
    "수율·불량분석",
    "생산·공정관리"
+  ],
+  "greeting-seers-217622": [
+   "임상병리·진단검사"
   ],
   "greeting-seers-211429": [
    "의사",
@@ -21880,13 +21740,6 @@
    "구매·SCM",
    "MD·상품기획"
   ],
-  "greeting-orangesquare-243099": [
-   "IR·공시",
-   "투자·M&A",
-   "재무·자금",
-   "결산·세무",
-   "경영기획·전략"
-  ],
   "greeting-orangesquare-240387": [
    "그로스·A/B 테스트",
    "GA·퍼포먼스 마케팅",
@@ -22997,8 +22850,8 @@
    "표면처리·도금",
    "클린룸·설비",
    "식각(Etch)",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "기사 자격",
    "생산·공정관리"
   ],
@@ -24114,8 +23967,8 @@
    "M365·협업 환경",
    "부동산·임대차",
    "Slack·사내 협업",
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "총무·사무환경"
   ],
   "greeting-duse-243419": [
@@ -24364,6 +24217,15 @@
    "LLM·생성형 AI",
    "영어 업무 가능"
   ],
+  "greeting-realworld-247818": [
+   "Salesforce·CRM",
+   "B2B 영업",
+   "임상·인허가",
+   "PLC·산업제어",
+   "공공사업·제안",
+   "제휴·사업개발",
+   "영어 업무 가능"
+  ],
   "greeting-realworld-237443": [
    "게임 시나리오·내러티브",
    "CRM 마케팅",
@@ -24545,15 +24407,6 @@
    "C·C++",
    "Python"
   ],
-  "greeting-realworld-247818": [
-   "Salesforce·CRM",
-   "B2B 영업",
-   "임상·인허가",
-   "PLC·산업제어",
-   "공공사업·제안",
-   "제휴·사업개발",
-   "영어 업무 가능"
-  ],
   "greeting-realworld-240929": [
    "와이어링 하네스",
    "멀티모달·VLM",
@@ -24716,15 +24569,6 @@
    "BI·대시보드",
    "SQL·데이터 추출"
   ],
-  "greeting-jnpmedi-241742": [
-   "영상·모션",
-   "회계사",
-   "광고 운영·세일즈",
-   "GA·퍼포먼스 마케팅",
-   "브랜드 마케팅",
-   "재무·자금",
-   "콘텐츠·SNS 운영"
-  ],
   "greeting-jnpmedi-181591": [
    "임상·인허가",
    "경영기획·전략"
@@ -24880,6 +24724,16 @@
   "greeting-skshieldus-245840": [
    "계약·컴플라이언스"
   ],
+  "greeting-skshieldus-224064": [
+   "객체 스토리지",
+   "Jira·협업툴",
+   "RDBMS",
+   "CI/CD·IaC",
+   "Java·Spring",
+   "고객상담·CS",
+   "AWS",
+   "SQL·데이터 추출"
+  ],
   "greeting-skshieldus-247137": [
    "네트워크 보안·접근통제",
    "리눅스·서버 운영"
@@ -24915,9 +24769,6 @@
    "보안관제·SOC",
    "기술영업"
   ],
-  "greeting-skshieldus-246039": [
-   "보안관제·SOC"
-  ],
   "greeting-skshieldus-107003": [
    "기사 자격",
    "보안관제·SOC"
@@ -24927,12 +24778,13 @@
    "보안관제·SOC",
    "보안 자격증"
   ],
-  "greeting-skshieldus-240171": [
-   "클라우드 보안",
-   "기사 자격",
-   "모의해킹·취약점진단",
-   "네트워크 보안·접근통제",
-   "보안 자격증"
+  "greeting-skshieldus-246039": [
+   "보안관제·SOC"
+  ],
+  "greeting-skshieldus-238293": [
+   "시설관리·FM",
+   "총무·사무환경",
+   "구매·SCM"
   ],
   "greeting-skshieldus-220880": [
    "리눅스·서버 운영"
@@ -24945,10 +24797,6 @@
   "greeting-skshieldus-229343": [
    "PMO·프로젝트관리"
   ],
-  "greeting-skshieldus-238194": [
-   "모의해킹·취약점진단",
-   "보안관제·SOC"
-  ],
   "greeting-skshieldus-240390": [
    "보안 자격증",
    "RAG·검색증강",
@@ -24959,10 +24807,16 @@
    "AWS",
    "LLM·생성형 AI"
   ],
-  "greeting-skshieldus-238293": [
-   "시설관리·FM",
-   "총무·사무환경",
-   "구매·SCM"
+  "greeting-skshieldus-238194": [
+   "모의해킹·취약점진단",
+   "보안관제·SOC"
+  ],
+  "greeting-skshieldus-240171": [
+   "클라우드 보안",
+   "기사 자격",
+   "모의해킹·취약점진단",
+   "네트워크 보안·접근통제",
+   "보안 자격증"
   ],
   "greeting-innogridhr-247802": [
    "REST API 설계",
@@ -25262,8 +25116,8 @@
    "AWS"
   ],
   "greeting-danbiedu-247465": [
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "안전·보건 관리",
    "총무·사무환경"
   ],
@@ -25627,8 +25481,8 @@
   "greeting-gintlab-219693": [
    "영어 점수",
    "기타 외국어",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "ADAS·자율주행",
    "중국어",
    "일본어"
@@ -25710,8 +25564,8 @@
   ],
   "greeting-vatechnetworks-243811": [
    "심사·리스크 운영",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "영업기획·영업관리",
    "물류·창고 운영",
    "SAP·ERP"
@@ -26567,9 +26421,1307 @@
    "여행·숙박 서비스",
    "SDV·차량 SW 플랫폼"
   ],
+  "workday-dongwha-XMLNAME-----IT-Cloud---4-8-_R1440": [
+   "네트워크 보안·접근통제"
+  ],
+  "workday-dongwha-XMLNAME------------5-8-_R1419-8": [
+   "이차전지 소재·공정",
+   "수출입·통관",
+   "구매·SCM",
+   "SAP·ERP"
+  ],
+  "workday-dongwha-XMLNAME------------4-8-_R1444": [
+   "전기공사·전계장",
+   "시설관리·FM",
+   "기사 자격",
+   "임상·인허가",
+   "구매·SCM"
+  ],
+  "workday-dongwha-XMLNAME-----HRBP-----5-12-_R1457": [
+   "인사기획·보상",
+   "채용·HR 운영",
+   "영어 업무 가능"
+  ],
+  "workday-dongwha-XMLNAME---------5-10-_R1430": [
+   "심사·리스크 운영",
+   "IR·공시",
+   "계약·컴플라이언스"
+  ],
+  "workday-dongwha-Finance_R1376": [
+   "IR·공시"
+  ],
+  "workday-samyang-XMLNAME--POOL---Global-Talent_R403": [
+   "급여·노무",
+   "영어 점수",
+   "해외영업",
+   "대외협력·대관",
+   "채용·HR 운영",
+   "투자·M&A",
+   "영업기획·영업관리",
+   "어카운트·거래처 관리",
+   "일본어",
+   "재무·자금",
+   "결산·세무",
+   "구매·SCM",
+   "MD·상품기획",
+   "경영기획·전략"
+  ],
+  "workday-samyang-XMLNAME---POOL-----_R825": [
+   "영어 점수",
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-samyang-XMLNAME--POOL-----_R821": [
+   "회계사",
+   "투자·M&A",
+   "경영기획·전략",
+   "영어 업무 가능"
+  ],
+  "workday-samyang-XMLNAME--POOL-----_R616": [
+   "신약·후보물질",
+   "임상·인허가"
+  ],
+  "workday-samyang---PG---_R1407": [
+   "화학합성·소재"
+  ],
+  "workday-amat-Field-Service-Engineer-III--C3----N-Phoenix--AZ_R2615858-1": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Process-Support-Engineer_R2634055": [
+   "전극·조립 공정",
+   "웨이퍼 본딩·WLP",
+   "패키징·기판",
+   "표면처리·도금",
+   "MATLAB·Simulink",
+   "HBM·메모리 설계",
+   "수율·불량분석",
+   "계측·검사장비",
+   "딥러닝·비전모델",
+   "머신러닝",
+   "LLM·생성형 AI",
+   "Python",
+   "영어 업무 가능"
+  ],
+  "workday-amat-Display-Supplier-Engineer_R2625305": [
+   "OLED·LCD 공정",
+   "증착(CVD·PVD·ALD)",
+   "품질경영 ISO",
+   "정밀가공·용접",
+   "생산·공정관리"
+  ],
+  "workday-amat-Non-Technical-Project-Program-Management--Business-Field-Administration-_R2633342": [
+   "수요예측·재고최적화",
+   "BI·대시보드",
+   "장비 셋업·필드",
+   "SAP·ERP"
+  ],
+  "workday-amat-IMS-Integrated-Materials-Solution--Engineer_R2634710-1": [
+   "생산·공정관리"
+  ],
+  "workday-amat-MDP-Process-Support-Engineer_R2634562": [
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-amat-AIx-Field-Service-Engineer_R2634294": [
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-ETCH-Module-Process-Engineer--Fab-Consulting-_R2633989": [
+   "식각(Etch)",
+   "HBM·메모리 설계",
+   "수율·불량분석",
+   "MSA·아키텍처",
+   "생산·공정관리"
+  ],
+  "workday-amat-ETCH-Cusotmer-Engineer_R2634287": [
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Epitaxy-FEP-Customer-Engineer_R2634286": [
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Service-Marketing-Manager---MDP-ALD-Service-Business-Unit_R2633731": [
+   "증착(CVD·PVD·ALD)",
+   "유니티",
+   "브랜드 마케팅",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Thin-Film--CVD---ALD---PVD---Epitaxy--Module-Process-Engineer--Fab-Consulting-_R2633735": [
+   "증착(CVD·PVD·ALD)",
+   "수율·불량분석",
+   "기술영업"
+  ],
+  "workday-amat-ETCH-Module-Process-Engineer--Fab-Consulting-_R2633732": [
+   "식각(Etch)",
+   "수율·불량분석",
+   "기술영업"
+  ],
+  "workday-amat-Customer-and-Commercial-Operations-Specialist_R2631961": [
+   "유니티",
+   "장비 셋업·필드",
+   "SAP·ERP",
+   "영어 업무 가능"
+  ],
+  "workday-amat-Technical-Product-Support-TPS--Engineer_R2633348": [
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-eBeam-SEMVision--Algorithm-Developer_R2633655": [
+   "계측·검사장비",
+   "딥러닝·비전모델",
+   "머신러닝",
+   "Python"
+  ],
+  "workday-amat-PDC-PROVision--Process-Support-Engineer_R2626746": [
+   "확산·이온주입",
+   "식각(Etch)",
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-amat-Metrology-Algorithm-Developer-for-R-D-TCT_R2625810": [
+   "MATLAB·Simulink",
+   "계측·검사장비",
+   "딥러닝·비전모델",
+   "Java·Spring",
+   "Python"
+  ],
+  "workday-amat-CD-SEM-VeritySEM--Process-Support-Engineer_R2632048": [
+   "계측·검사장비",
+   "생산·공정관리"
+  ],
+  "workday-amat-PDC-PROVision--Process-Support-Engineer_R2633272": [
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-amat-Supplier-Engineer_R2632490": [
+   "표면처리·도금",
+   "정밀가공·용접",
+   "제조품질·QC",
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-amat-ETCH-Process-Support-Engineer_R2632688": [
+   "식각(Etch)",
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-amat-IPC-XCT--XVision--Process-Support-Engineer_R2632686": [
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-amat-DDP-MDP-Module-Process-Engineer_R2632157": [
+   "HBM·메모리 설계",
+   "수율·불량분석",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-DLT-Technical-Product-Support-TPS--Engineer_R2631871": [
+   "장비 셋업·필드"
+  ],
+  "workday-amat-FEP-EPI-Account-Sales_R2620723": [
+   "어카운트·거래처 관리"
+  ],
+  "workday-amat-Principal--Staff-Engineer--Advanced-Packaging-Process-Integration_R2622505": [
+   "패키징·기판"
+  ],
+  "workday-amat-Display-CVD--PVD--Installation-Customer-Engineer_R2632047": [
+   "증착(CVD·PVD·ALD)",
+   "클린룸·설비",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-EPI-Installation-Customer-Engineer_R2631973": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-PDC-Installation-Customer-Engineer_R2629528": [
+   "클린룸·설비",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-ETCH-Customer-Support-Technician_R2631181": [
+   "클린룸·설비",
+   "식각(Etch)",
+   "계측·검사장비",
+   "설비보전·정비",
+   "고객상담·CS"
+  ],
+  "workday-amat-Financial-Analysis_R2631529": [
+   "투자·M&A",
+   "재무·자금",
+   "제휴·사업개발",
+   "SAP·ERP"
+  ],
+  "workday-amat-XMLNAME----FY27---Process-Support-Engineer---_R2632051": [
+   "확산·이온주입",
+   "CMP·세정",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "생산·공정관리"
+  ],
+  "workday-amat-ETCH-Account-Sales_R2631542": [
+   "식각(Etch)",
+   "정산·수수료",
+   "어카운트·거래처 관리"
+  ],
+  "workday-amat-ETCH-Customer-Engineer_R2631167": [
+   "식각(Etch)",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Application-Engineer-III_R2630973-1": [
+   "장비 셋업·필드"
+  ],
+  "workday-amat-DDP-Customer-Support-Technician_R2631182": [
+   "클린룸·설비"
+  ],
+  "workday-amat-MDP-Customer-Engineer_R2631197": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-SRP-Customer-Engineer_R2631161": [
+   "장비 셋업·필드"
+  ],
+  "workday-amat-CMP-Customer-Engineer_R2631163": [
+   "CMP·세정",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-CMP-Customer-Engineer_R2631162": [
+   "CMP·세정",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Order-Management_R2631538": [
+   "유니티",
+   "장비 셋업·필드",
+   "고객상담·CS",
+   "SAP·ERP"
+  ],
+  "workday-amat-Fusion-GPS-Engineer_R2630712": [
+   "설비보전·정비",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-MDP-Account-Sales_R2621719": [
+   "정산·수수료",
+   "어카운트·거래처 관리"
+  ],
+  "workday-amat-Regional-Planner_R2626580": [
+   "수요예측·재고최적화",
+   "BI·대시보드",
+   "장비 셋업·필드",
+   "SQL·데이터 추출",
+   "Python"
+  ],
+  "workday-amat-VSE-Ion-implant--Insatllation-Customer-Engineer_R2629022-1": [
+   "확산·이온주입",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Manager--PDC-Customer-Engineer_R2629712": [
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Manager--DDP-Customer-Engineer_R2629710": [
+   "제조품질·QC",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Manager--ETCH-Customer-Engineer_R2629709": [
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Manager--ETCH-Customer-Engineer_R2629678-1": [
+   "식각(Etch)",
+   "CATIA·3D CAD",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Director--Korea-Head-of-Global-Workplace---Infrastructure--GWI-_R2628962": [
+   "비서·임원지원",
+   "클린룸·설비",
+   "시설관리·FM",
+   "설비보전·정비",
+   "총무·사무환경"
+  ],
+  "workday-amat-ETCH-Customer-Engineer_R2628583": [
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Senior-Field-Product-Readiness-Engineer_R2626080-1": [
+   "증착(CVD·PVD·ALD)",
+   "치공구·자동화설비",
+   "식각(Etch)",
+   "제조품질·QC",
+   "애자일·스크럼",
+   "Jira·협업툴",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Strategic-Marketing---Applied-OLED-BU_R2628503": [
+   "OLED·LCD 공정",
+   "자산운용·트레이딩",
+   "브랜드 마케팅",
+   "경영기획·전략"
+  ],
+  "workday-amat-Field-Quality-Engineer--III-_R2626256-1": [
+   "품질경영 ISO",
+   "제조품질·QC",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-EHS-Manager--Safety-Engineer_R2627428": [
+   "클린룸·설비",
+   "제조품질·QC",
+   "안전·보건 관리",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Epitaxy-FEP-Customer-Engineer_R2627813": [
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Manager--FEP-Epitaxy-RTP--Customer-Engineer_R2627754": [
+   "CATIA·3D CAD",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Employee-Relations-Specialist_R2620773": [
+   "제조품질·QC",
+   "인사기획·보상",
+   "계약·컴플라이언스",
+   "영어 업무 가능"
+  ],
+  "workday-amat-XMLNAME--IT-Customer-Engineer--Tool-Computing---Server-Infrastructure-for-PDC_R2626181": [
+   "가상화·오픈스택",
+   "설비보전·정비",
+   "장비 셋업·필드",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영"
+  ],
+  "workday-amat-Director--AIx-Field-Service-Engineer_R2622955": [
+   "품질경영 ISO",
+   "PLC·산업제어",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-ETCH-Customer-Support-Technician_R2614447-1": [
+   "클린룸·설비",
+   "식각(Etch)",
+   "계측·검사장비",
+   "설비보전·정비",
+   "고객상담·CS"
+  ],
+  "workday-amat-Aix-Field-Service-Engineer_R2623826": [
+   "클린룸·설비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-OLED-Process-Support-Engineer_R2622238": [
+   "확산·이온주입",
+   "OLED·LCD 공정",
+   "식각(Etch)",
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-amat-Advanced-Packaging-Process-Support-Engineer_R2622660": [
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-amat-Advanced-Packaging-Process-Support-Engineer_R2622669": [
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-amat-XMLNAME----Installation-Team-Customer-Engineer---------1--_R2615160": [
+   "CMP·세정",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-XMLNAME----2026---Customer-Engineer---_R2610681": [
+   "확산·이온주입",
+   "CMP·세정",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-Ion-Implant-VSE--Customer-Engineer_R2519323-1": [
+   "확산·이온주입",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-XMLNAME----Customer-Engineer---------1--_R2517008": [
+   "CMP·세정",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-amat-FEP-Customer-Support-Technician_R2517531": [
+   "클린룸·설비",
+   "고객상담·CS"
+  ],
+  "workday-amat-XMLNAME----Customer-Support-Technician--_R2517009": [
+   "CMP·세정",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Customer-Support-Engineer_2638910": [
+   "계측·검사장비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-SKBU-OMD-Customer-Support-Engineer_2642729": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Manager---Cyber-Security-Operations-Center_2640647": [
+   "보안관제·SOC",
+   "네트워크 보안·접근통제",
+   "보안 자격증",
+   "SoC·IP 설계",
+   "ISMS·인증",
+   "임상·인허가",
+   "장비 셋업·필드",
+   "계약·컴플라이언스"
+  ],
+  "workday-kla-Engr--Cust-Supp-2_2642692": [
+   "영어 업무 가능"
+  ],
+  "workday-kla-Engr--Customer-Supp-2_2642859": [
+   "매니퓰레이터·모션제어",
+   "제조품질·QC"
+  ],
+  "workday-kla-Technical-Engagement-Manager_2641106-2": [
+   "포토·리소그래피",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-SKBU-Customer-Engagement-Applications-Engineer--Packaging-_2643212-5": [
+   "웨이퍼 본딩·WLP",
+   "패키징·기판",
+   "HBM·메모리 설계",
+   "수율·불량분석",
+   "계측·검사장비",
+   "생산·공정관리"
+  ],
+  "workday-kla-SKBU-Customer-Engagement-Applications-Engineer--OSAT-Specialty-_2643211-5": [
+   "웨이퍼 본딩·WLP",
+   "패키징·기판",
+   "HBM·메모리 설계",
+   "수율·불량분석",
+   "계측·검사장비",
+   "생산·공정관리"
+  ],
+  "workday-kla-Division-FaST-Regional-Development-Applications-Engineer-----_2638324-2": [
+   "계측·검사장비"
+  ],
+  "workday-kla-Sales-Administrator_2643504": [
+   "수출입·통관",
+   "어카운트·거래처 관리",
+   "SAP·ERP"
+  ],
+  "workday-kla-GSS-SPTS-Product-Installation-Engineer_2643549": [
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-kla-KLAS-EBI-Product-Install-Engineer_2636139-5": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Engr--Prod-Install-2_2640625": [
+   "일본어",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Mgr--Product-Install_2642930": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Mgr--Product-Install_2642924-2": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Division-LS-SWIFT-Regional-Development-Applications-Engineer_2641403-3": [
+   "iOS·Swift",
+   "수율·불량분석",
+   "서비스 기획·PO"
+  ],
+  "workday-kla-Engr--Cust-Supp-1_2642687": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Mgr--Product-Install_2642933": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-KLAS-LS-Product-Installation-Engineer---_2642941": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-LKS-Technical-Instructor--CPG-_2642863": [
+   "계측·검사장비",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-LKS-Technical-Instructor--OMD-_2642042": [
+   "계측·검사장비",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-KLAS-LS-Product-Installation-Engineer---_2642940": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-KLAS-EBI-Product-Installation-Engineer---_2642939": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Mgr--Product-Install_2642932": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-LKS-Technical-Instructor--LS-_2642040": [
+   "계측·검사장비",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Eng-r-Div-install-4-for-FAST-tool_2639093": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Division-Applications-Engineer_2642071": [
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Environmental--Health----Safety-Engineer_2640132-5": [
+   "품질경영 ISO",
+   "제조품질·QC",
+   "안전·보건 관리",
+   "고객상담·CS"
+  ],
+  "workday-kla-Engr--Cust-Supp_2642551-1": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Senior-Compensation---Benefits-Specialist---HR-Operations-Lead_2642901-5": [
+   "총무·사무환경"
+  ],
+  "workday-kla-Division-Customer-Engagement-Applications-Engineer---_2641906-5": [
+   "증착(CVD·PVD·ALD)",
+   "MATLAB·Simulink",
+   "식각(Etch)",
+   "수율·불량분석",
+   "생산·공정관리",
+   "Python",
+   "영어 업무 가능"
+  ],
+  "workday-kla-SBU-FaST-Customer-Support-Engineer_2640549": [
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-kla-KLAS-FaST-Product-Install-Engineer_2642453-1": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-KLAS-FaST-Product-Install-Engineer_2642457": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-GSS-ADE-Product-Installation-Engineer_2641414": [
+   "계측·검사장비",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-kla-Product-Installation-Engineer---ECI_2642456": [
+   "계측·검사장비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Engr--Cust-Supp-3_2640821": [
+   "계측·검사장비",
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Engr--Cust-Supp-2_2640289": [
+   "계측·검사장비",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-kla-Engr--Cust-Supp-2_2639931": [
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-kla-Software-Application-Engineer_2642241": [
+   "회로설계·PCB",
+   "장비 셋업·필드",
+   "고객상담·CS"
+  ],
+  "workday-kla-Customer-support-engineer_2638914": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Engr--Algorithm_2639671-5": [
+   "계측·검사장비",
+   "MLOps",
+   "딥러닝·비전모델",
+   "머신러닝",
+   "Python"
+  ],
+  "workday-kla-GSS-LKS-Technical-Training-Manager_2639133-4": [
+   "교육과정 개발"
+  ],
+  "workday-kla-SKBU-SFS-Customer-Engagement-Applications-Engineer_2639684-1": [
+   "개발 리더십·테크리드"
+  ],
+  "workday-kla-Division-Product-Development-Engineer_2640189-5": [
+   "계측·검사장비"
+  ],
+  "workday-kla-SKBU-PCB-ICOS-Technical-Engagement-Manager_2639708-6": [
+   "회로설계·PCB",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Division-Product-Development-System-Engineer_2637775-6": [
+   "iOS·Swift",
+   "계측·검사장비",
+   "장비 셋업·필드",
+   "Python"
+  ],
+  "workday-kla-SKBU-account-manager_2639624-6": [
+   "HBM·메모리 설계",
+   "수요예측·재고최적화",
+   "B2B 영업",
+   "어카운트·거래처 관리",
+   "브랜드 마케팅",
+   "경영기획·전략"
+  ],
+  "workday-kla-Talent-Manager_2639651-2": [
+   "채용·HR 운영",
+   "재무·자금"
+  ],
+  "workday-kla-KLAS-BBP-Product-Installation-Engineer_2639039-2": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Product-Marketing-Manager--E-_2639198": [
+   "클린룸·설비",
+   "수요예측·재고최적화",
+   "채용·HR 운영",
+   "브랜드 마케팅"
+  ],
+  "workday-kla-KLAS-SWIFT-Product-Installation-Engineer---_2638882-4": [
+   "iOS·Swift",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-KLAS-LS-Product-Install-Engineer_2636133-2": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Regional-Product-Manager_2634048-7": [
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "영업기획·영업관리",
+   "생산·공정관리",
+   "서비스 기획·PO",
+   "고객상담·CS"
+  ],
+  "workday-kla-Product-Installation-Engineer_2109608": [
+   "장비 셋업·필드"
+  ],
+  "workday-kla-Application-Engineer_2109517": [
+   "계측·검사장비",
+   "장비 셋업·필드"
+  ],
+  "workday-kla-SKBU-Customer-Support-Engineer-NCG_2110030-1": [
+   "영어 점수",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-kla-SBU-Customer-Support-Engineer-NCG_2110029-1": [
+   "영어 점수",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Specialist--Accounting---Treasury--Entegris-Singapore-Korea-Branch-_REQ-16066": [
+   "재무·자금",
+   "결산·세무",
+   "SAP·ERP"
+  ],
+  "workday-entegris-Senior-Specialist--Direct-Commodity-Management_REQ-15706": [
+   "일본어",
+   "구매·SCM",
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Manager--Materials-Quality-Engineering_REQ-14517": [
+   "반도체 소재",
+   "산업용 가스",
+   "제조품질·QC",
+   "정부과제·국책과제",
+   "BI·대시보드",
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "SAP·ERP"
+  ],
+  "workday-entegris-Senior-Engineer--Quality-Engineering--APS_REQ-14659": [
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Chemistry-Technician-II_REQ-16110": [
+   "분석·이화학",
+   "MSA·아키텍처"
+  ],
+  "workday-entegris-Engineer-I--Field-Services_REQ-16121": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
+  "workday-entegris-Cleanroom-Technician_REQ-16101": [
+   "CMP·세정",
+   "장비 셋업·필드"
+  ],
+  "workday-entegris-Cleanroom-Technician_REQ-16102": [
+   "CMP·세정",
+   "장비 셋업·필드"
+  ],
+  "workday-entegris-Cleanroom-Technician_REQ-16103": [
+   "CMP·세정",
+   "장비 셋업·필드"
+  ],
+  "workday-entegris-Specialist--Field-Applications_REQ-15940": [
+   "CMP·세정",
+   "식각(Etch)",
+   "수율·불량분석"
+  ],
+  "workday-entegris-EHS-Sr-Specialist--FSE---Sales-Support_REQ-16017": [
+   "제조품질·QC",
+   "기사 자격",
+   "안전·보건 관리",
+   "영업기획·영업관리",
+   "장비 셋업·필드"
+  ],
+  "workday-entegris-Manager--Site-EHS_REQ-15934": [
+   "반도체 소재",
+   "산업용 가스",
+   "산업보건·간호",
+   "품질경영 ISO",
+   "기사 자격",
+   "안전·보건 관리",
+   "계약·컴플라이언스"
+  ],
+  "workday-entegris-Senior-Engineer--Customer-Quality-Engineering_REQ-15135-1": [
+   "확산·이온주입",
+   "CMP·세정",
+   "증착(CVD·PVD·ALD)",
+   "생산·공정관리"
+  ],
+  "workday-entegris-Customer-Quality-Engineer--Senior-Engineer--L3-_REQ-15814": [
+   "IATF 16949",
+   "CMP·세정",
+   "품질경영 ISO",
+   "제조품질·QC",
+   "MSA·아키텍처",
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Engineer-II--Manufacturing-Engineering_REQ-15572": [
+   "클린룸·설비",
+   "설비보전·정비",
+   "SAP·ERP"
+  ],
+  "workday-entegris-Senior-Scientist--Wet-Etch-Formulation_REQ-15752": [
+   "반도체 소재",
+   "표면처리·도금",
+   "식각(Etch)"
+  ],
+  "workday-entegris-Senior-Scientist--Wet-Etch-Formulation_REQ-15753": [
+   "반도체 소재",
+   "표면처리·도금",
+   "식각(Etch)"
+  ],
+  "workday-entegris-Director-of-Markets-and-Technology_REQ-15703": [
+   "반도체 소재",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "HBM·메모리 설계",
+   "유니티",
+   "제휴·사업개발",
+   "생산·공정관리",
+   "고객상담·CS"
+  ],
+  "workday-entegris-Senior-Engineer--Manufacturing-Engineering_REQ-15573": [
+   "포토·리소그래피",
+   "제조품질·QC",
+   "수율·불량분석",
+   "MSA·아키텍처",
+   "PLC·산업제어",
+   "생산·공정관리",
+   "SAP·ERP"
+  ],
+  "workday-entegris-Liquid-Systems-Sustaining-Engineering-Manager_REQ-15362": [
+   "제조품질·QC",
+   "수율·불량분석",
+   "재무·자금",
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Manager--Analytics---Metrology_REQ-15295": [
+   "측정·검교정",
+   "CMP·세정",
+   "분석·이화학",
+   "품질경영 ISO",
+   "MSA·아키텍처",
+   "서비스 기획·PO"
+  ],
+  "workday-entegris-Lead--Product-Manager_REQ-14906": [
+   "수요예측·재고최적화",
+   "제조품질·QC",
+   "서비스 기획·PO",
+   "SAP·ERP"
+  ],
+  "workday-entegris-XMLNAME--Entegris-Korea--Wet-Etch---Surface-Preparation-Integration---_REQ-14885": [
+   "디바이스 드라이버",
+   "식각(Etch)",
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Senior-Engineer--Control-Systems-Engineering_REQ-14669": [
+   "포토마스크",
+   "매니퓰레이터·모션제어",
+   "가상화·오픈스택",
+   "제조품질·QC",
+   "안전·보건 관리",
+   "PLC·산업제어",
+   "REST API 설계",
+   "SQL·데이터 추출",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "workday-entegris-Senior-Scientist--Formulator_REQ-8401": [
+   "CMP·세정",
+   "표면처리·도금",
+   "생산·공정관리"
+  ],
+  "workday-entegris-Senior-Scientist--Analytical-R-D_REQ-14351": [
+   "분석·이화학",
+   "클린룸·설비",
+   "영어 업무 가능"
+  ],
+  "workday-entegris-Lead-Account-Manager--Enablement-Partner_REQ-14197": [
+   "어카운트·거래처 관리",
+   "장비 셋업·필드"
+  ],
+  "workday-entegris-Plant-Purchasing-Operations-Partner_REQ-14137": [
+   "수요예측·재고최적화",
+   "제조품질·QC",
+   "장비 셋업·필드",
+   "SAP·ERP",
+   "경영기획·전략"
+  ],
+  "workday-entegris-NPI-Senior-Engineer_REQ-12157": [
+   "치공구·자동화설비",
+   "제조품질·QC",
+   "수율·불량분석",
+   "SAP·ERP"
+  ],
+  "workday-entegris-Lead--Lab-Quality-Engineering_REQ-10819": [
+   "박막·소재 분석",
+   "측정·검교정",
+   "분석·이화학",
+   "계측·검사장비",
+   "생산·공정관리"
+  ],
+  "workday-valeo-PG-Commodity-SQA-Leader--m-w-d-_REQ2026075099-1": [
+   "IATF 16949",
+   "DFT·테스트",
+   "기능안전 ISO 26262",
+   "RTOS·MCU",
+   "SoC·IP 설계",
+   "구매·SCM"
+  ],
+  "workday-valeo-VIE-Productivity-Buyer_REQ2026080176": [
+   "구매·SCM"
+  ],
+  "workday-valeo-Key-Account-Manager_REQ2026082900": [
+   "B2B 영업",
+   "어카운트·거래처 관리"
+  ],
+  "workday-valeo-VIE-R-D-Engineer---AI---Automotive-Engineering-Tools-H-F_REQ2026080792": [
+   "BMS·배터리",
+   "MATLAB·Simulink",
+   "CAE·구조해석",
+   "머신러닝",
+   "Python"
+  ],
+  "workday-valeo-Project-Manager-P1_REQ2026074429": [
+   "생산·공정관리"
+  ],
+  "workday-valeo-System-Engineer_REQ2026069428": [
+   "열·유동 해석",
+   "장비 셋업·필드"
+  ],
+  "workday-valeo-System-Engineer_REQ2026069430": [
+   "열·유동 해석",
+   "장비 셋업·필드"
+  ],
+  "workday-valeo-System-Engineer_REQ2026069431": [
+   "열·유동 해석",
+   "장비 셋업·필드"
+  ],
+  "workday-valeo-Account-Manager_REQ2026071508": [
+   "디바이스 드라이버",
+   "어카운트·거래처 관리",
+   "구매·SCM"
+  ],
+  "workday-valeo-Process-Manufacturing-Engineering-Engineer_REQ2024046784": [
+   "의학부·학술 MSL",
+   "PLC·산업제어",
+   "생산·공정관리"
+  ],
+  "workday-valeo-R-D-DSIS-Operations-Engineer_REQ2024030447": [
+   "IT 헬프데스크·자산"
+  ],
+  "workday-valeo-Software-Engineer_REQ2024031726": [
+   "ASPICE",
+   "기능안전 ISO 26262",
+   "임베디드·펌웨어",
+   "장비 셋업·필드",
+   "C·C++",
+   "경영기획·전략",
+   "영어 업무 가능"
+  ],
+  "workday-valeo-Line-Setter_REQ2024035241": [
+   "생산직·제조 현장"
+  ],
+  "workday-valeo-Process-Manufacturing-Engineering-Engineer_REQ2024035345": [
+   "제조품질·QC",
+   "생산·공정관리"
+  ],
+  "workday-valeo-Line-Setter_REQ2024035234": [
+   "생산직·제조 현장"
+  ],
+  "workday-valeo-APU-Quality-Engineer_REQ2024035188": [
+   "제조품질·QC"
+  ],
+  "workday-valeo-Supply-Chain-Scheduler_REQ2024032710": [
+   "생산·공정관리"
+  ],
+  "workday-valeo-Site-Quality-Manager_REQ2024035320-1": [
+   "제조품질·QC"
+  ],
+  "workday-valeo-APU-Quality-Technician_REQ2024032149": [
+   "품질검사·QC",
+   "제조품질·QC",
+   "장비 셋업·필드"
+  ],
+  "workday-valeo-Project-Manager-P1_REQ2023016872": [
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-generalmotors-XMLNAME--GM--Customs-Manager_JR-202624788-1": [
+   "수출입·통관",
+   "계약·컴플라이언스"
+  ],
+  "workday-airliquidehr-Logistics-Coordinator--18-months-Fixed-Term-_R10105585": [
+   "배송·운전",
+   "수출입·통관",
+   "기사 자격"
+  ],
+  "workday-airliquidehr-Medical-Equipment-Technician_R10102944": [
+   "환자 케어·치료 지원",
+   "임상병리·진단검사"
+  ],
+  "workday-airliquidehr-Engineering---Construction-Project-Manager_R10106349-1": [
+   "산업용 가스",
+   "공공사업·제안"
+  ],
+  "workday-airliquidehr-Procurement-Manager_R10105345": [
+   "구매·SCM"
+  ],
+  "workday-airliquidehr-Specialty-Gas--SG--ID-Manager_R10083186": [
+   "산업용 가스",
+   "수요예측·재고최적화",
+   "제조품질·QC",
+   "계약·컴플라이언스"
+  ],
+  "workday-airliquidehr----------CPAP-Consultant-_R10106012-1": [
+   "환자 케어·치료 지원",
+   "임상병리·진단검사"
+  ],
+  "workday-airliquidehr-Senior-Mechanical-Engineer_R10105679": [
+   "신재생·ESS"
+  ],
+  "workday-airliquidehr-E-I-Engineer_R10105182": [
+   "플랜트 설계",
+   "생산·공정관리",
+   "구매·SCM",
+   "영어 업무 가능"
+  ],
+  "workday-airliquidehr-------Hospital-Patient-Partner-_R10105179": [
+   "시공·현장관리"
+  ],
+  "workday-airliquidehr-Electrical---Control-Systems-Engineer_R10104578": [
+   "기사 자격",
+   "PLC·산업제어"
+  ],
+  "workday-airliquidehr-Bulk-Asset---Technology-Manager_R10102671-1": [
+   "장비 셋업·필드"
+  ],
+  "workday-airliquidehr-Head-of-Procurement--Korea_R10104137": [
+   "계약·컴플라이언스",
+   "구매·SCM"
+  ],
+  "workday-airliquidehr-EPC-Project-Director_R10104211": [
+   "산업용 가스",
+   "제휴·사업개발",
+   "생산·공정관리",
+   "구매·SCM"
+  ],
+  "workday-airliquidehr-Business-Developer_R10104043": [
+   "산업용 가스",
+   "해외영업",
+   "공공사업·제안",
+   "제휴·사업개발",
+   "경영기획·전략"
+  ],
+  "workday-airliquidehr----------Medical-Equipment-Technician_R10103250": [
+   "환자 케어·치료 지원",
+   "임상병리·진단검사",
+   "장비 셋업·필드"
+  ],
+  "workday-airliquidehr-Senior-Global-Planner_R10102630": [
+   "수요예측·재고최적화",
+   "투자·M&A",
+   "생산·공정관리",
+   "SAP·ERP"
+  ],
+  "workday-airliquidehr-Medical-Equipment-Technician_R10096963": [
+   "환자 케어·치료 지원",
+   "임상병리·진단검사",
+   "간호사",
+   "산업보건·간호",
+   "장비 셋업·필드",
+   "SAP·ERP"
+  ],
+  "workday-airliquidehr-Senior-Process-Engineer_R10101280": [
+   "산업용 가스",
+   "플랜트 설계",
+   "PLC·산업제어"
+  ],
+  "workday-airliquidehr-Marketing-Manager_R10100601": [
+   "PR·홍보",
+   "계측·검사장비",
+   "광고 운영·세일즈"
+  ],
+  "workday-airliquidehr-Home-Visit-Nurse_R10096618": [
+   "간호사",
+   "산업보건·간호"
+  ],
+  "workday-airliquidehr-XMLNAME--------------8-_R10096060": [
+   "환자 케어·치료 지원",
+   "간호사",
+   "산업보건·간호",
+   "장비 셋업·필드",
+   "고객상담·CS",
+   "SAP·ERP"
+  ],
+  "workday-airliquidehr-XMLNAME--------_R10052835": [
+   "클린룸·설비",
+   "생산직·제조 현장",
+   "시설관리·FM",
+   "기사 자격",
+   "안전·보건 관리",
+   "물류·창고 운영",
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "경영기획·전략",
+   "영어 업무 가능"
+  ],
+  "workday-airliquidehr-XMLNAME-----Young-Talent-Program----_R10029257-1": [
+   "채용·HR 운영"
+  ],
+  "workday-dupont-Business-Development-Manager--Molykote_250871W": [
+   "유니티",
+   "B2B 영업",
+   "제휴·사업개발"
+  ],
+  "workday-3m-Senior-Data-engineer--Corporate-Research-Laboratory-Asia_R01163796-1": [
+   "Windows 서버",
+   "MATLAB·Simulink",
+   "객체 스토리지",
+   "데이터 거버넌스",
+   "HTML·CSS",
+   "React·Next.js",
+   "BI·대시보드",
+   "NoSQL·캐시",
+   "Git·형상관리",
+   "데이터 파이프라인",
+   "머신러닝",
+   "AWS",
+   "SQL·데이터 추출",
+   "Python"
+  ],
+  "workday-3m-Senior-Research-Specialist-in-Polymer--Mechanics---Corporate-Research-Laboratory-Asia_R01163797": [
+   "장비 셋업·필드",
+   "Python"
+  ],
+  "workday-bdx-Marketing-Specialist--Advanced-Patient-Monitoring-_R-553420-1": [
+   "의학부·학술 MSL",
+   "영업기획·영업관리",
+   "영어 업무 가능"
+  ],
+  "workday-bdx-Sr-Customer-Quality-Specialist_R-545648-1": [
+   "기타 외국어",
+   "GMP·밸리데이션",
+   "장비 셋업·필드",
+   "고객상담·CS"
+  ],
+  "workday-bdx-Sales-Team-Lead--BPS_R-553294": [
+   "세포·항체",
+   "어카운트·거래처 관리",
+   "제휴·사업개발"
+  ],
+  "workday-danaher-Bioprocess-Development-Leader---Korea_R1317823": [
+   "신호처리·DSP",
+   "어카운트·거래처 관리",
+   "생산·공정관리"
+  ],
+  "workday-danaher-Regional-Sales-Manager-Greater-Asia--Digital-Pathology_R1319235": [
+   "Salesforce·CRM",
+   "기술영업"
+  ],
+  "workday-danaher-Sevice-Operation-Specialist_R1322512": [
+   "사무보조·어시스턴트",
+   "SAP·ERP",
+   "영어 업무 가능"
+  ],
+  "workday-danaher-Sales-Application-Specialist_R1321870": [
+   "경영기획·전략"
+  ],
+  "workday-danaher-MSAT---Scientist-ll_R1320944": [
+   "GMP·밸리데이션",
+   "기술영업",
+   "공공사업·제안",
+   "생산·공정관리"
+  ],
+  "workday-danaher-Leica-Nanotechnology-Sales-Manager_R1310477-1": [
+   "Salesforce·CRM",
+   "B2B 영업",
+   "기술영업",
+   "영어 업무 가능"
+  ],
+  "workday-danaher-Sales-Representative--WF_R1320016": [
+   "계약·컴플라이언스",
+   "영어 업무 가능"
+  ],
+  "workday-danaher-Strategic-Column-Packing-Specialist_R1319462-1": [
+   "분석·이화학",
+   "GMP·밸리데이션",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "workday-danaher-Field-Service-Engineer_R1317555": [
+   "품질경영 ISO",
+   "설비보전·정비",
+   "장비 셋업·필드",
+   "계약·컴플라이언스"
+  ],
+  "workday-danaher-Manufacturing-Supervisor_R1313683": [
+   "클린룸·설비",
+   "수요예측·재고최적화",
+   "수율·불량분석",
+   "GMP·밸리데이션",
+   "안전·보건 관리",
+   "설비보전·정비",
+   "생산·공정관리",
+   "장비 셋업·필드",
+   "SAP·ERP"
+  ],
+  "workday-danaher-Managing-Director--North-Asia---Korea_R1306040": [
+   "임상병리·진단검사"
+  ],
+  "workday-philips-Clinical-Application-Specialist--IGT-S_594169": [
+   "원자력",
+   "임상 교육·어플리케이션",
+   "어카운트·거래처 관리"
+  ],
+  "workday-philips-Service-Contract-Administrator_593773": [
+   "영어 업무 가능"
+  ],
+  "workday-philips-Market-Procurement-Manager_593768": [
+   "품질경영 ISO",
+   "어카운트·거래처 관리",
+   "구매·SCM"
+  ],
+  "workday-philips-Communications-and-Brand-Manager_568834": [
+   "PR·홍보",
+   "대외협력·대관",
+   "브랜드 마케팅"
+  ],
+  "workday-philips-Consumer-Marketing-Manager_578484-1": [
+   "서비스 기획·PO",
+   "경영기획·전략"
+  ],
+  "workday-philips-Consumer-Marketing-Lead--Korea_583344": [
+   "자산운용·트레이딩",
+   "경영기획·전략"
+  ],
+  "workday-alcon-Surgical---Field-Service-Engineer----_R-2026-51199": [
+   "장비 셋업·필드"
+  ],
+  "workday-alcon-Strategic-Planning-Manager_R-2026-50981": [
+   "B2B 영업",
+   "영업기획·영업관리",
+   "경영기획·전략"
+  ],
+  "workday-alcon-Surgical-Sales-----_R-2026-50946": [
+   "어카운트·거래처 관리"
+  ],
+  "workday-alcon-Surgical-Sales----_R-2026-50945-1": [
+   "어카운트·거래처 관리"
+  ],
+  "workday-alcon-Account-Manager---_R-2026-50226": [
+   "어카운트·거래처 관리",
+   "고객상담·CS",
+   "경영기획·전략"
+  ],
+  "workday-alcon-Business-Planning---Analysis-Specialist_R-2026-50622": [
+   "재무·자금",
+   "SAP·ERP",
+   "경영기획·전략"
+  ],
+  "workday-alcon-Sr-Associate-I--Payroll_R-2026-49270-1": [
+   "제조품질·QC",
+   "계약·컴플라이언스"
+  ],
+  "workday-gsk-Oncology-NPI-Lead--Lung-Cancer-Launch-Lead-_451789": [
+   "물리설계·PnR",
+   "자산운용·트레이딩",
+   "브랜드 마케팅"
+  ],
+  "workday-gsk-Oncology--Hematology--Brand-Manager_451779": [
+   "물리설계·PnR"
+  ],
+  "workday-gsk-Hepatology-First-Line-Sales-Leader_451700": [
+   "B2B 영업",
+   "어카운트·거래처 관리",
+   "브랜드 마케팅"
+  ],
+  "workday-gsk-Specialty-Care-Senior-Brand-Manager_451701": [
+   "약가·급여 등재",
+   "의학부·학술 MSL"
+  ],
+  "workday-gsk-Specialty-Care-Scientific-Advisor_451130": [
+   "임상·인허가",
+   "영어 업무 가능"
+  ],
+  "workday-gsk-Hepatology-MSL_446958": [
+   "의학부·학술 MSL",
+   "임상·인허가"
+  ],
   "workday-gsk-Oncology-MSL_438448": [
    "의학부·학술 MSL",
    "임상·인허가"
+  ],
+  "workday-advantech-Production-Operator---Incheon_JR202604116": [
+   "생산직·제조 현장"
+  ],
+  "workday-advantech-Production-Operator---Incheon_JR202408042": [
+   "생산직·제조 현장"
+  ],
+  "workday-advantech-Key-Account-Sales---Seoul_JR202405045": [
+   "PLC·산업제어",
+   "기술영업",
+   "중국어",
+   "영어 업무 가능"
+  ],
+  "workday-advantech-Field-Application-Engineer---Seoul_JR202405056": [
+   "영어 점수",
+   "기사 자격",
+   "중국어",
+   "장비 셋업·필드",
+   "SAP·ERP",
+   "영어 업무 가능"
   ],
   "greenhouse-bluehole-8478565002": [
    "게임 운영·라이브서비스",
@@ -26587,10 +27739,6 @@
    "게임 이펙트·애니메이션",
    "3D 그래픽 툴",
    "언리얼 엔진"
-  ],
-  "greenhouse-pubgcorporation-8654599002": [
-   "게임 사업·퍼블리싱",
-   "게임 운영·라이브서비스"
   ],
   "greenhouse-pubgcorporation-8835116002": [
    "언리얼 엔진"
@@ -27468,15 +28616,15 @@
    "콘텐츠·SNS 운영"
   ],
   "ninehire-07b68540-ed1e-11": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "영업기획·영업관리",
    "SAP·ERP"
   ],
   "ninehire-ed3c06b0-ed1b-11": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "영업기획·영업관리",
    "SAP·ERP",
@@ -28260,11 +29408,6 @@
    "LLM·생성형 AI",
    "Python"
   ],
-  "greeting-hybe-240098": [
-   "일본어",
-   "콘텐츠·SNS 운영",
-   "영어 업무 가능"
-  ],
   "greeting-hybe-240022": [
    "클라우드 보안",
    "모의해킹·취약점진단",
@@ -28323,14 +29466,6 @@
    "콘텐츠·SNS 운영",
    "경영기획·전략"
   ],
-  "greeting-hybe-238318": [
-   "BI·대시보드",
-   "영업기획·영업관리",
-   "일본어",
-   "MD·상품기획",
-   "SQL·데이터 추출",
-   "경영기획·전략"
-  ],
   "greeting-hybe-238316": [
    "번역·로컬라이제이션"
   ],
@@ -28370,11 +29505,6 @@
   "greeting-hybe-236795": [
    "제휴·사업개발",
    "경영기획·전략"
-  ],
-  "greeting-hybe-236722": [
-   "콘텐츠 검수·모니터링",
-   "Adobe 그래픽",
-   "콘텐츠·SNS 운영"
   ],
   "greeting-hybe-236514": [
    "번역·로컬라이제이션",
@@ -31673,8 +32803,8 @@
    "영어 업무 가능"
   ],
   "greeting-dalba-239609": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "임상·인허가",
    "어카운트·거래처 관리",
@@ -32278,11 +33408,6 @@
   "greenhouse-coupang-8273102": [
    "일본어"
   ],
-  "greenhouse-coupang-8428628": [
-   "소비자보호·민원",
-   "일본어",
-   "고객상담·CS"
-  ],
   "greenhouse-coupang-8418785": [
    "수요예측·재고최적화",
    "RAG·검색증강",
@@ -32296,6 +33421,11 @@
   ],
   "greenhouse-coupang-8391824": [
    "TMS·배송"
+  ],
+  "greenhouse-coupang-8428628": [
+   "소비자보호·민원",
+   "일본어",
+   "고객상담·CS"
   ],
   "greenhouse-coupang-8333328": [
    "TMS·배송",
@@ -32750,8 +33880,8 @@
   ],
   "greenhouse-coupang-8471665": [
    "부동산·임대차",
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "총무·사무환경",
    "BI·대시보드",
    "계약·컴플라이언스",
@@ -32987,9 +34117,10 @@
    "재무·자금",
    "SAP·ERP"
   ],
-  "greenhouse-coupang-8160914": [
+  "greenhouse-coupang-8212610": [
+   "보안 자격증",
    "ISMS·인증",
-   "AWS"
+   "계약·컴플라이언스"
   ],
   "greenhouse-coupang-8428611": [
    "인사기획·보상"
@@ -32999,11 +34130,6 @@
   ],
   "greenhouse-coupang-8413054": [
    "영어 업무 가능"
-  ],
-  "greenhouse-coupang-8212610": [
-   "보안 자격증",
-   "ISMS·인증",
-   "계약·컴플라이언스"
   ],
   "greenhouse-coupang-8442190": [
    "SQL·데이터 추출",
@@ -33231,11 +34357,11 @@
    "Python",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8375920": [
+  "greenhouse-coupang-8344979": [
    "PR·홍보",
    "콘텐츠·SNS 운영"
   ],
-  "greenhouse-coupang-8344979": [
+  "greenhouse-coupang-8375920": [
    "PR·홍보",
    "콘텐츠·SNS 운영"
   ],
@@ -33465,10 +34591,6 @@
    "SQL·데이터 추출",
    "LLM·생성형 AI",
    "Python"
-  ],
-  "greenhouse-coupang-8461097": [
-   "변호사",
-   "계약·컴플라이언스"
   ],
   "greenhouse-coupang-8263575": [
    "수요예측·재고최적화",
@@ -33940,6 +35062,230 @@
   "alio-307884": [
    "보훈·장애인 채용"
   ],
+  "mobis-135849": [
+   "차량 음향·NVH",
+   "차량 시험·평가",
+   "전력변환·인버터",
+   "열·유동 해석",
+   "CAE·구조해석",
+   "매니퓰레이터·모션제어",
+   "AMR·AGV",
+   "회로설계·PCB",
+   "RTOS·MCU",
+   "CATIA·3D CAD"
+  ],
+  "mobis-135851": [
+   "생산·공정관리",
+   "구매·SCM",
+   "경영기획·전략"
+  ],
+  "mobis-135859": [
+   "공차·GD&T",
+   "변속기·구동계",
+   "모터 설계·제어",
+   "매니퓰레이터·모션제어",
+   "AMR·AGV",
+   "3D 그래픽 툴",
+   "CATIA·3D CAD"
+  ],
+  "mobis-135863": [
+   "모터 설계·제어",
+   "CATIA·3D CAD",
+   "투자·M&A"
+  ],
+  "mobis-135866": [
+   "모터 설계·제어"
+  ],
+  "greeting-hyundai-autoever-226439": [
+   "전기공사·전계장",
+   "물리보안·출입통제",
+   "시설관리·FM",
+   "기사 자격",
+   "안전·보건 관리",
+   "설비보전·정비",
+   "ISMS·인증"
+  ],
+  "glink-millie-219340": [
+   "웹 성능 최적화",
+   "웹 표준·접근성",
+   "프론트엔드 개발",
+   "테스트 자동화",
+   "React·Next.js",
+   "AI 에이전트",
+   "임베디드·펌웨어",
+   "LLM·생성형 AI"
+  ],
+  "greeting-nearthlab-203629": [
+   "경로계획·판단",
+   "MATLAB·Simulink",
+   "메모리·스토리지",
+   "드론·UAV",
+   "디바이스 드라이버",
+   "머신비전",
+   "SLAM·측위",
+   "ROS·로봇 SW",
+   "딥러닝·비전모델",
+   "임베디드·펌웨어",
+   "C·C++",
+   "Python"
+  ],
+  "greeting-nearthlab-186220": [
+   "경로계획·판단",
+   "인지(Perception)",
+   "드론·UAV",
+   "ROS·로봇 SW",
+   "REST API 설계",
+   "C·C++",
+   "리눅스·서버 운영"
+  ],
+  "neowiz-68355078-9d46-4455-9bbd-34802a9a02a7": [
+   "게임 이펙트·애니메이션",
+   "3D 그래픽 툴"
+  ],
+  "shiftup-250a0a555f-2": [
+   "Slack·사내 협업",
+   "Jira·협업툴",
+   "중국어",
+   "일본어",
+   "콘텐츠·SNS 운영"
+  ],
+  "soop-ALWAYS-2372-112": [
+   "C·C++",
+   "리눅스·서버 운영"
+  ],
+  "greeting-pharmaresearch_hr-240596": [
+   "제약영업·MR",
+   "의료기기 영업"
+  ],
+  "greeting-pharmaresearch_hr-236314": [
+   "브랜드 마케팅",
+   "재무·자금",
+   "제휴·사업개발",
+   "콘텐츠·SNS 운영",
+   "경영기획·전략",
+   "영어 업무 가능"
+  ],
+  "greeting-pharmaresearch_hr-230765": [
+   "의료기기 영업"
+  ],
+  "greeting-pharmaresearch_hr-216073": [
+   "어카운트·거래처 관리"
+  ],
+  "ninehire-36fbc6a0-3ca0-11": [
+   "약가·급여 등재",
+   "신약·후보물질",
+   "자산운용·트레이딩",
+   "제휴·사업개발",
+   "경영기획·전략"
+  ],
+  "greenhouse-toss-6624660003": [
+   "고객 성공·온보딩",
+   "영업기획·영업관리"
+  ],
+  "greenhouse-toss-7746633003": [
+   "금융 규제·AML",
+   "서비스 기획·PO"
+  ],
+  "greeting-gccompany-241216": [
+   "이커머스 운영",
+   "서비스 기획·PO"
+  ],
+  "greeting-musinsa-245083": [
+   "이커머스 운영",
+   "구매·SCM",
+   "MD·상품기획"
+  ],
+  "greeting-musinsa-235686": [
+   "이커머스 운영",
+   "MSA·아키텍처",
+   "메시징·스트리밍",
+   "RDBMS",
+   "CI/CD·IaC",
+   "Java·Spring",
+   "구매·SCM",
+   "Kubernetes·Docker",
+   "SAP·ERP",
+   "AWS"
+  ],
+  "greeting-dongsung-227852": [
+   "화학합성·소재",
+   "패키징·기판",
+   "투자·M&A",
+   "제휴·사업개발",
+   "경영기획·전략",
+   "영어 업무 가능"
+  ],
+  "greeting-dongsung-215027": [
+   "화학합성·소재",
+   "투자·M&A",
+   "제휴·사업개발",
+   "영어 업무 가능"
+  ],
+  "greeting-ahnlabcloudmate-236383": [
+   "기사 자격",
+   "Azure·GCP",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영",
+   "AWS",
+   "Python"
+  ],
+  "greeting-ahnlabcloudmate-199633": [
+   "네트워크",
+   "모니터링·관측",
+   "네트워크 보안·접근통제",
+   "Azure·GCP",
+   "공공사업·제안",
+   "CI/CD·IaC",
+   "리눅스·서버 운영",
+   "AWS",
+   "Python"
+  ],
+  "greeting-orangesquare-243099": [
+   "IR·공시",
+   "투자·M&A",
+   "재무·자금",
+   "결산·세무",
+   "경영기획·전략"
+  ],
+  "greeting-jnpmedi-241742": [
+   "영상·모션",
+   "회계사",
+   "광고 운영·세일즈",
+   "GA·퍼포먼스 마케팅",
+   "브랜드 마케팅",
+   "재무·자금",
+   "콘텐츠·SNS 운영"
+  ],
+  "greenhouse-pubgcorporation-8654599002": [
+   "게임 사업·퍼블리싱",
+   "게임 운영·라이브서비스"
+  ],
+  "greeting-hybe-240098": [
+   "일본어",
+   "콘텐츠·SNS 운영",
+   "영어 업무 가능"
+  ],
+  "greeting-hybe-238318": [
+   "BI·대시보드",
+   "영업기획·영업관리",
+   "일본어",
+   "MD·상품기획",
+   "SQL·데이터 추출",
+   "경영기획·전략"
+  ],
+  "greeting-hybe-236722": [
+   "콘텐츠 검수·모니터링",
+   "Adobe 그래픽",
+   "콘텐츠·SNS 운영"
+  ],
+  "greenhouse-coupang-8160914": [
+   "ISMS·인증",
+   "AWS"
+  ],
+  "greenhouse-coupang-8461097": [
+   "변호사",
+   "계약·컴플라이언스"
+  ],
   "greeting-pharmaresearch_hr-238998": [
    "PR·홍보",
    "고객상담·CS"
@@ -34150,10 +35496,6 @@
    "메시징·스트리밍",
    "NoSQL·캐시",
    "Java·Spring"
-  ],
-  "greenhouse-toss-8002139003": [
-   "결제·PG",
-   "B2B 영업"
   ],
   "greenhouse-toss-6600534003": [
    "결제·PG",
@@ -34720,151 +36062,22 @@
   "greenhouse-toss-7609570003": [
    "비서·임원지원"
   ],
-  "workday-samyang-XMLNAME--POOL---Global-Talent_R403": [
-   "급여·노무",
-   "영어 점수",
-   "해외영업",
-   "대외협력·대관",
-   "채용·HR 운영",
-   "투자·M&A",
-   "영업기획·영업관리",
-   "어카운트·거래처 관리",
-   "일본어",
-   "재무·자금",
-   "결산·세무",
-   "구매·SCM",
-   "MD·상품기획",
-   "경영기획·전략"
-  ],
-  "workday-kla-Manager---Cyber-Security-Operations-Center_2640647": [
-   "보안관제·SOC",
-   "네트워크 보안·접근통제",
-   "보안 자격증",
-   "SoC·IP 설계",
-   "ISMS·인증",
-   "임상·인허가",
-   "장비 셋업·필드",
-   "계약·컴플라이언스"
-  ],
-  "workday-kla-Engr--Cust-Supp-2_2642692": [
-   "영어 업무 가능"
-  ],
-  "workday-kla-Engr--Customer-Supp-2_2642859": [
-   "매니퓰레이터·모션제어",
-   "제조품질·QC"
-  ],
   "workday-kla-Algo-Engineer_2641778-1": [
-   "계측·검사장비",
    "수율·불량분석",
    "GPU·CUDA",
+   "계측·검사장비",
    "딥러닝·비전모델",
    "머신러닝",
    "C·C++",
    "리눅스·서버 운영"
-  ],
-  "workday-kla-Technical-Engagement-Manager_2641106-2": [
-   "포토·리소그래피",
-   "생산·공정관리",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-SKBU-Customer-Engagement-Applications-Engineer--Packaging-_2643212-5": [
-   "웨이퍼 본딩·WLP",
-   "패키징·기판",
-   "HBM·메모리 설계",
-   "계측·검사장비",
-   "수율·불량분석",
-   "생산·공정관리"
-  ],
-  "workday-kla-SKBU-Customer-Engagement-Applications-Engineer--OSAT-Specialty-_2643211-5": [
-   "웨이퍼 본딩·WLP",
-   "패키징·기판",
-   "HBM·메모리 설계",
-   "계측·검사장비",
-   "수율·불량분석",
-   "생산·공정관리"
-  ],
-  "workday-kla-Division-FaST-Regional-Development-Applications-Engineer-----_2638324-2": [
-   "계측·검사장비"
-  ],
-  "workday-kla-Sales-Administrator_2643504": [
-   "수출입·통관",
-   "어카운트·거래처 관리",
-   "SAP·ERP"
-  ],
-  "workday-kla-GSS-SPTS-Product-Installation-Engineer_2643549": [
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-kla-KLAS-EBI-Product-Install-Engineer_2636139-5": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Engr--Prod-Install-2_2640625": [
-   "일본어",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Mgr--Product-Install_2642930": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Mgr--Product-Install_2642924-2": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Division-LS-SWIFT-Regional-Development-Applications-Engineer_2641403-3": [
-   "iOS·Swift",
-   "수율·불량분석",
-   "서비스 기획·PO"
-  ],
-  "workday-kla-LKS-Technical-Instructor--CPG-_2642863": [
-   "계측·검사장비",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-LKS-Technical-Instructor--OMD-_2642042": [
-   "계측·검사장비",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-KLAS-LS-Product-Installation-Engineer---_2642940": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Division-Applications-Engineer_2642071": [
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "생산·공정관리",
-   "장비 셋업·필드"
   ],
   "workday-kla-Division-Regional-Development-Applications-Engineer_2643077": [
    "기술영업",
    "생산·공정관리",
    "장비 셋업·필드"
   ],
-  "workday-kla-Division-Customer-Engagement-Applications-Engineer---_2641906-5": [
-   "증착(CVD·PVD·ALD)",
-   "MATLAB·Simulink",
-   "식각(Etch)",
-   "수율·불량분석",
-   "생산·공정관리",
-   "Python",
-   "영어 업무 가능"
-  ],
-  "workday-kla-SBU-FaST-Customer-Support-Engineer_2640549": [
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-kla-GSS-LKS-Technical-Training-Manager_2639133-4": [
-   "교육과정 개발"
-  ],
   "workday-kla-KLAS-BBP-Product-Installation-Engineer_2639038-7": [
    "장비 셋업·필드"
-  ],
-  "workday-kla-Product-Installation-Engineer_2109608": [
-   "장비 셋업·필드"
-  ],
-  "workday-generalmotors-XMLNAME--GM--Customs-Manager_JR-202624788-1": [
-   "수출입·통관",
-   "계약·컴플라이언스"
   ],
   "greenhouse-marqvision-5475129008": [
    "결산·세무",
@@ -35196,23 +36409,6 @@
    "영업기획·영업관리",
    "공공사업·제안",
    "제휴·사업개발"
-  ],
-  "workday-airliquidehr-Engineering---Construction-Project-Manager_R10106349-1": [
-   "산업용 가스",
-   "공공사업·제안"
-  ],
-  "workday-airliquidehr-Procurement-Manager_R10105345": [
-   "구매·SCM"
-  ],
-  "workday-airliquidehr-Specialty-Gas--SG--ID-Manager_R10083186": [
-   "산업용 가스",
-   "수요예측·재고최적화",
-   "제조품질·QC",
-   "계약·컴플라이언스"
-  ],
-  "workday-airliquidehr-Home-Visit-Nurse_R10096618": [
-   "간호사",
-   "산업보건·간호"
   ],
   "ninehire-fc013710-b189-11": [
    "영어 업무 가능"
@@ -35727,18 +36923,6 @@
    "Jira·협업툴",
    "Figma·UI 툴"
   ],
-  "workday-gsk-Oncology-NPI-Lead--Lung-Cancer-Launch-Lead-_451789": [
-   "물리설계·PnR",
-   "자산운용·트레이딩",
-   "브랜드 마케팅"
-  ],
-  "workday-gsk-Oncology--Hematology--Brand-Manager_451779": [
-   "물리설계·PnR"
-  ],
-  "workday-gsk-Specialty-Care-Scientific-Advisor_451130": [
-   "임상·인허가",
-   "영어 업무 가능"
-  ],
   "greenhouse-coupang-8276002": [
    "장비 셋업·필드",
    "고객상담·CS"
@@ -35805,8 +36989,8 @@
    "유니티"
   ],
   "greeting-lutronic-241611": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "영업기획·영업관리",
    "생산·공정관리",
    "구매·SCM",
@@ -35920,254 +37104,19 @@
    "어카운트·거래처 관리",
    "고객상담·CS"
   ],
-  "workday-dongwha-XMLNAME---------5-10-_R1430": [
-   "심사·리스크 운영",
-   "IR·공시",
-   "계약·컴플라이언스"
-  ],
-  "workday-dongwha-Finance_R1376": [
-   "IR·공시"
-  ],
-  "workday-amat-Display-Supplier-Engineer_R2625305": [
-   "OLED·LCD 공정",
-   "증착(CVD·PVD·ALD)",
-   "품질경영 ISO",
-   "정밀가공·용접",
-   "생산·공정관리"
-  ],
-  "workday-amat-Process-Support-Engineer_R2634055": [
-   "전극·조립 공정",
-   "웨이퍼 본딩·WLP",
-   "패키징·기판",
-   "표면처리·도금",
-   "MATLAB·Simulink",
-   "HBM·메모리 설계",
-   "계측·검사장비",
-   "수율·불량분석",
-   "딥러닝·비전모델",
-   "머신러닝",
-   "LLM·생성형 AI",
-   "Python",
-   "영어 업무 가능"
-  ],
-  "workday-amat-Non-Technical-Project-Program-Management--Business-Field-Administration-_R2633342": [
-   "수요예측·재고최적화",
-   "BI·대시보드",
-   "장비 셋업·필드",
-   "SAP·ERP"
-  ],
-  "workday-amat-IMS-Integrated-Materials-Solution--Engineer_R2634710-1": [
-   "생산·공정관리"
-  ],
-  "workday-amat-MDP-Process-Support-Engineer_R2634562": [
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
-  "workday-amat-AIx-Field-Service-Engineer_R2634294": [
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-ETCH-Module-Process-Engineer--Fab-Consulting-_R2633989": [
-   "식각(Etch)",
-   "HBM·메모리 설계",
-   "수율·불량분석",
-   "MSA·아키텍처",
-   "생산·공정관리"
-  ],
-  "workday-amat-ETCH-Cusotmer-Engineer_R2634287": [
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Epitaxy-FEP-Customer-Engineer_R2634286": [
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Service-Marketing-Manager---MDP-ALD-Service-Business-Unit_R2633731": [
-   "증착(CVD·PVD·ALD)",
-   "유니티",
-   "브랜드 마케팅",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Field-Service-Engineer-III--C3----N-Phoenix--AZ_R2615858-1": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Thin-Film--CVD---ALD---PVD---Epitaxy--Module-Process-Engineer--Fab-Consulting-_R2633735": [
-   "증착(CVD·PVD·ALD)",
-   "수율·불량분석",
-   "기술영업"
-  ],
-  "workday-amat-ETCH-Module-Process-Engineer--Fab-Consulting-_R2633732": [
-   "식각(Etch)",
-   "수율·불량분석",
-   "기술영업"
-  ],
-  "workday-amat-Customer-and-Commercial-Operations-Specialist_R2631961": [
-   "유니티",
-   "장비 셋업·필드",
-   "SAP·ERP",
-   "영어 업무 가능"
-  ],
-  "workday-amat-Technical-Product-Support-TPS--Engineer_R2633348": [
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-eBeam-SEMVision--Algorithm-Developer_R2633655": [
-   "계측·검사장비",
-   "딥러닝·비전모델",
-   "머신러닝",
-   "Python"
-  ],
-  "workday-amat-PDC-PROVision--Process-Support-Engineer_R2626746": [
-   "확산·이온주입",
-   "식각(Etch)",
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-amat-Metrology-Algorithm-Developer-for-R-D-TCT_R2625810": [
-   "MATLAB·Simulink",
-   "계측·검사장비",
-   "딥러닝·비전모델",
-   "Java·Spring",
-   "Python"
-  ],
-  "workday-amat-CD-SEM-VeritySEM--Process-Support-Engineer_R2632048": [
-   "계측·검사장비",
-   "생산·공정관리"
-  ],
-  "workday-amat-PDC-PROVision--Process-Support-Engineer_R2633272": [
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
   "workday-amat-VSE-Ion-Implant--Customer-Engineer_R2632233": [
    "확산·이온주입",
    "설비보전·정비",
    "장비 셋업·필드"
-  ],
-  "workday-amat-Supplier-Engineer_R2632490": [
-   "표면처리·도금",
-   "정밀가공·용접",
-   "제조품질·QC",
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
-  "workday-amat-ETCH-Process-Support-Engineer_R2632688": [
-   "식각(Etch)",
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-amat-IPC-XCT--XVision--Process-Support-Engineer_R2632686": [
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-amat-DDP-MDP-Module-Process-Engineer_R2632157": [
-   "HBM·메모리 설계",
-   "수율·불량분석",
-   "생산·공정관리",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-DLT-Technical-Product-Support-TPS--Engineer_R2631871": [
-   "장비 셋업·필드"
-  ],
-  "workday-amat-FEP-EPI-Account-Sales_R2620723": [
-   "어카운트·거래처 관리"
-  ],
-  "workday-amat-Principal--Staff-Engineer--Advanced-Packaging-Process-Integration_R2622505": [
-   "패키징·기판"
-  ],
-  "workday-amat-Display-CVD--PVD--Installation-Customer-Engineer_R2632047": [
-   "증착(CVD·PVD·ALD)",
-   "클린룸·설비",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-EPI-Installation-Customer-Engineer_R2631973": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-PDC-Installation-Customer-Engineer_R2629528": [
-   "클린룸·설비",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-ETCH-Customer-Support-Technician_R2631181": [
-   "클린룸·설비",
-   "식각(Etch)",
-   "계측·검사장비",
-   "설비보전·정비",
-   "고객상담·CS"
-  ],
-  "workday-amat-Financial-Analysis_R2631529": [
-   "투자·M&A",
-   "재무·자금",
-   "제휴·사업개발",
-   "SAP·ERP"
-  ],
-  "workday-amat-XMLNAME----FY27---Process-Support-Engineer---_R2632051": [
-   "확산·이온주입",
-   "CMP·세정",
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "생산·공정관리"
-  ],
-  "workday-amat-ETCH-Account-Sales_R2631542": [
-   "식각(Etch)",
-   "정산·수수료",
-   "어카운트·거래처 관리"
   ],
   "workday-amat-MDP-Customer-Support-Technician_R2631187": [
    "클린룸·설비",
    "설비보전·정비",
    "고객상담·CS"
   ],
-  "workday-amat-ETCH-Customer-Engineer_R2631167": [
-   "식각(Etch)",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Application-Engineer-III_R2630973-1": [
-   "장비 셋업·필드"
-  ],
-  "workday-amat-DDP-Customer-Support-Technician_R2631182": [
-   "클린룸·설비"
-  ],
   "workday-amat-DDP-Customer-Support-Technician_R2631186": [
    "클린룸·설비",
    "설비보전·정비"
-  ],
-  "workday-amat-MDP-Customer-Engineer_R2631197": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-SRP-Customer-Engineer_R2631161": [
-   "장비 셋업·필드"
-  ],
-  "workday-amat-CMP-Customer-Engineer_R2631163": [
-   "CMP·세정",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-CMP-Customer-Engineer_R2631162": [
-   "CMP·세정",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Order-Management_R2631538": [
-   "유니티",
-   "장비 셋업·필드",
-   "고객상담·CS",
-   "SAP·ERP"
-  ],
-  "workday-amat-Fusion-GPS-Engineer_R2630712": [
-   "설비보전·정비",
-   "생산·공정관리",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-MDP-Account-Sales_R2621719": [
-   "정산·수수료",
-   "어카운트·거래처 관리"
   ],
   "workday-amat-Non-Technical-Project-Program-Management--Installation-Coordinator-_R2631046": [
    "장비 셋업·필드"
@@ -36177,18 +37126,6 @@
    "산업보건·간호",
    "안전·보건 관리"
   ],
-  "workday-amat-Regional-Planner_R2626580": [
-   "수요예측·재고최적화",
-   "BI·대시보드",
-   "장비 셋업·필드",
-   "SQL·데이터 추출",
-   "Python"
-  ],
-  "workday-amat-VSE-Ion-implant--Insatllation-Customer-Engineer_R2629022-1": [
-   "확산·이온주입",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
   "workday-amat-Regional-Employee-Relations-Specialist---APAC_R2622467": [
    "제조품질·QC",
    "인사기획·보상",
@@ -36197,65 +37134,9 @@
    "장비 셋업·필드",
    "영어 업무 가능"
   ],
-  "workday-amat-Manager--PDC-Customer-Engineer_R2629712": [
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Manager--DDP-Customer-Engineer_R2629710": [
-   "제조품질·QC",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Manager--ETCH-Customer-Engineer_R2629709": [
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Manager--ETCH-Customer-Engineer_R2629678-1": [
-   "식각(Etch)",
-   "CATIA·3D CAD",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Director--Korea-Head-of-Global-Workplace---Infrastructure--GWI-_R2628962": [
-   "비서·임원지원",
-   "클린룸·설비",
-   "시설관리·FM",
-   "설비보전·정비",
-   "총무·사무환경"
-  ],
-  "workday-amat-ETCH-Customer-Engineer_R2628583": [
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Senior-Field-Product-Readiness-Engineer_R2626080-1": [
-   "증착(CVD·PVD·ALD)",
-   "치공구·자동화설비",
-   "식각(Etch)",
-   "제조품질·QC",
-   "애자일·스크럼",
-   "Jira·협업툴",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Strategic-Marketing---Applied-OLED-BU_R2628503": [
-   "OLED·LCD 공정",
-   "자산운용·트레이딩",
-   "브랜드 마케팅",
-   "경영기획·전략"
-  ],
   "workday-amat-DDP-Installation-Customer-Engineer_R2628576-1": [
    "클린룸·설비",
    "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Field-Quality-Engineer--III-_R2626256-1": [
-   "품질경영 ISO",
-   "제조품질·QC",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-EHS-Manager--Safety-Engineer_R2627428": [
-   "클린룸·설비",
-   "제조품질·QC",
-   "안전·보건 관리",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Epitaxy-FEP-Customer-Engineer_R2627813": [
    "장비 셋업·필드"
   ],
   "workday-amat-ETCH-Customer-Engineer_R2627809": [
@@ -36269,31 +37150,9 @@
    "설비보전·정비",
    "장비 셋업·필드"
   ],
-  "workday-amat-Manager--FEP-Epitaxy-RTP--Customer-Engineer_R2627754": [
-   "CATIA·3D CAD",
-   "장비 셋업·필드"
-  ],
   "workday-amat-ETCH-Technical-Product-Support--TPS--Engineer-IV_R2625861": [
    "식각(Etch)",
    "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Employee-Relations-Specialist_R2620773": [
-   "제조품질·QC",
-   "인사기획·보상",
-   "계약·컴플라이언스",
-   "영어 업무 가능"
-  ],
-  "workday-amat-XMLNAME--IT-Customer-Engineer--Tool-Computing---Server-Infrastructure-for-PDC_R2626181": [
-   "가상화·오픈스택",
-   "설비보전·정비",
-   "장비 셋업·필드",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영"
-  ],
-  "workday-amat-Director--AIx-Field-Service-Engineer_R2622955": [
-   "품질경영 ISO",
-   "PLC·산업제어",
    "장비 셋업·필드"
   ],
   "workday-amat-Epitaxy-FEP-Process-Support-Engineer_R2625813-1": [
@@ -36303,75 +37162,10 @@
    "생산·공정관리",
    "영어 업무 가능"
   ],
-  "workday-amat-ETCH-Customer-Support-Technician_R2614447-1": [
-   "클린룸·설비",
-   "식각(Etch)",
-   "계측·검사장비",
-   "설비보전·정비",
-   "고객상담·CS"
-  ],
-  "workday-amat-Aix-Field-Service-Engineer_R2623826": [
-   "클린룸·설비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-OLED-Process-Support-Engineer_R2622238": [
-   "확산·이온주입",
-   "OLED·LCD 공정",
-   "식각(Etch)",
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
-  "workday-amat-Advanced-Packaging-Process-Support-Engineer_R2622660": [
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
-  "workday-amat-Advanced-Packaging-Process-Support-Engineer_R2622669": [
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
   "workday-amat-Application-Engineer--ETCH-_R2620421": [
    "식각(Etch)",
    "장비 셋업·필드",
    "Python"
-  ],
-  "workday-amat-XMLNAME----Installation-Team-Customer-Engineer---------1--_R2615160": [
-   "CMP·세정",
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-XMLNAME----2026---Customer-Engineer---_R2610681": [
-   "확산·이온주입",
-   "CMP·세정",
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-Ion-Implant-VSE--Customer-Engineer_R2519323-1": [
-   "확산·이온주입",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-XMLNAME----Customer-Engineer---------1--_R2517008": [
-   "CMP·세정",
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-amat-FEP-Customer-Support-Technician_R2517531": [
-   "클린룸·설비",
-   "고객상담·CS"
-  ],
-  "workday-amat-XMLNAME----Customer-Support-Technician--_R2517009": [
-   "CMP·세정",
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "장비 셋업·필드"
-  ],
-  "workday-entegris-Senior-Specialist--Direct-Commodity-Management_REQ-15706": [
-   "일본어",
-   "구매·SCM",
-   "영어 업무 가능"
   ],
   "workday-entegris-Engineer-I--Field-Services_REQ-16234": [
    "장비 셋업·필드"
@@ -36379,88 +37173,9 @@
   "workday-entegris-Engineer-II--Field-Services_REQ-16235": [
    "장비 셋업·필드"
   ],
-  "workday-entegris-Manager--Materials-Quality-Engineering_REQ-14517": [
-   "반도체 소재",
-   "산업용 가스",
-   "제조품질·QC",
-   "정부과제·국책과제",
-   "BI·대시보드",
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "SAP·ERP"
-  ],
-  "workday-entegris-Senior-Engineer--Quality-Engineering--APS_REQ-14659": [
-   "영어 업무 가능"
-  ],
-  "workday-entegris-Chemistry-Technician-II_REQ-16110": [
-   "분석·이화학",
-   "MSA·아키텍처"
-  ],
   "workday-entegris-Engineer-I--Field-Services_REQ-16122": [
    "설비보전·정비",
    "장비 셋업·필드"
-  ],
-  "workday-entegris-Engineer-I--Field-Services_REQ-16121": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-entegris-Specialist--Accounting---Treasury--Entegris-Singapore-Korea-Branch-_REQ-16066": [
-   "재무·자금",
-   "결산·세무",
-   "SAP·ERP"
-  ],
-  "workday-entegris-Cleanroom-Technician_REQ-16101": [
-   "CMP·세정",
-   "장비 셋업·필드"
-  ],
-  "workday-entegris-Cleanroom-Technician_REQ-16102": [
-   "CMP·세정",
-   "장비 셋업·필드"
-  ],
-  "workday-entegris-Cleanroom-Technician_REQ-16103": [
-   "CMP·세정",
-   "장비 셋업·필드"
-  ],
-  "workday-entegris-Specialist--Field-Applications_REQ-15940": [
-   "CMP·세정",
-   "식각(Etch)",
-   "수율·불량분석"
-  ],
-  "workday-entegris-EHS-Sr-Specialist--FSE---Sales-Support_REQ-16017": [
-   "제조품질·QC",
-   "기사 자격",
-   "안전·보건 관리",
-   "영업기획·영업관리",
-   "장비 셋업·필드"
-  ],
-  "workday-entegris-Manager--Site-EHS_REQ-15934": [
-   "반도체 소재",
-   "산업용 가스",
-   "산업보건·간호",
-   "품질경영 ISO",
-   "기사 자격",
-   "안전·보건 관리",
-   "계약·컴플라이언스"
-  ],
-  "workday-entegris-Senior-Engineer--Customer-Quality-Engineering_REQ-15135-1": [
-   "확산·이온주입",
-   "CMP·세정",
-   "증착(CVD·PVD·ALD)",
-   "생산·공정관리"
-  ],
-  "workday-entegris-Customer-Quality-Engineer--Senior-Engineer--L3-_REQ-15814": [
-   "IATF 16949",
-   "CMP·세정",
-   "품질경영 ISO",
-   "제조품질·QC",
-   "MSA·아키텍처",
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
-  "workday-entegris-Engineer-II--Manufacturing-Engineering_REQ-15572": [
-   "클린룸·설비",
-   "설비보전·정비",
-   "SAP·ERP"
   ],
   "workday-entegris-XMLNAME--Sr-Finance-Manager--Accounting---Tax--Korea-_REQ-15746": [
    "회계사",
@@ -36473,91 +37188,9 @@
    "식각(Etch)",
    "생산·공정관리"
   ],
-  "workday-entegris-Senior-Scientist--Wet-Etch-Formulation_REQ-15752": [
-   "반도체 소재",
-   "표면처리·도금",
-   "식각(Etch)"
-  ],
-  "workday-entegris-Senior-Scientist--Wet-Etch-Formulation_REQ-15753": [
-   "반도체 소재",
-   "표면처리·도금",
-   "식각(Etch)"
-  ],
-  "workday-entegris-Director-of-Markets-and-Technology_REQ-15703": [
-   "반도체 소재",
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "HBM·메모리 설계",
-   "유니티",
-   "제휴·사업개발",
-   "생산·공정관리",
-   "고객상담·CS"
-  ],
-  "workday-entegris-Senior-Engineer--Manufacturing-Engineering_REQ-15573": [
-   "포토·리소그래피",
-   "제조품질·QC",
-   "수율·불량분석",
-   "MSA·아키텍처",
-   "PLC·산업제어",
-   "생산·공정관리",
-   "SAP·ERP"
-  ],
-  "workday-entegris-Liquid-Systems-Sustaining-Engineering-Manager_REQ-15362": [
-   "제조품질·QC",
-   "수율·불량분석",
-   "재무·자금",
-   "영어 업무 가능"
-  ],
-  "workday-entegris-Manager--Analytics---Metrology_REQ-15295": [
-   "측정·검교정",
-   "CMP·세정",
-   "분석·이화학",
-   "품질경영 ISO",
-   "MSA·아키텍처",
-   "서비스 기획·PO"
-  ],
-  "workday-entegris-Lead--Product-Manager_REQ-14906": [
-   "수요예측·재고최적화",
-   "제조품질·QC",
-   "서비스 기획·PO",
-   "SAP·ERP"
-  ],
-  "workday-entegris-XMLNAME--Entegris-Korea--Wet-Etch---Surface-Preparation-Integration---_REQ-14885": [
-   "디바이스 드라이버",
-   "식각(Etch)",
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-entegris-Senior-Engineer--Control-Systems-Engineering_REQ-14669": [
-   "포토마스크",
-   "매니퓰레이터·모션제어",
-   "가상화·오픈스택",
-   "제조품질·QC",
-   "안전·보건 관리",
-   "PLC·산업제어",
-   "REST API 설계",
-   "SQL·데이터 추출",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "workday-entegris-Senior-Scientist--Formulator_REQ-8401": [
-   "CMP·세정",
-   "표면처리·도금",
-   "생산·공정관리"
-  ],
   "workday-entegris-Director--Margin-Expansion-and-Profitability_REQ-14604-1": [
    "재무·자금",
    "SAP·ERP"
-  ],
-  "workday-entegris-Senior-Scientist--Analytical-R-D_REQ-14351": [
-   "분석·이화학",
-   "클린룸·설비",
-   "영어 업무 가능"
-  ],
-  "workday-entegris-Lead-Account-Manager--Enablement-Partner_REQ-14197": [
-   "어카운트·거래처 관리",
-   "장비 셋업·필드"
   ],
   "workday-entegris-Specialist--Global-R-D-Sampling---Logistics-Coordinator_REQ-13917": [
    "수출입·통관",
@@ -36565,146 +37198,14 @@
    "물류·창고 운영",
    "SAP·ERP"
   ],
-  "workday-entegris-Plant-Purchasing-Operations-Partner_REQ-14137": [
-   "수요예측·재고최적화",
-   "제조품질·QC",
-   "장비 셋업·필드",
-   "SAP·ERP",
-   "경영기획·전략"
-  ],
   "workday-entegris-Engineer-II--Solutions-Engineering_REQ-14133-1": [
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "장비 셋업·필드"
   ],
   "workday-entegris-Senior-Engineer--Manufacturing-Engineering_REQ-13680": [
    "클린룸·설비",
    "생산·공정관리"
-  ],
-  "workday-entegris-NPI-Senior-Engineer_REQ-12157": [
-   "치공구·자동화설비",
-   "제조품질·QC",
-   "수율·불량분석",
-   "SAP·ERP"
-  ],
-  "workday-entegris-Lead--Lab-Quality-Engineering_REQ-10819": [
-   "박막·소재 분석",
-   "측정·검교정",
-   "분석·이화학",
-   "계측·검사장비",
-   "생산·공정관리"
-  ],
-  "workday-valeo-PG-Commodity-SQA-Leader--m-w-d-_REQ2026075099-1": [
-   "IATF 16949",
-   "DFT·테스트",
-   "기능안전 ISO 26262",
-   "RTOS·MCU",
-   "SoC·IP 설계",
-   "구매·SCM"
-  ],
-  "workday-valeo-VIE-Productivity-Buyer_REQ2026080176": [
-   "구매·SCM"
-  ],
-  "workday-valeo-Key-Account-Manager_REQ2026082900": [
-   "B2B 영업",
-   "어카운트·거래처 관리"
-  ],
-  "workday-valeo-VIE-R-D-Engineer---AI---Automotive-Engineering-Tools-H-F_REQ2026080792": [
-   "BMS·배터리",
-   "MATLAB·Simulink",
-   "CAE·구조해석",
-   "머신러닝",
-   "Python"
-  ],
-  "workday-valeo-Project-Manager-P1_REQ2026074429": [
-   "생산·공정관리"
-  ],
-  "workday-valeo-System-Engineer_REQ2026069428": [
-   "열·유동 해석",
-   "장비 셋업·필드"
-  ],
-  "workday-valeo-System-Engineer_REQ2026069430": [
-   "열·유동 해석",
-   "장비 셋업·필드"
-  ],
-  "workday-valeo-System-Engineer_REQ2026069431": [
-   "열·유동 해석",
-   "장비 셋업·필드"
-  ],
-  "workday-valeo-Account-Manager_REQ2026071508": [
-   "디바이스 드라이버",
-   "어카운트·거래처 관리",
-   "구매·SCM"
-  ],
-  "workday-valeo-Process-Manufacturing-Engineering-Engineer_REQ2024046784": [
-   "의학부·학술 MSL",
-   "PLC·산업제어",
-   "생산·공정관리"
-  ],
-  "workday-valeo-R-D-DSIS-Operations-Engineer_REQ2024030447": [
-   "IT 헬프데스크·자산"
-  ],
-  "workday-valeo-Software-Engineer_REQ2024031726": [
-   "ASPICE",
-   "기능안전 ISO 26262",
-   "임베디드·펌웨어",
-   "장비 셋업·필드",
-   "C·C++",
-   "경영기획·전략",
-   "영어 업무 가능"
-  ],
-  "workday-valeo-Line-Setter_REQ2024035241": [
-   "생산직·제조 현장"
-  ],
-  "workday-valeo-Process-Manufacturing-Engineering-Engineer_REQ2024035345": [
-   "제조품질·QC",
-   "생산·공정관리"
-  ],
-  "workday-valeo-Line-Setter_REQ2024035234": [
-   "생산직·제조 현장"
-  ],
-  "workday-valeo-APU-Quality-Engineer_REQ2024035188": [
-   "제조품질·QC"
-  ],
-  "workday-valeo-Supply-Chain-Scheduler_REQ2024032710": [
-   "생산·공정관리"
-  ],
-  "workday-valeo-Site-Quality-Manager_REQ2024035320-1": [
-   "제조품질·QC"
-  ],
-  "workday-valeo-APU-Quality-Technician_REQ2024032149": [
-   "품질검사·QC",
-   "제조품질·QC",
-   "장비 셋업·필드"
-  ],
-  "workday-valeo-Project-Manager-P1_REQ2023016872": [
-   "생산·공정관리",
-   "장비 셋업·필드"
-  ],
-  "workday-dupont-Business-Development-Manager--Molykote_250871W": [
-   "유니티",
-   "B2B 영업",
-   "제휴·사업개발"
-  ],
-  "workday-3m-Senior-Data-engineer--Corporate-Research-Laboratory-Asia_R01163796-1": [
-   "Windows 서버",
-   "MATLAB·Simulink",
-   "객체 스토리지",
-   "데이터 거버넌스",
-   "HTML·CSS",
-   "React·Next.js",
-   "BI·대시보드",
-   "NoSQL·캐시",
-   "Git·형상관리",
-   "데이터 파이프라인",
-   "머신러닝",
-   "AWS",
-   "SQL·데이터 추출",
-   "Python"
-  ],
-  "workday-3m-Senior-Research-Specialist-in-Polymer--Mechanics---Corporate-Research-Laboratory-Asia_R01163797": [
-   "장비 셋업·필드",
-   "Python"
   ],
   "workday-3m-----Electronics-Vertical_R01169603": [
    "기술영업"
@@ -36722,64 +37223,15 @@
    "계약·컴플라이언스",
    "SAP·ERP"
   ],
-  "workday-bdx-Marketing-Specialist--Advanced-Patient-Monitoring-_R-553420-1": [
-   "의학부·학술 MSL",
-   "영업기획·영업관리",
-   "영어 업무 가능"
-  ],
-  "workday-bdx-Sr-Customer-Quality-Specialist_R-545648-1": [
-   "기타 외국어",
-   "GMP·밸리데이션",
-   "장비 셋업·필드",
-   "고객상담·CS"
-  ],
-  "workday-bdx-Sales-Team-Lead--BPS_R-553294": [
-   "세포·항체",
-   "어카운트·거래처 관리",
-   "제휴·사업개발"
-  ],
-  "workday-danaher-Bioprocess-Development-Leader---Korea_R1317823": [
-   "신호처리·DSP",
-   "어카운트·거래처 관리",
-   "생산·공정관리"
-  ],
-  "workday-danaher-Regional-Sales-Manager-Greater-Asia--Digital-Pathology_R1319235": [
-   "Salesforce·CRM",
-   "기술영업"
-  ],
   "workday-danaher-Service-Administrator_R1322856": [
    "Salesforce·CRM",
    "장비 셋업·필드",
    "SAP·ERP"
   ],
-  "workday-danaher-Sevice-Operation-Specialist_R1322512": [
-   "사무보조·어시스턴트",
-   "SAP·ERP",
-   "영어 업무 가능"
-  ],
   "workday-danaher-Strategic-Sourcing-Lead_R1321393": [
    "설비보전·정비",
    "구매·SCM",
    "SAP·ERP"
-  ],
-  "workday-danaher-Sales-Application-Specialist_R1321870": [
-   "경영기획·전략"
-  ],
-  "workday-danaher-MSAT---Scientist-ll_R1320944": [
-   "GMP·밸리데이션",
-   "기술영업",
-   "공공사업·제안",
-   "생산·공정관리"
-  ],
-  "workday-danaher-Leica-Nanotechnology-Sales-Manager_R1310477-1": [
-   "Salesforce·CRM",
-   "B2B 영업",
-   "기술영업",
-   "영어 업무 가능"
-  ],
-  "workday-danaher-Sales-Representative--WF_R1320016": [
-   "계약·컴플라이언스",
-   "영어 업무 가능"
   ],
   "workday-danaher-EHS-Specialist--1-year-contract-_R1320253": [
    "데이터 라벨링",
@@ -36803,61 +37255,17 @@
    "공공사업·제안",
    "장비 셋업·필드"
   ],
-  "workday-danaher-Strategic-Column-Packing-Specialist_R1319462-1": [
-   "분석·이화학",
-   "GMP·밸리데이션",
-   "생산·공정관리",
-   "장비 셋업·필드"
-  ],
   "workday-danaher-Biacore---Consumables-Sales-Specialist_R1319356": [
    "산업보건·간호",
    "어카운트·거래처 관리"
-  ],
-  "workday-danaher-Field-Service-Engineer_R1317555": [
-   "품질경영 ISO",
-   "설비보전·정비",
-   "장비 셋업·필드",
-   "계약·컴플라이언스"
   ],
   "workday-danaher-Commercial-Excellence---Operations-Specialist--Korea_R1318922": [
    "BI·대시보드",
    "딥러닝·비전모델",
    "경영기획·전략"
   ],
-  "workday-danaher-Manufacturing-Supervisor_R1313683": [
-   "클린룸·설비",
-   "수요예측·재고최적화",
-   "수율·불량분석",
-   "GMP·밸리데이션",
-   "안전·보건 관리",
-   "설비보전·정비",
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "SAP·ERP"
-  ],
-  "workday-danaher-Managing-Director--North-Asia---Korea_R1306040": [
-   "임상병리·진단검사"
-  ],
-  "workday-philips-Clinical-Application-Specialist--IGT-S_594169": [
-   "원자력",
-   "임상 교육·어플리케이션",
-   "어카운트·거래처 관리"
-  ],
-  "workday-philips-Service-Contract-Administrator_593773": [
-   "영어 업무 가능"
-  ],
   "workday-philips-Partner-Account-Manager_594529": [
    "어카운트·거래처 관리"
-  ],
-  "workday-philips-Market-Procurement-Manager_593768": [
-   "품질경영 ISO",
-   "어카운트·거래처 관리",
-   "구매·SCM"
-  ],
-  "workday-philips-Communications-and-Brand-Manager_568834": [
-   "PR·홍보",
-   "대외협력·대관",
-   "브랜드 마케팅"
   ],
   "workday-philips-Field-Service-Engineer--Daegu_587688": [
    "설비보전·정비",
@@ -36865,66 +37273,10 @@
    "고객상담·CS",
    "영어 업무 가능"
   ],
-  "workday-philips-Consumer-Marketing-Manager_578484-1": [
-   "서비스 기획·PO",
-   "경영기획·전략"
-  ],
-  "workday-philips-Consumer-Marketing-Lead--Korea_583344": [
-   "자산운용·트레이딩",
-   "경영기획·전략"
-  ],
-  "workday-alcon-Surgical---Field-Service-Engineer----_R-2026-51199": [
-   "장비 셋업·필드"
-  ],
-  "workday-alcon-Strategic-Planning-Manager_R-2026-50981": [
-   "B2B 영업",
-   "영업기획·영업관리",
-   "경영기획·전략"
-  ],
-  "workday-alcon-Surgical-Sales-----_R-2026-50946": [
-   "어카운트·거래처 관리"
-  ],
-  "workday-alcon-Surgical-Sales----_R-2026-50945-1": [
-   "어카운트·거래처 관리"
-  ],
   "workday-alcon-Account-Manager---_R-2026-50227-3": [
    "어카운트·거래처 관리",
    "고객상담·CS",
    "경영기획·전략"
-  ],
-  "workday-alcon-Account-Manager---_R-2026-50226": [
-   "어카운트·거래처 관리",
-   "고객상담·CS",
-   "경영기획·전략"
-  ],
-  "workday-alcon-Business-Planning---Analysis-Specialist_R-2026-50622": [
-   "재무·자금",
-   "SAP·ERP",
-   "경영기획·전략"
-  ],
-  "workday-alcon-Sr-Associate-I--Payroll_R-2026-49270-1": [
-   "제조품질·QC",
-   "계약·컴플라이언스"
-  ],
-  "workday-advantech-Production-Operator---Incheon_JR202604116": [
-   "생산직·제조 현장"
-  ],
-  "workday-advantech-Production-Operator---Incheon_JR202408042": [
-   "생산직·제조 현장"
-  ],
-  "workday-advantech-Key-Account-Sales---Seoul_JR202405045": [
-   "PLC·산업제어",
-   "기술영업",
-   "중국어",
-   "영어 업무 가능"
-  ],
-  "workday-advantech-Field-Application-Engineer---Seoul_JR202405056": [
-   "영어 점수",
-   "기사 자격",
-   "중국어",
-   "장비 셋업·필드",
-   "SAP·ERP",
-   "영어 업무 가능"
   ],
   "greenhouse-bluehole-8517790002": [
    "테크니컬 아티스트",
@@ -38398,26 +38750,8 @@
    "PLC·산업제어",
    "생산·공정관리"
   ],
-  "workday-samyang-XMLNAME---POOL-----_R825": [
-   "영어 점수",
-   "생산·공정관리",
-   "영어 업무 가능"
-  ],
-  "workday-samyang-XMLNAME--POOL-----_R821": [
-   "회계사",
-   "투자·M&A",
-   "경영기획·전략",
-   "영어 업무 가능"
-  ],
-  "workday-samyang-XMLNAME--POOL-----_R616": [
-   "신약·후보물질",
-   "임상·인허가"
-  ],
   "workday-samyang------_R1427": [
    "구매·SCM"
-  ],
-  "workday-samyang---PG---_R1407": [
-   "화학합성·소재"
   ],
   "greeting-hybe-237293": [
    "총무·사무환경",
@@ -38529,147 +38863,18 @@
   "greeting-cashwalk12-78173": [
    "고객상담·CS"
   ],
-  "workday-kla-Engr--Cust-Supp-1_2642687": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Mgr--Product-Install_2642933": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-KLAS-LS-Product-Installation-Engineer---_2642941": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-KLAS-EBI-Product-Installation-Engineer---_2642939": [
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Mgr--Product-Install_2642932": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-LKS-Technical-Instructor--LS-_2642040": [
-   "계측·검사장비",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-SKBU-OMD-Customer-Support-Engineer_2642729": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Eng-r-Div-install-4-for-FAST-tool_2639093": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Environmental--Health----Safety-Engineer_2640132-5": [
-   "품질경영 ISO",
-   "제조품질·QC",
-   "안전·보건 관리",
-   "고객상담·CS"
-  ],
-  "workday-kla-Engr--Cust-Supp_2642551-1": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Senior-Compensation---Benefits-Specialist---HR-Operations-Lead_2642901-5": [
-   "총무·사무환경"
-  ],
-  "workday-kla-KLAS-FaST-Product-Install-Engineer_2642453-1": [
-   "장비 셋업·필드"
-  ],
   "workday-kla-OMD-Product-Installation-Engineer_2642620": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-KLAS-FaST-Product-Install-Engineer_2642457": [
    "장비 셋업·필드"
   ],
   "workday-kla-SBU-BBP-Customer-Support-Engineer---_2642485": [
    "장비 셋업·필드"
   ],
-  "workday-kla-GSS-ADE-Product-Installation-Engineer_2641414": [
-   "계측·검사장비",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-kla-Product-Installation-Engineer---ECI_2642456": [
-   "계측·검사장비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Engr--Cust-Supp-3_2640821": [
-   "계측·검사장비",
-   "설비보전·정비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Engr--Cust-Supp-2_2640289": [
-   "계측·검사장비",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-kla-Engr--Cust-Supp-2_2639931": [
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-kla-Software-Application-Engineer_2642241": [
-   "회로설계·PCB",
-   "장비 셋업·필드",
-   "고객상담·CS"
-  ],
-  "workday-kla-Customer-support-engineer_2638914": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Engr--Algorithm_2639671-5": [
-   "계측·검사장비",
-   "MLOps",
-   "딥러닝·비전모델",
-   "머신러닝",
-   "Python"
-  ],
-  "workday-kla-SKBU-SFS-Customer-Engagement-Applications-Engineer_2639684-1": [
-   "개발 리더십·테크리드"
-  ],
-  "workday-kla-Division-Product-Development-Engineer_2640189-5": [
-   "계측·검사장비"
-  ],
-  "workday-kla-SKBU-PCB-ICOS-Technical-Engagement-Manager_2639708-6": [
-   "회로설계·PCB",
-   "생산·공정관리",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Division-Product-Development-System-Engineer_2637775-6": [
-   "iOS·Swift",
-   "계측·검사장비",
-   "장비 셋업·필드",
-   "Python"
-  ],
-  "workday-kla-SKBU-account-manager_2639624-6": [
-   "HBM·메모리 설계",
-   "수요예측·재고최적화",
-   "B2B 영업",
-   "어카운트·거래처 관리",
-   "브랜드 마케팅",
-   "경영기획·전략"
-  ],
-  "workday-kla-Talent-Manager_2639651-2": [
-   "채용·HR 운영",
-   "재무·자금"
-  ],
   "workday-kla-KLAS-RAPID-Product-Installation-Engineer_2638970-2": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-KLAS-BBP-Product-Installation-Engineer_2639039-2": [
-   "장비 셋업·필드"
-  ],
-  "workday-kla-Product-Marketing-Manager--E-_2639198": [
-   "클린룸·설비",
-   "수요예측·재고최적화",
-   "채용·HR 운영",
-   "브랜드 마케팅"
-  ],
-  "workday-kla-KLAS-SWIFT-Product-Installation-Engineer---_2638882-4": [
-   "iOS·Swift",
    "장비 셋업·필드"
   ],
   "workday-kla-SKBU-BBP-Customer-Engagement-Applications-Engineer---_2637920": [
    "장비 셋업·필드",
    "영어 업무 가능"
-  ],
-  "workday-kla-KLAS-LS-Product-Install-Engineer_2636133-2": [
-   "장비 셋업·필드"
   ],
   "workday-kla-Division-MACH-Software-Applications-Engineer_2635584-1": [
    "RDBMS",
@@ -38677,41 +38882,6 @@
    "리눅스·서버 운영",
    "SQL·데이터 추출",
    "Python"
-  ],
-  "workday-kla-Regional-Product-Manager_2634048-7": [
-   "증착(CVD·PVD·ALD)",
-   "식각(Etch)",
-   "영업기획·영업관리",
-   "생산·공정관리",
-   "서비스 기획·PO",
-   "고객상담·CS"
-  ],
-  "workday-kla-Application-Engineer_2109517": [
-   "계측·검사장비",
-   "장비 셋업·필드"
-  ],
-  "workday-kla-SKBU-Customer-Support-Engineer-NCG_2110030-1": [
-   "영어 점수",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-kla-SBU-Customer-Support-Engineer-NCG_2110029-1": [
-   "영어 점수",
-   "장비 셋업·필드",
-   "영어 업무 가능"
-  ],
-  "workday-gsk-Hepatology-First-Line-Sales-Leader_451700": [
-   "B2B 영업",
-   "어카운트·거래처 관리",
-   "브랜드 마케팅"
-  ],
-  "workday-gsk-Specialty-Care-Senior-Brand-Manager_451701": [
-   "약가·급여 등재",
-   "의학부·학술 MSL"
-  ],
-  "workday-gsk-Hepatology-MSL_446958": [
-   "의학부·학술 MSL",
-   "임상·인허가"
   ],
   "cj-J20251205037567": [
    "변호사",
@@ -38942,8 +39112,8 @@
   ],
   "ninehire-8b65b8f0-8029-11": [
    "번역·로컬라이제이션",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "영업기획·영업관리",
    "중국어"
@@ -39057,28 +39227,8 @@
    "총무·사무환경",
    "영어 업무 가능"
   ],
-  "workday-airliquidehr----------CPAP-Consultant-_R10106012-1": [
-   "환자 케어·치료 지원",
-   "임상병리·진단검사"
-  ],
-  "workday-airliquidehr-Senior-Mechanical-Engineer_R10105679": [
-   "신재생·ESS"
-  ],
   "workday-airliquidehr------_R10106013": [
    "B2B 영업"
-  ],
-  "workday-airliquidehr-E-I-Engineer_R10105182": [
-   "플랜트 설계",
-   "생산·공정관리",
-   "구매·SCM",
-   "영어 업무 가능"
-  ],
-  "workday-airliquidehr-------Hospital-Patient-Partner-_R10105179": [
-   "시공·현장관리"
-  ],
-  "workday-airliquidehr-Electrical---Control-Systems-Engineer_R10104578": [
-   "기사 자격",
-   "PLC·산업제어"
   ],
   "workday-airliquidehr-ERP-Project-Manager_R10104680-1": [
    "산업용 가스",
@@ -39089,88 +39239,12 @@
    "Azure·GCP",
    "SAP·ERP"
   ],
-  "workday-airliquidehr-Bulk-Asset---Technology-Manager_R10102671-1": [
-   "장비 셋업·필드"
-  ],
-  "workday-airliquidehr-Head-of-Procurement--Korea_R10104137": [
-   "계약·컴플라이언스",
-   "구매·SCM"
-  ],
-  "workday-airliquidehr-EPC-Project-Director_R10104211": [
-   "산업용 가스",
-   "제휴·사업개발",
-   "생산·공정관리",
-   "구매·SCM"
-  ],
-  "workday-airliquidehr-Business-Developer_R10104043": [
-   "산업용 가스",
-   "해외영업",
-   "공공사업·제안",
-   "제휴·사업개발",
-   "경영기획·전략"
-  ],
-  "workday-airliquidehr----------Medical-Equipment-Technician_R10103250": [
-   "환자 케어·치료 지원",
-   "임상병리·진단검사",
-   "장비 셋업·필드"
-  ],
-  "workday-airliquidehr-Senior-Global-Planner_R10102630": [
-   "수요예측·재고최적화",
-   "투자·M&A",
-   "생산·공정관리",
-   "SAP·ERP"
-  ],
-  "workday-airliquidehr-Medical-Equipment-Technician_R10102944": [
-   "환자 케어·치료 지원",
-   "임상병리·진단검사"
-  ],
-  "workday-airliquidehr-Medical-Equipment-Technician_R10096963": [
-   "환자 케어·치료 지원",
-   "임상병리·진단검사",
-   "간호사",
-   "산업보건·간호",
-   "장비 셋업·필드",
-   "SAP·ERP"
-  ],
-  "workday-airliquidehr-Senior-Process-Engineer_R10101280": [
-   "산업용 가스",
-   "플랜트 설계",
-   "PLC·산업제어"
-  ],
   "workday-airliquidehr-Researcher----IDD_R10100647-1": [
    "증착(CVD·PVD·ALD)",
    "특허·IP"
   ],
-  "workday-airliquidehr-Marketing-Manager_R10100601": [
-   "PR·홍보",
-   "계측·검사장비",
-   "광고 운영·세일즈"
-  ],
   "workday-airliquidehr-Reliability-Engineer_R10094882": [
    "설비보전·정비"
-  ],
-  "workday-airliquidehr-XMLNAME--------------8-_R10096060": [
-   "환자 케어·치료 지원",
-   "간호사",
-   "산업보건·간호",
-   "장비 셋업·필드",
-   "고객상담·CS",
-   "SAP·ERP"
-  ],
-  "workday-airliquidehr-XMLNAME--------_R10052835": [
-   "클린룸·설비",
-   "생산직·제조 현장",
-   "시설관리·FM",
-   "기사 자격",
-   "안전·보건 관리",
-   "물류·창고 운영",
-   "생산·공정관리",
-   "장비 셋업·필드",
-   "경영기획·전략",
-   "영어 업무 가능"
-  ],
-  "workday-airliquidehr-XMLNAME-----Young-Talent-Program----_R10029257-1": [
-   "채용·HR 운영"
   ],
   "greeting-oliveyoung-240970": [
    "인사기획·보상",
@@ -39850,8 +39924,8 @@
    "패키징·기판",
    "MATLAB·Simulink",
    "HBM·메모리 설계",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "딥러닝·비전모델",
    "머신러닝",
    "장비 셋업·필드",
@@ -40389,8 +40463,8 @@
   ],
   "workday-kla-System-Engineer_2639826-5": [
    "MATLAB·Simulink",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "장비 셋업·필드"
   ],
   "workday-kla-Division-Algorithms-Engineer_2639568-6": [
@@ -40837,8 +40911,8 @@
    "ISMS·인증"
   ],
   "greeting-solum-241319": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "B2B 영업",
    "공공사업·제안",
    "구매·SCM",
@@ -41184,16 +41258,11 @@
    "증착(CVD·PVD·ALD)",
    "MATLAB·Simulink",
    "식각(Etch)",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "생산·공정관리",
    "Python",
    "영어 업무 가능"
-  ],
-  "workday-airliquidehr-Logistics-Coordinator--18-months-Fixed-Term-_R10105585": [
-   "배송·운전",
-   "수출입·통관",
-   "기사 자격"
   ],
   "workday-resmed-sleep-coach-specialist_JR_010506-1": [
    "환자 케어·치료 지원"
@@ -41710,11 +41779,6 @@
   ],
   "ninehire-3b420a30-4c5c-11": [
    "Java·Spring"
-  ],
-  "greeting-dongsung-232722": [
-   "기사 자격",
-   "안전·보건 관리",
-   "영어 업무 가능"
   ],
   "greeting-featuring-238071": [
    "유니티",
@@ -42920,8 +42984,8 @@
    "영어 업무 가능"
   ],
   "greeting-pharmaresearch_hr-238770": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "정산·수수료",
    "영업기획·영업관리",
    "구매·SCM",
@@ -43423,8 +43487,8 @@
    "패키징·기판",
    "신뢰성 평가",
    "고속 인터페이스",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "회로설계·PCB",
    "설비보전·정비",
    "NPU·AI 반도체",
@@ -43740,8 +43804,8 @@
   ],
   "greeting-rideflux-215511": [
    "배송·운전",
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "총무·사무환경"
   ],
   "ashby-42dot-5fbf3192-e451-4e41-ad8d-736c27cb97db": [
@@ -45487,9 +45551,6 @@
    "Git·형상관리",
    "Python"
   ],
-  "greeting-seers-217622": [
-   "임상병리·진단검사"
-  ],
   "greeting-nextsecurities-228880": [
    "PR·홍보",
    "브랜드 마케팅",
@@ -45743,8 +45804,8 @@
    "설비보전·정비"
   ],
   "greenhouse-seoulrobotics-5462149008": [
-   "시설관리·FM",
    "IT 헬프데스크·자산",
+   "시설관리·FM",
    "총무·사무환경",
    "결산·세무",
    "구매·SCM",
@@ -45978,8 +46039,8 @@
    "콘텐츠·SNS 운영"
   ],
   "greeting-solum-232029": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "임상·인허가",
    "영업기획·영업관리",
    "물류·창고 운영",
@@ -48567,8 +48628,8 @@
    "리눅스·서버 운영"
   ],
   "ashby-42dot-b4dfac58-d809-46c0-8056-b015dddccb60": [
-   "공조·열관리",
    "차량 시험·평가",
+   "공조·열관리",
    "자율주행 시뮬레이션",
    "ASPICE",
    "차량통신 CAN·LIN",
@@ -49868,8 +49929,8 @@
    "MD·상품기획"
   ],
   "greeting-pharmaresearch_hr-237175": [
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "정산·수수료",
    "영업기획·영업관리",
    "구매·SCM",
@@ -49894,8 +49955,8 @@
   ],
   "greeting-lutronic-230958": [
    "심사·리스크 운영",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "영업기획·영업관리",
    "구매·SCM",
    "SAP·ERP",
@@ -49972,8 +50033,8 @@
    "패키징·기판",
    "HBM·메모리 설계",
    "머신비전",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "영어 업무 가능"
   ],
   "workday-amat-Senior-Design-and-Construction-Manager_R2624745": [
@@ -50198,8 +50259,8 @@
   ],
   "greeting-auton-197310": [
    "심사·리스크 운영",
-   "수출입·통관",
    "해외영업",
+   "수출입·통관",
    "영업기획·영업관리"
   ],
   "greeting-innospace-230920": [
@@ -50497,8 +50558,8 @@
   ],
   "workday-kla-CI-Customer-Engagement-Application-Engineer-for-Korea_2638161-3": [
    "패키징·기판",
-   "계측·검사장비",
    "수율·불량분석",
+   "계측·검사장비",
    "장비 셋업·필드"
   ],
   "workday-entegris-Advisor--HR-Generalist---TA-Support_REQ-14973": [
@@ -51128,7 +51189,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1014,
+   "count": 1015,
    "link": true
   },
   "Python": {
@@ -51152,7 +51213,7 @@
   "SQL·데이터 추출": {
    "slug": "sql",
    "cat": "데이터·AI",
-   "count": 624,
+   "count": 625,
    "link": true
   },
   "MD·상품기획": {
@@ -51164,13 +51225,13 @@
   "AWS": {
    "slug": "aws",
    "cat": "클라우드·인프라",
-   "count": 557,
+   "count": 558,
    "link": true
   },
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 548,
+   "count": 549,
    "link": true
   },
   "콘텐츠·SNS 운영": {
@@ -51194,13 +51255,13 @@
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 488,
+   "count": 489,
    "link": true
   },
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 451,
+   "count": 453,
    "link": true
   },
   "C·C++": {
@@ -51212,13 +51273,13 @@
   "Java·Spring": {
    "slug": "java-spring",
    "cat": "백엔드·언어",
-   "count": 408,
+   "count": 409,
    "link": true
   },
   "CI/CD·IaC": {
    "slug": "ci-cd-iac",
    "cat": "클라우드·인프라",
-   "count": 405,
+   "count": 406,
    "link": true
   },
   "계약·컴플라이언스": {
@@ -51236,13 +51297,13 @@
   "장비 셋업·필드": {
    "slug": "equipment-field-service",
    "cat": "반도체 세부",
-   "count": 371,
+   "count": 372,
    "link": true
   },
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 368,
+   "count": 371,
    "link": true
   },
   "제휴·사업개발": {
@@ -51260,13 +51321,13 @@
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 327,
+   "count": 328,
    "link": true
   },
   "공공사업·제안": {
    "slug": "public-sector-bid",
    "cat": "교육·공공",
-   "count": 323,
+   "count": 325,
    "link": true
   },
   "Azure·GCP": {
@@ -51326,7 +51387,7 @@
   "RDBMS": {
    "slug": "rdbms",
    "cat": "백엔드·언어",
-   "count": 251,
+   "count": 252,
    "link": true
   },
   "딥러닝·비전모델": {
@@ -51410,7 +51471,7 @@
   "임상·인허가": {
    "slug": "clinical-regulatory",
    "cat": "바이오·제약·화학",
-   "count": 195,
+   "count": 196,
    "link": true
   },
   "ADAS·자율주행": {
@@ -51419,15 +51480,15 @@
    "count": 193,
    "link": true
   },
-  "B2B 영업": {
-   "slug": "b2b-sales",
-   "cat": "영업·사업개발",
-   "count": 190,
-   "link": true
-  },
   "Jira·협업툴": {
    "slug": "jira",
    "cat": "업무 시스템",
+   "count": 191,
+   "link": true
+  },
+  "B2B 영업": {
+   "slug": "b2b-sales",
+   "cat": "영업·사업개발",
    "count": 190,
    "link": true
   },
@@ -51470,7 +51531,7 @@
   "채용·HR 운영": {
    "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 166,
+   "count": 167,
    "link": true
   },
   "React·Next.js": {
@@ -51512,7 +51573,7 @@
   "설비보전·정비": {
    "slug": "equipment-maintenance",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 155,
+   "count": 157,
    "link": true
   },
   "PMO·프로젝트관리": {
@@ -51536,7 +51597,7 @@
   "네트워크 보안·접근통제": {
    "slug": "network-security",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
-   "count": 148,
+   "count": 149,
    "link": true
   },
   "시공·현장관리": {
@@ -51599,15 +51660,15 @@
    "count": 131,
    "link": true
   },
-  "3D 그래픽 툴": {
-   "slug": "3d-graphics",
-   "cat": "게임",
-   "count": 130,
-   "link": true
-  },
   "정부과제·국책과제": {
    "slug": "government-rnd-project",
    "cat": "업무 영역 — 인사·경영",
+   "count": 130,
+   "link": true
+  },
+  "3D 그래픽 툴": {
+   "slug": "3d-graphics",
+   "cat": "게임",
    "count": 130,
    "link": true
   },
@@ -51629,6 +51690,12 @@
    "count": 125,
    "link": true
   },
+  "기사 자격": {
+   "slug": "engineer-license",
+   "cat": "품질·안전·인증",
+   "count": 123,
+   "link": true
+  },
   "CRM 마케팅": {
    "slug": "crm",
    "cat": "마케팅·커머스",
@@ -51639,12 +51706,6 @@
    "slug": "rtos-mcu",
    "cat": "임베디드·제어",
    "count": 121,
-   "link": true
-  },
-  "기사 자격": {
-   "slug": "engineer-license",
-   "cat": "품질·안전·인증",
-   "count": 120,
    "link": true
   },
   "Android·Kotlin": {
@@ -51713,10 +51774,16 @@
    "count": 109,
    "link": true
   },
+  "GMP·밸리데이션": {
+   "slug": "gmp",
+   "cat": "품질·안전·인증",
+   "count": 106,
+   "link": true
+  },
   "수출입·통관": {
    "slug": "trade-customs",
    "cat": "인사·구매·운영",
-   "count": 104,
+   "count": 105,
    "link": true
   },
   "해외영업": {
@@ -51731,9 +51798,9 @@
    "count": 104,
    "link": true
   },
-  "GMP·밸리데이션": {
-   "slug": "gmp",
-   "cat": "품질·안전·인증",
+  "계측·검사장비": {
+   "slug": "metrology-inspection",
+   "cat": "반도체 공정·장비",
    "count": 104,
    "link": true
   },
@@ -51746,12 +51813,6 @@
   "ROS·로봇 SW": {
    "slug": "ros",
    "cat": "로봇·비전",
-   "count": 103,
-   "link": true
-  },
-  "계측·검사장비": {
-   "slug": "metrology-inspection",
-   "cat": "반도체 공정·장비",
    "count": 103,
    "link": true
   },
@@ -51771,6 +51832,12 @@
    "slug": "data-modeling",
    "cat": "데이터 엔지니어링 세부",
    "count": 100,
+   "link": true
+  },
+  "시설관리·FM": {
+   "slug": "facility-management",
+   "cat": "업무 영역 — 운영·지원",
+   "count": 99,
    "link": true
   },
   "멀티모달·VLM": {
@@ -51797,9 +51864,9 @@
    "count": 99,
    "link": true
   },
-  "시설관리·FM": {
-   "slug": "facility-management",
-   "cat": "업무 영역 — 운영·지원",
+  "인사기획·보상": {
+   "slug": "hr-compensation",
+   "cat": "업무 영역 — 인사·경영",
    "count": 98,
    "link": true
   },
@@ -51807,12 +51874,6 @@
    "slug": "high-speed-interface",
    "cat": "반도체 설계",
    "count": 98,
-   "link": true
-  },
-  "인사기획·보상": {
-   "slug": "hr-compensation",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 97,
    "link": true
   },
   "생산직·제조 현장": {
@@ -52103,16 +52164,16 @@
    "count": 63,
    "link": true
   },
+  "클린룸·설비": {
+   "slug": "cleanroom-facility",
+   "cat": "반도체 공정·장비",
+   "count": 62,
+   "link": true
+  },
   "신호처리·DSP": {
    "slug": "dsp",
    "cat": "임베디드 세부",
    "count": 62,
-   "link": true
-  },
-  "클린룸·설비": {
-   "slug": "cleanroom-facility",
-   "cat": "반도체 공정·장비",
-   "count": 61,
    "link": true
   },
   "AMR·AGV": {
@@ -52181,15 +52242,15 @@
    "count": 55,
    "link": true
   },
-  "매니퓰레이터·모션제어": {
-   "slug": "motion-control",
-   "cat": "로봇·비전",
-   "count": 54,
-   "link": true
-  },
   "차량통신 CAN·LIN": {
    "slug": "can-lin",
    "cat": "자동차·전장",
+   "count": 54,
+   "link": true
+  },
+  "매니퓰레이터·모션제어": {
+   "slug": "motion-control",
+   "cat": "로봇·비전",
    "count": 54,
    "link": true
   },
@@ -52199,16 +52260,16 @@
    "count": 53,
    "link": true
   },
+  "객체 스토리지": {
+   "slug": "object-storage",
+   "cat": "데이터 엔지니어링 세부",
+   "count": 53,
+   "link": true
+  },
   "게임 사업·퍼블리싱": {
    "slug": "game-publishing",
    "cat": "업무 영역 — 게임 제작",
    "count": 53,
-   "link": true
-  },
-  "객체 스토리지": {
-   "slug": "object-storage",
-   "cat": "데이터 엔지니어링 세부",
-   "count": 52,
    "link": true
   },
   "제약영업·MR": {
@@ -52253,6 +52314,12 @@
    "count": 47,
    "link": true
   },
+  "치공구·자동화설비": {
+   "slug": "jig-automation",
+   "cat": "기구·생산 세부",
+   "count": 46,
+   "link": true
+  },
   "신뢰성 평가": {
    "slug": "reliability-testing",
    "cat": "QA·테스트",
@@ -52262,12 +52329,6 @@
   "와이어링 하네스": {
    "slug": "wiring-harness",
    "cat": "자동차 부품·시스템",
-   "count": 45,
-   "link": true
-  },
-  "치공구·자동화설비": {
-   "slug": "jig-automation",
-   "cat": "기구·생산 세부",
    "count": 45,
    "link": true
   },
@@ -52289,15 +52350,15 @@
    "count": 43,
    "link": true
   },
-  "CAE·구조해석": {
-   "slug": "cae",
-   "cat": "기구·해석",
-   "count": 42,
-   "link": true
-  },
   "아날로그·PMIC": {
    "slug": "pmic",
    "cat": "반도체 설계",
+   "count": 42,
+   "link": true
+  },
+  "CAE·구조해석": {
+   "slug": "cae",
+   "cat": "기구·해석",
    "count": 42,
    "link": true
   },
@@ -52547,6 +52608,12 @@
    "count": 21,
    "link": true
   },
+  "전기공사·전계장": {
+   "slug": "electrical-construction",
+   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
+   "count": 21,
+   "link": true
+  },
   "임상병리·진단검사": {
    "slug": "clinical-diagnostics",
    "cat": "의료기기·헬스케어",
@@ -52574,12 +52641,6 @@
   "노무사": {
    "slug": "labor-attorney",
    "cat": "전문 자격",
-   "count": 19,
-   "link": true
-  },
-  "전기공사·전계장": {
-   "slug": "electrical-construction",
-   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
    "count": 19,
    "link": true
   },
@@ -52637,18 +52698,6 @@
    "count": 18,
    "link": true
   },
-  "열·유동 해석": {
-   "slug": "thermal-fluid-analysis",
-   "cat": "기구·해석",
-   "count": 17,
-   "link": true
-  },
-  "공차·GD&T": {
-   "slug": "gdt",
-   "cat": "기구·해석",
-   "count": 17,
-   "link": true
-  },
   "건축·토목 설계": {
    "slug": "civil-architecture",
    "cat": "건설·플랜트",
@@ -52661,9 +52710,21 @@
    "count": 17,
    "link": true
   },
+  "열·유동 해석": {
+   "slug": "thermal-fluid-analysis",
+   "cat": "기구·해석",
+   "count": 17,
+   "link": true
+  },
   "포토·리소그래피": {
    "slug": "photolithography",
    "cat": "반도체 공정·장비",
+   "count": 17,
+   "link": true
+  },
+  "공차·GD&T": {
+   "slug": "gdt",
+   "cat": "기구·해석",
    "count": 17,
    "link": true
   },
@@ -52689,6 +52750,12 @@
    "slug": "diffusion-implant",
    "cat": "반도체 공정·장비",
    "count": 16,
+   "link": true
+  },
+  "공조·열관리": {
+   "slug": "hvac-thermal",
+   "cat": "자동차 부품·시스템",
+   "count": 15,
    "link": true
   },
   "연구기획·연구관리": {
@@ -52718,12 +52785,6 @@
   "차량 시험·평가": {
    "slug": "vehicle-testing",
    "cat": "자동차·전장",
-   "count": 14,
-   "link": true
-  },
-  "공조·열관리": {
-   "slug": "hvac-thermal",
-   "cat": "자동차 부품·시스템",
    "count": 14,
    "link": true
   },
@@ -52811,6 +52872,12 @@
    "count": 9,
    "link": true
   },
+  "이차전지 소재·공정": {
+   "slug": "battery-materials",
+   "cat": "전력·배터리",
+   "count": 9,
+   "link": true
+  },
   "수처리·환경설비": {
    "slug": "water-treatment",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
@@ -52826,12 +52893,6 @@
   "RF·안테나": {
    "slug": "rf-antenna",
    "cat": "임베디드·제어",
-   "count": 8,
-   "link": true
-  },
-  "이차전지 소재·공정": {
-   "slug": "battery-materials",
-   "cat": "전력·배터리",
    "count": 8,
    "link": true
   },
@@ -52889,15 +52950,15 @@
    "count": 6,
    "link": true
   },
-  "전고체·차세대 전지": {
-   "slug": "solid-state-battery",
-   "cat": "배터리 세부 (추가)",
-   "count": 6,
-   "link": true
-  },
   "반도체 소재": {
    "slug": "semiconductor-materials",
    "cat": "반도체 세부",
+   "count": 6,
+   "link": true
+  },
+  "전고체·차세대 전지": {
+   "slug": "solid-state-battery",
+   "cat": "배터리 세부 (추가)",
    "count": 6,
    "link": true
   },
@@ -52991,15 +53052,15 @@
    "count": 2,
    "link": true
   },
-  "한의사": {
-   "slug": "korean-medicine-doctor",
-   "cat": "전문 자격",
-   "count": 2,
-   "link": true
-  },
   "전극·조립 공정": {
    "slug": "electrode-assembly",
    "cat": "배터리 세부",
+   "count": 2,
+   "link": true
+  },
+  "한의사": {
+   "slug": "korean-medicine-doctor",
+   "cat": "전문 자격",
    "count": 2,
    "link": true
   },
