@@ -47,7 +47,9 @@ export function parseCookies(req) {
 }
 
 export function cookie(name, value, opts = {}) {
-  const parts = [`${name}=${encodeURIComponent(value)}`, 'Path=/', 'HttpOnly', 'SameSite=Lax'];
+  const parts = [`${name}=${encodeURIComponent(value)}`, 'Path=/', 'SameSite=Lax'];
+  // 기본은 화면 스크립트가 못 읽는 쿠키. 표시용 쿠키(sj_in)만 httpOnly:false 로 엽니다.
+  if (opts.httpOnly !== false) parts.splice(2, 0, 'HttpOnly');
   if (opts.secure !== false) parts.push('Secure');
   if (opts.maxAge !== undefined) parts.push(`Max-Age=${opts.maxAge}`);
   return parts.join('; ');

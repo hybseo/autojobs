@@ -63,8 +63,9 @@
     var el = e.target;
     if (!el || inPanel(el) || !el.tagName) return;
     var key = el.name || el.id || el.tagName.toLowerCase();
-    if (el.tagName === 'SELECT') act('선택', key + '=' + short(el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : el.value, 60));
-    else if (el.type === 'checkbox' || el.type === 'radio') act('선택', key + (el.checked ? ' 켬' : ' 끔') + (el.value && el.value !== 'on' ? ' (' + short(el.value, 40) + ')' : ''));
+    // 고른 값은 적지 않습니다. 레벨 진단의 답(연봉·경력 등)이 오류 신고에 실려 가지 않게 (2026-12-16 점검).
+    if (el.tagName === 'SELECT') act('선택', key);
+    else if (el.type === 'checkbox' || el.type === 'radio') act('선택', key + (el.checked ? ' 켬' : ' 끔'));
     else if (el.type === 'search') act('검색', short(el.value, 60));
     else act('입력', key); // 이메일·이름 같은 입력 내용은 보내지 않고 칸 이름만
   }, true);

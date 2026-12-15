@@ -7,7 +7,7 @@ import {
   openJobs, isRecentlyClosed, KEEP_DAYS, COLLECTED_AT,
   industriesOf, industrySlug, rolesOf, roleName, hasDetail,
   shown, stated, isUnstated, summaryOf, detailPages, isArchivedPage, isGone,
-  jobTags, tagInfo, doorsOf,
+  jobTags, tagInfo, doorsOf, jobPlace,
 } from '../../lib.js';
 
 /*
@@ -73,9 +73,22 @@ const schema = closed ? null : jobPostingSchema(job, pageUrl);
 
 // 제목에 빈칸이 두 칸 들어 있는 공고가 38건 있습니다. <title> 에도
 // 그대로 나가므로 여기서 합칩니다 (2026-11-02 최종 점검).
-const title = (closed
-  ? `[마감] ${job.company} ${job.title} | SEARCHJOB`
-  : `${job.company} ${job.title} 채용 | SEARCHJOB`).replace(/\s+/g, ' ').trim();
+/* 검색 결과 제목은 70자를 넘으면 잘립니다. 2026-12-16 점검 때 869쪽이 넘었습니다.
+   제목 앞에 회사명을 대괄호로 또 적은 것(「[GC지놈] 마케팅」)은 빼고, 그래도 길면
+   낱말 단위로 줄여 「…」를 붙입니다. 화면의 큰 제목(h1)은 그대로 전체를 보여 줍니다. */
+const TITLE_MAX = 70;
+const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let tTitle = job.title.replace(/\s+/g, ' ').trim();
+const noCo = tTitle.replace(new RegExp(`^\\[\\s*${escRe(job.company.trim())}\\s*\\]\\s*`), '');
+if (noCo) tTitle = noCo;
+const tHead = closed ? `[마감] ${job.company} ` : `${job.company} `;
+const tTail = closed ? ' | SEARCHJOB' : ' 채용 | SEARCHJOB';
+if ((tHead + tTitle + tTail).length > TITLE_MAX) {
+  const room = Math.max(12, TITLE_MAX - tHead.length - tTail.length - 1);
+  const cut = tTitle.slice(0, room);
+  tTitle = `${cut.replace(/[\s,·/(\[-]+\S*$/, '') || cut}…`;
+}
+const title = `${tHead}${tTitle}${tTail}`.replace(/\s+/g, ' ').trim();
 /*
  * 검색 결과에 나가는 설명문.
  *
@@ -97,7 +110,7 @@ const descBits = [
      12층」 같은 전체 주소가 옵니다. 설명문은 구글이 160자쯤에서 자르므로
      주소가 요약 한 줄을 밀어냅니다. 전체 주소는 화면의 근무지 칸에 있습니다.
   */
-  [stated(job.location) || null, job.career || null].filter(Boolean).join(' · ') || null,
+  [jobPlace(job) || null, job.career || null].filter(Boolean).join(' · ') || null,
   job.closesAt ? `${job.closesAt} 마감` : '상시채용 · 마감일 없음',
 ].filter(Boolean);
 /*

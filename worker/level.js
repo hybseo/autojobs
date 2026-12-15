@@ -183,7 +183,12 @@ function resultMail(run, name, origin) {
   const items = r.rank === '신입'
     ? [['학교', r.items.school], ['실무 경험', r.items.exp], ['기술 일치도', r.items.tech], ['영어·자격', r.items.spec]]
     : [['학교', r.items.school], ['회사 경력', r.items.co], ['평균 근속', r.items.ten], ['기술 일치도', r.items.tech]];
-  const dots = (v) => (v == null ? '평가 제외' : '●'.repeat(Math.round(v / 2)) + '○'.repeat(5 - Math.round(v / 2)));
+  // 점수가 0~10 밖이면 repeat 가 음수가 되어 메일 전체가 실패하므로 0~5 칸으로 묶습니다 (2026-12-16 점검).
+const dots = (v) => {
+  if (v == null) return '평가 제외';
+  const n = Math.max(0, Math.min(5, Math.round(Number(v) / 2) || 0));
+  return '●'.repeat(n) + '○'.repeat(5 - n);
+};
   const d = new Date(run.at * 1000 + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '.');
   const link = `${origin}/level/?run=${run.id}`;
   const inner = `<p style="font-size:14px;color:#4B5158;margin:0">${who} 레벨 진단 결과 · ${d}</p>

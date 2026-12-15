@@ -65,6 +65,32 @@
   Cache-Control: public, max-age=300
 /role/*
   Cache-Control: public, max-age=300
+# 2026-12-16 점검 때 빠져 있던 폴더·파일들 — 매번 통째로 다시 받고 있었습니다.
+/jobs/
+  Cache-Control: public, max-age=300
+/companies/
+  Cache-Control: public, max-age=300
+/tech/*
+  Cache-Control: public, max-age=300
+/scan/
+  Cache-Control: public, max-age=300
+/level/
+  Cache-Control: public, max-age=300
+/request/
+  Cache-Control: public, max-age=300
+/app/
+  Cache-Control: public, max-age=300
+# 공고 목록 데이터(약 3MB)와 진행중 공고 번호 목록
+/v2/jobs.json
+  Cache-Control: public, max-age=300
+/open-jobs.json
+  Cache-Control: public, max-age=300
+/keywords.json
+  Cache-Control: public, max-age=300
+/report.js
+  Cache-Control: public, max-age=300
+/inapp.js
+  Cache-Control: public, max-age=300
 
 # 아이콘과 공유 그림. 이름에 지문이 없어 바꾸면 그만큼 늦게 반영됩니다.
 # 바꿀 일이 드물어 하루로 둡니다.
@@ -86,6 +112,10 @@
 /robots.txt
   Cache-Control: public, max-age=300
 /sitemap.xml
+  Cache-Control: public, max-age=300
+/sitemap-naver.xml
+  Cache-Control: public, max-age=300
+/rss.xml
   Cache-Control: public, max-age=300
 
 # 회원 기능 (2026-11-05)

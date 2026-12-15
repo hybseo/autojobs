@@ -245,8 +245,12 @@ async function exchangeCode(cfg, provider, env, origin, code, state, info) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
     body: body.toString(),
   };
-  const r = (useRelay(env, provider) && await relayFetch(env, cfg.token, tokenOpts, info))
-    || await fetchOnce(cfg.token, tokenOpts, info);
+  const relayed = useRelay(env, provider) ? await relayFetch(env, cfg.token, tokenOpts, info) : null;
+  const r = relayed || await fetchOnce(cfg.token, tokenOpts, info);
+  /* 중계 서버가 늦게 답하다 끊긴 뒤 직접 다시 보내면, 그 로그인 코드는 이미 쓰였을 수 있어
+     업체가 거절합니다(한 번만 쓰는 코드). 그때는 「처리 실패」가 아니라 「응답이 늦었으니 다시
+     시도」로 안내합니다 (2026-12-16 점검). */
+  if (!r.ok && useRelay(env, provider) && !relayed) throw new SlowProvider('relay');
   if (!r.ok) return null;
   const j = await r.json().catch(() => null);
   return j && j.access_token ? j.access_token : null;
@@ -322,8 +326,19 @@ async function finishLoginInner(req, env, provider, tm) {
   tm.dbMs = Date.now() - k;
   tm.outcome = 'ok';
 
-  const headers = new Headers({ Location: `${origin}${safeNext(saved.next)}` });
+  /* 2026-12-16 점검: 약관 동의 전인 회원(처음 가입)을 공고·기업 페이지로 바로 돌려보내면
+     동의 화면을 건너뛰어, 누르고 온 알림·찜이 「동의해 주세요」로 거절되고 그 가입 기록은
+     다음 날 지워졌습니다. 동의 전이면 마이페이지(동의 화면)를 거쳐 원래 페이지로 돌아갑니다.
+     동의를 마치면 member.js finishSignup 이 next 로 보내고, 하려던 일을 그 페이지가 이어서 합니다. */
+  const next = safeNext(saved.next);
+  const dest = !user.consent_at && !/^\/my\/?(\?|$)/.test(next)
+    ? `/my/?next=${encodeURIComponent(next)}`
+    : next;
+  const headers = new Headers({ Location: `${origin}${dest}` });
   headers.append('Set-Cookie', cookie('sj_sess', raw, { maxAge: SESSION_DAYS * 86400, secure: !isLocal(origin) }));
+  /* 화면 표시용 쿠키: 돌아온 페이지가 「방금 로그인했다」를 알아채 머리줄을 마이페이지로 바꿉니다.
+     값은 1 뿐이고 회원을 가리키지 않습니다. 화면이 읽자마자 지웁니다(5분 뒤 저절로 사라짐). */
+  headers.append('Set-Cookie', cookie('sj_in', '1', { maxAge: 300, secure: !isLocal(origin), httpOnly: false }));
   headers.append('Set-Cookie', cookie('sj_oauth', '', { maxAge: 0, secure: !isLocal(origin) }));
   headers.set('Cache-Control', 'no-store');
   return new Response(null, { status: 302, headers });

@@ -85,16 +85,38 @@
   }
   var pending = takePending();
 
+  /* 방금 로그인하고 돌아왔는가 (2026-12-16 점검).
+     전에는 「찜·팔로우」를 누르지 않고 로그인한 사람은 돌아와도 머리줄이 「로그인」 그대로였고,
+     공고 목록의 「이 검색 알림 받기」를 누르면 로그인 화면으로 또 보냈습니다.
+     로그인을 마친 서버가 sj_in=1 (표시용, 5분) 을 남깁니다. 읽으면 바로 지웁니다. */
+  (function () {
+    if (!/(?:^|;\s*)sj_in=1/.test(document.cookie || '')) return;
+    document.cookie = 'sj_in=; Max-Age=0; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    setFlag(true); // 아래 loadMe 가 서버에 다시 확인합니다. 로그인이 아니면 바로 지웁니다.
+  })();
+
   var meP = null;
   function loadMe() {
     if (meP) return meP; // 한 페이지에서 여러 곳이 불러도 서버에는 한 번만 묻습니다.
     meP = api('/api/me').then(function (r) {
       state = r.ok ? r.data : null;
-      if (state && state.user) setFlag(true); else setFlag(false);
+      /* 서버가 정상으로 답했을 때만 로그인 표시를 고칩니다. 잠깐의 서버 오류(500·503)로
+         로그인한 사람의 표시를 지우면 로그아웃된 것처럼 보였습니다 (2026-12-16 점검). */
+      if (r.ok) setFlag(!!(state && state.user));
       headerLink();
       return state;
     }).catch(function () { meP = null; return null; });
     return meP;
+  }
+
+  /* 로그인했고 약관 동의까지 마친 회원인가. 동의 전에는 알림·찜이 거절되므로 자동 실행하지 않고
+     동의 화면으로 보냅니다(하려던 일은 다시 적어 둡니다). */
+  function ready(st) { return !!(st && st.user && st.user.consented); }
+  function needConsent(st, pd) {
+    if (!(st && st.user && !st.user.consented && pd)) return false;
+    setPending(pd);
+    location.href = '/my/?next=' + encodeURIComponent(location.pathname + location.search);
+    return true;
   }
 
   /* ── 머리줄 로그인 링크 ── */
@@ -128,7 +150,7 @@
     });
     if (flagged() || pending) loadMe().then(function (st) {
       if (st && st.follows) c.set(st.follows.some(function (x) { return x.slug === slug; }));
-      if (pending && pending.t === 'follow' && pending.slug === slug && st && st.user && !c.on()) { pending = null; c.click(); }
+      if (pending && pending.t === 'follow' && pending.slug === slug && !needConsent(st, pending) && ready(st) && !c.on()) { pending = null; c.click(); }
     });
   }
 
@@ -158,7 +180,7 @@
     });
     if (flagged() || pending) loadMe().then(function (st) {
       if (st && st.keywords) c.set(st.keywords.some(function (k) { return k.kind === kind && k.value === value; }));
-      if (pending && pending.t === 'kw' && pending.kind === kind && pending.value === value && st && st.user && !c.on()) { pending = null; c.click(); }
+      if (pending && pending.t === 'kw' && pending.kind === kind && pending.value === value && !needConsent(st, pending) && ready(st) && !c.on()) { pending = null; c.click(); }
     });
   }
 
@@ -223,7 +245,7 @@
     if (flagged() || pending) loadMe().then(function (s) {
       if (s && s.bookmarks) { on = s.bookmarks.some(function (x) { return x.id === id; }); paint(); }
       if (cta) cta.sync(s);
-      if (pending && s && s.user) {
+      if (pending && !needConsent(s, pending) && ready(s)) {
         var pd = pending; pending = null;
         if (pd.t === 'bookmark' && pd.id === id && !on) b.click();
         else if (pd.t === 'follow' && cta) cta.auto(pd.slug);
@@ -342,7 +364,15 @@
         : '검색어「' + [c.q, c.ind].filter(Boolean).join(' · ') + '」에 맞는 새 공고를 알려 드립니다. (검색어·산업만 반영)';
       b.dataset.on = on ? '1' : '';
     }
-    if (flagged()) loadMe().then(function (s) { if (s && s.searches) { saved = s.searches; } paint(); });
+    if (flagged() || pending) loadMe().then(function (s) {
+      if (s && s.searches) { saved = s.searches; }
+      paint();
+      var c0 = cur();
+      if (pending && pending.t === 'search' && pending.q === c0.q && pending.ind === c0.ind && !needConsent(s, pending) && ready(s)) {
+        pending = null;
+        if (b.dataset.on !== '1') b.click();
+      }
+    });
     var tm = null;
     function later() { clearTimeout(tm); tm = setTimeout(paint, 350); }
     new MutationObserver(function () { place(); later(); }).observe(app, { childList: true });
@@ -352,7 +382,7 @@
     b.addEventListener('click', function () {
       var c = cur();
       if (!c.q && !c.ind) return toast('먼저 위 검색창에 검색어를 입력하거나 산업을 골라 주세요.');
-      if (!flagged()) return toLogin();
+      if (!flagged()) { setPending({ t: 'search', q: c.q, ind: c.ind }); return toLogin(); }
       var on = b.dataset.on === '1';
       if (!on) nudgePush();
       api('/api/search', { q: c.q, ind: c.ind, on: !on }).then(function (r) {
@@ -489,6 +519,12 @@
     s.appendChild(el('h2', null, title));
     root.appendChild(s);
     return s;
+  }
+  // 목록에서 한 줄을 지운 뒤 제목의 개수(「찜한 공고 3」)를 하나 줄입니다.
+  function dropCount(sec) {
+    var h = sec && sec.querySelector('h2');
+    if (!h) return;
+    h.textContent = h.textContent.replace(/(\d+)\s*$/, function (m, n) { return String(Math.max(0, +n - 1)); });
   }
 
   function listRow(parent, linkText, href, sub, onRemove) {
@@ -688,7 +724,8 @@
       var jobs = kws.map(function (k) { return api('/api/keyword', { kind: k.kind, value: k.value, on: true }); });
       if (!jobs.length) return finishSignup();
       if (kws.length) nudgePush();
-      Promise.all(jobs).then(finishSignup);
+      // 망이 끊겨도 버튼이 멈춰 있지 않게, 실패해도 다음 화면으로 넘어갑니다. 키워드는 마이페이지에서 다시 고를 수 있습니다.
+      Promise.all(jobs).then(finishSignup, function () { toast('키워드 일부를 저장하지 못했습니다. 마이페이지에서 다시 골라 주세요.'); setTimeout(finishSignup, 1500); });
     });
   }
 
@@ -725,7 +762,12 @@
       var on = pbtn.dataset.on === '1';
       pbtn.disabled = true;
       var p = on ? disablePush() : enablePush(s.vapid);
-      p.then(function () { lsSet(PUSH_OFF, on ? '1' : null); s.pushDevices = on ? 0 : 1; paintPush(s.pushDevices); toast(on ? '알림을 껐습니다.' : '알림을 켰습니다.'); })
+      p.then(function (r) {
+        /* 2026-12-16 점검: 브라우저 허용은 됐는데 서버 저장이 실패해도 「켰습니다」가 떴습니다.
+           켜기는 서버 응답(r.ok)을 보고 판단합니다. 끄기는 기기 구독을 이미 풀었으므로 그대로 둡니다. */
+        if (!on && !(r && r.ok)) { toast('알림을 켜지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
+        lsSet(PUSH_OFF, on ? '1' : null); s.pushDevices = on ? 0 : 1; paintPush(s.pushDevices); toast(on ? '알림을 껐습니다.' : '알림을 켰습니다.');
+      })
         .catch(function (e) { toast(e && e.message === 'denied' ? '브라우저에서 알림을 허용해 주세요.' : '알림을 켜지 못했습니다.'); })
         .then(function () { pbtn.disabled = false; });
     });
@@ -828,10 +870,10 @@
 
     // 팔로우
     var sf = section(root, '팔로우한 기업 ' + s.follows.length);
-    if (!s.follows.length) sf.appendChild(el('p', { class: 'mem-empty' }, '기업 페이지에서 「팔로우」를 누르면 여기에 모입니다.'));
+    if (!s.follows.length) sf.appendChild(el('p', { class: 'mem-empty' }, '기업 페이지에서 「새 공고 알림 받기」를 누르면 여기에 모입니다.'));
     s.follows.forEach(function (f) {
       listRow(sf, f.name || f.slug, '/company/' + encodeURIComponent(f.slug) + '/', '', function (row) {
-        api('/api/follow', { slug: f.slug, on: false }).then(function (r) { if (r.ok) row.remove(); });
+        api('/api/follow', { slug: f.slug, on: false }).then(function (r) { if (r.ok) { row.remove(); dropCount(sf); } });
       });
     });
 
@@ -849,7 +891,7 @@
         var b = x.b;
         var text = (b.company ? b.company + ' · ' : '') + (b.title || b.id);
         var remove = function (row) {
-          api('/api/bookmark', { id: b.id, on: false }).then(function (r) { if (r.ok) row.remove(); });
+          api('/api/bookmark', { id: b.id, on: false }).then(function (r) { if (r.ok) { row.remove(); s.bookmarks = s.bookmarks.filter(function (z) { return z.id !== b.id; }); dropCount(sb); } });
         };
         if (x.closed) listRow(bkBox, text, null, '(마감된 공고입니다.)', remove);
         else listRow(bkBox, text, '/job/' + encodeURIComponent(b.id) + '/', openSet ? '' : '마감이 지났거나 내려간 공고는 열리지 않을 수 있습니다', remove);
@@ -870,7 +912,7 @@
     s.searches.forEach(function (x) {
       var href = '/jobs/?' + new URLSearchParams(Object.assign({}, x.q ? { q: x.q } : {}, x.ind ? { ind: x.ind } : {})).toString();
       listRow(ss, [x.q, x.ind].filter(Boolean).join(' · '), href, '', function (row) {
-        api('/api/search', { q: x.q, ind: x.ind, on: false }).then(function (r) { if (r.ok) row.remove(); });
+        api('/api/search', { q: x.q, ind: x.ind, on: false }).then(function (r) { if (r.ok) { row.remove(); dropCount(ss); } });
       });
     });
 

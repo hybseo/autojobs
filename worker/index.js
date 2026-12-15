@@ -61,66 +61,67 @@ export default {
     const path = url.pathname;
     // 공고 상세 — 정적 페이지가 있으면 그대로, 없으면 넘겨보내기 표를 봅니다 (2026-12-15).
     if (path.startsWith('/job/')) return jobPage(req, env, url);
+    // 처리 함수를 await 해야 그 안에서 난 오류도 아래 catch 가 잡아 기록합니다 (2026-12-16 점검).
     try {
-      if (!env.DB) return fail(503, '회원 기능이 아직 켜지지 않았습니다.');
+      if (!env.DB) return await fail(503, '회원 기능이 아직 켜지지 않았습니다.');
       await ensureSchema(env.DB);
 
       // ── 로그인 ──
       let m = path.match(/^\/auth\/(kakao|naver|google)\/(start|callback)$/);
       if (m && req.method === 'GET') {
-        return m[2] === 'start' ? startLogin(req, env, m[1]) : finishLogin(req, env, m[1]);
+        return await (m[2] === 'start' ? startLogin(req, env, m[1]) : finishLogin(req, env, m[1]));
       }
       if (path === '/auth/logout' && req.method === 'POST') {
-        if (!sameOrigin(req, env)) return fail(403, 'origin');
+        if (!sameOrigin(req, env)) return await fail(403, 'origin');
         // 약관에 동의하지 않고 나가는 사람의 회원번호·별명은 바로 지웁니다.
         const leaving = await currentUser(req, env);
         if (leaving && !leaving.consented) await purgeUser(env, leaving.id);
         const clear = await logout(req, env);
-        return json({ ok: true }, 200, { 'Set-Cookie': clear });
+        return await json({ ok: true }, 200, { 'Set-Cookie': clear });
       }
 
-      if (path.startsWith('/api/internal/')) return internal(req, env, path);
+      if (path.startsWith('/api/internal/')) return await internal(req, env, path);
 
       // ── 내 정보 (로그인 전에도 호출: 어떤 로그인이 열려 있는지 알려 줌) ──
-      if (path === '/api/me' && req.method === 'GET') return me(req, env);
+      if (path === '/api/me' && req.method === 'GET') return await me(req, env);
       // 레벨 진단: 화면 상태(로그인 전에도 호출 — 로그인 안내를 띄우려고), 이메일 확인 링크
-      if (path === '/api/level' && req.method === 'GET') return levelState(env, await currentUser(req, env));
-      if (path === '/api/level/verify' && req.method === 'GET') return levelVerify(req, env);
-      if (path === '/api/level/run' && req.method === 'GET') return levelRun(env, await currentUser(req, env), url.searchParams.get('id'));
+      if (path === '/api/level' && req.method === 'GET') return await levelState(env, await currentUser(req, env));
+      if (path === '/api/level/verify' && req.method === 'GET') return await levelVerify(req, env);
+      if (path === '/api/level/run' && req.method === 'GET') return await levelRun(env, await currentUser(req, env), url.searchParams.get('id'));
 
       // 이하 쓰기 요청은 같은 사이트에서 온 것만 받습니다.
-      if (req.method !== 'POST') return fail(405, 'method');
-      if (!sameOrigin(req, env)) return fail(403, 'origin');
+      if (req.method !== 'POST') return await fail(405, 'method');
+      if (!sameOrigin(req, env)) return await fail(403, 'origin');
 
       // 기업 채용담당자의 채용페이지 등록 요청 — 로그인 없이 받습니다.
-      if (path === '/api/company-request') return companyRequest(req, env);
+      if (path === '/api/company-request') return await companyRequest(req, env);
       // 오류 신고 — 로그인 없이 받고, 회원 번호도 받지 않습니다.
-      if (path === '/api/error-report') return errorReport(req, env);
-      if (path === '/api/error-report/note') return errorNote(req, env);
+      if (path === '/api/error-report') return await errorReport(req, env);
+      if (path === '/api/error-report/note') return await errorNote(req, env);
 
       const user = await currentUser(req, env);
-      if (!user) return fail(401, '로그인이 필요합니다.');
+      if (!user) return await fail(401, '로그인이 필요합니다.');
 
-      if (path === '/api/consent') return consent(env, user);
-      if (path === '/api/account/delete') return deleteAccount(req, env, user);
+      if (path === '/api/consent') return await consent(env, user);
+      if (path === '/api/account/delete') return await deleteAccount(req, env, user);
       // 동의 전에는 팔로우·찜 같은 이용 정보를 저장하지 않습니다(회원번호·별명만 임시로 있음).
-      if (!user.consented) return fail(403, '약관과 개인정보 수집에 동의해 주세요.');
+      if (!user.consented) return await fail(403, '약관과 개인정보 수집에 동의해 주세요.');
 
       const body = await req.json().catch(() => ({}));
-      if (path === '/api/follow') return follow(env, user, body);
-      if (path === '/api/bookmark') return bookmark(env, user, body);
-      if (path === '/api/search') return saveSearch(env, user, body);
-      if (path === '/api/keyword') return saveKeyword(env, user, body);
-      if (path === '/api/push/subscribe') return subscribe(env, user, body);
-      if (path === '/api/push/unsubscribe') return unsubscribe(env, user, body);
-      if (path === '/api/alerts/read') return alertsRead(env, user);
-      if (path === '/api/level/consent') return levelConsent(env, user);
-      if (path === '/api/level/save') return levelSave(env, user, body);
-      if (path === '/api/level/delete') return levelDelete(env, user, body);
-      if (path === '/api/level/email') return levelEmail(req, env, user, body);
-      if (path === '/api/level/email/remove') return levelEmailRemove(env, user);
-      if (path === '/api/level/send') return levelSend(req, env, user, body);
-      return fail(404, 'not found');
+      if (path === '/api/follow') return await follow(env, user, body);
+      if (path === '/api/bookmark') return await bookmark(env, user, body);
+      if (path === '/api/search') return await saveSearch(env, user, body);
+      if (path === '/api/keyword') return await saveKeyword(env, user, body);
+      if (path === '/api/push/subscribe') return await subscribe(env, user, body);
+      if (path === '/api/push/unsubscribe') return await unsubscribe(env, user, body);
+      if (path === '/api/alerts/read') return await alertsRead(env, user);
+      if (path === '/api/level/consent') return await levelConsent(env, user);
+      if (path === '/api/level/save') return await levelSave(env, user, body);
+      if (path === '/api/level/delete') return await levelDelete(env, user, body);
+      if (path === '/api/level/email') return await levelEmail(req, env, user, body);
+      if (path === '/api/level/email/remove') return await levelEmailRemove(env, user);
+      if (path === '/api/level/send') return await levelSend(req, env, user, body);
+      return await fail(404, 'not found');
     } catch (e) {
       console.error('worker error', e && e.stack ? e.stack : e);
       return fail(500, '일시적인 오류입니다. 잠시 뒤 다시 시도해 주세요.');
@@ -354,7 +355,11 @@ async function newJobs(env, b) {
       const title = clean(j.title, 200);
       const co = clean(j.co, 80);
       const inds = Array.isArray(j.ind) ? j.ind.map(String) : [];
-      const hay = norm(`${title} ${co}`);
+      // 저장 검색은 사이트의 공고 검색과 같은 범위(제목·회사·직무·기술 태그·근무지)에서 찾습니다.
+      // 전에는 제목·회사만 봐서 「백엔드 서울」 같은 검색은 알림이 오지 않았습니다 (2026-12-16 점검).
+      const roleList = Array.isArray(j.role) ? j.role.map(String) : [];
+      const tagList = Array.isArray(j.tag) ? j.tag.map(String) : [];
+      const hay = norm(`${title} ${co} ${roleList.join(' ')} ${tagList.join(' ')} ${clean(j.loc, 80)}`);
       // 팔로우한 기업
       const fs = await db.prepare('SELECT user_id FROM follows WHERE company_slug = ?1').bind(clean(j.slug, 80)).all();
       const targets = new Map(); // user_id → reason
@@ -368,8 +373,8 @@ async function newJobs(env, b) {
         targets.set(s.user_id, `저장 검색 「${[s.q, s.ind].filter(Boolean).join(' · ')}」`);
       }
       // 내 키워드: 산업·직무·태그 중 하나라도 맞으면 (사람마다 처음 맞은 것 하나만 이유로 적음)
-      const roleNames = Array.isArray(j.role) ? j.role.map(String) : [];
-      const tagNames = Array.isArray(j.tag) ? j.tag.map(String) : [];
+      const roleNames = roleList;
+      const tagNames = tagList;
       for (const k of kws) {
         if (targets.has(k.user_id)) continue;
         const hit = k.kind === 'ind' ? inds.includes(k.value)

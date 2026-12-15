@@ -97,6 +97,25 @@ if (!existsSync(path.dirname(DIST_MOVES))) {
   process.exit(1);
 }
 
+/*
+ * 같은 공고가 두 번 들어와 한쪽만 페이지를 만든 경우(src/lib.js dupKey 참고, 2026-12-16).
+ * 페이지가 없는 쪽 주소를 같은 회사·제목·원문 주소의 남은 공고로 보냅니다.
+ */
+let toTwin = 0;
+{
+  const jobs = readJson(path.join(ROOT, 'src/data/jobs.json'), { jobs: [] }).jobs || [];
+  const key = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
+  const hasPage = (id) => existsSync(path.join(ROOT, 'dist/job', id, 'index.html'));
+  const live = new Map();
+  for (const j of jobs) if (j && j.id && hasPage(j.id)) live.set(key(j), j.id);
+  for (const j of jobs) {
+    if (!j || !j.id || !/^[A-Za-z0-9._~-]+$/.test(j.id) || hasPage(j.id)) continue;
+    const twin = live.get(key(j));
+    if (twin && twin !== j.id) { moves[j.id] = `/job/${twin}/`; toTwin++; }
+  }
+}
+if (toTwin) console.log(`[build_redirects] 같은 공고 두 번 들어온 것 ${toTwin}건 → 남은 공고로`);
+
 writeFileSync(DIST_MOVES, JSON.stringify(moves), 'utf-8');
 
 console.log(`[build_redirects] ${Object.keys(moves).length}건 (회사로 ${toCompany}건 · 홈으로 ${toHome}건`

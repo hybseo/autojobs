@@ -19,7 +19,8 @@ self.addEventListener('push', function (event) {
     body: data.body || '새 소식이 있습니다.',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    data: { url: typeof data.url === 'string' && data.url.charAt(0) === '/' ? data.url : '/my/' },
+    // 「//다른사이트」 처럼 슬래시 두 개로 시작하면 바깥 사이트로 나가므로 막습니다 (2026-12-16 점검).
+    data: { url: typeof data.url === 'string' && data.url.charAt(0) === '/' && data.url.charAt(1) !== '/' && data.url.charAt(1) !== '\\' ? data.url : '/my/' },
   }));
 });
 

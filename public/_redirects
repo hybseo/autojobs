@@ -50,3 +50,8 @@
 /industry/logistics       /industry/heavy-chem/   301
 /industry/heavy-defense/  /industry/heavy-chem/   301
 /industry/heavy-defense   /industry/heavy-chem/   301
+
+# /preview/ 는 메인으로 옮긴 옛 시험 주소입니다. 정적 파일은 화면 새로고침으로만 넘겨서
+# 진짜 301 로 바꿉니다 (2026-12-16 점검).
+/preview   /   301
+/preview/  /   301

@@ -80,18 +80,29 @@ const html = viewCompanies(D);
   const rows = document.getElementById('coRows');
   const count = document.getElementById('coCount');
   const qbox = document.getElementById('q');
-  let ind = '';
-  let q = '';
+  // 주소에 ?q=…&ind=… 가 붙어 오면 그 조건으로 열어 둡니다.
+  const params = new URLSearchParams(location.search);
+  let ind = params.get('ind') || '';
+  let q = (params.get('q') || '').trim().toLowerCase();
   const all = rows ? [...rows.children] : [];
+  // 고른 조건에 맞는 기업이 하나도 없을 때 보여 줄 한 줄
+  const none = document.createElement('p');
+  none.className = 'sub';
+  none.hidden = true;
+  none.textContent = '조건에 맞는 기업이 없습니다. 검색어나 산업을 바꿔 보세요.';
+  if (rows) rows.after(none);
   const apply = () => {
     let n = 0;
+    const ws = q.split(/\s+/).filter(Boolean); // 띄어 쓴 낱말이 모두 들어 있어야 합니다
     for (const r of all) {
+      const hay = r.dataset.n || '';
       const ok = (!ind || (r.dataset.ind || '').split('|').includes(ind))
-        && (!q || (r.dataset.n || '').includes(q));
+        && ws.every((w) => hay.includes(w));
       r.hidden = !ok;
       if (ok) n += 1;
     }
     if (count) count.textContent = `${n.toLocaleString('ko-KR')}개사`;
+    none.hidden = n > 0;
   };
   document.addEventListener('click', (e) => {
     const s = e.target.closest('[data-sort]');
@@ -115,4 +126,7 @@ const html = viewCompanies(D);
   });
   /* 이 쪽의 검색창은 기업을 거릅니다. Enter 를 치면 공고 검색으로 넘어갑니다. */
   if (qbox) qbox.addEventListener('input', () => { q = qbox.value.trim().toLowerCase(); apply(); });
+  if (qbox && q) qbox.value = params.get('q') || '';
+  if (ind) document.querySelectorAll('button.chip[data-ind]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-ind') === ind)));
+  if (ind || q) apply();
 </script>

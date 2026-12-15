@@ -16,7 +16,7 @@
 import {
   COLLECTED_AT, STALE_DAYS, JOBS, openJobs, closedJobs, isRecentlyClosed, isAlways, daysLeft,
   industriesOf, industrySlug, industries, rolesOf, roles, roleName,
-  companyPages, scanRuns, scanStreak, jobTags, summaryOf, noticeReason, hasDetail, searchAlias,
+  companyPages, scanRuns, scanStreak, jobTags, summaryOf, noticeReason, hasDetail, searchAlias, jobPlace,
 } from '../lib.js';
 import registry from '../data/companies.json';
 import introDoc from '../data/company-intro.json';
@@ -55,7 +55,7 @@ export const toRow = (j, full = true) => {
     n: j.company,
     t: j.title,
     k: j.career || '',
-    l: j.location || '',
+    l: jobPlace(j),  // 비어 있으면 요약의 근무지에서 시·도를 뽑습니다 (lib.js jobPlace)
     cl: j.closesAt || '',
     f: (j.firstSeenAt || '').slice(0, 10),
     u: j.sourceUrl,

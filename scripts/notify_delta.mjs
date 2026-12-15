@@ -32,6 +32,9 @@ if (!dry && (!URL_BASE || !SECRET)) {
 const jobsDoc = JSON.parse(fs.readFileSync('src/data/jobs.json', 'utf8'));
 const registry = JSON.parse(fs.readFileSync('src/data/companies.json', 'utf8'));
 const TAG_BY_JOB = (JSON.parse(fs.readFileSync('src/data/job-tags.json', 'utf8')).tags) || {};
+const SUMMARY = (() => {
+  try { return JSON.parse(fs.readFileSync('src/data/summaries.json', 'utf8')).summaries || {}; } catch { return {}; }
+})();
 const jobs = jobsDoc.jobs;
 
 // ── lib.js 와 같은 규칙 ──
@@ -59,13 +62,23 @@ const daysLeft = (j) => (j.closesAt ? Math.ceil((parseDate(j.closesAt) - TODAY) 
 const coName = Object.fromEntries((registry.companies || []).map((c) => [c.slug, c.name]));
 
 const since = new Date(TODAY.getTime() - 2 * DAY).toISOString().slice(0, 10);
+// 같은 회사·제목·원문 주소의 공고가 먼저 들어와 있으면 새 공고가 아닙니다 (src/lib.js dupKey 참고).
+const dupKey = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
+const firstByKey = new Map();
+for (const j of jobs) {
+  const k = dupKey(j); const cur = firstByKey.get(k);
+  if (!cur || (j.firstSeenAt || '9999') < (cur.firstSeenAt || '9999')) firstByKey.set(k, j);
+}
 let fresh = jobs
+  .filter((j) => firstByKey.get(dupKey(j)) === j)
   .filter((j) => isOpen(j) && j.firstSeenAt && j.firstSeenAt >= since)
   .map((j) => ({
     id: String(j.id), title: j.title, co: coName[j.companySlug] || j.company || '',
     slug: j.companySlug, ind: industriesOf(j),
     // 「내 키워드」 알림용: 직무 이름과 기술·역량 태그 (사이트의 직무·태그와 같은 규칙)
     role: rolesOf(j).map(roleName), tag: TAG_BY_JOB[j.id] || [],
+    // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
+    loc: (j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
   }));
 let closing = jobs
   .filter((j) => isOpen(j) && j.closesAt && daysLeft(j) >= 0 && daysLeft(j) <= 3)

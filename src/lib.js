@@ -8,7 +8,30 @@ import { ROLE_RULES, stripTags, rolesOf, roleName } from './roles.js';
 export { rolesOf, roleName };
 
 export const COLLECTED_AT = raw.collectedAt;
-export const JOBS = raw.jobs;
+
+/*
+ * 같은 공고가 두 번 들어온 것 걸러 내기 (2026-12-16 점검).
+ * 회사·제목·원문 주소가 모두 같은 공고는 같은 공고입니다. 수집 번호를 바꾼
+ * 회사(대웅제약 짧은 번호 → 긴 번호)나 목록에 같은 글이 두 번 걸린 회사(시프트업
+ * 「…-2」)에서 생깁니다. 하나만 남기고, 남는 쪽은 ① 아직 회사 채용페이지에 있는 것
+ * ② 요약이 있는 것 ③ 먼저 본 것 순으로 고릅니다. 빠진 번호의 주소는
+ * scripts/build_redirects.mjs 가 남은 공고로 넘겨보냅니다(같은 규칙). 원문 주소가
+ * 다르면 회사가 따로 올린 공고이므로(토스 「HR Coordinator」 2건 등) 그대로 둡니다.
+ */
+export const dupKey = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
+const keepRank = (j) => [j.goneAt ? 1 : 0, (summaryDoc.summaries || {})[j.id] ? 0 : 1, j.firstSeenAt || '9999', j.id.length, j.id];
+const better = (a, b) => {
+  const x = keepRank(a); const y = keepRank(b);
+  for (let i = 0; i < x.length; i += 1) if (x[i] !== y[i]) return x[i] < y[i] ? a : b;
+  return a;
+};
+const KEEPER = new Map();
+for (const j of raw.jobs) {
+  const k = dupKey(j);
+  const cur = KEEPER.get(k);
+  KEEPER.set(k, cur ? better(cur, j) : j);
+}
+export const JOBS = raw.jobs.filter((j) => KEEPER.get(dupKey(j)) === j);
 
 /*
  * 오늘 기준 시각. 빌드 시점 날짜를 쓰되, 검증용으로 고정값을 허용합니다.
@@ -846,6 +869,26 @@ export const noticeReason = (j) => {
 export const hasDetail = (j) => !!summaryOf(j);
 
 /*
+ * 목록 카드·지역 필터·검색에 쓰는 근무지 (2026-12-16).
+ * 수집한 근무지(job.location)가 비어 있는 공고가 2,800건쯤 되는데, 그중 1,600건쯤은
+ * 요약의 근무지 칸(공고 본문에 적힌 그대로)에 「경기 시흥시 …」 처럼 근무지가 있습니다.
+ * 그때는 거기서 시·도만 뽑아 씁니다. 공고에 적힌 말에서 뽑는 것이라 「회사 본사로
+ * 추측해 채우지 않는다」(2026-11-01)는 결정과 어긋나지 않습니다. 시·도를 못 뽑으면
+ * 전국·해외만 알아보고, 그 밖에는 짧은 지명(「음성공장」)만 그대로 씁니다.
+ */
+export const jobPlace = (j) => {
+  const own = stated(j.location);
+  if (own) return own;
+  const raw = stated((SUMMARIES[j.id] || {}).loc);
+  if (!raw) return '';
+  const sido = addressRegion(raw);
+  if (sido) return sido;
+  if (/전국/.test(raw)) return '전국';
+  if (/해외|overseas/i.test(raw)) return '해외';
+  return raw.length <= 20 ? raw : '';
+};
+
+/*
  * 보관만 하는 페이지 (2026-11-02 대표님 지시: 「기존대로 남기고 외부에서는
  * 못 보게」)
  *
@@ -1393,9 +1436,9 @@ export const jobPostingSchema = (j, pageUrl) => {
         '@type': 'PostalAddress',
         // stated() 로 걸러 「미표기」 같은 말이 주소로 나가지 않게 합니다.
         // 구글 구조화 데이터에 「미표기」가 근무지로 들어가면 안 됩니다.
-        addressLocality: stated(j.location) || undefined,
+        addressLocality: jobPlace(j) || undefined,
         // 알아낼 수 있을 때만 넣습니다. 원본에 없는 주소를 지어내지 않습니다.
-        addressRegion: addressRegion(stated(j.location)),
+        addressRegion: addressRegion(jobPlace(j)),
         addressCountry: 'KR',
       },
     },

@@ -1,5 +1,5 @@
 ---
-import { daysLeft, progress, isAlways, sortValue, industriesOf, rolesOf, roleName, searchAlias, hasDetail, stated, summaryOf, jobTags } from '../lib.js';
+import { daysLeft, progress, isAlways, sortValue, industriesOf, rolesOf, roleName, searchAlias, hasDetail, stated, summaryOf, jobTags, jobPlace } from '../lib.js';
 /*
  * hidden 은 첫 화면에서 서버가 미리 숨겨 두는 데 씁니다.
  *
@@ -133,7 +133,7 @@ const cardTags = lean ? [] : jobTags(job).slice(0, 2);
     */}
     {/* 고용형태 칩은 뺐습니다 (2026-11-02 대표님 지시). 상세 화면과 함께
         없앴습니다. 공고가 고용형태를 적어 주는 곳이 드물어 쓸모가 없었습니다. */}
-    {stated(job.location) && <span class="f loc">{stated(job.location)}</span>}
+    {jobPlace(job) && <span class="f loc">{jobPlace(job)}</span>}
     <span class="f">{job.career}</span>
     {job.multiRole && <span class="f multi">여러 직무 포함 가능</span>}
     {/*

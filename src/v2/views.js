@@ -387,9 +387,13 @@ export function scanStrip(D) {
 export const CLEAR = () => ({ ind: null, tag: null, car: null, reg: null, co: null, af: null, role: null, day: null, recent: null });
 export const newState = () => ({ q: '', sort: 'dl', tab: '마감', f: CLEAR(), n: 40, sidedown: false });
 
+const qWords = (q) => String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hasAll = (hay, ws) => ws.every((w) => hay.indexOf(w) >= 0);
+
 export function filtered(D, S) {
   const f = S.f;
-  const q = S.q.trim().toLowerCase();
+  // 검색어는 띄어쓰기로 나눠 모든 낱말이 들어 있는 공고만 남깁니다(「삼성 엔지니어」 → 삼성 그리고 엔지니어).
+  const qs = qWords(S.q);
   const X = idx(D);
   return D.jobs.filter((j) => {
     if (f.ind && j.i.indexOf(f.ind) < 0) return false;
@@ -401,10 +405,10 @@ export function filtered(D, S) {
     if (f.reg && regionOf(j.l) !== f.reg) return false;
     if (f.day && j.cl !== f.day) return false;
     if (f.recent && j.f < f.recent) return false;
-    if (q) {
+    if (qs.length) {
       const co = X.co[j.c];
       const hay = `${j.t} ${co ? co.n : j.n} ${j.n} ${j.a || ''} ${j.g.join(' ')} ${j.l || ''} ${j.r.map((r) => X.role[r] || r).join(' ')}`.toLowerCase();
-      if (hay.indexOf(q) < 0) return false;
+      if (!hasAll(hay, qs)) return false;
     }
     return true;
   });
@@ -604,7 +608,10 @@ export function viewJob(D, j, opt = {}) {
     body += '<div class="paper block"><h2>근무 조건</h2><dl class="cond">'
       + `<dt>근무지</dt><dd>${esc(j.l || UNSET)}</dd>`
       + `<dt>경력</dt><dd>${esc(j.k || UNSET)}</dd>`
-      + `<dt>마감</dt><dd>${j.cl ? `${esc(j.cl)}${live ? ` (${ddText(j)})` : ' (마감)'}` : '상시 채용 · 마감일 없음'}</dd>`
+      /* 내려간 상시 공고에 「상시 채용 · 마감일 없음」이 보이면 아직 뽑는 것처럼 읽힙니다 (2026-12-16 점검). */
+      + `<dt>마감</dt><dd>${j.cl ? `${esc(j.cl)}${live ? ` (${ddText(j)})` : ' (마감)'}`
+        : opt.gone ? `${esc(opt.gone)} 회사 채용페이지에서 내려감 (상시 채용이었음)`
+          : live ? '상시 채용 · 마감일 없음' : '마감'}</dd>`
       + `<dt>처음 확인</dt><dd>${esc(j.f || '-')}</dd>`
       + '</dl></div>'
       /* 요약은 우리가 원문을 읽고 추린 것입니다. 원문이 고쳐지면 뒤처질 수 있어
@@ -628,8 +635,8 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   let cs = D.companies.slice();
   if (S.ind) cs = cs.filter((c) => (c.i || []).indexOf(S.ind) >= 0);
   if (S.q && S.q.trim()) {
-    const q = S.q.trim().toLowerCase();
-    cs = cs.filter((c) => `${c.n} ${c.b || ''}`.toLowerCase().indexOf(q) >= 0);
+    const ws = qWords(S.q);
+    cs = cs.filter((c) => hasAll(`${c.n} ${c.b || ''}`.toLowerCase(), ws));
   }
   if (S.sort === 'new') cs.sort((a, b) => b.w - a.w || b.o - a.o);
   else if (S.sort === 'ko') cs.sort((a, b) => a.n.localeCompare(b.n, 'ko'));

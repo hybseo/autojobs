@@ -54,8 +54,20 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
     const qs = p.toString();
     history.replaceState(null, '', `/jobs/${qs ? `?${qs}` : ''}`);
   };
+  /* 목록 데이터(약 3MB)를 받는 동안 고른 조건은 기억해 두었다가 받자마자 적용합니다.
+     그동안 아무 반응이 없어 보이지 않도록 한 줄 안내를 띄웁니다 (2026-12-16 점검). */
+  let touched = false;
+  const showBusy = () => {
+    if (D || document.getElementById('jobs-loading') || document.getElementById('jobs-loadfail')) return;
+    const box = document.createElement('div');
+    box.id = 'jobs-loading';
+    box.setAttribute('role', 'status');
+    box.style.cssText = 'margin:0 0 14px;padding:10px 14px;border-radius:6px;background:#EEF4F8;border:1px solid #C9DCE8;font-size:14px';
+    box.textContent = '공고 목록을 불러오는 중입니다. 다 받으면 고른 조건이 바로 적용됩니다.';
+    app.prepend(box);
+  };
   const render = (top) => {
-    if (!D) return;
+    if (!D) { touched = true; showBusy(); return; }
     app.innerHTML = viewJobs(D, S);
     writeUrl();
     if (top) window.scrollTo(0, 0);
@@ -89,20 +101,24 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
     .then((d) => {
       D = d;
       const fb = failBox(); if (fb) fb.remove();
+      const lb = document.getElementById('jobs-loading'); if (lb) lb.remove();
       const dirty = S.q || S.sort !== 'dl' || S.tab !== '마감' || KEYS.some((k) => S.f[k]);
-      if (dirty) render(false);
+      if (dirty || touched) render(false);
     })
     .catch(() => {
+      const lb = document.getElementById('jobs-loading'); if (lb && attempt >= 1) lb.remove();
       if (attempt < 1) return new Promise((res) => setTimeout(res, 1500)).then(() => load(attempt + 1));
       showFail();
       const b = failBox() && failBox().querySelector('button');
       if (b) { b.disabled = false; b.textContent = '다시 시도'; }
     });
   load(0);
+  // 주소에 검색어·필터가 붙어 왔으면 받는 동안 안내를 띄웁니다(화면은 아직 걸러지기 전 목록입니다).
+  if (S.q || S.sort !== 'dl' || S.tab !== '마감' || KEYS.some((k) => S.f[k])) showBusy();
 
   app.addEventListener('click', (e) => {
     const t = e.target.closest('[data-f],[data-q],[data-tab],[data-sort],[data-more],[data-side]');
-    if (!t || !D) return;
+    if (!t) return;
     e.preventDefault();
     if (t.hasAttribute('data-f')) {
       S.f[t.getAttribute('data-f')] = t.getAttribute('data-v') || null;
