@@ -32,6 +32,8 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
           DUMPS: ${{ inputs.dumps }}
+          COLLECT_RELAY_URL: ${{ secrets.COLLECT_RELAY_URL }}
+          COLLECT_RELAY_KEY: ${{ secrets.COLLECT_RELAY_KEY }}
         run: |
           python3 - <<'PY'
           import os, subprocess, sys
