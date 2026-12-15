@@ -6,6 +6,11 @@
   python scripts/try_adapters.py                       후보 파일 전체
   python scripts/try_adapters.py --only hana-bank,kb-sec
   python scripts/try_adapters.py --dump "GET https://..." --dump "POST https://... {json}"
+  python scripts/try_adapters.py --dump "..." --relay   위 dump 를 중계로 보냄 (브라우저 머리글 없이, 최소 머리글만)
+
+--relay 는 2026-12-15 추가: "머리글 없이 국내 서버만 거쳐도 되는지" 를
+따로 확인하기 위한 것입니다. Sec-Fetch·Origin 같은 머리글을 빼고
+User-Agent·Accept(·Content-Type) 만 채워 COLLECT_RELAY_URL 로 보냅니다.
 
 왜 필요한가
 -----------
@@ -29,7 +34,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 
-def dump(spec):
+def dump(spec, via_relay=False):
     # 「GET 주소 ~~ 정규식」 이면 응답 전체 대신 맞는 곳 앞뒤 200자만 보여 줍니다.
     # 깃허브 로그는 아주 긴 한 줄을 잘라 버려서, 압축된 자바스크립트는 통째로 못 봅니다.
     pat = None
@@ -41,7 +46,35 @@ def dump(spec):
     head = {"User-Agent": UA, "Accept": "application/json, text/html, */*"}
     if body is not None:
         head["Content-Type"] = "application/json" if body[:1] in (b"{", b"[") else "application/x-www-form-urlencoded"
-    print(f"=== DUMP {method} {url}")
+    print(f"=== DUMP {method} {url}" + (" (중계, 최소 머리글)" if via_relay else ""))
+    if via_relay:
+        # 2026-12-15: 헤더를 Sec-Fetch·Origin 없이 최소한만 채운 채로
+        # 서울 중계를 거쳐 보냅니다. "머리글 없이 국내 서버만으로도
+        # 되는지"를 직접 확인하기 위한 것으로, 평소 어댑터 코드와는
+        # 무관한 1회성 진단입니다.
+        import relay_client
+        if not relay_client.relay_enabled():
+            print("  ! COLLECT_RELAY_URL/COLLECT_RELAY_KEY 가 설정되지 않았습니다.")
+            return
+        try:
+            if method == "POST":
+                status, raw = relay_client.relay_post(url, head, body or b"", timeout=30)
+            else:
+                status, raw = relay_client.relay_get(url, head, timeout=30)
+            txt = raw.decode("utf-8", "replace")
+            print(f"status {status} · {len(raw)} bytes")
+            if pat:
+                import re
+                for k, m in enumerate(re.finditer(pat, txt)):
+                    if k >= 60:
+                        break
+                    print("  ~ " + txt[max(0, m.start() - 200):m.end() + 200].replace("\n", " "))
+            else:
+                for i in range(0, min(len(txt), 3000000), 3000):
+                    print(txt[i:i + 3000])
+        except Exception as e:
+            print(f"오류 {type(e).__name__}: {str(e)[:300]}")
+        return
     try:
         import http.cookiejar, ssl
         # 오래된 은행 서버는 예전 방식 TLS 재협상을 요구합니다(우리금융그룹 등).
@@ -73,8 +106,9 @@ def dump(spec):
 def main():
     args = sys.argv[1:]
     dumps = [args[i + 1] for i, a in enumerate(args) if a == "--dump"]
+    via_relay = "--relay" in args
     for d in dumps:
-        dump(d)
+        dump(d, via_relay=via_relay)
     if dumps and "--cands" not in args and "--only" not in args:
         return
     only = None

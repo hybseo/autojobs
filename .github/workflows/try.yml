@@ -17,6 +17,11 @@ on:
         type: string
         required: false
         default: ''
+      relay:
+        description: 'dumps 를 머리글 위장 없이 서울 중계로만 보냄 (국내 서버만으로 되는지 확인용)'
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   try:
@@ -32,6 +37,7 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
           DUMPS: ${{ inputs.dumps }}
+          RELAY: ${{ inputs.relay }}
           COLLECT_RELAY_URL: ${{ secrets.COLLECT_RELAY_URL }}
           COLLECT_RELAY_KEY: ${{ secrets.COLLECT_RELAY_KEY }}
         run: |
@@ -43,5 +49,7 @@ jobs:
           only = os.environ.get("ONLY", "").strip()
           if only:
               args += ["--only", only]
+          if os.environ.get("RELAY", "").strip().lower() == "true":
+              args += ["--relay"]
           sys.exit(subprocess.call(args))
           PY
