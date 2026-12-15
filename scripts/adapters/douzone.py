@@ -81,6 +81,8 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import relay_client
+
 BASE = "https://recruit.douzone.com"
 LIST_API = BASE + "/api/rec-post/list?keyword="
 DETAIL = BASE + "/post/{}/{}"
@@ -100,12 +102,29 @@ POOL = re.compile(r"인재\s*pool|talent\s*pool|인재\s*풀", re.I)
 
 def _get(url):
     """일시적 실패만 몇 초 쉬었다 다시 시도합니다."""
-    req = urllib.request.Request(url, headers={
+    headers = {
         "Accept": "application/json",
         "Accept-Language": "ko-KR,ko;q=0.9",
         "Referer": BASE + "/post",
         "User-Agent": UA,
-    })
+    }
+    # 2026-12-15: 더존이 해외(깃허브 액션) 접속만 막는 것을 대표님이
+    # 국내 접속으로 확인했습니다. 헤더는 그대로, 위치만 서울로 옮깁니다.
+    if relay_client.relay_enabled():
+        last = None
+        for i in range(3):
+            try:
+                _, raw = relay_client.relay_get(url, headers)
+                return json.loads(raw)
+            except urllib.error.HTTPError:
+                raise
+            except Exception as e:
+                last = e
+                if i < 2:
+                    time.sleep(2 + i * 2)
+        raise last
+
+    req = urllib.request.Request(url, headers=headers)
     last = None
     for i in range(3):
         try:

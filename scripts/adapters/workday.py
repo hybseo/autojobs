@@ -79,6 +79,8 @@ import time
 import urllib.parse
 import urllib.request
 
+import relay_client
+
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 "
       "(+https://searchjob.co.kr job aggregator)")
@@ -141,17 +143,26 @@ def _parts(code):
 
 
 def _post(url, body):
+    headers = {"Content-Type": "application/json",
+               "Accept": "application/json", "User-Agent": UA}
+    if relay_client.relay_enabled():
+        # 2026-12-15: 일부 워크데이 서버(wd1·wd3·wd5)가 해외(깃허브 액션)
+        # 접속만 막는 것을 대표님이 국내 접속으로 확인했습니다. 헤더는
+        # 그대로 두고 보내는 위치만 서울로 옮깁니다 (relay_client.py 참고).
+        _, raw = relay_client.relay_post(url, headers, json.dumps(body).encode())
+        return json.loads(raw)
     req = urllib.request.Request(
-        url, method="POST", data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json",
-                 "Accept": "application/json", "User-Agent": UA})
+        url, method="POST", data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r)
 
 
 def _get(url):
-    req = urllib.request.Request(
-        url, headers={"Accept": "application/json", "User-Agent": UA})
+    headers = {"Accept": "application/json", "User-Agent": UA}
+    if relay_client.relay_enabled():
+        _, raw = relay_client.relay_get(url, headers)
+        return json.loads(raw)
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r)
 

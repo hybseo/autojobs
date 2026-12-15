@@ -151,7 +151,16 @@ jobs:
       #
       # -u 를 붙이면 버퍼를 쓰지 않고 바로 내보냅니다. 진행 상황이
       # 실시간으로 보여, 진짜로 멈춘 경우와 구분할 수 있습니다.
+      # 2026-12-15: 워크데이 다수 기업·더존ICT그룹·다우기술이 해외(이
+      # 러너) 접속만 막는 것을 대표님이 국내 접속으로 확인했습니다.
+      # 서울 리전 중계 서버(relay/api/collect.js)를 거쳐 보내도록
+      # COLLECT_RELAY_URL·COLLECT_RELAY_KEY 를 넘깁니다. 비밀값이 아직
+      # 설정 전이면 두 값 다 빈 문자열이라 scripts/relay_client.py 가
+      # 꺼진 채로(기존과 동일하게) 동작합니다.
       - if: steps.gate.outputs.skip != 'true'
+        env:
+          COLLECT_RELAY_URL: ${{ secrets.COLLECT_RELAY_URL }}
+          COLLECT_RELAY_KEY: ${{ secrets.COLLECT_RELAY_KEY }}
         run: python -u scripts/fetch_jobs.py | tee /tmp/fetch.log
 
       # 수집 뒤 두 단계 (2026-11-02 추가)
