@@ -37,6 +37,17 @@ const ALLOW_SUFFIX = [
   '.myworkdayjobs.com',
   'recruit.douzone.com',
   'recruit.daou.co.kr',
+  // 2026-12-15 대표님 지시: 나인하이어도 헤더를 바꾸지 않고 서울에서 보냅니다.
+  // 나인하이어 기본 주소와, 회사가 자기 도메인을 연결한 채용 사이트들입니다
+  // (companies.json 의 ninehire 회사 domain 값과 같아야 합니다).
+  '.ninehire.site',
+  'apr-careers.com',
+  'career.megazone.com',
+  'recruit.boryung.co.kr',
+  'careers.ildong.com',
+  'career.kohyoung.com',
+  'recruit.livsmed.com',
+  'clobotroas-recruit.com',
 ];
 
 // 수집기가 실제로 보내는 헤더만 통과시킵니다. 그 외(예: Host, Cookie)는
