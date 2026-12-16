@@ -195,6 +195,20 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         run: python scripts/check.py --log /tmp/fetch.log
 
+      # 회사별 수집 점검 (2026-12-17 대표님 요청)
+      # -----------------------------------------
+      # 회사가 채용 페이지 구조를 바꾸면 그 회사만 조용히 0건이 되거나,
+      # 본문이 빈 채로 들어오거나, 오류가 납니다. 자가진단은 전체 숫자만
+      # 봐서 이런 회사 하나하나는 못 잡습니다. 지난 회차와 회사별로 비교해
+      # 이상한 회사를 src/data/collect-watch.json 에 적습니다. 2초 남짓
+      # 걸립니다. 자세한 기준은 scripts/watch_collect.py 첫머리에 있습니다.
+      #
+      # 점검이 실패해도 공고 갱신은 계속합니다(continue-on-error).
+      - name: 회사별 수집 점검
+        if: steps.gate.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/watch_collect.py --log /tmp/fetch.log
+
       # push 가 거부되면 다시 얹어서 재시도합니다 (2026-10-07)
       # ------------------------------------------------------
       # 2026-10-07 에 예약 실행 두 번(#181, #188)이 이 단계에서 실패했습니다.
@@ -230,6 +244,9 @@ jobs:
           # 지운 공고의 넘겨보내기 기록인데, 여기 빠져 있어서 11월 중순부터
           # 지운 공고 주소가 전부 404 가 됐습니다(대표님 승인 후 수정).
           git add src/data/jobs.json src/data/job-tags.json src/data/scans.json src/data/job-redirects.json
+          # 2026-12-17: 회사별 수집 점검 결과도 함께 저장합니다. 점검이 실패해
+          # 파일이 없어도 저장이 멈추지 않게 따로 add 합니다.
+          git add src/data/collect-watch.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "$MSG"
 
           for i in 1 2 3; do
@@ -243,11 +260,14 @@ jobs:
             cp src/data/job-tags.json /tmp/tags-new.json
             cp src/data/scans.json /tmp/scans-new.json
             cp src/data/job-redirects.json /tmp/redirects-new.json
+            cp src/data/collect-watch.json /tmp/watch-new.json 2>/dev/null || true
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/jobs-new.json src/data/jobs.json
             cp /tmp/tags-new.json src/data/job-tags.json
             cp /tmp/scans-new.json src/data/scans.json
+            # 점검 결과는 이 실행이 방금 만든 것이 최신입니다.
+            cp /tmp/watch-new.json src/data/collect-watch.json 2>/dev/null || true
             # 넘겨보내기 기록은 덮어쓰지 않고 합칩니다. 그 사이 저장소에
             # 들어온 기록도 지워지면 안 되기 때문입니다.
             python3 - <<'PY'
@@ -260,6 +280,7 @@ jobs:
               json.dump(cur, f, ensure_ascii=False, indent=1)
           PY
             git add src/data/jobs.json src/data/job-tags.json src/data/scans.json src/data/job-redirects.json
+            git add src/data/collect-watch.json 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "저장소에 있는 것과 같습니다. 더 할 일이 없습니다."
               exit 0
