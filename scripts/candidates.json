@@ -138,6 +138,39 @@
    ],
    "enabled": true,
    "note": "2026-12-17 시험 후보(3번 조사)"
+  },
+  {
+   "name": "현대캐피탈",
+   "slug": "hyundaicapital-i",
+   "ats": "inhr",
+   "code": "CO202602134662,hyundaicapital",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보(3번 조사)"
+  },
+  {
+   "name": "코인원",
+   "slug": "coinone",
+   "ats": "ninehire",
+   "code": "coinone,b2baa5f0-1f40-11f0-8c6c-596fcda513ba",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보(3번 조사)"
+  },
+  {
+   "name": "부릉(메쉬코리아)",
+   "slug": "vroong",
+   "ats": "ninehire",
+   "code": "vroongcareer,c1226770-d747-11ec-bec0-736605e24527",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보(3번 조사)"
   }
  ]
 }
