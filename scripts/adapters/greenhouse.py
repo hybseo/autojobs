@@ -205,6 +205,34 @@ def _toss_body(jid):
 # ─────────────────────────────────────────────────────────────────────
 
 
+def _toss_meta_body(one):
+    """공고 응답의 metadata 에 적힌 본문을 꺼냅니다. 없으면 빈 문자열.
+
+    2026-12-17: 토스 IDC Infrastructure Engineer (Network) 8231415003 이
+    본문 없이 나갔습니다. 한 묶음에 포지션이 여럿이면 채용 페이지가
+    공고 화면 대신 포지션 목록 화면("view":{"kind":"basket"})을 보내서,
+    페이지에서 job.description 을 찾을 수 없었습니다.
+
+    같은 공고의 /jobs/{id} 응답 metadata 에는 토스가 채용 홈페이지에
+    쓰는 본문이 그대로 있습니다(시험 수집에서 확인).
+      {"name": "(채용홈페이지) Job Description을 작성해 주세요. ...",
+       "value": "# 합류하게 될 팀에 대해 알려드려요\n- ...",
+       "value_type": "long_text"}
+    이름에 "Job Description" 이 들어간 long_text 칸만 씁니다.
+    """
+    meta = one.get("metadata") if isinstance(one, dict) else None
+    for m in meta or []:
+        if not isinstance(m, dict):
+            continue
+        if "Job Description" not in str(m.get("name") or ""):
+            continue
+        v = m.get("value")
+        if m.get("value_type") == "long_text" and isinstance(v, str) \
+                and len(v.strip()) >= 30:
+            return _md_to_html(v.strip())
+    return ""
+
+
 def strip_html(s):
     s = re.sub(r"<br\s*/?>", "\n", s or "", flags=re.I)
     s = re.sub(r"</(p|div|li|tr|h\d)>", "\n", s, flags=re.I)
@@ -309,7 +337,7 @@ def _fill_content(base, rows):
         if c and len(strip_html(html.unescape(c))) < 30:
             c = ""
         if not c and "toss.im" in base:
-            c = _toss_body(jid)
+            c = _toss_meta_body(one) or _toss_body(jid)
             if c:
                 tossed += 1
         if c:
