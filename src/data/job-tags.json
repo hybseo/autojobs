@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-16 · 진행중 9241건 중 요약 있는 8439건을 훑어",
-  "8326건에 태그가 붙었습니다 (98.7%)."
+  "만든 날 2026-12-16 · 진행중 9241건 중 요약 있는 8455건을 훑어",
+  "8340건에 태그가 붙었습니다 (98.6%)."
  ],
  "tags": {
   "mobis-136194": [
@@ -1064,8 +1064,8 @@
    "React·Next.js",
    "딥러닝·비전모델",
    "중국어",
-   "일본어",
    "머신러닝",
+   "일본어",
    "Azure·GCP",
    "제휴·사업개발",
    "Java·Spring",
@@ -2031,8 +2031,8 @@
   "ashby-42dot-483be708-02cd-4825-b27e-97dde0ee2a55": [
    "추천·검색",
    "RAG·검색증강",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "Java·Spring",
    "Kubernetes·Docker",
    "AWS",
@@ -4891,15 +4891,15 @@
   "greeting-dno-214017": [
    "정부과제·국책과제",
    "정산·수수료",
-   "결제·PG",
    "NPU·AI 반도체",
+   "결제·PG",
    "공공사업·제안"
   ],
   "greeting-dno-223625": [
    "정부과제·국책과제",
    "정산·수수료",
-   "결제·PG",
    "NPU·AI 반도체",
+   "결제·PG",
    "공공사업·제안"
   ],
   "greeting-hyperaccel-208827": [
@@ -6196,8 +6196,8 @@
    "추론 서빙·최적화",
    "RAG·검색증강",
    "React·Next.js",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "딥러닝·비전모델",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
@@ -7415,8 +7415,8 @@
    "멀티모달·VLM",
    "RAG·검색증강",
    "메시징·스트리밍",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "REST API 설계",
    "RDBMS",
    "Kubernetes·Docker",
@@ -8009,8 +8009,8 @@
    "추론 서빙·최적화",
    "React·Next.js",
    "Node.js·TypeScript",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "RDBMS",
    "Git·형상관리",
    "데이터 파이프라인",
@@ -10896,6 +10896,12 @@
    "PLC·산업제어",
    "Java·Spring"
   ],
+  "greeting-applydongasocio-248600": [
+   "PMO·프로젝트관리",
+   "구매·SCM",
+   "SAP·ERP",
+   "경영기획·전략"
+  ],
   "greeting-applydongasocio-248030": [
    "신약·후보물질",
    "MLOps",
@@ -12140,8 +12146,8 @@
    "CATIA·3D CAD"
   ],
   "greeting-wirobotics-237027": [
-   "Wi-Fi·BLE",
    "Flutter·RN",
+   "Wi-Fi·BLE",
    "iOS·Swift",
    "Android·Kotlin",
    "Java·Spring"
@@ -14683,8 +14689,8 @@
    "MSA·아키텍처",
    "결제·PG",
    "메시징·스트리밍",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "RDBMS",
    "Java·Spring",
    "AWS"
@@ -17090,8 +17096,8 @@
    "MSA·아키텍처",
    "RAG·검색증강",
    "메시징·스트리밍",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "REST API 설계",
    "데이터 파이프라인",
    "Java·Spring",
@@ -17551,6 +17557,9 @@
    "C·C++",
    "LLM·생성형 AI",
    "Python"
+  ],
+  "kakao-S4804": [
+   "Wi-Fi·BLE"
   ],
   "kakao-P14615": [
    "Figma·UI 툴",
@@ -19023,8 +19032,8 @@
    "패키징·기판",
    "수요예측·재고최적화",
    "회로설계·PCB",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "생산·공정관리",
    "Java·Spring",
    "C·C++",
@@ -19338,6 +19347,20 @@
    "Slack·사내 협업",
    "정산·수수료",
    "콘텐츠·SNS 운영"
+  ],
+  "greeting-zeus-recruit-248506": [
+   "영어 점수",
+   "일본어",
+   "영어 업무 가능"
+  ],
+  "greeting-zeus-recruit-248499": [
+   "중국어",
+   "일본어",
+   "고객상담·CS",
+   "영어 업무 가능"
+  ],
+  "greeting-zeus-recruit-248486": [
+   "영어 점수"
   ],
   "greeting-alsemy-241359": [
    "프롬프트 엔지니어링",
@@ -19835,13 +19858,19 @@
   "greeting-kcp-245776": [
    "Vue·Nuxt",
    "MLOps",
-   "결제·PG",
    "RAG·검색증강",
+   "결제·PG",
    "Node.js·TypeScript",
    "AI 에이전트",
    "장비 셋업·필드",
    "LLM·생성형 AI",
    "Python"
+  ],
+  "greeting-kcp-247780": [
+   "리테일·매장운영",
+   "SDV·차량 SW 플랫폼",
+   "결제·PG",
+   "제휴·사업개발"
   ],
   "greeting-buzzvil-105838": [
    "멀티모달·VLM",
@@ -20296,6 +20325,9 @@
    "공공사업·제안",
    "제휴·사업개발"
   ],
+  "greeting-bigfiregames-248608": [
+   "LLM·생성형 AI"
+  ],
   "greeting-bigfiregames-240287": [
    "게임 기획·레벨",
    "언리얼 엔진",
@@ -20606,6 +20638,9 @@
   "greeting-hurom-233188": [
    "콘텐츠·SNS 운영",
    "영어 업무 가능"
+  ],
+  "greeting-hurom-244511": [
+   "MD·상품기획"
   ],
   "greeting-emocog-hr-245847": [
    "디지털 헬스케어",
@@ -21750,8 +21785,8 @@
    "추천·검색",
    "RAG·검색증강",
    "Jira·협업툴",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
@@ -21987,8 +22022,8 @@
    "MSA·아키텍처",
    "메시징·스트리밍",
    "Node.js·TypeScript",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "Java·Spring",
    "Kubernetes·Docker",
    "Python"
@@ -22164,8 +22199,8 @@
    "멀티모달·VLM",
    "RAG·검색증강",
    "Node.js·TypeScript",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "딥러닝·비전모델",
    "Kubernetes·Docker",
    "고객상담·CS",
@@ -22589,8 +22624,8 @@
    "MLOps",
    "추론 서빙·최적화",
    "RAG·검색증강",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "Azure·GCP",
    "계약·컴플라이언스",
    "CI/CD·IaC",
@@ -23625,8 +23660,8 @@
   "greeting-moreh-247858": [
    "추론 서빙·최적화",
    "중국어",
-   "일본어",
    "머신러닝",
+   "일본어",
    "Kubernetes·Docker",
    "LLM·생성형 AI"
   ],
@@ -24344,8 +24379,8 @@
   "greeting-realworld-237436": [
    "파인튜닝·정렬",
    "REST API 설계",
-   "일본어",
    "머신러닝",
+   "일본어",
    "서비스 기획·PO",
    "LLM·생성형 AI"
   ],
@@ -24408,8 +24443,8 @@
    "시공·현장관리",
    "ADAS·자율주행",
    "딥러닝·비전모델",
-   "일본어",
    "머신러닝",
+   "일본어",
    "Python"
   ],
   "greeting-realworld-227586": [
@@ -24702,6 +24737,9 @@
   "greeting-skshieldus-241658": [
    "TMS·배송",
    "보안관제·SOC"
+  ],
+  "greeting-skshieldus-248578": [
+   "고객상담·CS"
   ],
   "greeting-skshieldus-241422": [
    "기사 자격",
@@ -28716,6 +28754,9 @@
    "애자일·스크럼",
    "서비스 기획·PO"
   ],
+  "knbank-137554": [
+   "사무보조·어시스턴트"
+  ],
   "woorifg-138": [
    "경영기획·전략"
   ],
@@ -30102,6 +30143,9 @@
    "결산·세무",
    "경영기획·전략",
    "영어 업무 가능"
+  ],
+  "sf-amorepacific-1212073066": [
+   "채용·HR 운영"
   ],
   "cj-J20261215040694": [
    "프로덕트 디자인",
@@ -31492,8 +31536,8 @@
   "greeting-pulmuone-217747": [
    "WMS·창고관리",
    "중국어",
-   "일본어",
    "데이터 파이프라인",
+   "일본어",
    "Java·Spring",
    "구매·SCM",
    "SAP·ERP",
@@ -34181,6 +34225,10 @@
    "결산·세무",
    "고객상담·CS"
   ],
+  "greenhouse-coupang-8486661": [
+   "SQL·데이터 추출",
+   "영어 업무 가능"
+  ],
   "greenhouse-coupang-8413375": [
    "물류·창고 운영",
    "SQL·데이터 추출"
@@ -34733,6 +34781,11 @@
    "LLM·생성형 AI",
    "Python"
   ],
+  "greenhouse-coupang-8490827": [
+   "프롬프트 엔지니어링",
+   "AI 에이전트",
+   "LLM·생성형 AI"
+  ],
   "greenhouse-coupang-8263575": [
    "수요예측·재고최적화",
    "BI·대시보드",
@@ -34966,6 +35019,15 @@
    "물류·창고 운영",
    "리눅스·서버 운영"
   ],
+  "greenhouse-coupang-8490058": [
+   "파인튜닝·정렬",
+   "머신러닝",
+   "Java·Spring",
+   "C·C++",
+   "AWS",
+   "LLM·생성형 AI",
+   "Python"
+  ],
   "greenhouse-coupang-8130045": [
    "추천·검색",
    "머신러닝",
@@ -35122,8 +35184,8 @@
   ],
   "greenhouse-coupang-8175796": [
    "BI·대시보드",
-   "일본어",
    "데이터 파이프라인",
+   "일본어",
    "생산·공정관리",
    "장비 셋업·필드",
    "SQL·데이터 추출",
@@ -40175,8 +40237,8 @@
   "greeting-musinsa-230871": [
    "프롬프트 엔지니어링",
    "멀티모달·VLM",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "RDBMS",
    "Git·형상관리",
    "Java·Spring",
@@ -40236,8 +40298,8 @@
    "수율·불량분석",
    "RAG·검색증강",
    "메시징·스트리밍",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
@@ -40956,8 +41018,8 @@
    "이커머스 운영",
    "RAG·검색증강",
    "메시징·스트리밍",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
    "Java·Spring",
@@ -41216,8 +41278,8 @@
    "데이터 거버넌스",
    "Go·Rust",
    "RAG·검색증강",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "RDBMS",
    "C·C++",
    "Kubernetes·Docker",
@@ -41619,8 +41681,8 @@
    "프론트엔드 개발",
    "React·Next.js",
    "Node.js·TypeScript",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "Kubernetes·Docker",
    "SQL·데이터 추출",
    "LLM·생성형 AI",
@@ -43507,8 +43569,8 @@
    "C#·.NET",
    "웹 표준·접근성",
    "MSA·아키텍처",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "REST API 설계",
    "Java·Spring",
    "Kubernetes·Docker",
@@ -44380,8 +44442,8 @@
    "RAG·검색증강",
    "메시징·스트리밍",
    "Node.js·TypeScript",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "REST API 설계",
    "CI/CD·IaC",
    "Java·Spring",
@@ -47460,8 +47522,8 @@
   "greeting-mobidoo-233144": [
    "멀티모달·VLM",
    "MSA·아키텍처",
-   "결제·PG",
    "RAG·검색증강",
+   "결제·PG",
    "메시징·스트리밍",
    "NoSQL·캐시",
    "REST API 설계",
@@ -49842,8 +49904,8 @@
    "MLOps",
    "모니터링·관측",
    "RAG·검색증강",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "RDBMS",
    "데이터 파이프라인",
    "LLM·생성형 AI",
@@ -50778,8 +50840,8 @@
    "GraphQL·gRPC",
    "모니터링·관측",
    "메시징·스트리밍",
-   "AI 에이전트",
    "NoSQL·캐시",
+   "AI 에이전트",
    "RDBMS",
    "SQL·데이터 추출"
   ],
@@ -51282,49 +51344,49 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1023,
+   "count": 1026,
    "link": true
   },
   "Python": {
    "slug": "python",
    "cat": "백엔드·언어",
-   "count": 961,
+   "count": 962,
    "link": true
   },
   "LLM·생성형 AI": {
    "slug": "llm-ai",
    "cat": "데이터·AI",
-   "count": 854,
+   "count": 857,
    "link": true
   },
   "경영기획·전략": {
    "slug": "corporate-strategy",
    "cat": "업무 영역 — 인사·경영",
-   "count": 660,
+   "count": 661,
    "link": true
   },
   "SQL·데이터 추출": {
    "slug": "sql",
    "cat": "데이터·AI",
-   "count": 629,
+   "count": 630,
    "link": true
   },
   "MD·상품기획": {
    "slug": "merchandising",
    "cat": "마케팅·커머스",
-   "count": 587,
+   "count": 588,
    "link": true
   },
   "AWS": {
    "slug": "aws",
    "cat": "클라우드·인프라",
-   "count": 554,
+   "count": 555,
    "link": true
   },
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 550,
+   "count": 551,
    "link": true
   },
   "콘텐츠·SNS 운영": {
@@ -51342,7 +51404,7 @@
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 502,
+   "count": 504,
    "link": true
   },
   "Kubernetes·Docker": {
@@ -51354,19 +51416,19 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 449,
+   "count": 450,
    "link": true
   },
   "C·C++": {
    "slug": "c-cpp",
    "cat": "백엔드·언어",
-   "count": 416,
+   "count": 417,
    "link": true
   },
   "Java·Spring": {
    "slug": "java-spring",
    "cat": "백엔드·언어",
-   "count": 407,
+   "count": 408,
    "link": true
   },
   "CI/CD·IaC": {
@@ -51402,7 +51464,7 @@
   "제휴·사업개발": {
    "slug": "business-development",
    "cat": "영업·사업개발",
-   "count": 348,
+   "count": 349,
    "link": true
   },
   "결산·세무": {
@@ -51438,19 +51500,19 @@
   "머신러닝": {
    "slug": "machine-learning",
    "cat": "데이터·AI",
-   "count": 276,
+   "count": 277,
+   "link": true
+  },
+  "일본어": {
+   "slug": "japanese",
+   "cat": "어학",
+   "count": 277,
    "link": true
   },
   "데이터 파이프라인": {
    "slug": "data-pipeline",
    "cat": "데이터·AI",
    "count": 276,
-   "link": true
-  },
-  "일본어": {
-   "slug": "japanese",
-   "cat": "어학",
-   "count": 275,
    "link": true
   },
   "브랜드 마케팅": {
@@ -51474,7 +51536,7 @@
   "중국어": {
    "slug": "chinese",
    "cat": "어학",
-   "count": 257,
+   "count": 258,
    "link": true
   },
   "RDBMS": {
@@ -51531,16 +51593,16 @@
    "count": 219,
    "link": true
   },
+  "AI 에이전트": {
+   "slug": "ai-agent",
+   "cat": "LLM 세부",
+   "count": 215,
+   "link": true
+  },
   "BI·대시보드": {
    "slug": "bi-dashboard",
    "cat": "데이터·AI",
    "count": 215,
-   "link": true
-  },
-  "AI 에이전트": {
-   "slug": "ai-agent",
-   "cat": "LLM 세부",
-   "count": 214,
    "link": true
   },
   "NoSQL·캐시": {
@@ -51624,7 +51686,7 @@
   "채용·HR 운영": {
    "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 167,
+   "count": 168,
    "link": true
   },
   "설비보전·정비": {
@@ -51639,6 +51701,12 @@
    "count": 165,
    "link": true
   },
+  "결제·PG": {
+   "slug": "payments",
+   "cat": "금융·핀테크",
+   "count": 163,
+   "link": true
+  },
   "RAG·검색증강": {
    "slug": "rag",
    "cat": "LLM 세부",
@@ -51651,12 +51719,6 @@
    "count": 163,
    "link": true
   },
-  "결제·PG": {
-   "slug": "payments",
-   "cat": "금융·핀테크",
-   "count": 162,
-   "link": true
-  },
   "MSA·아키텍처": {
    "slug": "msa",
    "cat": "백엔드·언어",
@@ -51666,7 +51728,7 @@
   "PMO·프로젝트관리": {
    "slug": "pmo",
    "cat": "인사·구매·운영",
-   "count": 157,
+   "count": 158,
    "link": true
   },
   "보안 자격증": {
@@ -51804,7 +51866,7 @@
   "SDV·차량 SW 플랫폼": {
    "slug": "sdv",
    "cat": "자동차·전장",
-   "count": 118,
+   "count": 119,
    "link": true
   },
   "금융 규제·AML": {
@@ -51849,15 +51911,15 @@
    "count": 114,
    "link": true
   },
-  "회계사": {
-   "slug": "cpa",
-   "cat": "전문 자격",
-   "count": 112,
-   "link": true
-  },
   "사무보조·어시스턴트": {
    "slug": "office-assistant",
    "cat": "업무 영역 — 운영·지원",
+   "count": 113,
+   "link": true
+  },
+  "회계사": {
+   "slug": "cpa",
+   "cat": "전문 자격",
    "count": 112,
    "link": true
   },
@@ -52062,7 +52124,7 @@
   "영어 점수": {
    "slug": "english-score",
    "cat": "어학",
-   "count": 79,
+   "count": 81,
    "link": true
   },
   "Salesforce·CRM": {
@@ -52233,6 +52295,12 @@
    "count": 64,
    "link": true
   },
+  "파인튜닝·정렬": {
+   "slug": "fine-tuning",
+   "cat": "LLM 세부",
+   "count": 64,
+   "link": true
+  },
   "HBM·메모리 설계": {
    "slug": "hbm",
    "cat": "반도체 설계",
@@ -52242,12 +52310,6 @@
   "물리보안·출입통제": {
    "slug": "physical-security",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
-   "count": 63,
-   "link": true
-  },
-  "파인튜닝·정렬": {
-   "slug": "fine-tuning",
-   "cat": "LLM 세부",
    "count": 63,
    "link": true
   },
@@ -52299,6 +52361,12 @@
    "count": 58,
    "link": true
   },
+  "리테일·매장운영": {
+   "slug": "retail-operations",
+   "cat": "영업·사업개발",
+   "count": 57,
+   "link": true
+  },
   "번역·로컬라이제이션": {
    "slug": "translation-localization",
    "cat": "업무 영역 — 콘텐츠·언어",
@@ -52309,12 +52377,6 @@
    "slug": "pharma-sales",
    "cat": "바이오·제약·화학",
    "count": 57,
-   "link": true
-  },
-  "리테일·매장운영": {
-   "slug": "retail-operations",
-   "cat": "영업·사업개발",
-   "count": 56,
    "link": true
   },
   "웹 표준·접근성": {
@@ -52344,7 +52406,7 @@
   "프롬프트 엔지니어링": {
    "slug": "prompt-engineering",
    "cat": "LLM 세부",
-   "count": 52,
+   "count": 53,
    "link": true
   },
   "객체 스토리지": {
@@ -52665,6 +52727,12 @@
    "count": 24,
    "link": true
   },
+  "Wi-Fi·BLE": {
+   "slug": "wi-fi-ble",
+   "cat": "운영체제·하드웨어",
+   "count": 24,
+   "link": true
+  },
   "실시간 처리": {
    "slug": "stream-processing",
    "cat": "데이터 엔지니어링 세부",
@@ -52675,12 +52743,6 @@
    "slug": "flutter-rn",
    "cat": "프론트·모바일",
    "count": 24,
-   "link": true
-  },
-  "Wi-Fi·BLE": {
-   "slug": "wi-fi-ble",
-   "cat": "운영체제·하드웨어",
-   "count": 23,
    "link": true
   },
   "전기공사·전계장": {
