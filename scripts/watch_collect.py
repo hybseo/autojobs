@@ -164,11 +164,16 @@ def previous_jobs():
 
 
 def unexpected_share(prev_jobs, cur_ids, today):
-    """지난 회차에 있다가 이번에 빠진 공고 중 마감일이 안 지난 것의 비율."""
+    """지난 회차에 있다가 이번에 빠진 공고 중 마감일이 안 지난 것의 비율.
+
+    마감일 당일에 빠진 공고는 정상 마감으로 봅니다(2026-12-17 고침). 마감 시각이
+    오후인 공고가 그날 아침 수집에서 이미 내려가 있어, 예전처럼 당일을 '안 지남'으로
+    세면 현대모비스처럼 멀쩡한 회사가 걸렸습니다.
+    """
     gone = [cl for i, cl in prev_jobs.items() if i not in cur_ids]
     if not gone:
         return 0.0, 0
-    early = sum(1 for cl in gone if not cl or cl >= today)
+    early = sum(1 for cl in gone if not cl or cl > today)
     return early / len(gone), len(gone)
 
 

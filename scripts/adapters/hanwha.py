@@ -216,8 +216,14 @@ def _tags(row):
             if t.get("rttgNm")]
 
 
-def list_open(affiliates=()):
-    """접수중 공고 목록. probe 용으로 밖에서도 씁니다."""
+def list_open(affiliates=(), exclude=()):
+    """접수중 공고 목록. probe 용으로 밖에서도 씁니다.
+
+    exclude 에 적은 회사명과 똑같은 공고는 뺍니다(띄어쓰기·괄호 무시, 완전 일치).
+    affiliates 는 부분 일치라 "한화오션" 이 "한화오션에코텍(주)" 까지 잡으므로,
+    한 회사만 빼려면 이쪽에 정확한 이름을 적습니다. companies.json 의
+    "excludeAffiliates" 로 넘어옵니다.
+    """
     rows, page = [], 0
     while page < MAX_PAGES:
         j = _post(page)
@@ -237,11 +243,19 @@ def list_open(affiliates=()):
     _seen = Counter(str(x.get("sdNm") or "?") for x in rows)
     print("      · 한화: 받은 회사 " + ", ".join(f"{k}({v})" for k, v in sorted(_seen.items())))
 
-    if not affiliates:
-        return rows
-
     def norm(v):
         return re.sub(r"[\s\.,()/]", "", str(v or "")).lower()
+
+    if exclude:
+        drop = {norm(e) for e in exclude if norm(e)}
+        before = len(rows)
+        rows = [x for x in rows if norm(x.get("sdNm")) not in drop]
+        if before != len(rows):
+            print(f"      · 한화: 따로 받는 회사 공고 {before - len(rows)}건을 뺐습니다 "
+                  f"({', '.join(exclude)})")
+
+    if not affiliates:
+        return rows
 
     wanted = [norm(a) for a in affiliates]
     keep = [x for x in rows
@@ -264,7 +278,8 @@ def list_open(affiliates=()):
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     slug = company["slug"]
-    rows = list_open(company.get("affiliates") or [])
+    rows = list_open(company.get("affiliates") or [],
+                     company.get("excludeAffiliates") or [])
 
     jobs = []
     for x in rows:
