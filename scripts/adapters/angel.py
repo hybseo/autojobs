@@ -179,6 +179,39 @@ def _parse(page):
     return rows
 
 
+# ── 상세 본문 (2026-12-17 추가) ───────────────────────────────────────
+# 목록만 읽어 본문이 비어 있었습니다. 그래서 글로 된 공고인데도 요약이
+# 만들어지지 않고 원문 링크로만 나갔습니다. 상세 화면에는 본문이
+# <div class="ck-content_container__... "> 안에 글로 들어 있습니다
+# (2026-12-17 상세 77 확인). 클래스 뒤쪽 해시는 바뀔 수 있어 앞부분
+# "ck-content_container" 만 봅니다. 못 찾으면 예전처럼 빈 본문입니다.
+CK = re.compile(r'<div\b[^>]*class="[^"]*ck-content_container', re.I)
+DIV_TAG = re.compile(r"<(/?)div\b[^>]*>", re.I)
+
+
+def _inner_div(page, m):
+    """m 이 가리키는 <div> 의 안쪽 HTML. 짝이 맞지 않으면 빈 문자열."""
+    start = page.find(">", m.start()) + 1
+    depth = 1
+    for t in DIV_TAG.finditer(page, start):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return page[start:t.start()]
+    return ""
+
+
+def _detail(url):
+    try:
+        page = _get(url)
+    except Exception:
+        return ""
+    m = CK.search(page)
+    if not m:
+        return ""
+    body = _inner_div(page, m).strip()
+    return body if len(_text(body)) >= 30 else ""
+
+
 def list_open():
     """공고 목록. probe 용으로 밖에서도 씁니다."""
     rows, seen = [], set()
@@ -217,6 +250,7 @@ def fetch(company):
     rows = list_open()
 
     jobs = []
+    got = 0
     for i, x in enumerate(rows):
         # 팀명을 제목 앞에 붙입니다. 어느 조직인지 바로 보입니다.
         title = x["title"]
@@ -243,8 +277,13 @@ def fetch(company):
             "multiRole": False,
             "sourceTitle": "",
             "sourceUrl": x["url"],
-            # 목록에 본문이 없습니다. 원문으로 보냅니다.
-            "description": "",
+            # 목록에는 본문이 없어 상세 화면에서 읽습니다(위 _detail).
+            "description": _detail(x["url"]),
         })
+        if jobs[-1]["description"]:
+            got += 1
+        time.sleep(0.3)
 
+    if rows:
+        print(f"      · 엔젤로보틱스 상세 본문 {got}/{len(rows)}건")
     return jobs

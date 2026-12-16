@@ -145,32 +145,63 @@ def _md_to_html(md):
     return "\n".join(out)
 
 
+def _toss_job_desc(o, jid, depth=0):
+    """JSON 어디에 있든 {"job": {"id": jid, "description": ...}} 을 찾습니다."""
+    if depth > 12:
+        return None
+    if isinstance(o, dict):
+        j = o.get("job")
+        if isinstance(j, dict) and isinstance(j.get("description"), str):
+            if str(j.get("id") or jid) == str(jid):
+                return j["description"]
+        for v in o.values():
+            r = _toss_job_desc(v, jid, depth + 1)
+            if r is not None:
+                return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _toss_job_desc(v, jid, depth + 1)
+            if r is not None:
+                return r
+    elif isinstance(o, str) and depth < 8 and o[:1] in "{[" and '"job"' in o:
+        try:
+            return _toss_job_desc(json.loads(o), jid, depth + 1)
+        except Exception:
+            return None
+    return None
+
+
 def _toss_body(jid):
-    """토스 채용 페이지에서 본문을 꺼냅니다. 실패하면 빈 문자열."""
+    """토스 채용 페이지에서 본문을 꺼냅니다. 실패하면 빈 문자열.
+
+    2026-12-17: 12월 중순 새 공고 5건이 본문 없이 나갔습니다. 페이지가
+    공고 정보를 예전 자리(prefetchResult.dehydratedState) 대신
+    "initialJob": {"job": {..., "description": "# ..."}} 로 주도록
+    바뀌었습니다(6028289003 확인). 자리에 기대지 않고 JSON 전체에서
+    해당 공고의 job.description 을 찾습니다. __NEXT_DATA__ 가 없으면
+    페이지 안의 "initialJob": 덩어리를 직접 읽습니다.
+    """
     try:
         page = _get_html(TOSS_PAGE.format(jid))
     except Exception:
         return ""
+    desc = None
     m = TOSS_NEXT.search(page)
-    if not m:
-        return ""
-    try:
-        nd = json.loads(m.group(1))
-    except Exception:
-        return ""
-    qs = (((nd.get("props") or {}).get("pageProps") or {})
-          .get("prefetchResult") or {}).get("dehydratedState") or {}
-    for q in (qs.get("queries") or []):
-        d = (q.get("state") or {}).get("data")
-        if isinstance(d, str):
+    if m:
+        try:
+            desc = _toss_job_desc(json.loads(m.group(1)), jid)
+        except Exception:
+            desc = None
+    if desc is None:
+        i = page.find('"initialJob":')
+        if i >= 0:
             try:
-                d = json.loads(d)
+                obj, _ = json.JSONDecoder().raw_decode(page, i + len('"initialJob":'))
+                desc = _toss_job_desc({"x": obj}, jid)
             except Exception:
-                continue
-        if isinstance(d, dict) and isinstance(d.get("job"), dict):
-            desc = str(d["job"].get("description") or "").strip()
-            return _md_to_html(desc) if desc else ""
-    return ""
+                desc = None
+    desc = str(desc or "").strip()
+    return _md_to_html(desc) if desc else ""
 # ─────────────────────────────────────────────────────────────────────
 
 

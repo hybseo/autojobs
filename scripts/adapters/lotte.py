@@ -154,6 +154,92 @@ def _browser_html(url):
             b.close()
 
 
+# ── 상세 본문 (2026-12-17 추가) ───────────────────────────────────────
+# 목록만 읽어 본문이 비어 있었습니다. 그래서 글로 된 공고인데도 요약이
+# 만들어지지 않고 원문 링크로만 나갔습니다. 상세 화면의 본문은
+# <div class="board-content"> 안에 글과 표로 들어 있습니다(2026-12-17
+# 22026647 확인, 그냥 요청으로 200·17만 자를 받았습니다). 그냥 요청이
+# 봇 검사 화면만 받으면 그 공고들만 모아 브라우저 한 번으로 다시 엽니다.
+# 그래도 못 찾으면 예전처럼 빈 본문입니다.
+BOARD = re.compile(r'<div\b[^>]*class="[^"]*\bboard-content\b', re.I)
+DIV_TAG = re.compile(r"<(/?)div\b[^>]*>", re.I)
+
+
+def _inner_div(page, m):
+    """m 이 가리키는 <div> 의 안쪽 HTML. 짝이 맞지 않으면 빈 문자열."""
+    start = page.find(">", m.start()) + 1
+    depth = 1
+    for t in DIV_TAG.finditer(page, start):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return page[start:t.start()]
+    return ""
+
+
+def _board(page):
+    m = BOARD.search(page or "")
+    if not m:
+        return ""
+    body = _inner_div(page, m).strip()
+    return body if len(_text(body)) >= 30 else ""
+
+
+def _browser_pages(urls):
+    """브라우저 한 번으로 여러 상세 화면을 엽니다. {url: html}."""
+    out = {}
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return out
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            try:
+                pg = b.new_page(locale="ko-KR")
+                for u in urls:
+                    try:
+                        pg.goto(u, wait_until="domcontentloaded", timeout=60000)
+                        try:
+                            pg.wait_for_selector("div.board-content", timeout=30000)
+                        except Exception:
+                            pass
+                        out[u] = pg.content()
+                    except Exception:
+                        pass
+                    time.sleep(0.5)
+            finally:
+                b.close()
+    except Exception as e:
+        print(f"      · 롯데그룹: 상세 브라우저 열기 실패 {type(e).__name__}")
+    return out
+
+
+def _details(ids):
+    """공고번호 → 본문 HTML."""
+    got, miss = {}, []
+    for no in ids:
+        u = VIEW.format(no)
+        try:
+            body = _board(_get(u))
+        except Exception:
+            body = ""
+        if body:
+            got[no] = body
+        else:
+            miss.append(no)
+        time.sleep(0.3)
+    if miss:
+        pages = _browser_pages([VIEW.format(n) for n in miss])
+        for no in miss:
+            body = _board(pages.get(VIEW.format(no), ""))
+            if body:
+                got[no] = body
+    if ids:
+        print(f"      · 롯데그룹 상세 본문 {len(got)}/{len(ids)}건"
+              + (f" (그중 브라우저로 {len([n for n in miss if n in got])}건)" if miss else ""))
+    return got
+
+
 def list_open(code=""):
     """공고 목록. probe 용으로 밖에서도 씁니다."""
     try:
@@ -229,6 +315,8 @@ def fetch(company):
         if before != len(rows):
             print(f"      · {name}: 계열사 거르기 {before}건 → {len(rows)}건")
 
+    bodies = _details([x["id"] for x in rows])
+
     jobs = []
     for x in rows:
         jobs.append({
@@ -246,7 +334,7 @@ def fetch(company):
             "multiRole": False,
             "sourceTitle": "",
             "sourceUrl": VIEW.format(x["id"]),
-            # 목록에 본문이 없습니다. 원문으로 보냅니다.
-            "description": "",
+            # 목록에는 본문이 없어 상세 화면에서 읽습니다(위 _details).
+            "description": bodies.get(x["id"], ""),
         })
     return jobs

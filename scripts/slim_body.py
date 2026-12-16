@@ -45,6 +45,27 @@ _TAG = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
 _KEEP_ATTR = re.compile(r"""\b(href|src|colspan|rowspan)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""", re.I)
 _WRAPPERS = re.compile(r"(?i)</?(span|font|o:p|st1:[a-z]+)\b[^>]*>")
 _EMPTY = re.compile(r"(?i)<(p|div|li|strong|b|em|i|u|section)>\s*</\1>")
+# 태그 밖에 글자로 붙어 들어온 CSS (2026-12-17 추가). 에스엘 공고 몇 건은
+# 편집기가 <style> 태그 없이 ":root{--x:...;} .a{color:...}" 를 본문 글자로
+# 1만 자 넘게 넣었습니다. 요약 단계는 이것을 글로 읽고 "안내문"으로 판단해
+# 넘겼습니다. 중괄호 묶음이 5개 이상이고 "속성:값;" 이 10번 이상 나오는
+# 글자 덩어리만 지웁니다. 보통 공고 글에는 이런 모양이 없습니다.
+_TEXT_RUN = re.compile(r">([^<]{200,})<")
+_CSS_RULE = re.compile(r"[\w\-\.#:\[\]=\"'\s,>*()]+\{[^{}]*\}")
+_CSS_DECL = re.compile(r"[\w\-]+\s*:\s*[^;{}]+;")
+
+
+def _css_text(m):
+    txt = m.group(1)
+    if txt.count("{") >= 5 and len(_CSS_DECL.findall(txt)) >= 10:
+        left = txt
+        for _ in range(4):  # @media 안의 규칙이 빠지면 바깥 껍데기가 빈 {} 가 됩니다
+            left = _CSS_RULE.sub(" ", re.sub(r"(?s)/\*.*?\*/", " ", left))
+        left = re.sub(r"\s+", " ", left)
+        # 규칙을 걷어낸 뒤 남은 진짜 글자는 살립니다.
+        if len(left.strip()) < len(txt) * 0.3:
+            return "> " + left.strip() + " <" if left.strip() else "> <"
+    return m.group(0)
 
 
 def _ws(t):
@@ -74,6 +95,7 @@ def slim(html):
     t = _BLOCKS.sub(" ", html)
     t = _COMMENT.sub(" ", t)
     t = _DOCTYPE.sub(" ", t)
+    t = _TEXT_RUN.sub(_css_text, t)
     t = _TAG.sub(_tag, t)
     t = _DATA_RUN.sub("", t)
     t = _WRAPPERS.sub("", t)

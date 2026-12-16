@@ -165,7 +165,25 @@ def _body(item):
         if head:
             parts.append(f"<h3>{head}</h3>")
         parts.append(job)
-    return "\n".join(parts) if has else ""
+    if has:
+        return "\n".join(parts)
+    # 모집단위 칸이 비었을 때 (2026-12-17 추가)
+    # 공고 전체를 편집기로 쓴 경우 본문이 rtMdeCont 한 칸에 통째로
+    # 들어 있습니다(rtMdeTp "EDITOR"). 2026-12-17 한화세미텍 20273 에서
+    # 확인했습니다: ruDtlJob 은 비었고 rtMdeCont 에 담당업무·자격요건·
+    # 우대사항이 글로 2만 자 있었습니다. 글이 거의 없으면(그림 공고)
+    # 예전처럼 빈 본문으로 둡니다.
+    whole = str((item or {}).get("rtMdeCont") or "").strip()
+    if len(_plain(whole)) >= 100:
+        return whole
+    return ""
+
+
+def _plain(s):
+    s = re.sub(r"<(script|style|head)\b.*?</\1\s*>", " ", s or "", flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"&nbsp;|&#160;", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def _place(item):

@@ -125,6 +125,56 @@ def _date(v):
     return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
 
 
+# ── 상세 본문 (2026-12-17 추가) ───────────────────────────────────────
+# 목록에는 한 줄 요약뿐이라 본문이 비어 요약이 만들어지지 않았습니다.
+# 상세 화면(?mod=document&uid=)의 "채용 내용" 칸은 이렇게 생겼습니다
+# (2026-12-17 uid=181 확인).
+#   <div class="rb-recruit-detail-row">
+#     <div class="rb-recruit-detail-row-label">담당업무</div>
+#     <div class="rb-recruit-detail-row-value">...</div>
+#   </div>
+# 지원서류·제출기한 같은 접수 안내는 빼고 직무 내용만 엮습니다.
+# 못 찾으면 예전처럼 빈 본문입니다.
+ROW_LABEL = re.compile(
+    r'<div\b[^>]*class="[^"]*rb-recruit-detail-row-label[^"]*"[^>]*>(.*?)</div>',
+    re.S | re.I)
+ROW_VALUE = re.compile(
+    r'<div\b[^>]*class="[^"]*rb-recruit-detail-row-value[^"]*"[^>]*>', re.I)
+DIV_TAG = re.compile(r"<(/?)div\b[^>]*>", re.I)
+KEEP = ("모집분야", "담당업무", "자격요건", "우대사항", "근무조건", "근무지")
+
+
+def _inner_div(page, m):
+    """m 이 가리키는 <div> 의 안쪽 HTML. 짝이 맞지 않으면 빈 문자열."""
+    start = page.find(">", m.start()) + 1
+    depth = 1
+    for t in DIV_TAG.finditer(page, start):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return page[start:t.start()]
+    return ""
+
+
+def _detail(url):
+    try:
+        page = _get(url)
+    except Exception:
+        return ""
+    parts = []
+    for lm in ROW_LABEL.finditer(page):
+        label = _text(lm.group(1))
+        if not any(k in label for k in KEEP):
+            continue
+        vm = ROW_VALUE.search(page, lm.end())
+        if not vm:
+            continue
+        value = _inner_div(page, vm).strip()
+        if _text(value):
+            parts.append(f"<h3>{html.escape(label)}</h3>\n{value}")
+    body = "\n".join(parts)
+    return body if len(_text(body)) >= 30 else ""
+
+
 def list_open():
     """공고 목록. probe 용으로 밖에서도 씁니다."""
     page = _get(LIST_URL)
@@ -184,6 +234,7 @@ def fetch(company):
     rows = list_open()
 
     jobs = []
+    got = 0
     for x in rows:
         # 부서를 제목 앞에 붙입니다. 어느 조직인지가 바로 보입니다.
         title = x["title"]
@@ -213,8 +264,13 @@ def fetch(company):
             "multiRole": False,
             "sourceTitle": "",
             "sourceUrl": url,
-            # 목록에 한 줄 요약만 있고 본문이 없습니다. 원문으로 보냅니다.
-            "description": "",
+            # 목록에는 본문이 없어 상세 화면에서 읽습니다(위 _detail).
+            "description": _detail(url) if x["uid"] else "",
         })
+        if jobs[-1]["description"]:
+            got += 1
+        time.sleep(0.3)
 
+    if rows:
+        print(f"      · 레인보우로보틱스 상세 본문 {got}/{len(rows)}건")
     return jobs
