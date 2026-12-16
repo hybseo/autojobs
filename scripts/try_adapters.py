@@ -154,6 +154,13 @@ def main():
                 print("JOBJSON " + json.dumps({"id": j.get("id"), "company": j.get("company"), "title": j.get("title"),
                                                "closesAt": j.get("closesAt"), "multiRole": j.get("multiRole"),
                                                "location": j.get("location"), "text": t}, ensure_ascii=False))
+                if only or "--desc" in args:
+                    # 본문 HTML 을 그대로 jobs.json 에 넣을 때 씁니다 (2026-12-17).
+                    # 깃허브 로그가 긴 줄을 자르므로 3천 자씩 나눠 찍고 받는 쪽에서 잇습니다.
+                    raw = json.dumps(str(j.get("description") or ""), ensure_ascii=False)
+                    parts = [raw[i:i + 3000] for i in range(0, len(raw), 3000)] or ['""']
+                    for n, part in enumerate(parts):
+                        print(f"JOBDESC {j.get('id')} {n + 1}/{len(parts)} {part}")
     print(f"=== 합계 {total}건")
 
 
