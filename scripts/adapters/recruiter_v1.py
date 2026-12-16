@@ -220,6 +220,12 @@ def list_open(code):
     return rows
 
 
+def _affiliate(title, fallback):
+    """제목 앞 [계열사명] 을 꺼냅니다. recruiter.py 의 같은 함수를 씁니다."""
+    from . import recruiter as _r
+    return _r._affiliate(title, fallback)
+
+
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     name = company["name"]
@@ -240,7 +246,10 @@ def fetch(company):
             "id": f"recruiterv1-{slug}-{sn}",
             "unit": "공고",
             # 계열사 구분 필드가 없습니다. 등록한 이름을 씁니다.
-            "company": name,
+            # 그룹 통합 채용(SM그룹 등)은 "splitByTitle": true 로 제목 앞
+            # [회사명] 을 계열사명으로 씁니다. 신버전(recruiter.py)과 같은 규칙입니다 (2026-12-17).
+            "company": (_affiliate(str(x.get("jobnoticeName") or ""), name)
+                        if company.get("splitByTitle") else name),
             "companySlug": slug,
             "title": str(x.get("jobnoticeName") or "").strip(),
             # 근무지를 주지 않습니다. 지어내지 않습니다.

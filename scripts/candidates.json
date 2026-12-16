@@ -2,5 +2,296 @@
  "_readme": [
   "새 기업 시험 후보 (scripts/try_adapters.py). 확인되면 companies.json 으로 옮깁니다."
  ],
- "companies": []
+ "companies": [
+  {
+   "name": "iM뱅크",
+   "slug": "im-bank",
+   "ats": "recruiter",
+   "code": "im",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "제주은행",
+   "slug": "jejubank",
+   "ats": "recruiter",
+   "code": "jejubank",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "신한캐피탈",
+   "slug": "shinhan-capital",
+   "ats": "recruiter",
+   "code": "shcap",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "iM증권",
+   "slug": "im-sec",
+   "ats": "recruiter",
+   "code": "imfnsec",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "LS증권",
+   "slug": "ls-sec",
+   "ats": "recruiter_v1",
+   "code": "ls-sec",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "신한라이프",
+   "slug": "shinhan-life",
+   "ats": "recruiter",
+   "code": "shinhan-life",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "미래에셋그룹",
+   "slug": "miraeasset",
+   "ats": "recruiter",
+   "code": "miraeasset",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "미래에셋그룹(구버전 시험)",
+   "slug": "miraeasset-v1",
+   "ats": "recruiter_v1",
+   "code": "miraeasset",
+   "industry": [
+    "금융"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "동부건설",
+   "slug": "dongbu-con",
+   "ats": "recruiter_v1",
+   "code": "dongbucon",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "한미글로벌",
+   "slug": "hanmi-global",
+   "ats": "recruiter",
+   "code": "hmglobal",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "해안건축",
+   "slug": "haeahn",
+   "ats": "recruiter",
+   "code": "haeahn",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "정림건축",
+   "slug": "junglim",
+   "ats": "recruiter",
+   "code": "junglim",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "SM그룹",
+   "slug": "sm-group",
+   "ats": "recruiter_v1",
+   "code": "smpeople",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보",
+   "splitByTitle": true
+  },
+  {
+   "name": "SM그룹(신버전 시험)",
+   "slug": "sm-group-new",
+   "ats": "recruiter",
+   "code": "smpeople",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보",
+   "splitByTitle": true
+  },
+  {
+   "name": "케이더블유이코리아",
+   "slug": "kwe-korea",
+   "ats": "recruiter",
+   "code": "kwe",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "GSEPS(신버전 시험)",
+   "slug": "gseps-new",
+   "ats": "recruiter",
+   "code": "gseps",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "GSEPS",
+   "slug": "gseps",
+   "ats": "recruiter_v1",
+   "code": "gseps",
+   "industry": [
+    "건설·운송·에너지"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "RFHIC",
+   "slug": "rfhic",
+   "ats": "recruiter",
+   "code": "rfhic-r",
+   "industry": [
+    "전기전자"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "바디프랜드",
+   "slug": "bodyfriend",
+   "ats": "recruiter",
+   "code": "bodyfriend",
+   "industry": [
+    "전기전자"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "유비쿼스",
+   "slug": "ubiquoss",
+   "ats": "greeting",
+   "code": "ubiquosshr",
+   "industry": [
+    "전기전자"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "다이슨코리아",
+   "slug": "dyson-korea",
+   "ats": "workday",
+   "code": "dyson.wd3.myworkdayjobs.com/en-US/dyson_careers",
+   "industry": [
+    "전기전자"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "소니코리아",
+   "slug": "sony-korea",
+   "ats": "workday",
+   "code": "sonyglobal.wd1.myworkdayjobs.com/en-US/SonyGlobalCareers",
+   "industry": [
+    "전기전자"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "한국미쓰비시전기오토메이션",
+   "slug": "meak",
+   "ats": "recruiter_v1",
+   "code": "meak",
+   "industry": [
+    "전기전자"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "LS MnM",
+   "slug": "ls-mnm",
+   "ats": "recruiter_v1",
+   "code": "lsmnm",
+   "industry": [
+    "중공업·화학·소재"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "이녹스첨단소재",
+   "slug": "innox-amc",
+   "ats": "recruiter_v1",
+   "code": "innoxamc",
+   "industry": [
+    "전기전자",
+    "중공업·화학·소재"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  },
+  {
+   "name": "이녹스첨단소재(신버전 시험)",
+   "slug": "innox-amc-new",
+   "ats": "recruiter",
+   "code": "innoxamc",
+   "industry": [
+    "전기전자",
+    "중공업·화학·소재"
+   ],
+   "enabled": true,
+   "note": "2026-12-17 시험 후보"
+  }
+ ]
 }
