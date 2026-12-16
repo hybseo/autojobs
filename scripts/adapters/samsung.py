@@ -45,13 +45,18 @@ JSON 이 아니라 화면에 그대로 꽂을 <li> 조각을 돌려줍니다.
 
 한계
 ----
-- 상세 페이지도 자바스크립트로 그려 본문을 읽을 수 없습니다.
-  description 을 비우고 원문 링크로 보냅니다. 잘못된 본문을
-  지어내느니 원문으로 보내는 편이 낫다는 판단입니다.
+- 상세 페이지는 자바스크립트로 그리지만, 그 화면이 쓰는 데이터 주소가
+  따로 있습니다 (2026-12-17 확인, hr.bundle.js).
+    GET https://www.samsungcareers.com/recruit/detail.data?seqno={공고번호}&strCode=
+  JSON 의 data.result 에 공통 항목(지원자격·전형일정·지원방법),
+  data.items 에 직무별 항목(담당업무·자격요건·우대사항·근무지)이 있습니다.
+  이걸로 본문을 만듭니다. 글이 거의 없으면 본문을 비우고 원문으로 보냅니다.
 - 삼성전자·삼성SDS 등은 자체 채용 경로를 따로 쓰기도 합니다.
   여기서 안 잡히는 계열사가 있을 수 있습니다.
 """
+import json
 import re
+import time
 from collections import Counter
 import html as html_mod
 import urllib.parse
@@ -59,6 +64,7 @@ import urllib.request
 
 LIST_URL = "https://www.samsungcareers.com/hr/list.data"
 DETAIL = "https://www.samsungcareers.com/hr/?no={}"
+DETAIL_DATA = "https://www.samsungcareers.com/recruit/detail.data?seqno={}&strCode="
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 "
@@ -99,6 +105,59 @@ def _post(page):
 def _txt(s):
     s = re.sub(r"<[^>]+>", " ", s or "")
     return re.sub(r"\s+", " ", html_mod.unescape(s)).strip()
+
+
+def _pick(o, key, eng):
+    """Kr/En 중 공고 언어에 맞는 쪽, 없으면 다른 쪽."""
+    kr, en = o.get(key + "Kr"), o.get(key + "En")
+    first, second = (en, kr) if eng else (kr, en)
+    v = first if isinstance(first, str) and first.strip() else second
+    return v.strip() if isinstance(v, str) else ""
+
+
+def _block(label, text):
+    if not text:
+        return ""
+    body = html_mod.escape(text).replace("\n", "<br>")
+    return f"<h3>{html_mod.escape(label)}</h3>\n<p>{body}</p>"
+
+
+def _detail(no):
+    """상세 데이터(JSON)로 본문 HTML 을 만듭니다. 못 읽으면 빈 문자열."""
+    req = urllib.request.Request(DETAIL_DATA.format(no), headers={
+        "Accept": "application/json, text/plain, */*",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": DETAIL.format(no),
+        "User-Agent": UA,
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            d = json.loads(r.read().decode("utf-8", "replace"))
+    except Exception as e:
+        print(f"      ! 삼성 상세 {no}: {type(e).__name__}")
+        return ""
+    data = (d or {}).get("data") or {}
+    res = data.get("result") or {}
+    eng = str(res.get("gbn") or "") == "E"
+    parts = []
+    for it in data.get("items") or []:
+        if str(it.get("rmYn") or "N") == "Y":
+            continue
+        role = _pick(it, "title", eng)
+        if role:
+            parts.append(f"<h2>{html_mod.escape(role)}</h2>")
+        for key, label in (("task", "담당업무"), ("qlfct", "자격요건"),
+                           ("favor", "우대사항"), ("expln", "참고"),
+                           ("memo", "근무형태"), ("workPlace", "근무지")):
+            parts.append(_block(label, _pick(it, key, eng)))
+    for key, label in (("qlfct", "공통 지원자격"), ("step", "전형 일정"),
+                       ("process", "지원 방법")):
+        parts.append(_block(label, _pick(res, key, eng)))
+    body = "\n".join(p for p in parts if p)
+    # 직무 항목 없이 공통 문구만 있으면 요약할 거리가 없습니다.
+    if len(_txt(body)) < 80:
+        return ""
+    return body
 
 
 def _one(chunk):
@@ -175,8 +234,12 @@ def fetch(company):
     slug = company["slug"]
     rows = list_open(company.get("affiliates") or [])
 
-    jobs = []
-    for x in rows:
+    jobs, got = [], 0
+    for i, x in enumerate(rows):
+        if i:
+            time.sleep(0.3)
+        desc = _detail(x["no"])
+        got += bool(desc)
         jobs.append({
             "id": f"samsung-{x['no']}",
             "unit": "공고",
@@ -194,7 +257,9 @@ def fetch(company):
             "multiRole": len(x["tags"]) > 3,
             "sourceTitle": "",
             "sourceUrl": DETAIL.format(x["no"]),
-            # 상세도 자바스크립트로 그려 본문을 읽을 수 없습니다. 원문으로 보냅니다.
-            "description": "",
+            # 상세 데이터(detail.data)로 만든 본문. 못 읽으면 비워 원문으로 보냅니다.
+            "description": desc,
         })
+    if rows:
+        print(f"      · 삼성 상세 본문 {got}/{len(rows)}건")
     return jobs
