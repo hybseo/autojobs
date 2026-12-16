@@ -209,6 +209,8 @@ main{padding-block:20px 60px}
 .card .foot{display:flex;align-items:baseline;gap:8px;margin-top:9px;padding-top:7px;
   border-top:1px solid var(--surface);font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .card .dd{font-weight:600;color:var(--ink-2)}
+/* 마감일·등록일은 줄이 바뀌지 않게 둡니다. 좁은 화면에서는 오른쪽 태그가 먼저 잘립니다 (2026-12-16). */
+.card .foot>span:not(.tg){flex:none;white-space:nowrap}
 .card .dd.hot{color:var(--urgent)}
 .card .ext{margin-left:auto;color:var(--steel)}
 .card.bare{border-left:3px solid var(--warn)}

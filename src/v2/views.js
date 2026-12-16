@@ -114,8 +114,13 @@ export function card(D, j, hidden = false) {
   /* 회사 공고로 바로 넘어가는 카드에는 부가설명을 적지 않습니다
      (2026-11-02 대표님 지시). 아랫줄의 「회사 공고 ↗」와 왼쪽 주황 선이 그 뜻입니다. */
   const tg = j.g.slice(0, 2).map((t) => `<i>${esc(t)}</i>`).join('');
+  /* 등록일 (2026-12-16 대표님 지시): D-day·마감일 칸에 서치잡 등록일을 함께 적습니다.
+     등록일은 회사가 공고를 올린 날(postedAt)이 아니라 서치잡에 처음 들어온 날(firstSeenAt)입니다.
+     fetch_jobs.py 의 stamp_first_seen() 이 붙이고, 한 번 정해지면 바뀌지 않습니다.
+     전에는 마감일이 없을 때만 등록일을 대신 적었습니다. */
   const foot = `<span class="dd${hot(j) ? ' hot' : ''}">${ddText(j)}</span>`
-    + `<span>${j.cl ? `${md(j.cl)} 마감` : (j.f ? `${md(j.f)} 등록` : '')}</span>`
+    + (j.cl ? `<span>${md(j.cl)} 마감</span>` : '')
+    + (j.f ? `<span>${md(j.f)} 등록</span>` : '')
     + (bare ? '<span class="ext">회사 공고 ↗</span>' : (tg ? `<span class="tg">${tg}</span>` : ''));
   const cn = coLabel(co, j);
   const inner = `<div class="co"><span class="av">${esc(initial(cn))}</span>`
