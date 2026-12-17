@@ -152,7 +152,7 @@ main{padding-block:20px 60px}
   padding:7px 12px;border-radius:999px}
 .sect.inds .tile .t{font-size:13px;white-space:nowrap}
 .sect.inds .tile .n{font-size:12.5px;margin:0;color:var(--ink-3);font-weight:500}
-.sect.inds .tile .w{margin-left:0;white-space:nowrap}
+.sect.inds .tile .w{margin-left:5px;white-space:nowrap}
 .sect.inds .tile.all .t{color:var(--steel)}
 /* 산업이 8칸이 되어(게임 분리) 가로 7칸을 쓰면 한 칸이 혼자 떨어집니다.
    넓은 화면에서도 4칸 두 줄로 둡니다. */
