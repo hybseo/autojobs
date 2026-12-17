@@ -204,7 +204,7 @@ function overview(D, arr, o) {
   const p = [];
   if (o.about) p.push(esc(o.about));
   if (!n) {
-    p.push(`${ymd(at)} 기준으로 진행중인 공고는 없습니다. 공고가 올라오면 하루 두 번 확인해 이 페이지에 바로 싣습니다.`);
+    p.push(`${ymd(at)} 기준으로 진행중인 공고는 없습니다. 공고가 올라오면 하루 두 번 확인할 때 이 페이지에 싣습니다.`);
     return `<section class="sect"><div class="paper overview">${p.map((s) => `<p>${s}</p>`).join('')}</div></section>`;
   }
   const cos = counts(arr, (j) => (coOf(D, j.c).g && j.n ? j.n : coOf(D, j.c, j.n).n));
@@ -235,7 +235,8 @@ function overview(D, arr, o) {
   const known = topKeys(rg, 99).filter((k) => k !== UNSET && k !== '지명 정리 대기').slice(0, 4);
   if (known.length > 1) p.push(`근무지는 ${listN(rg, known)} 순으로 많습니다.`);
   else if (known.length) p.push(`근무지는 ${listN(rg, known)}입니다.`);
-  const ago7 = new Date(Date.parse(`${at}T00:00:00Z`) - 7 * 86400000).toISOString().slice(0, 10);
+  /* 2026-12-17 문구 점검: 오늘 포함 7일(홈 「최근 7일」과 같은 기준). 전에는 8일치를 셌습니다. */
+  const ago7 = new Date(Date.parse(`${at}T00:00:00Z`) - 6 * 86400000).toISOString().slice(0, 10);
   const week = arr.filter((j) => j.f && j.f >= ago7).length;
   const soon = arr.filter((j) => !j.al && j.d <= 3).length;
   const always = arr.filter((j) => j.al).length;
@@ -332,7 +333,8 @@ export function viewHome(D) {
 
   const today = D.jobs.filter((j) => j.cl === m.at);
   const fresh = spread(D.jobs.filter((j) => j.f >= m.ago7).sort((a, b) => (b.f || '').localeCompare(a.f || '')), 3);
-  const soon = D.jobs.filter((j) => !j.al && j.d > 0 && j.d <= 3).sort((a, b) => a.d - b.d);
+  /* 오늘 마감도 넣습니다 — 산업·직무 페이지의 「3일 내 마감」과 같은 기준(2026-12-17 문구 점검). */
+  const soon = D.jobs.filter((j) => !j.al && j.d >= 0 && j.d <= 3).sort((a, b) => a.d - b.d);
 
   /* 캡션 숫자는 막대 14개를 더한 값입니다 (2026-12-17). 전에는 마감일 있는
      공고 전체(m.dated, 15일 뒤 마감 포함)를 「앞으로 14일」 옆에 써서 막대
@@ -542,7 +544,8 @@ export function viewJob(D, j, opt = {}) {
     + (j.f ? `<div><span class="dt">${md(j.f)}</span><span>처음 확인</span></div>` : '')
     + (opt.gone
       ? `<div><span class="dt">${md(opt.gone)}</span><span>회사 채용페이지에서 내려감</span></div>`
-      : `<div><span class="dt">${md(D.meta.at)} ${D.meta.scanTimes[0] || ''}</span><span>확인 · 살아 있음</span></div>`)
+      : `<div><span class="dt">${md(D.meta.at)} ${D.meta.scanTimes[D.meta.scanTimes.length - 1] || ''}</span>`
+        + `<span>${opt.closed ? '확인 · 마감일 지남(회사 페이지엔 아직 있음)' : '확인 · 살아 있음'}</span></div>`)
     + '</div></div>'
     + (doors.length ? `<div class="paper">${h2('여기서 갈 수 있는 곳', 9)}<div class="doors">`
       + doors.map((d) => `<a href="${esc(d[0])}"><span>${esc(d[1])}</span><span class="n">${num(d[2])}</span></a>`).join('')
@@ -791,7 +794,7 @@ export function viewTechs(D) {
       `<a class="chip" href="${tagHref(D, t)}">${esc(t)}<span class="n">${D.tagIndex[t].n}</span></a>`).join(''))
     + '</div>').join('');
   return `<h1 class="h1">기술 · 역량 ${Object.keys(D.tagIndex).length}개</h1>`
-    + `<p class="sub">공고 요약에서 뽑았습니다 · 괄호 안은 진행중 공고 수</p>${html}`;
+    + `<p class="sub">공고 요약에서 뽑았습니다 · 이름 옆 숫자는 진행중 공고 수</p>${html}`;
 }
 export function viewTech(D, t) {
   const arr = D.jobs.filter((j) => j.g.indexOf(t) >= 0);
@@ -817,7 +820,8 @@ export function viewScan(D) {
   return `<h1 class="h1"><span class="mono">${m.streak}일</span> 하루도 빠짐없이 확인했습니다</h1>`
     + `<p class="sub">저장소에 남은 수집 기록을 그대로 꺼낸 것입니다 · 총 ${D.scans.length}일분</p>`
     + '<div class="nums">'
-    + `<div><span class="n">${m.perDay}회</span><span class="l">하루 확인</span></div>`
+    /* 2026-12-17 문구 점검: 고정값 「2회」 대신 오늘 실제로 끝난 회차 수를 보여 줍니다. */
+    + `<div><span class="n">${(m.scanTimes || []).length}회</span><span class="l">오늘 확인</span></div>`
     + `<div><span class="n">${num(m.watched)}</span><span class="l">확인 기업</span></div>`
     + `<div><span class="n">${num(m.todayNew)}</span><span class="l">오늘 신규</span></div>`
     + `<div><span class="n">${num(m.open)}</span><span class="l">지금 지원 가능</span></div>`

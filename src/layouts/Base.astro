@@ -54,7 +54,7 @@ const url = canonical ?? (site + Astro.url.pathname);
     RSS 피드. 네이버가 사이트맵보다 이 주소를 더 자주 확인해 "새 글이
     올라왔다" 는 신호로 씁니다. src/pages/rss.xml.js 가 만듭니다. (2026-11-03)
   */}
-  <link rel="alternate" type="application/rss+xml" title="서치잡 — 자동차부품·전자 채용공고" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="서치잡 — 기업 공식 채용공고" href="/rss.xml" />
   <meta name="theme-color" content="#2D5F7C" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
@@ -160,7 +160,7 @@ const url = canonical ?? (site + Astro.url.pathname);
     </div>
     <nav class="gnav" aria-label="사이트 메뉴"><div class="wrap">
       {NAVS.map(([k, label, href]) => (
-        <a href={href} aria-current={nav === k ? 'page' : undefined}>{label}{k === 'level' && <span class="nav-new">NEW</span>}</a>
+        <a href={href} aria-current={nav === k ? 'page' : undefined}>{label}</a>
       ))}
       <a href="/my/" id="gnav-my" class="gnav-my" aria-current={nav === 'my' ? 'page' : undefined}>마이페이지</a>
     </div></nav>

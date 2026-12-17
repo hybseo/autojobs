@@ -421,6 +421,10 @@ async function newJobs(env, b) {
     // 동의하지 않고 하루가 지난 로그인 기록 (회원번호·별명만 있음)
     db.prepare('DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE consent_at IS NULL AND last_login_at < ?1)').bind(t - 86400),
     db.prepare('DELETE FROM users WHERE consent_at IS NULL AND last_login_at < ?1').bind(t - 86400),
+    /* 오류 신고 30일·등록 요청 1년 — 개인정보처리방침에 적은 기간. 전에는 손으로 돌리는 통계·오류 확인
+       작업 때만 지워서, 그 작업을 안 돌리면 약속한 기간을 넘길 수 있었습니다(2026-12-17 문구 점검). */
+    db.prepare('DELETE FROM error_reports WHERE created_at < ?1').bind(t - REPORT_KEEP),
+    db.prepare('DELETE FROM company_requests WHERE created_at < ?1').bind(t - 365 * 86400),
   ]);
   const old = (await db.prepare('SELECT id FROM users WHERE last_login_at < ?1 LIMIT 50').bind(t - 365 * 86400).all()).results;
   for (const u of old) {

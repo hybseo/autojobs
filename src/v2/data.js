@@ -147,12 +147,14 @@ export const getData = () => {
   const todayRun = scans.find((s) => s.day === TODAY);
 
   /* ── 산업 · 직무 ──────────────────────────────────── */
+  const grp = new Set(companies.filter((c) => c.g).map((c) => c.s));
   const inds = industries().map((x) => ({
     n: x.name,
     s: x.slug,
     c: x.jobs.length,
     w: x.jobs.filter((j) => (j.firstSeenAt || '').slice(0, 10) === TODAY).length,
-    k: new Set(x.jobs.map((j) => j.companySlug)).size,
+    /* 산업 페이지의 「기업」 숫자와 같은 기준 — 그룹 통합 채용은 계열사를 따로 셉니다(2026-12-17 문구 점검). */
+    k: new Set(x.jobs.map((j) => (grp.has(j.companySlug) && j.company ? `${j.companySlug}\u0001${j.company}` : j.companySlug))).size,
   }));
   const rs = roles().map((r) => ({ code: r.code, n: roleName(r.code), c: r.jobs.length }));
 

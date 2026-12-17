@@ -135,9 +135,9 @@ export async function GET({ site }) {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>서치잡 — 자동차부품·전자 채용공고</title>
+  <title>서치잡 — 기업 공식 채용공고</title>
   <link>${base}/</link>
-  <description>자동차부품·전자 업계 채용공고를 산업·직무·기술·기업별로 모아 새 공고 소식을 알려 드립니다. 매일 갱신됩니다.</description>
+  <description>기업 공식 채용페이지의 채용공고를 산업·직무·기술·기업별로 모아 새 공고 소식을 알려 드립니다. 매일 갱신됩니다.</description>
   <language>ko</language>
   <lastBuildDate>${toRfc822(COLLECTED_AT)}</lastBuildDate>
 ${rssItems}

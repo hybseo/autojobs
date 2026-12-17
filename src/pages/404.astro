@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { indLabel } from '../v2/views.js';
+import { getData } from '../v2/data.js';
 import {
   openJobs, companyPages, techPages, industriesOf, industrySlug, COLLECTED_AT,
 } from '../lib.js';
@@ -24,7 +25,8 @@ import {
  */
 const open = openJobs();
 const watched = companyPages().length;
-const techN = techPages().length;
+/* 기술 목록(/tech/) 제목과 같은 수 — 진행중 공고가 있는 태그 전체(2026-12-17 문구 점검). */
+const techN = Object.keys(getData().tagIndex).length;
 
 const indCount = {};
 for (const j of open) for (const n of industriesOf(j)) indCount[n] = (indCount[n] || 0) + 1;
