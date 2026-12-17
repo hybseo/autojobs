@@ -736,7 +736,7 @@ function showGate(kind){
   if(kind==='login'){
     g.innerHTML=`<section class="lv-card"><h2>SNS 간편로그인 후 바로 시작할 수 있어요</h2>
       <p>레벨 진단은 서치잡 회원 전용입니다. 카카오·네이버·구글 중 하나로 로그인하시면 이 화면으로 돌아와 바로 진단을 시작합니다.</p>
-      <p class="small muted">로그인할 때는 회원번호와 별명만 받고, 성명·전화번호는 받지 않습니다. 진단 결과는 본인 계정에 저장되어 다음에 다시 진단할 때 지난 결과와 비교해 볼 수 있습니다.</p>
+      <p class="small muted">로그인할 때는 회원번호와 별명만 받고, 이메일·전화번호는 받지 않습니다. 진단 결과는 본인 계정에 저장되어 다음에 다시 진단할 때 지난 결과와 비교해 볼 수 있습니다.</p>
       <div class="actions"><a class="lv-btn" id="lvGoLogin" href="/my/?next=${encodeURIComponent(here())}">SNS 간편로그인</a><button type="button" id="gateBack">안내로 돌아가기</button></div></section>`;
     lvTrack('level_gate_login');
     $('#lvGoLogin').addEventListener('click',()=>lvTrack('level_go_login'));
@@ -745,7 +745,7 @@ function showGate(kind){
   }else if(kind==='consent'){
     g.innerHTML=`<section class="lv-card"><h2>${esc((ME.user&&ME.user.nickname)||'회원')}님, 시작하기 전에 한 가지만 확인해 주세요</h2>
       <p>진단에 입력하신 학력·경력·기술·자격증·영어와 진단 결과를 회원님 계정에 저장합니다. 다음에 다시 진단할 때 지난 입력을 불러오고 레벨 변화를 보여 드리는 데 씁니다.</p>
-      <ul class="il small"><li>본인만 볼 수 있고, 기업 등 외부에 제공하지 않습니다.</li><li>최근 20회까지 보관하며, 마이페이지에서 언제든 지울 수 있습니다. 탈퇴하면 바로 지웁니다.</li><li>성명·전화번호는 받지 않습니다.</li></ul>
+      <ul class="il small"><li>본인만 볼 수 있고, 기업 등 외부에 제공하지 않습니다.</li><li>최근 20회까지 보관하며, 마이페이지에서 언제든 지울 수 있습니다. 탈퇴하면 바로 지웁니다.</li><li>이메일·전화번호는 받지 않습니다.</li></ul>
       <label class="chk"><input type="checkbox" id="lvAgree"> (필수) 레벨 진단 입력 내용과 결과의 저장·이용에 동의합니다. <a href="/privacy/" target="_blank" rel="noopener">[개인정보처리방침]</a></label>
       <p class="err" id="lvAgreeErr" hidden>동의해 주셔야 진단을 시작할 수 있습니다.</p>
       <div class="actions"><button type="button" class="primary" id="lvAgreeGo">동의하고 시작하기</button><button type="button" id="gateBack">안내로 돌아가기</button></div></section>`;
