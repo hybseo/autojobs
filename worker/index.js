@@ -1,11 +1,11 @@
 /*
  * 서치잡 회원 기능 서버 (Cloudflare Worker)
  * =====================================================================
- * 이 서버는 /api/* · /auth/* 주소와 공고 상세 /job/* 요청만 받습니다.
- * wrangler.jsonc 의 assets.run_worker_first 가 그 두 갈래만 서버로 보내고,
- * 나머지(공고·기업·산업 페이지 전부)는 예전처럼 서버를 거치지 않고 정적
- * 파일로 나갑니다. 그래서 일반 방문이 Worker 무료 한도(하루 10만 건)에
- * 잡히지 않습니다. 로그인한 사람의 요청만 셉니다.
+ * 이 서버는 /api/* · /auth/* 주소와, 정적 파일이 없는 주소(404)만 받습니다.
+ * wrangler.jsonc 의 assets.run_worker_first 가 /api/* · /auth/* 만 서버로 먼저 보내고,
+ * 나머지(공고·기업·산업 페이지 전부)는 서버를 거치지 않고 정적 파일로 나갑니다.
+ * 정적 파일이 없는 주소만 서버로 옵니다(assets.not_found_handling = "none").
+ * 그래서 일반 방문이 Worker 무료 한도(하루 10만 건)에 잡히지 않습니다.
  *
  * 주소 목록
  *   GET  /auth/{kakao|naver|google}/start       로그인 시작
@@ -34,12 +34,18 @@
  *
  * 필요한 설정은 docs 의 「회원기능 설정 안내」 에 있습니다.
  *
- * 공고 상세 /job/* (2026-12-15 추가, 대표님 승인)
- *   정적 페이지를 먼저 그대로 돌려줍니다. 페이지가 없어 404 일 때만
+ * 없는 주소 (2026-12-15 추가, 2026-12-17 바꿈, 대표님 승인)
+ *   정적 파일이 없을 때만 이 서버로 옵니다. /job/{id}/ 이면
  *   dist/job-moves.json(scripts/build_redirects.mjs 가 만듦)을 보고, 보관 기간이
- *   끝나 지운 공고면 그 회사 페이지로 301 을 보냅니다. 전에는 _redirects 에
- *   한 줄씩 넣었는데 클라우드플레어 한도(2,000줄)를 곧 넘어서 옮겼습니다.
- *   공고 상세 방문은 이제 Worker 요청으로 셉니다(무료 하루 10만 건).
+ *   끝나 지운 공고면 그 회사 페이지로 301 을 보냅니다. 그 밖에는 404 화면
+ *   (dist/404.html)을 404 로 돌려줍니다.
+ *
+ *   2026-12-15~16 에는 /job/* 전부를 서버가 먼저 받았습니다(run_worker_first).
+ *   그러자 공고 상세 방문 전부가 Worker 요청으로 세어져, 구글이 12-17 메일로
+ *   공고 상세의 서버 오류(5xx)를 알렸습니다(예: /job/greeting-vwsai-188443/,
+ *   지금은 정상). 무료 한도를 넘으면 run_worker_first 주소는 429 를 받고,
+ *   구글은 429 를 서버 오류로 셉니다. 그래서 있는 공고 페이지는 서버를
+ *   거치지 않게 되돌리고, 없는 주소만 서버가 받게 바꿨습니다.
  */
 import { ensureSchema } from './schema.js';
 import {
@@ -59,8 +65,9 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const path = url.pathname;
-    // 공고 상세 — 정적 페이지가 있으면 그대로, 없으면 넘겨보내기 표를 봅니다 (2026-12-15).
-    if (path.startsWith('/job/')) return jobPage(req, env, url);
+    // /api/* · /auth/* 가 아니면 정적 파일이 없는 주소입니다 (2026-12-17).
+    // 지운 공고면 회사 페이지로 넘겨보내고, 아니면 404 화면을 줍니다.
+    if (!path.startsWith('/api/') && !path.startsWith('/auth/')) return notFound(req, env, url);
     // 처리 함수를 await 해야 그 안에서 난 오류도 아래 catch 가 잡아 기록합니다 (2026-12-16 점검).
     try {
       if (!env.DB) return await fail(503, '회원 기능이 아직 켜지지 않았습니다.');
@@ -759,21 +766,40 @@ async function loadJobMoves(env, url) {
   return JOB_MOVES;
 }
 
-async function jobPage(req, env, url) {
-  const res = await env.ASSETS.fetch(req);
-  if (res.status !== 404) return res;
+/* 없는 주소 (2026-12-17). 여기서 오류가 나도 서버 오류(5xx)가 아니라 404 로 답합니다. */
+async function notFound(req, env, url) {
   try {
     const m = url.pathname.match(/^\/job\/([A-Za-z0-9._~-]+)\/?$/);
-    if (!m) return res;
-    const moves = await loadJobMoves(env, url);
-    const to = moves && Object.prototype.hasOwnProperty.call(moves, m[1]) ? moves[m[1]] : '';
-    if (typeof to !== 'string' || !to.startsWith('/') || to.startsWith('//')) return res;
-    return new Response(null, {
-      status: 301,
-      headers: { Location: new URL(to, url).toString(), 'Cache-Control': 'public, max-age=86400' },
-    });
+    if (m && (req.method === 'GET' || req.method === 'HEAD')) {
+      const moves = await loadJobMoves(env, url);
+      const to = moves && Object.prototype.hasOwnProperty.call(moves, m[1]) ? moves[m[1]] : '';
+      if (typeof to === 'string' && to.startsWith('/') && !to.startsWith('//')) {
+        return new Response(null, {
+          status: 301,
+          headers: { Location: new URL(to, url).toString(), 'Cache-Control': 'public, max-age=86400' },
+        });
+      }
+    }
   } catch (e) {
     console.error('job redirect', e && e.stack ? e.stack : e);
-    return res;
   }
+  return notFoundPage(req, env, url);
+}
+
+/* dist/404.html 을 404 상태로 돌려줍니다. 정적 파일에서는 /404 주소로 열립니다. */
+async function notFoundPage(req, env, url) {
+  try {
+    for (const p of ['/404', '/404.html']) {
+      const r = await env.ASSETS.fetch(new Request(new URL(p, url).toString()));
+      if (r.status === 200) {
+        const headers = new Headers(r.headers);
+        headers.delete('ETag');
+        headers.set('Cache-Control', 'public, max-age=300');
+        return new Response(req.method === 'HEAD' ? null : r.body, { status: 404, headers });
+      }
+    }
+  } catch (e) {
+    console.error('404 page', e && e.stack ? e.stack : e);
+  }
+  return new Response('Not Found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

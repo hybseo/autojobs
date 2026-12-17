@@ -22,7 +22,12 @@
   "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/auth/*", "/job/*"],
+    /*
+     * 2026-12-17: "/job/*" 를 뺐습니다. 넣어 두니 공고 상세 방문 전부가 Worker 요청으로
+     * 세어졌고(무료 하루 10만 건, 넘으면 429), 구글이 공고 상세의 서버 오류(5xx)를 알렸습니다.
+     * 지운 공고 넘겨보내기는 아래 not_found_handling "none" 으로 서버가 계속 합니다.
+     */
+    "run_worker_first": ["/api/*", "/auth/*"],
     "directory": "./dist",
 
     /*
@@ -37,7 +42,14 @@
      * 404-page(/404.html 을 줌), none(본문 없이 404). 확인한 문서:
      * developers.cloudflare.com/workers/static-assets/routing/static-site-generation/
      */
-    "not_found_handling": "404-page"
+    /*
+     * 2026-12-17: "404-page" → "none". 이제 없는 주소는 Cloudflare 가 바로 404.html 을 주지 않고
+     * Worker(worker/index.js 의 notFound)로 보냅니다. Worker 가 지운 공고면 회사 페이지로 301,
+     * 아니면 dist/404.html 을 404 로 돌려줍니다. 있는 페이지는 지금처럼 Worker 를 거치지 않습니다.
+     * 확인한 문서: developers.cloudflare.com/workers/static-assets/routing/worker-script/
+     * ("If no asset matches, Cloudflare invokes that version's fetch() handler.")
+     */
+    "not_found_handling": "none"
   },
 
   /*

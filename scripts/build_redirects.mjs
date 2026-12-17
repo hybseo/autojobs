@@ -4,7 +4,7 @@
  * src/data/job-redirects.json 에 적힌 "이 공고 id → 이 회사" 기록을 읽어,
  * dist/job-moves.json 으로 내보냅니다. astro build 뒤에 돌립니다
  * (package.json 의 build 스크립트 참고). 실제 301 은 Worker(worker/index.js
- * 의 jobPage)가 /job/{id}/ 페이지가 없을 때 이 표를 보고 보냅니다.
+ * 의 notFound)가 /job/{id}/ 페이지가 없을 때 이 표를 보고 보냅니다.
  *
  * 2026-12-15 바꾼 점: 전에는 dist/_redirects 에 한 줄씩 더했습니다. 그런데
  * 클라우드플레어 _redirects 는 정적 규칙 2,000줄 한도가 있고, 이 기록은
