@@ -169,6 +169,14 @@ def _parse(page):
         # 한 단계 위(/ko/recruit/)를 기준으로 삼아야 맞습니다.
         url = urllib.parse.urljoin(BASE + "/ko/recruit/", href) if href else LIST_URL
 
+        # 2026-12-17: 페이지 맨 아래 연락처 칸("[MAIL] contact@...")도
+        # 같은 꼴의 <li> 라서 공고로 잡혔고, 링크가 유튜브 채널이었습니다.
+        # 엔젤로보틱스 채용 공고 주소(/recruit/notice/...)가 아니면 뺍니다.
+        u = urllib.parse.urlparse(url)
+        if not u.netloc.endswith("angel-robotics.com") \
+                or "/recruit/notice/" not in u.path:
+            continue
+
         rows.append({
             "title": title,
             "team": team,
