@@ -334,21 +334,24 @@ export function viewHome(D) {
   const fresh = spread(D.jobs.filter((j) => j.f >= m.ago7).sort((a, b) => (b.f || '').localeCompare(a.f || '')), 3);
   const soon = D.jobs.filter((j) => !j.al && j.d > 0 && j.d <= 3).sort((a, b) => a.d - b.d);
 
+  /* 캡션 숫자는 막대 14개를 더한 값입니다 (2026-12-17). 전에는 마감일 있는
+     공고 전체(m.dated, 15일 뒤 마감 포함)를 「앞으로 14일」 옆에 써서 막대
+     합계와 어긋나 보였습니다. 전체 수는 따로 밝혀 둡니다. */
+  const in14 = D.hist.reduce((a, b) => a + b.n, 0);
   let h = '<section class="graph">'
     + `<h2>${ymd(peak.day)}(${wd(peak.day)}) 하루에 <em>${num(peak.n)}건</em>이 마감됩니다</h2>`
-    + `<p class="cap">앞으로 14일 · 마감일 있는 공고 ${num(m.dated)}건 · 막대를 누르면 그날 마감 공고</p>`
+    + `<p class="cap">앞으로 14일 동안 마감 ${num(in14)}건 · 마감일 있는 공고 전체 ${num(m.dated)}건 · 막대를 누르면 그날 마감 공고</p>`
     + `<div class="bars">${bars}</div><div class="xaxis">${xs}</div></section>`
     + '<div class="nums">'
     + `<div class="${m.todayClose ? 'urgent' : ''}"><span class="n">${num(m.todayClose)}</span><span class="l">오늘 마감</span></div>`
     + `<div><span class="n">${num(m.week)}</span><span class="l">최근 7일 새로 열린 공고</span></div>`
     + `<div><span class="n">${num(m.open)}</span><span class="l">지금 지원 가능</span></div>`
     + `<div><span class="n">${num(m.always)}</span><span class="l">상시 채용</span></div>`
-    + '</div>'
-    + scanStrip(D)
-    + '<section class="sect inds"><div class="sect-h"><h2>분야로 바로 가기</h2>'
-    + '<a class="more" href="/industry/">산업 전체 →</a></div>'
-    + `<div class="tiles">${inds}</div></section>`;
+    + '</div>';
 
+  /* 공고 목록을 숫자 넷 바로 다음에 둡니다 (2026-12-17 대표님: 「격자 빼고 목록 올려」).
+     78일 점검 격자는 홈에서 뺐습니다 — 맨 위 상태 줄의 「n일 연속」 링크와
+     /scan/ 점검 기록 페이지가 같은 일을 합니다. */
   const todayHref = jobsHref({ day: m.at });
   const freshHref = jobsHref({ recent: m.ago7, sort: 'new' });
   if (today.length) h += '<section class="sect"><div class="sect-h"><h2>오늘 마감 · 아직 지원할 수 있습니다</h2>'
@@ -360,31 +363,10 @@ export function viewHome(D) {
   h += '<section class="sect"><div class="sect-h"><h2>3일 안에 마감</h2>'
     + `<a class="more" href="/jobs/">${num(soon.length)}건 전체 →</a></div>`
     + `${listOf(D, soon, 5, 'link', '/jobs/')}</section>`;
+  h += '<section class="sect inds"><div class="sect-h"><h2>분야로 바로 가기</h2>'
+    + '<a class="more" href="/industry/">산업 전체 →</a></div>'
+    + `<div class="tiles">${inds}</div></section>`;
   return h;
-}
-
-/* 34일 점검 막대 (2026-11-02) — 날짜마다 막대가 빠짐없이 서 있는 그림. */
-export function scanStrip(D) {
-  const m = D.meta;
-  const days = D.scans.slice(0, 34).reverse();
-  if (!days.length) return '';
-  /* 눈금을 상위 10% 값에 맞춥니다 — 하루 1,363건이 들어온 날이 있어
-     최대값에 맞추면 나머지가 전부 바닥에 붙습니다. */
-  const sorted = days.map((s) => s.n).sort((a, b) => a - b);
-  const cap = Math.max(sorted[Math.floor(sorted.length * 0.9)] || 1, 1);
-  const bars = days.map((s) => {
-    const hh = Math.min(Math.round((s.n / cap) * 100), 100);
-    return `<span class="sc" title="${md(s.day)} ${s.t.join(' · ')} 확인 · 신규 ${s.n}건">`
-      + `<i style="height:${Math.max(hh, 4)}%"></i></span>`;
-  }).join('');
-  return '<section class="scanstrip"><div class="sh">'
-    + `<b>${m.streak}일</b> 하루도 빠짐없이 확인했습니다`
-    + `<span class="meta">하루 두 번 · ${num(m.watched)}개사 공식 채용페이지</span>`
-    + '<a href="/scan/">점검 기록 →</a></div>'
-    + `<div class="sbars">${bars}</div>`
-    + `<div class="sfoot"><span>${md(days[0].day)}</span>`
-    + '<span>칸 = 그날 확인함 · 높이 = 그날 처음 본 공고 수</span>'
-    + `<span>${md(days[days.length - 1].day)}</span></div></section>`;
 }
 
 /* ── 공고 목록 (/jobs/) ─────────────────────────────── */
