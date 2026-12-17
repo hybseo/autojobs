@@ -1,4 +1,4 @@
-import { companyPages, industries, roles, techPages, JOBS, COLLECTED_AT, hasDetail } from '../lib.js';
+import { companyPages, industries, roles, techPages, JOBS, COLLECTED_AT, hasDetail, openJobs } from '../lib.js';
 
 // 마감 후 사이트맵에 남겨 두는 날 수. 아래 공고 상세 주석 참고.
 const GRACE_DAYS = 7;
@@ -53,6 +53,7 @@ export async function GET({ site }) {
    * 않게 됩니다.
    */
   const today = COLLECTED_AT || new Date().toISOString().slice(0, 10);
+  const openCos = new Set(openJobs().map((j) => j.companySlug));
 
   const urls = [
     { loc: `${base}/`, pri: '1.0', freq: 'daily', mod: today },
@@ -84,9 +85,13 @@ export async function GET({ site }) {
     ...techPages().map((t) => ({ loc: `${base}/tech/${t.slug}/`, pri: '0.8', freq: 'daily', mod: today })),
     // 직무 페이지. "회로설계 채용", "임베디드 개발자 채용" 같은 검색을 받습니다.
     ...roles().map((r) => ({ loc: `${base}/role/${r.code}/`, pri: '0.9', freq: 'daily', mod: today })),
-    // 공고가 0건인 회사도 페이지가 있으므로 여기에 넣습니다. 넣어야
-    // 구글이 다시 와서 "404 가 아니다" 를 확인합니다. (2026-10-21)
-    ...companyPages().map((c) => ({ loc: `${base}/company/${c.slug}/`, pri: '0.8', freq: 'daily', mod: today })),
+    /*
+     * 기업 페이지는 진행 중 공고가 1건 이상인 곳만 넣습니다 (2026-12-17 대표님 승인).
+     * 0건 기업 페이지는 noindex 라(company/[slug].astro) 여기 넣으면 「긁어 가되 싣지 말라」는
+     * 모순 신호가 됩니다. 페이지는 그대로 있어 404 는 아닙니다. 공고가 생기면 자동으로 다시 들어옵니다.
+     * (전에는 2026-10-21 부터 0건 기업도 넣었습니다.)
+     */
+    ...companyPages().filter((c) => openCos.has(c.slug)).map((c) => ({ loc: `${base}/company/${c.slug}/`, pri: '0.8', freq: 'daily', mod: today })),
     /*
      * 공고 상세.
      *

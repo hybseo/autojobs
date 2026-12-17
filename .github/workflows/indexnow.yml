@@ -1,0 +1,73 @@
+name: IndexNow 알림
+
+# 무엇을 하나 (2026-12-17 대표님 승인 「추천 4개 묶음」)
+#   사이트가 새로 배포되면 새로 생기거나 바뀐 주소를 IndexNow 로 빙·네이버 등에 알립니다.
+#   자세한 설명은 scripts/indexnow.py 맨 위에 있습니다.
+#
+# 언제 도는가
+#   1) 「공고 갱신」 워크플로가 끝난 뒤 — 새 커밋을 올렸을 때만 보냅니다.
+#      (공고 갱신은 GITHUB_TOKEN 으로 push 해서 아래 push 조건으로는 안 걸립니다.)
+#   2) 요약(summaries.json)이 올라왔을 때 — 요약이 생긴 공고가 사이트맵에 새로 들어갑니다.
+#   3) 이 파일이나 스크립트를 고쳐 올렸을 때, 버튼으로 직접 돌릴 때.
+#
+# 지난번에 보낸 목록은 Actions 캐시에 둡니다. 저장소에 커밋하면 사이트가 또 배포되기 때문입니다.
+# 캐시가 사라지면(7일 넘게 안 돌았을 때) 다음 실행이 전부 한 번 다시 보냅니다. 해는 없습니다.
+
+on:
+  workflow_run:
+    workflows: ['공고 갱신']
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/summaries.json'
+      - 'scripts/indexnow.py'
+      - '.github/workflows/indexnow.yml'
+      - 'public/332fbc95285fdd8a9ea7deab8bef9378.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # 공고 갱신이 아무것도 올리지 않았으면(새 공고 없음, 실패 등) 보낼 것이 없습니다.
+      - name: 새 커밋이 있었나
+        id: gate
+        if: github.event_name == 'workflow_run'
+        run: |
+          if [ "$(git rev-parse HEAD)" = "${{ github.event.workflow_run.head_sha }}" ]; then
+            echo "공고 갱신이 새로 올린 커밋이 없습니다. 끝냅니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/cache/restore@v4
+        if: steps.gate.outputs.skip != 'true'
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
+        with:
+          python-version: '3.12'
+
+      - name: 바뀐 주소 알리기
+        if: steps.gate.outputs.skip != 'true'
+        run: python3 scripts/indexnow.py --state .indexnow/state.json --wait 30
+
+      - uses: actions/cache/save@v4
+        if: steps.gate.outputs.skip != 'true' && success() && hashFiles('.indexnow/state.json') != ''
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}

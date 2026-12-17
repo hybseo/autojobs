@@ -22,14 +22,27 @@ const D = getData();
 
 // 검색 노출은 키워드가 좌우합니다. 숫자와 산업은 넣지 않습니다 —
 // 매일 바뀌는데 검색엔진은 크롤링 시점 값을 오래 캐시합니다.
-const title = '기업 공식 채용공고 통합 검색 | SEARCHJOB';
+const title = '기업 공식 채용공고 통합 검색 | 서치잡';
 const desc = '기업 공식 채용페이지에 올라온 공고를 한곳에 모았습니다. 흩어진 채용정보를 한눈에 검색하고 원문으로 바로 이동하세요.';
+/*
+ * 사이트 이름 (2026-12-17 대표님 승인 「추천 4개 묶음」)
+ * 사람들은 한글 「서치잡」으로 찾는데 제목·사이트 이름이 영문 SEARCHJOB 뿐이었습니다.
+ * 구글은 홈의 WebSite 구조화 데이터로 검색 결과 위 사이트 이름을 정합니다.
+ * 확인한 문서: developers.google.com/search/docs/appearance/site-names
+ */
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '서치잡',
+  alternateName: ['SEARCHJOB', '서치잡 SEARCHJOB'],
+  url: 'https://searchjob.co.kr/',
+};
 ---
-<Base title={title} description={desc} nav="home">
+<Base title={title} description={desc} schema={schema} nav="home">
   <main class="wrap">
     {/* 쪽 제목. 화면에는 그래프 제목이 맨 위라 글자로는 숨겨 둡니다.
         화면 읽기 프로그램과 검색엔진이 이 쪽이 무엇인지 알게 합니다. */}
-    <h1 class="sr-only">기업 공식 채용공고 통합 검색 SEARCHJOB</h1>
+    <h1 class="sr-only">기업 공식 채용공고 통합 검색 서치잡 SEARCHJOB</h1>
     {/* SNS 간편로그인 알림 띠 (2026-12-17 대표님: 큰 상자를 한 줄 띠로). 컴퓨터는 한 줄, 폰은 안내 한 줄 + 버튼 한 줄.
         팔로우·키워드·찜 알림 설명은 로그인 화면(/my/)으로 옮겼습니다. 「회원가입」이라는 말은 쓰지 않습니다.
         로그인한 브라우저(sj_member 표시)와 닫기(×)를 누른 뒤 7일 동안은 숨깁니다. member.js 가 로그인 상태를 서버에 확인해 다시 맞춥니다.

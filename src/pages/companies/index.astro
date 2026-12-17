@@ -55,7 +55,7 @@ const indCount = {};
 for (const r of rows) for (const n of r.inds) indCount[n] = (indCount[n] || 0) + 1;
 const inds = Object.entries(indCount).sort((a, b) => b[1] - a[1]);
 
-const title = '매일 확인하는 기업 | SEARCHJOB';
+const title = '매일 확인하는 기업 | 서치잡';
 const desc = `${rows.length}개 기업의 공식 채용페이지를 하루 두 번 확인합니다. `
   + `지금 뽑는 기업 ${hiring}곳, 공고 없는 기업 ${empty}곳. ${COLLECTED_AT} 기준.`;
 

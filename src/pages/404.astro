@@ -32,7 +32,7 @@ const indCount = {};
 for (const j of open) for (const n of industriesOf(j)) indCount[n] = (indCount[n] || 0) + 1;
 const inds = Object.entries(indCount).sort((a, b) => b[1] - a[1]);
 
-const title = '없는 주소입니다 | SEARCHJOB';
+const title = '없는 주소입니다 | 서치잡';
 const desc = '찾으시는 페이지가 없습니다. 끝난 공고일 수 있습니다. '
   + `지금 지원할 수 있는 공고 ${open.length.toLocaleString('ko-KR')}건에서 다시 찾아보세요.`;
 ---

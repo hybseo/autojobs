@@ -14,7 +14,7 @@
 import Base from '../layouts/Base.astro';
 import { companyPages } from '../lib.js';
 
-const title = '채용페이지 등록 요청 (기업 채용담당자) | SEARCHJOB';
+const title = '채용페이지 등록 요청 (기업 채용담당자) | 서치잡';
 const desc = '자사 공식 채용페이지의 공고를 서치잡에 노출하고 싶은 기업 채용담당자는 채용페이지 주소를 알려 주세요. 확인 후 등록하고 결과를 이메일로 알려 드립니다.';
 // 이미 수집 중인 기업이면 바로 알려 주려고 이름 목록을 싣습니다(이름·주소만).
 const known = companyPages().map((c) => ({ n: c.name, s: c.slug }));

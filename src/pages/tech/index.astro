@@ -27,7 +27,7 @@ const ordered = [...groups.entries()]
   .map(([cat, items]) => ({ cat, items, sum: items.reduce((a, b) => a + b.count, 0) }))
   .sort((a, b) => b.sum - a.sum);
 
-const title = '기술·역량으로 채용공고 찾기 | SEARCHJOB';
+const title = '기술·역량으로 채용공고 찾기 | 서치잡';
 const desc = `AUTOSAR·기능안전·반도체 설계처럼 공고가 실제로 요구하는 기술 ${tags.length}가지로 `
   + `채용공고를 찾습니다. 공고 요약에서 뽑았습니다. ${COLLECTED_AT} 기준.`;
 

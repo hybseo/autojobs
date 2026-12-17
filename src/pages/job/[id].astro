@@ -82,7 +82,11 @@ let tTitle = job.title.replace(/\s+/g, ' ').trim();
 const noCo = tTitle.replace(new RegExp(`^\\[\\s*${escRe(job.company.trim())}\\s*\\]\\s*`), '');
 if (noCo) tTitle = noCo;
 const tHead = closed ? `[마감] ${job.company} ` : `${job.company} `;
-const tTail = closed ? ' | SEARCHJOB' : ' 채용 | SEARCHJOB';
+/* 공고 제목이 이미 「…채용」·「…모집」으로 끝나면 「채용」을 또 붙이지 않습니다
+   (2026-12-17 대표님 승인). 전에는 「…경력채용 채용 | SEARCHJOB」처럼 845쪽에서 겹쳤습니다.
+   괄호로 끝나는 「(경력채용)」도 같은 경우로 봅니다. 줄이기 전 전체 제목으로 판단합니다. */
+const endsHiring = /(채용|모집)[\s)\]]*$/.test(tTitle);
+const tTail = closed || endsHiring ? ' | 서치잡' : ' 채용 | 서치잡';
 if ((tHead + tTitle + tTail).length > TITLE_MAX) {
   const room = Math.max(12, TITLE_MAX - tHead.length - tTail.length - 1);
   const cut = tTitle.slice(0, room);

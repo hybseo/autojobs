@@ -44,7 +44,7 @@ const inds = industriesOf({ companySlug: slug });
  * 제목은 짧게 두고, 그 문구는 설명문 맨 앞으로 옮깁니다. 설명문은
  * 제목보다 길게 노출됩니다.
  */
-const title = `${co.name} 채용공고 | SEARCHJOB`;
+const title = `${co.name} 채용공고 | 서치잡`;
 // 설명문에도 숫자를 넣지 않습니다. 크롤링 시점 값이 그대로 굳습니다.
 const desc = `${co.name} 공식 채용페이지에 올라온 공고를 모았습니다. `
   + `모집 직무와 마감일을 확인하고 원문으로 바로 지원하세요.`;
@@ -59,10 +59,18 @@ const schema = {
   about: { '@type': 'Organization', name: co.name },
   url: `${site}/company/${slug}/`,
 };
+/*
+ * 진행 중 공고가 0건인 기업은 검색에 싣지 않습니다 (2026-12-17 대표님 승인 「추천 4개 묶음」).
+ * 페이지와 링크는 그대로 둡니다(noindex, follow). 공고가 다시 생기면 다음 빌드에서
+ * 표시가 빠지고 사이트맵(sitemap.xml.js)에도 다시 들어갑니다.
+ * 그날 기준 584쪽 중 131쪽이 0건이었습니다. 내용이 얇은 페이지가 섞이면 구글이
+ * 사이트 전체를 낮게 볼 수 있어서입니다. 네이버 사이트맵은 12-01부터 이미 뺐습니다.
+ */
+const thin = open.length === 0;
 /* 화면 (버전2 · 2026-11-03 대표님 확정) — src/v2/views.js 의 viewCompany 가 그립니다. */
 const D = getData();
 const html = viewCompany(D, slug);
 ---
-<Base title={title} description={desc} schema={schema} nav="companies">
+<Base title={title} description={desc} schema={schema} noindex={thin} nav="companies">
   <main class="wrap" set:html={html} />
 </Base>

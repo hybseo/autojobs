@@ -46,7 +46,7 @@ const md = (d) => `${Number(d.slice(5, 7))}.${d.slice(8, 10)}`;
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 const wd = (d) => WD[new Date(`${d}T00:00:00Z`).getUTCDay()];
 
-const title = `${streak}일 연속 확인 — 점검 기록 | SEARCHJOB`;
+const title = `${streak}일 연속 확인 — 점검 기록 | 서치잡`;
 const desc = `${watched}개 기업의 공식 채용페이지를 하루 ${perDay}번 확인합니다. `
   + `${runs[0] ? runs[0].day : ''}부터 ${streak}일 연속. 날짜별 확인 시각을 그대로 공개합니다.`;
 
