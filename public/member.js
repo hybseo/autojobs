@@ -547,6 +547,12 @@
     var err = p.get('err');
     root.appendChild(el('h1', { class: 'h1' }, '로그인'));
     root.appendChild(el('p', { class: 'mem-lede' }, '관심 기업을 팔로우하고 공고를 찜하면, 새 공고와 마감 임박 소식을 알려 드립니다. 이메일·전화번호는 받지 않습니다.'));
+    // 2026-12-17 홈 알림 상자를 한 줄 띠로 줄이면서, 그 상자의 설명을 여기로 옮겼습니다.
+    var why = el('ul', { class: 'mem-promo-list' });
+    ['관심기업을 팔로우하면 그 회사에 새 공고가 올라올 때 알려 드립니다',
+      '산업·직무·기술 키워드(최대 3개)로 내 조건에 맞는 공고만 받습니다',
+      '찜한 공고는 마감이 가까워지면 다시 한 번 알려 드립니다'].forEach(function (t) { why.appendChild(el('li', null, t)); });
+    root.appendChild(why);
     if (err && ERR[err]) root.appendChild(el('p', { class: 'mem-err' }, ERR[err]));
     // 2026-11-23 앱 안 브라우저(링크드인·인스타·카카오톡 등)면 바깥 브라우저로 안내 — public/inapp.js
     var IA = window.SJInApp && window.SJInApp.inApp ? window.SJInApp : null;
@@ -987,7 +993,10 @@
   function homePromo() {
     var box = document.getElementById('home-promo');
     if (!box) return;
-    if (flagged()) loadMe().then(function (s) { box.hidden = !!(s && s.user); });
+    var off = false;
+    try { off = Number(localStorage.getItem('sj_promo_off') || 0) > Date.now(); } catch (e) { /* 무시 */ }
+    // 닫기(×)를 누른 뒤 7일 동안은 로그인이 풀려도 다시 띄우지 않습니다 (2026-12-17).
+    if (flagged()) loadMe().then(function (s) { box.hidden = !!(s && s.user) || off; });
   }
 
   headerLink();
