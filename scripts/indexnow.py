@@ -141,6 +141,14 @@ def main():
     for i in range(0, len(todo), MAX_PER_POST):
         part = todo[i:i + MAX_PER_POST]
         status, body = post(part)
+        # 처음 며칠은 키 파일 확인이 늦어 403 SiteVerificationNotCompleted 가 올 수 있습니다
+        # (2026-12-17 첫 실행). 5분 간격으로 세 번까지 다시 보냅니다.
+        for _ in range(3):
+            if status != 403 or 'SiteVerification' not in body:
+                break
+            print('키 확인이 아직 안 끝났다는 응답입니다. 5분 뒤 다시 보냅니다.')
+            time.sleep(300)
+            status, body = post(part)
         results.append((len(part), status, body))
     # 200·202 는 받음. 그 밖은 실패로 보고 상태를 저장하지 않아 다음에 다시 보냅니다.
     ok = all(s in (200, 202) for _, s, _ in results)
