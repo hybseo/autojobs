@@ -349,6 +349,12 @@ export function viewHome(D) {
     + `<div><span class="n">${num(m.always)}</span><span class="l">상시 채용</span></div>`
     + '</div>';
 
+  /* 분야로 바로 가기 — 모든 화면에서 옆으로 넘기는 한 줄로 숫자 넷 바로 아래에 둡니다
+     (2026-12-17 대표님: 「한줄로 위에 하자」). 줄 끝에 산업 전체 링크를 붙입니다. */
+  h += '<section class="sect inds"><div class="sect-h"><h2>분야로 바로 가기</h2>'
+    + '<a class="more" href="/industry/">산업 전체 →</a></div>'
+    + `<div class="tiles">${inds}<a class="tile all" href="/industry/"><span class="t">산업 전체 →</span></a></div></section>`;
+
   /* 공고 목록을 숫자 넷 바로 다음에 둡니다 (2026-12-17 대표님: 「격자 빼고 목록 올려」).
      78일 점검 격자는 홈에서 뺐습니다 — 맨 위 상태 줄의 「n일 연속」 링크와
      /scan/ 점검 기록 페이지가 같은 일을 합니다. */
@@ -363,9 +369,6 @@ export function viewHome(D) {
   h += '<section class="sect"><div class="sect-h"><h2>3일 안에 마감</h2>'
     + `<a class="more" href="/jobs/">${num(soon.length)}건 전체 →</a></div>`
     + `${listOf(D, soon, 5, 'link', '/jobs/')}</section>`;
-  h += '<section class="sect inds"><div class="sect-h"><h2>분야로 바로 가기</h2>'
-    + '<a class="more" href="/industry/">산업 전체 →</a></div>'
-    + `<div class="tiles">${inds}</div></section>`;
   return h;
 }
 
