@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-19 · 진행중 9538건 중 요약 있는 8759건을 훑어",
-  "8627건에 태그가 붙었습니다 (98.5%)."
+  "만든 날 2026-12-20 · 진행중 9542건 중 요약 있는 8755건을 훑어",
+  "8623건에 태그가 붙었습니다 (98.5%)."
  ],
  "tags": {
   "mobis-136802": [
@@ -10421,8 +10421,8 @@
    "SAP·ERP"
   ],
   "daewoong-ec182b27d9211001f7b4e221b7020000": [
-   "기타 외국어",
    "인사기획·보상",
+   "기타 외국어",
    "사무보조·어시스턴트",
    "총무·사무환경",
    "결산·세무",
@@ -11184,8 +11184,8 @@
    "결산·세무"
   ],
   "greeting-dentium-226095": [
-   "기타 외국어",
    "인사기획·보상",
+   "기타 외국어",
    "재무·자금",
    "결산·세무",
    "SAP·ERP"
@@ -30185,8 +30185,8 @@
    "콘텐츠·SNS 운영"
   ],
   "greeting-hybe-229108": [
-   "기타 외국어",
    "인사기획·보상",
+   "기타 외국어",
    "일본어"
   ],
   "greeting-hybe-229106": [
@@ -34969,11 +34969,11 @@
    "경영기획·전략",
    "LLM·생성형 AI"
   ],
-  "greenhouse-coupang-8375920": [
+  "greenhouse-coupang-8344979": [
    "PR·홍보",
    "콘텐츠·SNS 운영"
   ],
-  "greenhouse-coupang-8344979": [
+  "greenhouse-coupang-8375920": [
    "PR·홍보",
    "콘텐츠·SNS 운영"
   ],
@@ -36348,14 +36348,6 @@
    "클린룸·설비",
    "생산직·제조 현장"
   ],
-  "greeting-alvogenkorea-115972": [
-   "GMP·밸리데이션"
-  ],
-  "greeting-moreh-245757": [
-   "IR·공시",
-   "재무·자금",
-   "결산·세무"
-  ],
   "greeting-tripbtoz-227729": [
    "총무·사무환경",
    "B2B 영업",
@@ -36611,15 +36603,6 @@
   "greeting-zep-245604": [
    "제휴·사업개발",
    "구매·SCM"
-  ],
-  "workday-dongwha-XMLNAME-----HRBP-----5-12-_R1457": [
-   "인사기획·보상",
-   "채용·HR 운영",
-   "영어 업무 가능"
-  ],
-  "workday-dongwha-XMLNAME--------------_R1460": [
-   "노무사",
-   "급여·노무"
   ],
   "workday-amat-PDC-Installation-Customer-Engineer_R2629528": [
    "클린룸·설비",
@@ -45472,8 +45455,8 @@
   ],
   "greeting-polarisofficerecruit-243266": [
    "급여·노무",
-   "시설관리·FM",
    "인사기획·보상",
+   "시설관리·FM",
    "채용·HR 운영",
    "총무·사무환경"
   ],
@@ -53056,7 +53039,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1059,
+   "count": 1058,
    "link": true
   },
   "Python": {
@@ -53182,13 +53165,13 @@
   "결산·세무": {
    "slug": "accounting-closing",
    "cat": "재무·회계·법무",
-   "count": 345,
+   "count": 344,
    "link": true
   },
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 344,
+   "count": 343,
    "link": true
   },
   "공공사업·제안": {
@@ -53398,7 +53381,7 @@
   "채용·HR 운영": {
    "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 173,
+   "count": 172,
    "link": true
   },
   "설비보전·정비": {
@@ -53656,7 +53639,7 @@
   "GMP·밸리데이션": {
    "slug": "gmp",
    "cat": "품질·안전·인증",
-   "count": 109,
+   "count": 108,
    "link": true
   },
   "ROS·로봇 SW": {
@@ -53689,15 +53672,15 @@
    "count": 104,
    "link": true
   },
-  "인사기획·보상": {
-   "slug": "hr-compensation",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 104,
-   "link": true
-  },
   "데이터 모델링": {
    "slug": "data-modeling",
    "cat": "데이터 엔지니어링 세부",
+   "count": 103,
+   "link": true
+  },
+  "인사기획·보상": {
+   "slug": "hr-compensation",
+   "cat": "업무 영역 — 인사·경영",
    "count": 103,
    "link": true
   },
@@ -53767,15 +53750,15 @@
    "count": 91,
    "link": true
   },
-  "IR·공시": {
-   "slug": "ir-disclosure",
-   "cat": "재무·회계·법무",
-   "count": 90,
-   "link": true
-  },
   "엑셀 고급": {
    "slug": "advanced-excel",
    "cat": "업무 시스템",
+   "count": 89,
+   "link": true
+  },
+  "IR·공시": {
+   "slug": "ir-disclosure",
+   "cat": "재무·회계·법무",
    "count": 89,
    "link": true
   },
@@ -53881,12 +53864,6 @@
    "count": 76,
    "link": true
   },
-  "급여·노무": {
-   "slug": "payroll-labor",
-   "cat": "인사·구매·운영",
-   "count": 74,
-   "link": true
-  },
   "RTL·Verilog": {
    "slug": "rtl-verilog",
    "cat": "반도체 설계",
@@ -53902,6 +53879,12 @@
   "품질검사·QC": {
    "slug": "quality-inspection",
    "cat": "업무 영역 — 생산·품질·설비",
+   "count": 73,
+   "link": true
+  },
+  "급여·노무": {
+   "slug": "payroll-labor",
+   "cat": "인사·구매·운영",
    "count": 73,
    "link": true
   },
@@ -54463,12 +54446,6 @@
    "count": 24,
    "link": true
   },
-  "노무사": {
-   "slug": "labor-attorney",
-   "cat": "전문 자격",
-   "count": 23,
-   "link": true
-  },
   "DFT·테스트": {
    "slug": "dft",
    "cat": "반도체 설계",
@@ -54479,6 +54456,12 @@
    "slug": "cell-antibody",
    "cat": "바이오·제약·화학",
    "count": 23,
+   "link": true
+  },
+  "노무사": {
+   "slug": "labor-attorney",
+   "cat": "전문 자격",
+   "count": 22,
    "link": true
   },
   "AUTOSAR": {
