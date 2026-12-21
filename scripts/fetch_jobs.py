@@ -13,7 +13,9 @@
 """
 import json
 import re
+import signal
 import sys
+import time
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 
@@ -96,6 +98,62 @@ STALE_DAYS = 7
 # 자세한 내용은 scripts/adapters/ninehire.py 머리말에 적어 두었습니다.
 # 같은 글자가 양쪽 파일에 적혀 있어야 합니다.
 BLOCKED = "[차단] "
+
+# 회사 하나에 쓸 수 있는 최대 시간 (2026-12-22 대표님 승인)
+# ---------------------------------------------------------
+# 2026-12-17 09:18 회차와 2026-12-22 00:17 회차가 똑같이 잡알리오
+# (공공기관 (에너지·교통·건설), ats=alio)에서 응답 없이 30분 넘게 멈췄고,
+# 그대로 워크플로 전체 제한(당시 180분)에 걸려 취소됐습니다. 취소되면
+# 그때까지 2시간 넘게 모은 공고가 한 건도 저장되지 않습니다.
+#
+# 어댑터 안의 요청 시간 제한(timeout)은 요청 한 번에만 걸립니다.
+# 잡알리오는 기관 48곳 × 요청마다 30초 × 3회 재시도라, 사이트가
+# 응답을 안 하면 회사 하나에 한 시간 넘게 걸릴 수 있습니다.
+#
+# 그래서 회사 단위로 시간을 잽니다. 정해진 시간을 넘기면 그 회사만
+# 수집 실패로 처리하고(지난 회차 공고는 carry_over 로 그대로 유지),
+# 다음 회사로 넘어갑니다.
+#
+#   기본 10분     평소 가장 오래 걸리는 회사가 7분 남짓입니다
+#                 (토스·파마리서치·CJ올리브영·메가존클라우드, 12월 실측).
+#   잡알리오 3분  평소 70~95초입니다.
+#
+# 이 시간을 넘긴 회사가 매 회차 같다면, 수집할 공고가 늘어난 것인지
+# 로그의 「시간 상한」 줄로 확인하고 아래 숫자를 올리세요.
+COMPANY_TIME_LIMIT = 600
+ATS_TIME_LIMIT = {"alio": 180}
+
+
+class CollectTimeout(BaseException):
+    """회사 하나의 수집 시간이 상한을 넘었다는 표시.
+
+    Exception 이 아니라 BaseException 을 상속합니다. 어댑터 안의
+    재시도 코드가 except Exception 으로 오류를 삼키고 다시 시도하는
+    곳이 많아서(예: alio._get), Exception 이면 상한에 걸려도 어댑터가
+    삼키고 계속 돌아 버립니다.
+    """
+
+
+def _on_alarm(signum, frame):
+    raise CollectTimeout()
+
+
+def fetch_with_limit(adapter, company):
+    """company 를 수집하되 시간 상한을 넘기면 CollectTimeout 을 냅니다.
+
+    리눅스 타이머(SIGALRM)를 씁니다. 깃허브 Actions(우분투)에서 돕니다.
+    타이머가 없는 환경(윈도우)에서는 상한 없이 예전처럼 돕니다.
+    """
+    limit = ATS_TIME_LIMIT.get(company["ats"], COMPANY_TIME_LIMIT)
+    if not hasattr(signal, "setitimer"):
+        return adapter.fetch(company), limit
+    old = signal.signal(signal.SIGALRM, _on_alarm)
+    signal.setitimer(signal.ITIMER_REAL, limit)
+    try:
+        return adapter.fetch(company), limit
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
 
 
 def load_previous():
@@ -654,10 +712,17 @@ def main():
 
     jobs, failed, blocked, carried = [], [], [], 0
     for c in companies:
+        started = time.monotonic()
         try:
-            got = adapters.load(c["ats"]).fetch(c)
-        except Exception as e:
-            msg = str(e)
+            got, _limit = fetch_with_limit(adapters.load(c["ats"]), c)
+        except (Exception, CollectTimeout) as e:
+            if isinstance(e, CollectTimeout):
+                limit = ATS_TIME_LIMIT.get(c["ats"], COMPANY_TIME_LIMIT)
+                msg = (f"시간 상한 {str(limit // 60) + '분' if limit >= 60 else str(limit) + '초'}을 넘겨 이번 회차는 건너뜁니다 "
+                       f"({int(time.monotonic() - started)}초). 사이트가 응답하지 "
+                       f"않거나 매우 느립니다.")
+            else:
+                msg = str(e)
             if msg.startswith(BLOCKED):
                 # 상대가 방화벽으로 막은 경우입니다. 고칠 것이 없으니
                 # 실패로 세지 않고 한 줄만 남깁니다. 다음 회차에도 계속
