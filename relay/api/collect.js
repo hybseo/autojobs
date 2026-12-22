@@ -102,7 +102,11 @@ async function timed(url, init) {
       ms: Date.now() - t,
     };
   } catch (e) {
-    return { status: 0, error: ac.signal.aborted ? 'timeout' : String(e && e.message || e), ms: Date.now() - t };
+    // fetch 는 이유를 cause 에 담습니다. 'fetch failed' 만으로는 인증서 문제인지
+    // 접속 거부인지 알 수 없어 함께 돌려줍니다 (2026-12-22).
+    const why = e && e.cause && (e.cause.code || e.cause.message);
+    const msg = String(e && e.message || e) + (why ? ` (${why})` : '');
+    return { status: 0, error: ac.signal.aborted ? 'timeout' : msg, ms: Date.now() - t };
   } finally {
     clearTimeout(tm);
   }
