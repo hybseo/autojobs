@@ -146,15 +146,99 @@ def list_open():
     return rows
 
 
+# ─── 인크루트 우리은행 목록 (2026-12-22 대표님 「시험해 봐」) ─────────
+#
+# www.woorifg.com 이 2026-12-17 무렵부터 해외 서버(GitHub)의 접속을 막습니다
+# (403, 서울 중계로도 403, 실제 브라우저는 Cloudflare 자동 접속 확인 화면).
+# 자동 접속 확인을 억지로 넘기지 않습니다.
+#
+# 우리은행 공고는 원래 인크루트가 만든 우리은행 전용 채용 사이트로 열립니다
+# (대표님이 예외로 둔 곳). 그 사이트의 목록은 GitHub 서버에서도 열립니다.
+#
+#   목록  GET https://recruit.incruit.com/wooribank/job   (euc-kr)
+#         <a href="//recruit.incruit.com/wooribank/job/{id}">
+#           <strong class="title">제목</strong>
+#           <span class="day"><strong>접수시간</strong> <em>2026.09.09 00:00 ~ 2027.09.15 23:59</em></span>
+#   2026-12-22 확인: 27건, 쪽 나눔 없음.
+#
+# 이 사이트에는 우리은행 공고만 있습니다. 우리벤처파트너스·우리금융에프앤아이
+# 같은 다른 그룹사 공고는 woorifg.com 에만 있어서, woorifg.com 이 열리지 않는
+# 동안에는 빠집니다. (우리카드는 그리팅 항목 wooricard 로 따로 모읍니다.)
+#
+# 그래서 woorifg.com 을 먼저 열고, 열리지 않을 때만 이 목록을 씁니다.
+# 인크루트 공고의 id 는 어느 쪽으로 받든 woorifg-ib-{인크루트 번호} 로 둡니다.
+# 받는 길이 바뀌어도 같은 공고가 같은 id 를 갖게 하려는 것입니다.
+IB_LIST = "https://recruit.incruit.com/wooribank/job"
+IB_ROW = re.compile(
+    r'<a href="(?:https?:)?//recruit\.incruit\.com/wooribank/job/(\d+)"[^>]*>\s*'
+    r'<strong class="title">(.*?)</strong>\s*'
+    r'<span class="day"><strong>접수시간</strong>\s*<em>(.*?)</em>', re.S)
+IB_ID = re.compile(r"recruit\.incruit\.com/wooribank/job/(\d+)")
+
+
+def list_incruit():
+    raw = _get(IB_LIST, enc="cp949", legacy=False)
+    rows, seen = [], set()
+    for jid, title, days in IB_ROW.findall(raw):
+        if jid in seen:
+            continue
+        seen.add(jid)
+        d = re.findall(DAY, days)
+        rows.append({"jid": jid, "title": _text(title),
+                     "start": _ymd(*d[0]) if d else "",
+                     "close": _ymd(*d[1]) if len(d) > 1 else ""})
+    if not rows:
+        raise RuntimeError("인크루트 우리은행 목록에서 공고를 찾지 못했습니다. " + IB_LIST)
+    return rows
+
+
+def _job_id(x):
+    m = IB_ID.search(x.get("url") or "")
+    return f"woorifg-ib-{m.group(1)}" if m else f"woorifg-{x['seq']}"
+
+
+def _from_incruit(company):
+    print("      · 우리금융그룹 사이트가 열리지 않아 인크루트 우리은행 목록으로 받습니다 (우리은행 공고만).")
+    jobs = []
+    for x in list_incruit():
+        url = f"https://recruit.incruit.com/wooribank/job/{x['jid']}"
+        body, start, close = detail(url)
+        image_only = len(_text(body)) < 50 and "<img" in body.lower()
+        jobs.append({
+            "id": f"woorifg-ib-{x['jid']}",
+            "unit": "공고",
+            "company": "우리은행",
+            "companySlug": company["slug"],
+            "title": x["title"],
+            "location": "",
+            # 인크루트 목록에는 신입/경력 칸이 없습니다. 지어내지 않습니다.
+            "career": "무관",
+            "postedAt": start or x["start"],
+            "closesAt": close or x["close"],
+            "dday": None,
+            "multiRole": image_only,
+            "sourceTitle": "",
+            "sourceUrl": url,
+            "description": "" if image_only else body,
+        })
+        time.sleep(0.3)
+    return jobs
+
+
 def fetch(company):
     name, slug = company["name"], company["slug"]
+    try:
+        rows = list_open()
+    except Exception as e:
+        print(f"      ! 우리금융그룹 목록을 못 열었습니다 {type(e).__name__}: {str(e)[:120]}")
+        return _from_incruit(company)
     jobs = []
-    for x in list_open():
+    for x in rows:
         body, start, close = detail(x["url"]) if x["url"] else ("", "", "")
         # 본문이 이미지 한 장뿐이면 세부 내용을 읽을 수 없으니 원문으로 보냅니다.
         image_only = len(_text(body)) < 50 and "<img" in body.lower()
         jobs.append({
-            "id": f"woorifg-{x['seq']}",
+            "id": _job_id(x),
             "unit": "공고",
             "company": x["company"] or name,
             "companySlug": slug,
