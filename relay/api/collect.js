@@ -54,6 +54,8 @@ const ALLOW_SUFFIX = [
   'www.woorifg.com',
   'join.poongsan.co.kr',
   'recruit.sfa.co.kr',
+  // 2026-12-22: 목록 API 가 424 를 돌려줘, 국내에서 물으면 다른지 확인하려고 추가.
+  'ecoprorecruit.co.kr',
 ];
 
 // 수집기가 실제로 보내는 헤더만 통과시킵니다. 그 외(예: Host, Cookie)는
