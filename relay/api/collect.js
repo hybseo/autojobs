@@ -48,6 +48,12 @@ const ALLOW_SUFFIX = [
   'career.kohyoung.com',
   'recruit.livsmed.com',
   'clobotroas-recruit.com',
+  // 2026-12-22 대표님 지시("우리 국내 중계 서버로 하면 되잖아"): 아래 세 곳이
+  // 12-17~18 부터 깃허브 액션(해외)에서 보내는 요청을 사이트 첫 화면까지
+  // 403·인증서 오류로 막습니다. 헤더는 그대로 두고 보내는 위치만 서울로 옮깁니다.
+  'www.woorifg.com',
+  'join.poongsan.co.kr',
+  'recruit.sfa.co.kr',
 ];
 
 // 수집기가 실제로 보내는 헤더만 통과시킵니다. 그 외(예: Host, Cookie)는
