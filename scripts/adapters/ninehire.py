@@ -93,6 +93,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 import relay_client
 
 API = "/_backend/identity-access/homepage/recruitments"
@@ -384,7 +386,7 @@ def _body(url):
         "Referer": f"https://{host}/",
     })
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             page = r.read().decode("utf-8", "replace")
         m = NEXT_DATA.search(page)
         if not m:

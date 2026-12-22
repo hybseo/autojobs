@@ -46,6 +46,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 BASE = "https://www.coasiacareers.com"
 LIST_API = BASE + "/recruit_list_ajax.php"
 LIST_PAGE = BASE + "/recruit.php"
@@ -78,7 +80,7 @@ def _post(page):
     last = None
     for i in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

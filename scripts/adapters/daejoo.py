@@ -40,6 +40,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://www.daejoo.co.kr"
 LIST = BASE + "/kr/career/recruit_list.php"
 VIEW = BASE + "/kr/career/recruit_view.php?pid={}"
@@ -64,7 +66,7 @@ def _get(url):
     last = None
     for i in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with net.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

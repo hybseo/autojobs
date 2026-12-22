@@ -34,6 +34,8 @@ import html
 import urllib.parse
 import urllib.request
 
+import net
+
 API = "https://{}.breezy.hr/json?verbose=true"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -68,7 +70,7 @@ def _pick(row, key):
 def _get(url):
     req = urllib.request.Request(url, headers={
         "Accept": "application/json", "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return json.load(r)
 
 

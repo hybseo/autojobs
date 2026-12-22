@@ -68,6 +68,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 API = "https://api.inhr.co.kr/v1/recruit/jd/list"
 
 # 그룹 통합 채용. 계열사 공고를 한 번에 줍니다.
@@ -116,7 +118,7 @@ def _ticket(co):
             headers={"Content-Type": "application/x-www-form-urlencoded",
                      "Accept": "application/json", "User-Agent": UA,
                      "x-vwr-target": co})
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             d = (json.load(r) or {}).get("data") or {}
         if d.get("status") == "enter" and d.get("ticket"):
             return d["ticket"]
@@ -138,7 +140,7 @@ def _post(body, url=None, extra=None):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 400:

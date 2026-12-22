@@ -17,6 +17,11 @@ on:
         type: string
         required: false
         default: ''
+      full:
+        description: '등록된 회사 전부를 수집하고 점검까지 하되 저장은 하지 않음 (결과는 아티팩트로 받음)'
+        type: boolean
+        required: false
+        default: false
       relay:
         description: 'dumps 를 머리글 위장 없이 서울 중계로만 보냄 (국내 서버만으로 되는지 확인용)'
         type: boolean
@@ -26,14 +31,38 @@ on:
 jobs:
   try:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: ${{ inputs.full && 240 || 60 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       # 봇 차단 사이트(롯데그룹)는 진짜 브라우저로 엽니다 (2026-11-27). 공고갱신과 같게 깔아 둡니다.
       - run: pip install --quiet playwright && python -m playwright install --with-deps chromium || echo "브라우저 설치 실패"
+      # 수집기 공통 코드를 고쳤을 때 쓰는 전체 시험 (2026-12-22).
+      # 공고 갱신과 똑같이 수집·태그·자가진단·회사별 점검까지 하고, 커밋만
+      # 하지 않습니다. 수집처에 요청이 한 번 더 가므로 꼭 필요할 때만 돌리세요.
+      - uses: actions/setup-node@v4
+        if: inputs.full
+        with: { node-version: '22' }
+      - name: 전체 시험 수집 (저장 안 함)
+        if: inputs.full
+        env:
+          COLLECT_RELAY_URL: ${{ secrets.COLLECT_RELAY_URL }}
+          COLLECT_RELAY_KEY: ${{ secrets.COLLECT_RELAY_KEY }}
+        run: |
+          set -o pipefail
+          python -u scripts/fetch_jobs.py | tee /tmp/fetch.log
+          node scripts/career_from_summary.mjs
+          node scripts/build_tags.mjs
+          python scripts/check.py --log /tmp/fetch.log
+          python scripts/watch_collect.py --log /tmp/fetch.log
+          mkdir -p /tmp/out && cp /tmp/fetch.log src/data/{jobs,job-tags,scans,job-redirects,collect-watch}.json /tmp/out/
+      - uses: actions/upload-artifact@v4
+        if: inputs.full
+        with: { name: full-try, path: /tmp/out, retention-days: 3 }
+
       - name: 시험 실행
+        if: ${{ !inputs.full }}
         env:
           ONLY: ${{ inputs.only }}
           DUMPS: ${{ inputs.dumps }}

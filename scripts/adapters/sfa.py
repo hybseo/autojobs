@@ -49,6 +49,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://recruit.sfa.co.kr"
 LIST_URL = BASE + "/sfa/recruit"
 
@@ -74,7 +76,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

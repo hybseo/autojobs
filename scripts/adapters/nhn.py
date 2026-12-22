@@ -72,6 +72,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://careers.nhn.com"
 API = BASE + "/v1/job-postings"
 SITE = BASE + "/recruits/{}?type=list"
@@ -107,7 +109,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError:
             raise

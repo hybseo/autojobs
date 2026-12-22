@@ -76,6 +76,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://recruit.chamc.co.kr"
 LIST_API = BASE + "/recruit/announcement/recruitAnnouncementListMain.ckd"
 LIST_PAGE = BASE + "/page.ckd#/main"
@@ -102,7 +104,7 @@ def _post(body):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError:
             raise

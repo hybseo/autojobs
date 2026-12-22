@@ -47,6 +47,8 @@ import re
 import time
 import urllib.request
 
+import net
+
 API = "https://jobs.gem.com/api/public/graphql/batch"
 PAGE = "https://jobs.gem.com/{}/{}"
 
@@ -72,7 +74,7 @@ def _post(op, query, variables):
     req = urllib.request.Request(API, data=body, method="POST", headers={
         "Content-Type": "application/json", "Accept": "application/json",
         "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         data = json.load(r)
     one = data[0] if isinstance(data, list) and data else data
     if not isinstance(one, dict) or one.get("errors"):

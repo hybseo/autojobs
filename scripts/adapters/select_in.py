@@ -64,6 +64,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 # 첫 요청에서 받은 쿠키(세션)를 다음 요청에 실어 보냅니다.
 # 서버가 세션을 만든 뒤에야 전체 화면을 주는 경우가 있습니다.
 _OPENER = urllib.request.build_opener(
@@ -111,7 +113,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with _OPENER.open(req, timeout=25) as r:
+            with net.call(lambda: _OPENER.open(req, timeout=25)) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

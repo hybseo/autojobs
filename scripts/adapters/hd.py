@@ -54,6 +54,8 @@ import re
 import html
 import urllib.error
 import urllib.request
+
+import net
 from datetime import datetime, timedelta, timezone
 
 LIST_URL = ("https://recruit.hd.com/api/v1/jobda/getRecruitNoticeList"
@@ -87,7 +89,7 @@ def _get(url):
         "Connection": "close",
     })
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         # 어느 단계에서 막혔는지 알 수 있게 응답 앞부분을 남깁니다.

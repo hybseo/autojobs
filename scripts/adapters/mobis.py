@@ -119,6 +119,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 try:
     from . import recruiter
 except ImportError:          # 패키지 밖에서 직접 돌릴 때
@@ -201,7 +203,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

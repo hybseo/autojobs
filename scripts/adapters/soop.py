@@ -63,6 +63,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 BASE = "https://recruit.sooplive.com"
 LIST_URL = BASE + "/recruit_list.php"
 
@@ -99,7 +101,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

@@ -37,6 +37,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://www.cammsys.net"
 LIST = BASE + "/kor/recruit/notice"
 VIEW = BASE + "/kor/recruit/notice?viewMode=view&idx={}"
@@ -63,7 +65,7 @@ def _get(url):
     last = None
     for i in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with net.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

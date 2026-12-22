@@ -170,7 +170,11 @@ jobs:
         env:
           COLLECT_RELAY_URL: ${{ secrets.COLLECT_RELAY_URL }}
           COLLECT_RELAY_KEY: ${{ secrets.COLLECT_RELAY_KEY }}
-        run: python -u scripts/fetch_jobs.py | tee /tmp/fetch.log
+        # pipefail 이 없으면 파이썬이 오류로 죽어도 tee 가 성공해서 이 단계가
+        # 초록불이 됩니다 (2026-12-22 코드 점검에서 재현).
+        run: |
+          set -o pipefail
+          python -u scripts/fetch_jobs.py | tee /tmp/fetch.log
 
       # 수집 뒤 두 단계 (2026-11-02 추가)
       # ---------------------------------

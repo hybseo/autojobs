@@ -116,7 +116,10 @@ def metrics(jobs):
             continue
         p["fresh"] += 1
         p["jobs"][j.get("id")] = (j.get("closesAt") or "").strip()
-        if text_len(j.get("description")) < EMPTY_CHARS:
+        # bodyStale 은 이번에 본문을 못 받아 지난 본문을 둔 공고입니다. 화면에는
+        # 본문이 있어도 수집은 실패한 것이라 「본문 빔」으로 셉니다. 그래야
+        # 회사가 화면 구조를 바꿔 본문이 끊긴 것을 계속 잡을 수 있습니다.
+        if j.get("bodyStale") or text_len(j.get("description")) < EMPTY_CHARS:
             p["empty"] += 1
     return per
 
@@ -126,9 +129,11 @@ def failures_from_log(path, names):
 
     fetch_jobs.py 는 회사마다 두 칸 들여 쓴 한 줄을 남깁니다.
       「  ! 회사명: 사유」  오류
-      「  · 회사명: 사유」  상대가 막음([차단])
-    「  · 」로 시작하는 다른 안내 줄도 있어서, 등록된 회사 이름과 정확히
-    맞는 것만 셉니다. 공고 하나하나의 상세 오류는 더 깊이 들여 써서
+      「  · 회사명: [차단] 사유」  상대가 막음
+    「  · 」로 시작하는 줄은 [차단] 이 붙은 것만 셉니다. 어댑터가 「  · 쿠쿠:
+    접수중 3건 (마감 17건 제외)」 같은 안내를 같은 모양으로 찍는데, 전에는
+    그것까지 차단으로 읽어 멀쩡한 쿠쿠·대주전자재료·시프트업·빅텍이 닷새 동안
+    오류로 걸려 있었습니다 (2026-12-22 코드 점검). 공고 하나하나의 상세 오류는 더 깊이 들여 써서
     여기에 걸리지 않습니다.
     """
     out = {}
@@ -141,9 +146,12 @@ def failures_from_log(path, names):
         return out
     for m in re.finditer(r"^  ([!·]) (.+?): (.*)$", text, re.M):
         name = m.group(2).strip()
+        if m.group(1) == "·" and not m.group(3).startswith("[차단]"):
+            continue
         if name in names:
             kind = "오류" if m.group(1) == "!" else "차단"
-            out[names[name]] = f"{kind}: {m.group(3).strip()[:80]}"
+            why = m.group(3).removeprefix("[차단]").strip()
+            out[names[name]] = f"{kind}: {why[:80]}"
     return out
 
 

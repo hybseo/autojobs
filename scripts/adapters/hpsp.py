@@ -65,6 +65,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://thehpsp.com"
 BOARD = BASE + "/bbs/board.php?bo_table=career"
 DETAIL = BASE + "/bbs/board.php?bo_table=career&wr_id={}"
@@ -96,7 +98,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

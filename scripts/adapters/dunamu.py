@@ -136,6 +136,8 @@ import time
 import urllib.request
 import urllib.error
 
+import net
+
 # fetch_jobs.py 와 같은 표식입니다. 이걸 앞에 붙여 예외를 내면 로그에
 # "실패" 가 아니라 "차단" 으로 올라갑니다. 우리가 고칠 수 없는 것과
 # 우리 버그를 섞지 않기 위한 약속입니다.
@@ -172,7 +174,7 @@ BODY_FALLBACK = re.compile(
 def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             return r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         # 403 은 CloudFront 가 엣지에서 거부하는 것입니다. 머리말의

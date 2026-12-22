@@ -50,6 +50,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 BASE = "https://careers.kakao.com"
 LIST = BASE + "/public/api/job-list?page={}&company=ALL&part={}"
 VIEW = BASE + "/jobs/{}"
@@ -76,7 +78,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError:
             raise

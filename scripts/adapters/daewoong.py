@@ -81,6 +81,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 BASE = "https://career.daewoong.co.kr"
 LIST_URL = BASE + "/apply/posting"
 # Webflow 컬렉션 식별자. 사이트를 다시 만들면 바뀝니다.
@@ -162,7 +164,7 @@ def _get(url):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

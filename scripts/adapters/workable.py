@@ -77,6 +77,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 API = "https://apply.workable.com/api/v3/accounts/{}/jobs"
 DETAIL_API = "https://apply.workable.com/api/v1/accounts/{}/jobs/{}"
 SITE = "https://apply.workable.com/{}/j/{}/"
@@ -106,7 +108,7 @@ def _post(code, body):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError:
             raise
@@ -120,7 +122,7 @@ def _post(code, body):
 def _get(url):
     req = urllib.request.Request(url, headers={
         "Accept": "application/json", "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return json.load(r)
 
 

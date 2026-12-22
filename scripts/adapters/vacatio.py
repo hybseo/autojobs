@@ -37,6 +37,8 @@ import json
 import re
 import time
 import urllib.request
+
+import net
 from datetime import datetime, timedelta, timezone
 
 BASE = "https://vacatio.us"
@@ -61,7 +63,7 @@ def _get(url):
     req = urllib.request.Request(url, headers={
         "Accept": "text/html", "User-Agent": UA,
         "Accept-Language": "ko-KR,ko;q=0.9"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return r.read().decode("utf-8", "replace")
 
 

@@ -59,8 +59,24 @@ def _relay_fetch(url, method, headers, body, timeout):
             **({"x-collect-key": RELAY_KEY} if RELAY_KEY else {}),
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        out = json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            out = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        # 여기로 오는 HTTP 오류는 대상 사이트가 아니라 중계 서버 자신이 낸
+        # 것입니다(대상 사이트의 상태 코드는 200 응답 안의 status 로 옵니다).
+        # 그대로 올리면 회사가 403·504 를 준 것처럼 보이고, 재시도도 타지
+        # 않았습니다 (2026-12-22 코드 점검).
+        try:
+            why = json.loads(e.read().decode("utf-8")).get("error") or ""
+        except Exception:
+            why = ""
+        if e.code in (400, 403, 405):      # 설정 문제라 다시 걸어도 같습니다
+            raise RuntimeError(
+                f"중계 서버가 거절했습니다({e.code} {why}). "
+                f"{'암호(COLLECT_RELAY_KEY)' if e.code == 403 else '허용 주소(relay/api/collect.js)'}"
+                "를 확인하세요.") from None
+        raise urllib.error.URLError(f"중계 서버 오류 {e.code} {why}".strip()) from None
 
     if not out.get("ok"):
         # 중계 서버 자체가 실패(타임아웃 등). 일시적 오류로 보고

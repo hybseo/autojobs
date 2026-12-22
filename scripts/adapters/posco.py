@@ -90,6 +90,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import net
+
 BASE = "https://recruit.posco.com"
 LIST_API = BASE + "/h22a01-recruit/H22A1000/list"
 LIST_PAGE = BASE + "/h22a01-front/H22A1000.html"
@@ -123,7 +125,7 @@ def _req(url):
     last = None
     for i in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with net.urlopen(req, timeout=30) as r:
                 return json.load(r)
         except urllib.error.HTTPError:
             raise

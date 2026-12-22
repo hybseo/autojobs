@@ -55,6 +55,8 @@ import re
 import urllib.error
 import urllib.request
 
+import net
+
 API = "https://api-recruiter.recruiter.co.kr"
 
 # API 가 주는 careerType → 화면 표기.
@@ -124,7 +126,7 @@ def _post(path, prefix, body):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with net.urlopen(req, timeout=25) as r:
                 return json.load(r)
         except urllib.error.HTTPError:
             raise                      # 400·404 는 다시 걸어도 같습니다.
@@ -138,7 +140,7 @@ def _post(path, prefix, body):
 def _get(path, prefix):
     req = urllib.request.Request(
         API + path, headers={"prefix": _host(prefix)})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with net.urlopen(req, timeout=20, conn=True) as r:
         return json.load(r)
 
 

@@ -38,6 +38,8 @@ import time
 import urllib.parse
 import urllib.request
 
+import net
+
 API = "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true"
 
 # 회사가 Greenhouse 를 자기 서버로 감싸 두는 경우가 있습니다.
@@ -72,7 +74,7 @@ KOREA = re.compile(
 def _get(url):
     req = urllib.request.Request(url, headers={
         "Accept": "application/json", "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return json.load(r)
 
 
@@ -111,7 +113,7 @@ def _get_html(url):
     req = urllib.request.Request(url, headers={
         "Accept": "text/html", "User-Agent": UA,
         "Accept-Language": "ko-KR,ko;q=0.9"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return r.read().decode("utf-8", "replace")
 
 

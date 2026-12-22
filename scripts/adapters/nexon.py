@@ -85,6 +85,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 API = "https://career-gateway.nexon.com/career/v1/open/job-posts"
 CORPS = "https://career-gateway.nexon.com/career/v1/open/corps"
 SITE = "https://careers.nexon.com/recruit/{}"
@@ -125,7 +127,7 @@ def _post(body):
     last = None
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with net.urlopen(req, timeout=40) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 403:

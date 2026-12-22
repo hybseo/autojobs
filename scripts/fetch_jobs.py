@@ -3,15 +3,21 @@
 등록된 모든 기업의 접수중 공고를 수집해 src/data/jobs.json 을 갱신합니다.
 
   python scripts/fetch_jobs.py                 전체 수집
-  python scripts/fetch_jobs.py --ats recruiter  특정 ATS 만
+  python scripts/fetch_jobs.py --ats recruiter  특정 ATS 만 (다른 회사 공고는 그대로 둠)
   python scripts/fetch_jobs.py --dry-run        파일을 쓰지 않고 건수만 확인
+  python scripts/fetch_jobs.py --workers 1      동시에 돌리지 않고 한 줄로
 
 이 파일은 지휘만 합니다. 실제 수집은 scripts/adapters/ 안의 어댑터가 합니다.
 기업을 추가할 때는 src/data/companies.json 만 고치면 됩니다. 이 파일은 건드리지 마세요.
 새 채용 시스템을 붙일 때만 scripts/adapters/ 에 파일을 하나 추가하면 됩니다.
 자세한 규약은 scripts/adapters/__init__.py 를 보세요.
 """
+import contextlib
+import html
+import io
 import json
+import multiprocessing
+import queue
 import re
 import signal
 import sys
@@ -156,6 +162,20 @@ def fetch_with_limit(adapter, company):
         signal.signal(signal.SIGALRM, old)
 
 
+# 동시에 돌리는 줄 수 (2026-12-22 대표님 승인)
+# -------------------------------------------
+# 579곳을 한 줄로 돌면 130분이 걸렸습니다. 그중 절반이 그리팅 275곳입니다.
+# 채용 시스템(ats)마다 한 줄을 세우고 여러 줄을 동시에 돌립니다.
+#
+# 한 시스템에는 언제나 한 줄만 갑니다. 그래서 상대 서버가 받는 요청 속도는
+# 예전과 같습니다. 같은 회사 서버를 쓰는 시스템은 SAME_HOST 로 한 줄에 묶습니다.
+#
+# 줄마다 프로세스를 따로 씁니다. 회사별 시간 상한(SIGALRM)이 프로세스의 주
+# 스레드에서만 걸리기 때문에 스레드로는 할 수 없습니다.
+WORKERS = 4
+SAME_HOST = {"greeting_link": "greeting", "recruiter_v1": "recruiter"}
+
+
 def load_previous():
     """지난 회차의 jobs.json 을 읽습니다. 없거나 깨졌으면 빈 목록입니다."""
     if not OUT.exists():
@@ -165,6 +185,117 @@ def load_previous():
     except Exception as e:
         print(f"  ! 기존 jobs.json 을 읽지 못했습니다: {e}")
         return []
+
+
+def collect_one(company):
+    """회사 하나를 수집합니다. (공고 목록, 오류 글, 찍힌 로그, 걸린 초)
+
+    오류는 여기서 글자로 바꿔 돌려줍니다. 어댑터가 찍는 줄은 모아 두었다가
+    한꺼번에 찍습니다. 여러 줄이 동시에 돌면 회사끼리 섞이기 때문입니다.
+    """
+    started = time.monotonic()
+    out = io.StringIO()
+    got, msg = [], None
+    net.reset()
+    try:
+        with contextlib.redirect_stdout(out):
+            got, _limit = fetch_with_limit(adapters.load(company["ats"]), company)
+    except CollectTimeout:
+        limit = ATS_TIME_LIMIT.get(company["ats"], COMPANY_TIME_LIMIT)
+        msg = (f"시간 상한 {str(limit // 60) + '분' if limit >= 60 else str(limit) + '초'}을 넘겨 이번 회차는 건너뜁니다 "
+               f"({int(time.monotonic() - started)}초). 사이트가 응답하지 "
+               f"않거나 매우 느립니다.")
+    except Exception as e:
+        msg = str(e) or type(e).__name__
+    return got, msg, out.getvalue(), time.monotonic() - started
+
+
+def _lane_worker(lanes, results):
+    """남은 줄을 하나씩 가져와 그 줄의 회사를 차례로 수집합니다."""
+    while True:
+        try:
+            lane = lanes.get(timeout=10)
+        except queue.Empty:
+            return
+        for idx, company in lane:
+            results.put((idx, collect_one(company)))
+
+
+def collect_all(companies, workers):
+    """모든 회사를 수집하며 (순번, 결과) 를 끝나는 대로 하나씩 내놓습니다.
+
+    결과를 못 돌려준 회사(프로세스가 통째로 죽은 경우 등)는 오류로 내놓습니다.
+    그러면 다른 실패와 똑같이 지난 회차 공고가 유지됩니다.
+    """
+    lanes = {}
+    for i, c in enumerate(companies):
+        lanes.setdefault(SAME_HOST.get(c["ats"], c["ats"]), []).append((i, c))
+    workers = min(workers, len(lanes))
+    if workers <= 1 or "fork" not in multiprocessing.get_all_start_methods():
+        for i, c in enumerate(companies):
+            yield i, collect_one(c)
+        return
+
+    ctx = multiprocessing.get_context("fork")
+    todo, results = ctx.Queue(), ctx.Queue()
+    # 프로세스를 먼저 띄우고 일감을 넣습니다. 일감을 넣으면 안쪽에서 스레드가
+    # 생기는데, 스레드가 있는 채로 프로세스를 가르면 멈출 수 있습니다.
+    procs = [ctx.Process(target=_lane_worker, args=(todo, results), daemon=True)
+             for _ in range(workers)]
+    for p in procs:
+        p.start()
+    # 회사가 많은 줄부터 시작해야 마지막에 긴 줄 하나만 남지 않습니다.
+    for lane in sorted(lanes.values(), key=len, reverse=True):
+        todo.put(lane)
+    left = set(range(len(companies)))
+    while left:
+        try:
+            i, res = results.get(timeout=5)
+        except queue.Empty:
+            if any(p.is_alive() for p in procs):
+                continue
+            try:                         # 죽기 직전에 넣은 것이 남았을 수 있습니다
+                i, res = results.get(timeout=1)
+            except queue.Empty:
+                break
+        left.discard(i)
+        yield i, res
+    for i in sorted(left):
+        yield i, ([], "수집 프로세스가 도중에 멈췄습니다", "", 0.0)
+
+
+_TAGS = re.compile(r"<[^>]+>")
+
+
+def _text_len(desc):
+    return len(re.sub(r"\s+", "", html.unescape(_TAGS.sub(" ", desc or ""))))
+
+
+def keep_bodies(got, prev_by_id, today_s):
+    """이번에 본문을 못 받은 공고에 지난 회차 본문을 그대로 둡니다 (2026-12-22).
+
+    어댑터는 목록을 받은 뒤 공고마다 상세를 따로 읽습니다. 상세 하나가
+    실패하면 본문을 빈칸으로 넣는데, 그대로 저장하면 이미 받아 둔 멀쩡한
+    본문이 지워졌습니다. 12월 24회차에 44건, LG 는 한 회차에 33건이었습니다.
+
+    본문이 그림으로 바뀐 공고(multiRole)는 회사가 고친 것이므로 건드리지
+    않습니다. 지난 본문을 둔 공고에는 bodyStale(처음 못 받은 날)을 적습니다.
+    회사별 수집 점검(watch_collect.py)이 이것을 「본문 빔」으로 셉니다.
+    """
+    kept = 0
+    for j in got:
+        if j.get("multiRole") or _text_len(j.get("description")) >= 50:
+            continue
+        old = prev_by_id.get(j.get("id"))
+        if not old or _text_len(old.get("description")) < 50:
+            continue
+        j["description"] = old["description"]
+        j["bodyStale"] = old.get("bodyStale") or today_s
+        # 근무지도 상세에서 읽는 어댑터가 있어(그리팅) 같이 비었으면 되살립니다.
+        if not str(j.get("location") or "").strip():
+            j["location"] = old.get("location") or ""
+        kept += 1
+    return kept
 
 
 def load_first_seen_seed():
@@ -279,7 +410,29 @@ def carry_over(previous, company, today):
     return kept
 
 
-def keep_recently_closed(fresh):
+def has_page(job, summaries):
+    """이 공고의 상세 페이지가 있는가. src/lib.js summaryOf 와 같은 규칙입니다."""
+    s = summaries.get(job.get("id"))
+    return bool(s and not s.get("skip") and s.get("duties"))
+
+
+# 요약이 끝난 뒤 사라진 공고에 남겨 둘 본문 글자 수.
+# 화면은 요약을 그리므로 원문이 필요 없고, 직무 분류(src/roles.js rolesOf)만
+# 제목에 직무가 없을 때 본문 앞 600자를 봅니다. 그만큼만 남깁니다.
+GONE_BODY = 600
+
+
+def trim_gone_body(desc):
+    """roles.js stripTags 와 같은 순서로 글자만 남기고 앞부분만 자릅니다."""
+    t = re.sub(r"(?is)<(script|style)\b[^>]*>.*?</\1>", " ", desc or "")
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"(?i)&nbsp;|&#160;", " ", t)
+    # &amp; 와 나머지 기호는 그대로 둡니다. 화면 쪽에서 한 번 풀므로 여기서
+    # 미리 풀면 두 번 풀립니다. 풀면서 줄어드는 만큼 넉넉히 남깁니다.
+    return re.sub(r"\s+", " ", t).strip()[:GONE_BODY + 200]
+
+
+def keep_recently_closed(fresh, old=None, summaries=None):
     """수집 결과에서 사라진 공고를 KEEP_DAYS 일간 데이터에 남깁니다.
 
     왜 필요한가
@@ -325,20 +478,21 @@ def keep_recently_closed(fresh):
     공고가 되살아나면(회사가 다시 올리면) 새 수집 결과에 id 가 있으므로
     아래 have 검사에서 걸러지고, goneAt 없는 새 항목으로 교체됩니다.
 
-    본문이 없는 공고는 보관하지 않습니다
-    ------------------------------------
-    본문이 없으면 애초에 상세 페이지를 만들지 않습니다(lib.js 참고).
+    페이지가 없던 공고는 보관하지 않습니다
+    --------------------------------------
     없는 페이지는 404 가 날 일도 없으므로 보관해봐야 파일만 커집니다.
-    NC·삼성·한화처럼 원문 링크만 주는 회사가 여기 해당합니다.
-    """
-    if not OUT.exists():
-        return fresh
 
-    try:
-        old = json.loads(OUT.read_text(encoding="utf-8")).get("jobs") or []
-    except Exception as e:
-        print(f"      ! 기존 jobs.json 을 읽지 못했습니다: {e}")
-        return fresh
+    상세 페이지는 2026-11-02 부터 본문이 아니라 요약이 있으면 만듭니다
+    (lib.js hasDetail). 여기는 본문 50자 기준으로 남아 있어서, 본문은 비고
+    요약은 있는 공고(그림 공고 등)가 내려가면 보관도 넘겨보내기 기록도 없이
+    사라져 404 가 됐습니다. 이제 요약이 있어도 보관합니다 (2026-12-22).
+
+    요약이 있는 공고는 보관할 때 본문을 앞부분만 남깁니다(trim_gone_body).
+    2026-12-22 기준 jobs.json 57MB 중 21MB 가 화면에 안 나오는 이 본문이었고,
+    깃허브 한도가 파일당 100MB 입니다.
+    """
+    old = load_previous() if old is None else old
+    summaries = summaries or {}
 
     have = {j.get("id") for j in fresh}
     today = datetime.now(KST).date()
@@ -351,8 +505,9 @@ def keep_recently_closed(fresh):
         if j.get("id") in have:
             continue
 
-        # 본문이 없으면 상세 페이지가 없고, 404 도 나지 않습니다.
-        if len((j.get("description") or "").strip()) < 50:
+        # 상세 페이지가 없던 공고는 404 도 나지 않습니다.
+        page = has_page(j, summaries)
+        if not page and len((j.get("description") or "").strip()) < 50:
             continue
 
         # 사라진 날. 이미 적혀 있으면 그대로 두고, 처음이면 오늘로 적습니다.
@@ -385,6 +540,9 @@ def keep_recently_closed(fresh):
 
         j = dict(j)
         j["goneAt"] = gone_at
+        j.pop("bodyStale", None)
+        if page:
+            j["description"] = trim_gone_body(j.get("description"))
         kept.append(j)
 
     if kept:
@@ -399,6 +557,7 @@ def keep_recently_closed(fresh):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adapters  # noqa: E402
+import net  # noqa: E402
 from loc_normalize import normalize_location, UNSET
 import slim_body  # noqa: E402
 
@@ -702,6 +861,10 @@ def main():
     if "--ats" in args:
         only_ats = args[args.index("--ats") + 1]
 
+    workers = WORKERS
+    if "--workers" in args:
+        workers = max(1, int(args[args.index("--workers") + 1]))
+
     companies = load_companies(only_ats)
     print(f"대상 {len(companies)}개사" + (f" (ats={only_ats})" if only_ats else ""))
 
@@ -710,24 +873,33 @@ def main():
     previous = load_previous()
     today = datetime.now(KST).date()
 
-    jobs, failed, blocked, carried = [], [], [], 0
-    for c in companies:
-        started = time.monotonic()
-        try:
-            got, _limit = fetch_with_limit(adapters.load(c["ats"]), c)
-        except (Exception, CollectTimeout) as e:
-            if isinstance(e, CollectTimeout):
-                limit = ATS_TIME_LIMIT.get(c["ats"], COMPANY_TIME_LIMIT)
-                msg = (f"시간 상한 {str(limit // 60) + '분' if limit >= 60 else str(limit) + '초'}을 넘겨 이번 회차는 건너뜁니다 "
-                       f"({int(time.monotonic() - started)}초). 사이트가 응답하지 "
-                       f"않거나 매우 느립니다.")
-            else:
-                msg = str(e)
+    # 특정 ATS 만 돌릴 때는 다른 회사의 공고를 한 글자도 바꾸지 않습니다.
+    # 전에는 이번에 안 돌린 회사가 전부 「회사가 내린 공고」로 표시됐습니다
+    # (2026-12-22 코드 점검에서 재현: 1,500건 중 1,382건).
+    untouched = []
+    if only_ats:
+        mine = {c["slug"] for c in companies}
+        untouched = [j for j in previous if j.get("companySlug") not in mine]
+        previous = [j for j in previous if j.get("companySlug") in mine]
+    prev_by_id = {j.get("id"): j for j in previous}
+
+    # 회사 순서대로 모읍니다. 끝난 순서대로 모으면 회차마다 파일의 줄 순서가
+    # 바뀌어 변경 기록이 통째로 다시 쌓입니다.
+    by_company = [[] for _ in companies]
+    failed, blocked, carried, bodies = [], [], 0, 0
+    took = []
+    for idx, (got, msg, log, secs) in collect_all(companies, workers):
+        c = companies[idx]
+        took.append((secs, c["name"]))
+        if log:
+            print(log.rstrip("\n"))
+        if msg is not None:
             if msg.startswith(BLOCKED):
                 # 상대가 방화벽으로 막은 경우입니다. 고칠 것이 없으니
                 # 실패로 세지 않고 한 줄만 남깁니다. 다음 회차에도 계속
                 # 시도하므로, 막은 쪽이 풀면 저절로 다시 들어옵니다.
-                print(f"  · {c['name']}: {msg[len(BLOCKED):].strip()}")
+                # [차단] 표시는 watch_collect.py 가 읽으므로 지우지 않습니다.
+                print(f"  · {c['name']}: {msg}")
                 blocked.append(c["name"])
             else:
                 print(f"  ! {c['name']}: {msg}")
@@ -735,7 +907,7 @@ def main():
             # 못 받았다는 것은 공고가 내려갔다는 뜻이 아닙니다.
             # 지난 회차 공고를 그대로 두고 다음 회차에 다시 확인합니다.
             old = carry_over(previous, c, today)
-            jobs += old
+            by_company[idx] = old
             carried += len(old)
             continue
         # 지원할 자리가 아닌 공고를 뺍니다(채용박람회 안내, 설명회 등).
@@ -765,8 +937,17 @@ def main():
         if moved:
             print(f"      · 경력 구분을 제목에서 읽음 {moved}건")
 
-        jobs += got
+        kept = keep_bodies(got, prev_by_id, today.isoformat())
+        if kept:
+            print(f"      · 본문을 못 받은 {kept}건은 지난 본문을 그대로 둡니다")
+            bodies += kept
+
+        by_company[idx] = got
         print(f"  {c['name']}: {len(got)}건")
+
+    jobs = [j for part in by_company for j in part]
+    slow = ", ".join(f"{n} {int(t)}초" for t, n in sorted(took, reverse=True)[:5])
+    print(f"\n  · 오래 걸린 곳: {slow}")
 
     # 어댑터가 잘못 만든 중복 ID 를 여기서 한 번 더 막습니다.
     # ID 가 겹치면 사이트에서 공고 하나가 통째로 사라집니다.
@@ -785,7 +966,8 @@ def main():
              f"\n    상대가 막은 것이라 손쓸 것이 없습니다. 매 회차 계속"
              f" 시도하므로 풀리면 저절로 다시 들어옵니다." if blocked else "")
           + (f"\n  · 그중 {carried}건은 수집하지 못한 회사의 지난 회차 공고입니다"
-             f" (최대 {STALE_DAYS}일 유지)" if carried else ""))
+             f" (최대 {STALE_DAYS}일 유지)" if carried else "")
+          + (f"\n  · 본문을 못 받아 지난 본문을 둔 공고 {bodies}건" if bodies else ""))
 
     if dry:
         print("--dry-run 이라 파일을 쓰지 않았습니다.")
@@ -796,7 +978,15 @@ def main():
     if not jobs and OUT.exists():
         raise SystemExit("수집 결과가 0건입니다. 기존 파일을 보존하고 중단합니다.")
 
-    jobs = keep_recently_closed(jobs)
+    try:
+        sums = json.loads(
+            (ROOT / "src" / "data" / "summaries.json").read_text(encoding="utf-8")
+        ).get("summaries") or {}
+    except Exception as e:                      # 요약 파일이 없어도 수집은 계속합니다
+        sums = {}
+        print(f"  · 요약 파일을 못 읽어 근무지 보완을 건너뜁니다 ({e})")
+
+    jobs = keep_recently_closed(jobs, previous, sums)
 
     # 보관 공고까지 합친 다음에 날짜를 찍습니다. 보관 공고도 상세 페이지가
     # 남아 구조화 데이터가 들어가므로 firstSeenAt 이 있어야 합니다.
@@ -830,13 +1020,6 @@ def main():
     # 이제 같은 규칙에 통과시킨 뒤 location 에 넣습니다. 표기가 한
     # 곳에서만 정해지고, 화면은 location 하나만 봅니다. 이 단계가 없으면
     # 다음 수집에서 1,087건의 근무지가 다시 빕니다.
-    try:
-        sums = json.loads(
-            (ROOT / "src" / "data" / "summaries.json").read_text(encoding="utf-8")
-        ).get("summaries") or {}
-    except Exception as e:                      # 요약 파일이 없어도 수집은 계속합니다
-        sums = {}
-        print(f"  · 요약 파일을 못 읽어 근무지 보완을 건너뜁니다 ({e})")
     from_summary = 0
     for j in jobs:
         if str(j.get("location") or "").strip() not in ("", UNSET):
@@ -863,11 +1046,18 @@ def main():
     if before - after > 0:
         print(f"  · 본문 정리: {before/1e6:.1f}M자 → {after/1e6:.1f}M자")
 
+    # 일부만 돌린 회차는 수집 날짜와 수집 기록을 바꾸지 않습니다. 기록에 적으면
+    # 예비 실행(daily.yml)이 「이미 수집했다」고 보고 전체 수집을 건너뜁니다.
+    collected = today_kst()
+    if only_ats:
+        jobs = untouched + jobs
+        collected = json.loads(OUT.read_text(encoding="utf-8")).get("collectedAt") or collected
     OUT.write_text(json.dumps(
-        {"collectedAt": today_kst(), "jobs": jobs},
+        {"collectedAt": collected, "jobs": jobs},
         ensure_ascii=False, indent=1), encoding="utf-8")
 
-    record_scan(jobs, today.isoformat())
+    if not only_ats:
+        record_scan(jobs, today.isoformat())
     print(f"→ {OUT}")
 
 

@@ -46,6 +46,8 @@ import time
 import html
 import urllib.request
 
+import net
+
 API = "https://api.careers.lg.com/rmk/job"
 SITE = "https://careers.lg.com/apply/detail?id={}"
 
@@ -71,7 +73,7 @@ def _post(path, body):
         f"{API}/{path}", method="POST",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json", "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return json.load(r)
 
 

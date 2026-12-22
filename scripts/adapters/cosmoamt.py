@@ -41,6 +41,8 @@ import re
 import time
 import urllib.error
 import urllib.request
+
+import net
 from datetime import date, timedelta
 
 BASE = "https://www.cosmoamt.com"
@@ -69,7 +71,7 @@ def _get(url):
     last = None
     for i in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=45) as r:
+            with net.urlopen(req, timeout=45) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:
             raise

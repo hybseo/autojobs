@@ -46,6 +46,8 @@ import html
 import urllib.parse
 import urllib.request
 
+import net
+
 LIST_URL = "https://www.skcareers.com/Recruit/GetRecruitList"
 DETAIL = "https://www.skcareers.com/Recruit/Detail/{}"
 
@@ -144,7 +146,7 @@ def _request(as_json):
         "Referer": "https://www.skcareers.com/Recruit",
         "User-Agent": UA,
     })
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         raw = r.read().decode("utf-8", "replace")
     try:
         return json.loads(raw), raw
@@ -301,7 +303,7 @@ def _detail(rid):
             "Accept": "text/html,application/xhtml+xml",
             "Referer": "https://www.skcareers.com/Recruit",
         })
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             page = r.read().decode("utf-8", "replace")
     except Exception as e:
         print(f"      ! SK 상세를 받지 못했습니다 {rid}: {e}")

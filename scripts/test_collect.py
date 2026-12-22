@@ -1,0 +1,268 @@
+# -*- coding: utf-8 -*-
+"""
+수집 공통 코드의 시험 (2026-12-22). 바깥 사이트에 접속하지 않습니다.
+
+  python scripts/test_collect.py
+
+fetch_jobs.py · net.py · relay_client.py · watch_collect.py 를 고치면 돌려 보세요.
+코드 점검에서 실제로 재현했던 문제들이 다시 생기지 않는지 봅니다.
+"""
+import contextlib
+import io
+import json
+import os
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import urllib.error
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch_jobs as F  # noqa: E402
+import net  # noqa: E402
+import relay_client  # noqa: E402
+import watch_collect as W  # noqa: E402
+
+BODY = "<p>" + "담당 업무를 설명하는 본문입니다. " * 10 + "</p>"
+
+
+def job(co, n, body=BODY, **kw):
+    return {"id": f"{co}-{n}", "unit": "공고", "company": co, "companySlug": co,
+            "title": f"{co} 공고 {n}", "location": "서울", "career": "경력",
+            "postedAt": "", "closesAt": "", "dday": None, "multiRole": False,
+            "sourceTitle": "", "sourceUrl": "https://example.com/", "description": body, **kw}
+
+
+class FakeAdapters:
+    """ats 이름 → fetch 함수."""
+    def __init__(self, table):
+        self.table = table
+
+    def load(self, ats):
+        return type("A", (), {"fetch": staticmethod(self.table[ats])})
+
+
+class Collect(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        root = Path(self.dir.name)
+        (root / "src/data").mkdir(parents=True)
+        d = root / "src/data"
+        self.saved = {k: getattr(F, k) for k in
+                      ("ROOT", "OUT", "SCANS", "REDIRECTS", "REGISTRY", "SEED", "adapters")}
+        F.ROOT, F.OUT, F.SCANS = root, d / "jobs.json", d / "scans.json"
+        F.REDIRECTS, F.REGISTRY, F.SEED = d / "job-redirects.json", d / "companies.json", d / "first-seen.json"
+        self.d = d
+        self.waits, net.WAITS = net.WAITS, (0, 0)
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(F, k, v)
+        net.WAITS = self.waits
+        self.dir.cleanup()
+
+    def run_main(self, companies, previous, table, *args, summaries=None):
+        w = lambda n, o: (self.d / n).write_text(json.dumps(o, ensure_ascii=False), encoding="utf-8")
+        w("companies.json", {"companies": companies})
+        w("jobs.json", {"collectedAt": "2026-01-01", "jobs": previous})
+        w("summaries.json", {"summaries": summaries or {}})
+        F.adapters = FakeAdapters(table)
+        old, sys.argv = sys.argv, ["fetch_jobs.py", *args]
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                F.main()
+        finally:
+            sys.argv = old
+        return json.loads(F.OUT.read_text(encoding="utf-8")), out.getvalue()
+
+    def cos(self, *names):
+        return [{"name": n, "slug": n, "ats": a, "code": n} for n, a in names]
+
+    def test_lanes_run_together_and_keep_order(self):
+        def slow(c):
+            time.sleep(0.3)
+            print(f"      · {c['name']} 안내")
+            return [job(c["slug"], 1)]
+        cos = self.cos(("a", "x"), ("b", "y"), ("c", "z"), ("d", "x"), ("e", "y"), ("f", "z"))
+        t = time.monotonic()
+        doc, log = self.run_main(cos, [], {k: slow for k in "xyz"})
+        self.assertLess(time.monotonic() - t, 1.5)            # 한 줄이면 1.8초
+        self.assertEqual([j["companySlug"] for j in doc["jobs"]], list("abcdef"))
+        self.assertIn("총 6건", log)
+        for n in "abcdef":                                    # 안내 줄 바로 다음이 그 회사 줄
+            self.assertIn(f"      · {n} 안내\n  {n}: 1건\n", log)
+
+    def test_same_as_one_lane(self):
+        def f(c):
+            return [job(c["slug"], i) for i in range(3)]
+        cos = self.cos(("a", "x"), ("b", "y"), ("c", "x"))
+        one, _ = self.run_main(cos, [], {"x": f, "y": f}, "--workers", "1")
+        many, _ = self.run_main(cos, [], {"x": f, "y": f})
+        self.assertEqual(one, many)
+
+    def test_same_host_shares_a_lane(self):
+        self.assertEqual(F.SAME_HOST["recruiter_v1"], "recruiter")
+        running = F.multiprocessing.get_context("fork").Value("i", 0)
+
+        def f(c):
+            with running.get_lock():
+                running.value += 1
+                if running.value > 1:
+                    raise RuntimeError("동시에 두 번 접속")
+            time.sleep(0.2)
+            with running.get_lock():
+                running.value -= 1
+            return [job(c["slug"], 1)]
+        cos = self.cos(("a", "recruiter"), ("b", "recruiter_v1"), ("c", "other"))
+        doc, log = self.run_main(cos, [], {"recruiter": f, "recruiter_v1": f, "other": lambda c: []})
+        self.assertNotIn("동시에", log)
+
+    def test_dead_process_keeps_previous_jobs(self):
+        cos = self.cos(("a", "x"), ("b", "y"))
+        doc, log = self.run_main(cos, [job("a", 1), job("b", 1)],
+                                 {"x": lambda c: os._exit(1), "y": lambda c: [job("b", 1)]})
+        self.assertIn("  ! a: 수집 프로세스가", log)
+        self.assertEqual({j["id"]: bool(j.get("staleSince")) for j in doc["jobs"]}, {"a-1": True, "b-1": False})
+
+    def test_time_limit_still_works(self):
+        def hang(c):
+            while True:
+                try:
+                    time.sleep(30)
+                except Exception:
+                    pass
+        F.ATS_TIME_LIMIT["x"] = 1
+        try:
+            doc, log = self.run_main(self.cos(("a", "x"), ("b", "y")), [job("a", 1)],
+                                     {"x": hang, "y": lambda c: [job("b", 1)]})
+        finally:
+            del F.ATS_TIME_LIMIT["x"]
+        self.assertIn("  ! a: 시간 상한 1초", log)
+        self.assertEqual(len(doc["jobs"]), 2)
+
+    def test_body_is_not_erased(self):
+        cos = self.cos(("a", "x"), ("b", "y"))
+        prev = [job("a", 1), job("a", 2), job("a", 3, body="")]
+        now = lambda c: [job("a", 1, body="", location=""), job("a", 2, body="", multiRole=True), job("a", 3, body="")]
+        doc, log = self.run_main(cos, prev, {"x": now, "y": lambda c: []})
+        got = {j["id"]: j for j in doc["jobs"]}
+        self.assertEqual(got["a-1"]["description"], BODY.strip().replace(" </p>", " </p>"))
+        self.assertTrue(got["a-1"]["bodyStale"])
+        self.assertEqual(got["a-1"]["location"], "서울")
+        self.assertEqual(got["a-2"]["description"], "")       # 회사가 그림으로 바꾼 것
+        self.assertNotIn("bodyStale", got["a-3"])
+        self.assertEqual(W.metrics(doc["jobs"])["a"]["empty"], 3)   # 점검은 못 받은 것으로 셉니다
+        doc, _ = self.run_main(cos, doc["jobs"], {"x": lambda c: [job("a", 1)], "y": lambda c: []})
+        self.assertNotIn("bodyStale", doc["jobs"][0])
+
+    def test_closed_jobs(self):
+        cos = self.cos(("a", "x"), ("b", "y"))
+        prev = [job("a", 1), job("a", 2, body=""), job("a", 3, body=""),
+                job("a", 4), job("a", 5, body="", goneAt="2026-01-01")]
+        sums = {f"a-{n}": {"duties": ["일"], "gist": "글"} for n in (1, 2, 5)}
+        doc, _ = self.run_main(cos, prev, {"x": lambda c: [], "y": lambda c: [job("b", 1)]}, summaries=sums)
+        got = {j["id"]: j for j in doc["jobs"]}
+        self.assertTrue(got["a-1"]["goneAt"])
+        self.assertNotIn("<p>", got["a-1"]["description"])    # 요약이 있으면 글자 앞부분만
+        self.assertIn("a-2", got)                             # 본문은 없지만 페이지가 있던 공고
+        self.assertNotIn("a-3", got)                          # 페이지가 없던 공고
+        self.assertIn("<p>", got["a-4"]["description"])       # 요약이 없으면 그대로
+        red = json.loads(F.REDIRECTS.read_text(encoding="utf-8"))["redirects"]
+        self.assertEqual(red, {"a-5": "a"})
+
+    def test_one_ats_leaves_others_alone(self):
+        cos = self.cos(("a", "x"), ("b", "y"))
+        prev = [job("a", 1), job("b", 1), job("b", 2, body=""), job("b", 3, goneAt="2026-01-01")]
+        doc, _ = self.run_main(cos, prev, {"x": lambda c: [job("a", 9)]}, "--ats", "x")
+        self.assertEqual([j for j in doc["jobs"] if j["companySlug"] == "b"], prev[1:])
+        self.assertEqual(doc["collectedAt"], "2026-01-01")
+        self.assertFalse(F.SCANS.exists())
+
+
+class Net(unittest.TestCase):
+    def setUp(self):
+        self.waits, net.WAITS = net.WAITS, (0, 0)
+        net.reset()
+
+    def tearDown(self):
+        net.WAITS = self.waits
+
+    def tries(self, errors, **kw):
+        n = [0]
+
+        def fn():
+            n[0] += 1
+            if errors:
+                raise errors.pop(0)
+            return "ok"
+        try:
+            return net.call(fn, **kw), n[0]
+        except Exception as e:
+            return type(e).__name__, n[0]
+
+    def http(self, code):
+        return urllib.error.HTTPError("u", code, "", None, None)
+
+    def test_retry(self):
+        self.assertEqual(self.tries([self.http(502)]), ("ok", 2))
+        self.assertEqual(self.tries([self.http(503)] * 5), ("HTTPError", 3))
+        self.assertEqual(self.tries([self.http(404)]), ("HTTPError", 1))
+        self.assertEqual(self.tries([urllib.error.URLError("x")]), ("URLError", 1))
+        self.assertEqual(self.tries([TimeoutError()], conn=True), ("ok", 2))
+
+    def test_budget(self):
+        for _ in range(net.BUDGET):
+            self.tries([self.http(502)])
+        self.assertEqual(self.tries([self.http(502)]), ("HTTPError", 1))
+
+    def test_relay_own_errors(self):
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                q = json.loads(self.rfile.read(int(self.headers["content-length"])))
+                code, out = {"slow": (504, {"ok": False, "error": "timeout"}),
+                             "key": (403, {"ok": False, "error": "key"}),
+                             "site": (200, {"ok": True, "status": 404, "bodyBase64": ""}),
+                             "good": (200, {"ok": True, "status": 200, "bodyBase64": "b2s="})}[q["url"]]
+                b = json.dumps(out).encode()
+                self.send_response(code)
+                self.send_header("content-length", str(len(b)))
+                self.end_headers()
+                self.wfile.write(b)
+
+            def log_message(self, *a):
+                pass
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        os.environ["no_proxy"] = "127.0.0.1"
+        old, relay_client.RELAY_URL = relay_client.RELAY_URL, f"http://127.0.0.1:{srv.server_port}/"
+        try:
+            self.assertEqual(relay_client.relay_get("good"), (200, b"ok"))
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                relay_client.relay_get("site")
+            self.assertEqual(e.exception.code, 404)
+            with self.assertRaises(RuntimeError):
+                relay_client.relay_get("key")
+            with self.assertRaises(urllib.error.URLError) as e:
+                relay_client.relay_get("slow")
+            self.assertNotIsInstance(e.exception, urllib.error.HTTPError)
+        finally:
+            relay_client.RELAY_URL = old
+            srv.shutdown()
+
+
+class Watch(unittest.TestCase):
+    def test_notes_are_not_blocks(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".log", encoding="utf-8") as f:
+            f.write("  · 쿠쿠: 접수중 3건 (마감 17건 제외)\n  쿠쿠: 3건\n"
+                    "  · 나인: [차단] Vercel 에 막혔습니다\n  ! 풍산: HTTP Error 403: Forbidden\n")
+            f.flush()
+            got = W.failures_from_log(f.name, {"쿠쿠": "cuckoo", "나인": "nine", "풍산": "poongsan"})
+        self.assertEqual(got, {"nine": "차단: Vercel 에 막혔습니다", "poongsan": "오류: HTTP Error 403: Forbidden"})
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

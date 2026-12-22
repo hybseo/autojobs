@@ -62,6 +62,8 @@ import html as html_mod
 import urllib.parse
 import urllib.request
 
+import net
+
 LIST_URL = "https://www.samsungcareers.com/hr/list.data"
 DETAIL = "https://www.samsungcareers.com/hr/?no={}"
 DETAIL_DATA = "https://www.samsungcareers.com/recruit/detail.data?seqno={}&strCode="
@@ -98,7 +100,7 @@ def _post(page):
         "Referer": "https://www.samsungcareers.com/hr/",
         "User-Agent": UA,
     })
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return r.read().decode("utf-8", "replace")
 
 
@@ -131,7 +133,7 @@ def _detail(no):
         "User-Agent": UA,
     })
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             d = json.loads(r.read().decode("utf-8", "replace"))
     except Exception as e:
         print(f"      ! 삼성 상세 {no}: {type(e).__name__}")

@@ -46,6 +46,8 @@ import time
 import urllib.error
 import urllib.request
 
+import net
+
 BASE = "https://career.netmarble.com"
 
 # reqTypeNm → 사이트 career 필터 값. 모르는 값은 "무관"으로 접습니다.
@@ -66,7 +68,7 @@ def _get(path, params=None):
     last = None
     for _ in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with net.urlopen(req, timeout=15) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError:
             raise

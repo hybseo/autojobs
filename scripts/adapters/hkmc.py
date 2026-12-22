@@ -36,6 +36,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import net
 from datetime import datetime, timedelta, timezone
 
 SITES = {
@@ -110,7 +112,7 @@ def _get(site, path, params):
         headers["X-HKMC-EMP-TOKEN"] = ""
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with net.urlopen(req, timeout=25, conn=True) as r:
             raw = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"HTTP {e.code} ({path})") from None

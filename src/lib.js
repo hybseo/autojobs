@@ -1357,6 +1357,48 @@ export const ldJson = (obj) =>
  */
 export const SCHEMA_MIN = 150;
 
+/*
+ * 해외 근무 공고의 나라 (2026-12-22 코드 점검).
+ *
+ * 구조화 데이터의 addressCountry 를 모든 공고에 'KR' 로 적고 있어서, 베트남·
+ * 미국·일본 근무 공고 170건이 구글에 「한국 근무」로 나갔습니다.
+ *
+ * 공고에 적힌 근무지와 제목에서 나라 이름을 찾습니다. 나라가 딱 하나이고 국내
+ * 지명이 섞여 있지 않을 때만 그 나라로 보냅니다. 여러 곳이거나(「미국 / 멕시코」,
+ * 「서울 및 해외 현장」) 나라를 알 수 없으면 구조화 데이터를 내지 않습니다.
+ * 틀린 나라를 보내는 것보다 구인 검색에서 빠지는 편이 낫습니다. 페이지와
+ * 목록에는 그대로 나옵니다.
+ */
+const COUNTRY = [
+  ['US', /미국|\bUSA?\b|,\s*(CA|TX|AZ|MI|NY|CT)\b|Detroit|New York/],
+  ['VN', /베트남|viet ?nam|하노이|호치민/i], ['JP', /일본|도쿄|오사카|\bjapan\b|\btokyo\b/i],
+  ['CN', /중국|북경|베이징|상해|상하이|광저우|\bchina\b/i], ['HU', /헝가리|hungary/i],
+  ['ID', /인도네시아|indonesia/i], ['IN', /인도(?!네시아)|\bindia\b/i],
+  ['SG', /싱가포르|singapore/i], ['HK', /홍콩|hong ?kong/i], ['TW', /대만|타이완|타이난|taiwan/i],
+  ['GB', /영국|런던|\bUK\b/], ['MY', /말레이시아|malaysia/i], ['MX', /멕시코|mexico/i],
+  ['CA', /캐나다|canada|\(QC\)/i], ['DE', /독일|germany/i], ['PL', /폴란드|poland/i],
+  ['CZ', /체코|czech/i], ['SK', /슬로바키아|slovakia/i], ['TH', /태국|thailand/i],
+  ['PH', /필리핀|philippines/i], ['FR', /프랑스|france/i], ['TR', /튀르키예|터키|turkey/i],
+  ['BR', /브라질|brazil/i], ['AE', /아랍에미리트|두바이|\bUAE\b/], ['SA', /사우디/],
+  ['AU', /호주|australia/i], ['IQ', /이라크/], ['CL', /칠레/],
+];
+const DOMESTIC = /서울|부산|대구|인천|광주(?!우)|대전|울산|세종|경기|강원|충[북남청]|전[북남라]|경[북남상]|제주|분당|판교|수원|안성|아산|천안|국내|본사|한국|korea|\bKOR\b/i;
+
+/** 국내면 'KR', 해외인데 나라가 하나로 정해지면 그 나라, 아니면 null. */
+export const jobCountry = (j) => {
+  const place = jobPlace(j);
+  if (!/^해외/.test(place)) return 'KR';
+  const raw = stated((SUMMARIES[j.id] || {}).loc);
+  // 근무지에 나라가 적혀 있으면 그것만 봅니다. 없을 때만 제목을 봅니다.
+  for (const text of [raw, j.title || '']) {
+    if (text === raw && DOMESTIC.test(raw)) return null;
+    const hit = COUNTRY.filter(([, re]) => re.test(text)).map(([c]) => c);
+    if (hit.length === 1) return hit[0];
+    if (hit.length > 1) return null;
+  }
+  return null;
+};
+
 export const jobPostingSchema = (j, pageUrl) => {
   if (!hasDetail(j)) return null;
   // 회사가 내린 공고는 채용공고로 알리지 않습니다 (2026-12-15, job/[id].astro 주석 참고).
@@ -1403,6 +1445,8 @@ export const jobPostingSchema = (j, pageUrl) => {
   const plain = [sum.gist, ...(sum.duties || []), ...(sum.quals || []), ...(sum.prefs || [])]
     .filter(Boolean).join(' ');
   if (plain.length < SCHEMA_MIN) return null;
+  const country = jobCountry(j);
+  if (!country) return null;
 
   const esc = (t) => String(t)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1436,10 +1480,11 @@ export const jobPostingSchema = (j, pageUrl) => {
         '@type': 'PostalAddress',
         // stated() 로 걸러 「미표기」 같은 말이 주소로 나가지 않게 합니다.
         // 구글 구조화 데이터에 「미표기」가 근무지로 들어가면 안 됩니다.
-        addressLocality: jobPlace(j) || undefined,
+        // 「해외」는 지명이 아니라 나라 칸이 대신하므로 뺍니다.
+        addressLocality: (country === 'KR' && jobPlace(j)) || undefined,
         // 알아낼 수 있을 때만 넣습니다. 원본에 없는 주소를 지어내지 않습니다.
-        addressRegion: addressRegion(jobPlace(j)),
-        addressCountry: 'KR',
+        addressRegion: country === 'KR' ? addressRegion(jobPlace(j)) : undefined,
+        addressCountry: country,
       },
     },
     url: pageUrl,

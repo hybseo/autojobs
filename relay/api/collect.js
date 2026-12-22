@@ -80,7 +80,12 @@ function hostAllowed(urlStr) {
   } catch {
     return false;
   }
-  return ALLOW_SUFFIX.some((suf) => host === suf.replace(/^\./, '') || host.endsWith(suf));
+  // 점(.) 경계까지 맞아야 합니다. 글자 끝만 보면 'evil-apr-careers.com' 처럼
+  // 허용 주소로 끝나는 남의 주소도 통과합니다 (2026-12-22 코드 점검).
+  return ALLOW_SUFFIX.some((suf) => {
+    const base = suf.replace(/^\./, '');
+    return host === base || host.endsWith(`.${base}`);
+  });
 }
 
 async function timed(url, init) {

@@ -75,6 +75,8 @@ import re
 import time
 import urllib.request
 
+import net
+
 LIST = ("https://recruit.navercorp.com/rcrt/loadJobList.do"
         "?annoId=&sw=&subJobCdArr=&sysCompanyCdArr=&empTypeCdArr="
         "&entTypeCdArr=&workAreaCdArr=&firstIndex={}")
@@ -102,7 +104,7 @@ def _get(url):
         "Referer": "https://recruit.navercorp.com/rcrt/list.do",
         "User-Agent": UA,
     })
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return json.load(r)
 
 
@@ -149,7 +151,7 @@ def _html(url):
         "Referer": "https://recruit.navercorp.com/rcrt/list.do",
         "User-Agent": UA,
     })
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return r.read().decode("utf-8", "replace")
 
 

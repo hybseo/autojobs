@@ -64,7 +64,9 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 REQUIRED = {"id", "unit", "company", "companySlug", "title", "location",
             "career", "postedAt", "closesAt", "dday", "multiRole",
             "sourceTitle", "sourceUrl", "description"}
-OPTIONAL = {"goneAt", "staleSince", "firstSeenAt"}
+#   bodyStale   이번에 본문을 못 받아 지난 본문을 그대로 둔 첫날.
+#               fetch_jobs.py 의 keep_bodies() 가 붙입니다.
+OPTIONAL = {"goneAt", "staleSince", "firstSeenAt", "bodyStale"}
 
 # 한 회사가 이보다 많이 올리면 중복 수집을 의심합니다.
 #
@@ -237,6 +239,10 @@ def check_log(path):
 
     if total:
         ok("수집", f"로그의 총 수집 {total.group(1)}건")
+    else:
+        # 수집이 중간에 죽으면 이 줄이 없습니다. 전에는 그래도 통과해서
+        # 어제 데이터가 「공고 갱신」으로 올라갈 수 있었습니다 (2026-12-22).
+        fail("수집", "로그에 「총 N건」 줄이 없습니다. 수집이 끝까지 돌지 못했습니다")
 
     if errs:
         # 오류는 회사 이름만 추립니다. 뒤의 사유는 길어서 잘라 둡니다.

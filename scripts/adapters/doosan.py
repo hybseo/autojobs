@@ -92,6 +92,8 @@ import html
 import time
 import urllib.request
 
+import net
+
 LIST_URL = "https://career.doosan.com/dsp/sa/RecList.jsp"
 DETAIL_URL = (LIST_URL + "?mode=goDetail&REC_ID={}&REC_MGT_CD={}"
               "&REC_TYPE_CD={}&q_COMP_CD={}")
@@ -128,7 +130,7 @@ ROW = re.compile(
 def _get(url):
     req = urllib.request.Request(url, headers={
         "User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with net.urlopen(req, timeout=25, conn=True) as r:
         return r.read().decode("utf-8", "replace")
 
 
