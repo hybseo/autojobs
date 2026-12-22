@@ -24,6 +24,9 @@ robots.txt (2026-12-22 확인)
   Disallow: /a/ , /p/ , /careers/jobs/*/apply
 목록과 상세는 허용입니다. 지원 주소(/apply)는 요청하지 않습니다.
 
+본문이 그림 한 장(<div class="jdi"><img ...>)인 공고가 섞여 있습니다(2026-12-22
+15건 중 5건). 글자가 없으니 본문은 비우고 multiRole 로 표시해 원문으로 보냅니다.
+
 빼는 줄
 -------
 직군(data-group)이 "인재풀" 인 줄(P26-01 "[상시] 생산 현장직 인재풀 등록")은
@@ -54,6 +57,7 @@ ROW = re.compile(r'<a class="job"([^>]*)>(.*?)</a>', re.S)
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 TITLE = re.compile(r'<p class="t">(.*?)</p>', re.S)
 BODY = re.compile(r'<div class="jd">(.*?)</div>\s*</article>', re.S)
+IMAGE = re.compile(r'<div class="jdi">\s*<img ', re.S)
 INFO = re.compile(r'<div class="r"><span>([^<]+)</span><div>(.*?)</div></div>', re.S)
 SMALL = re.compile(r"<small>(.*?)</small>", re.S)
 SIDO = {"서울특별시": "서울", "경기도": "경기", "인천광역시": "인천"}
@@ -86,8 +90,11 @@ def _rows(page):
 
 def _location(info):
     """'경기도 수원시 영통구 …' → '경기 수원'. 주소가 없으면 비웁니다."""
-    m = SMALL.search(info.get("근무지", ""))
-    words = _text(m.group(1)).split() if m else []
+    raw = info.get("근무지", "")
+    m = SMALL.search(raw)
+    if not m:       # "서울(위워크)" 처럼 주소 없이 이름만 있는 곳
+        return "서울" if _text(raw).startswith("서울") else ""
+    words = _text(m.group(1)).split()
     if not words or words[0] not in SIDO:
         return ""
     sido = SIDO[words[0]]
@@ -136,7 +143,7 @@ def fetch(company):
             "postedAt": "",
             "closesAt": closes,
             "dday": (datetime.strptime(closes, "%Y-%m-%d").date() - today).days if closes else None,
-            "multiRole": False,
+            "multiRole": bool(IMAGE.search(page)),
             "sourceTitle": "",
             "sourceUrl": url,
             "description": _body(page),
