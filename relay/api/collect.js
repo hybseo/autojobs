@@ -54,6 +54,8 @@ const ALLOW_SUFFIX = [
   'www.woorifg.com',
   'join.poongsan.co.kr',
   'recruit.sfa.co.kr',
+  // 2026-12-22: 목록 API 가 424 를 돌려줘, 국내에서 물으면 다른지 확인하려고 추가.
+  'ecoprorecruit.co.kr',
 ];
 
 // 수집기가 실제로 보내는 헤더만 통과시킵니다. 그 외(예: Host, Cookie)는
@@ -102,7 +104,11 @@ async function timed(url, init) {
       ms: Date.now() - t,
     };
   } catch (e) {
-    return { status: 0, error: ac.signal.aborted ? 'timeout' : String(e && e.message || e), ms: Date.now() - t };
+    // fetch 는 이유를 cause 에 담습니다. 'fetch failed' 만으로는 인증서 문제인지
+    // 접속 거부인지 알 수 없어 함께 돌려줍니다 (2026-12-22).
+    const why = e && e.cause && (e.cause.code || e.cause.message);
+    const msg = String(e && e.message || e) + (why ? ` (${why})` : '');
+    return { status: 0, error: ac.signal.aborted ? 'timeout' : msg, ms: Date.now() - t };
   } finally {
     clearTimeout(tm);
   }

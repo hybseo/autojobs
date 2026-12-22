@@ -45,6 +45,7 @@ import urllib.error
 import urllib.request
 
 import net
+import relay_client
 
 BASE = "https://join.poongsan.co.kr"
 LIST = BASE + "/jobs/joblist.aspx"
@@ -72,6 +73,9 @@ def _get(url):
     last = None
     for i in range(2):
         try:
+            if relay_client.relay_enabled():
+                _, raw = relay_client.relay_get(url, dict(req.header_items()))
+                return raw.decode("utf-8", "replace")
             with net.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError:

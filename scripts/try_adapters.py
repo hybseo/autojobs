@@ -24,6 +24,8 @@ User-Agent·Accept(·Content-Type) 만 채워 COLLECT_RELAY_URL 로 보냅니다
 import collections
 import json
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -33,6 +35,25 @@ import net  # noqa: E402
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+
+def _why(url, e):
+    """실패했을 때 원인을 가릴 단서를 더 찍습니다 (2026-12-22).
+
+    HTTP 오류면 응답 머리글·본문 앞부분(차단 안내인지, 서버 고장인지),
+    인증서 오류면 상대가 보낸 인증서의 발급자와 중간 인증서 주소를 봅니다.
+    """
+    if isinstance(e, urllib.error.HTTPError) and e.fp is not None:
+        head = {k: v for k, v in e.headers.items() if k.lower() in ("server", "content-type", "via", "cf-ray", "location", "retry-after")}
+        print(f"  머리글 {head}")
+        print("  본문 " + " ".join(e.read(3000).decode("utf-8", "replace").split())[:1500])
+    elif "CERTIFICATE" in str(e):
+        import subprocess
+        host = urllib.parse.urlsplit(url).netloc
+        cmd = (f"echo | openssl s_client -connect {host}:443 -servername {host} -showcerts 2>/dev/null | "
+               "tee /tmp/chain.txt | grep -E ' s:| i:|Verify return|Protocol'; "
+               "openssl x509 -in /tmp/chain.txt -noout -subject -issuer -dates -ext authorityInfoAccess")
+        print(subprocess.run(["bash", "-c", cmd], capture_output=True, text=True, timeout=40).stdout)
 
 
 def dump(spec, via_relay=False):
@@ -102,6 +123,7 @@ def dump(spec, via_relay=False):
                     print(txt[i:i + 3000])
     except Exception as e:
         print(f"오류 {type(e).__name__}: {str(e)[:300]}")
+        _why(url, e)
 
 
 def main():
