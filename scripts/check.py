@@ -77,6 +77,9 @@ OPTIONAL = {"goneAt", "staleSince", "firstSeenAt", "bodyStale"}
 # 실제로 많이 뽑는 회사가 들어와 2026-09-28 부터 헛경보가 떴습니다.
 # 진짜 중복 사고는 열 배 단위로 부풀기 때문에 500건으로 올려도 놓치지
 # 않습니다. 이 숫자에 가까워지는 회사가 생기면 다시 올리세요.
+#
+# 채용 중인 공고만 셉니다. 내려간 공고(goneAt)는 60일간 보관되어 계속 쌓이므로
+# 함께 세면 헛경보가 뜹니다(2026-12-24 쿠팡 채용 중 351 + 보관 170 = 521건).
 MAX_PER_COMPANY = 500
 
 # 전체 건수가 하루 만에 이만큼 넘게 움직이면 알립니다.
@@ -185,7 +188,8 @@ def check_data():
         ok("데이터", "모든 공고가 등록된 회사의 것입니다")
 
     # 한 회사가 너무 많으면 중복 수집을 의심합니다.
-    per = _count(x.get("companySlug") for x in jobs)
+    # 내려가서 보관 중인 공고(goneAt)는 빼고 셉니다.
+    per = _count(x.get("companySlug") for x in jobs if not x.get("goneAt"))
     heavy = {k: n for k, n in per.items() if n > MAX_PER_COMPANY}
     if heavy:
         warn("데이터", f"한 회사에서 {MAX_PER_COMPANY}건을 넘겼습니다(중복 수집 의심): {heavy}")
