@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-23 · 진행중 9467건 중 요약 있는 8691건을 훑어",
-  "8558건에 태그가 붙었습니다 (98.5%)."
+  "만든 날 2026-12-23 · 진행중 9467건 중 요약 있는 8701건을 훑어",
+  "8568건에 태그가 붙었습니다 (98.5%)."
  ],
  "tags": {
   "mobis-137318": [
@@ -981,8 +981,8 @@
   ],
   "lg-1002288": [
    "UX 리서치",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "React·Next.js",
    "PLC·산업제어",
    "물류·창고 운영",
@@ -1488,8 +1488,8 @@
   ],
   "greeting-stradvision-151061": [
    "ASPICE",
-   "기능안전 ISO 26262",
    "개발 리더십·테크리드",
+   "기능안전 ISO 26262",
    "ADAS·자율주행",
    "딥러닝·비전모델",
    "임베디드·펌웨어",
@@ -2252,6 +2252,15 @@
   "ashby-42dot-9e4c4f0e-8af7-4372-860f-0c65d89a5386": [
    "REST API 설계"
   ],
+  "ashby-42dot-ce43938d-cd2a-47c9-8011-ab2394711dff": [
+   "AUTOSAR",
+   "GraphQL·gRPC",
+   "Android·Kotlin",
+   "SDV·차량 SW 플랫폼",
+   "임베디드·펌웨어",
+   "서비스 기획·PO",
+   "리눅스·서버 운영"
+  ],
   "ashby-42dot-e175c0d0-a6b3-4562-959e-a09b813f37b9": [
    "실시간 처리",
    "데이터 모델링",
@@ -2271,6 +2280,14 @@
    "PLC·산업제어",
    "임베디드·펌웨어",
    "CI/CD·IaC"
+  ],
+  "ashby-42dot-40536e76-a619-4c63-b68d-5853013209cf": [
+   "ASPICE",
+   "기능안전 ISO 26262",
+   "품질경영 ISO",
+   "애자일·스크럼",
+   "Jira·협업툴",
+   "임베디드·펌웨어"
   ],
   "ashby-42dot-14418cbf-c24c-4d22-9e66-8b38de3cf58c": [
    "데이터 모델링",
@@ -2879,6 +2896,9 @@
    "파인튜닝·정렬",
    "머신러닝",
    "LLM·생성형 AI"
+  ],
+  "hanwha-20307": [
+   "보험 보상·언더라이팅"
   ],
   "hanwha-20283": [
    "안전·보건 관리",
@@ -5112,8 +5132,8 @@
   "greeting-seojinsystem-248264": [
    "IATF 16949",
    "표면처리·도금",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "PLC·산업제어",
    "SAP·ERP"
   ],
@@ -6874,6 +6894,12 @@
    "네트워크 보안·접근통제",
    "공공사업·제안"
   ],
+  "greeting-ecstel-13591": [
+   "PMO·프로젝트관리",
+   "영업기획·영업관리",
+   "공공사업·제안",
+   "고객상담·CS"
+  ],
   "greeting-konai-86237": [
    "B2B 영업",
    "영업기획·영업관리",
@@ -8433,6 +8459,12 @@
    "유니티",
    "언리얼 엔진",
    "모의해킹·취약점진단"
+  ],
+  "nc-101586": [
+   "매니퓰레이터·모션제어",
+   "ROS·로봇 SW",
+   "C·C++",
+   "Python"
   ],
   "nc-101575": [
    "게임 운영·라이브서비스",
@@ -10864,6 +10896,13 @@
    "LLM·생성형 AI",
    "Python"
   ],
+  "greeting-applydongasocio-249420": [
+   "비서·임원지원",
+   "번역·로컬라이제이션",
+   "사무보조·어시스턴트",
+   "총무·사무환경",
+   "일본어"
+  ],
   "greeting-dentium-249292": [
    "의료기기 영업",
    "중국어",
@@ -11520,8 +11559,8 @@
    "경영기획·전략"
   ],
   "ninehire-aada2060-b0bf-11": [
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "기사 자격",
    "물류·창고 운영"
   ],
@@ -12071,8 +12110,8 @@
   ],
   "angel-67page2": [
    "금형·사출",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "제조품질·QC",
    "계측·검사장비",
    "회로설계·PCB",
@@ -12096,8 +12135,8 @@
    "EMC·EMI",
    "의료기기 인허가",
    "신뢰성 평가",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "제조품질·QC",
    "수율·불량분석",
    "회로설계·PCB",
@@ -13815,8 +13854,8 @@
    "기사 자격",
    "모의해킹·취약점진단",
    "대외협력·대관",
-   "보안 자격증",
-   "결제·PG"
+   "결제·PG",
+   "보안 자격증"
   ],
   "greenhouse-toss-8003265003": [
    "가상화·오픈스택",
@@ -14589,8 +14628,8 @@
   "greeting-kurly-229393": [
    "금융 규제·AML",
    "대외협력·대관",
-   "보안 자격증",
    "결제·PG",
+   "보안 자격증",
    "ISMS·인증"
   ],
   "greeting-kurly-245022": [
@@ -21701,6 +21740,14 @@
    "일본어",
    "콘텐츠·SNS 운영"
   ],
+  "greeting-healingpaper-215347": [
+   "의학부·학술 MSL",
+   "영상·모션",
+   "Figma·UI 툴",
+   "중국어",
+   "구매·SCM",
+   "콘텐츠·SNS 운영"
+  ],
   "greeting-healingpaper-237532": [
    "브랜드 마케팅",
    "일본어",
@@ -22087,8 +22134,8 @@
    "측정·검교정",
    "치공구·자동화설비",
    "게임 원화·컨셉아트",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "기사 자격",
    "PLC·산업제어",
    "생산·공정관리"
@@ -24664,6 +24711,10 @@
    "네트워크 보안·접근통제",
    "보안 자격증"
   ],
+  "greeting-skshieldus-249370": [
+   "보안 자격증",
+   "ISMS·인증"
+  ],
   "greeting-skshieldus-236040": [
    "기사 자격",
    "보안 자격증"
@@ -25718,6 +25769,11 @@
   "greeting-rena-220420": [
    "수출입·통관",
    "어카운트·거래처 관리"
+  ],
+  "greeting-kbds-249360": [
+   "Node.js·TypeScript",
+   "Java·Spring",
+   "Python"
   ],
   "greeting-kbds-246019": [
    "네트워크",
@@ -29894,6 +29950,10 @@
    "콘텐츠·SNS 운영",
    "경영기획·전략"
   ],
+  "cj-8880": [
+   "물류·창고 운영",
+   "SAP·ERP"
+  ],
   "cj-J20261222040707": [
    "결제·PG",
    "일본어",
@@ -33659,8 +33719,8 @@
    "보안관제·SOC",
    "이커머스 운영",
    "네트워크 보안·접근통제",
-   "보안 자격증",
    "결제·PG",
+   "보안 자격증",
    "SoC·IP 설계",
    "ISMS·인증",
    "Azure·GCP",
@@ -37602,8 +37662,8 @@
    "PLC·산업제어"
   ],
   "greeting-seers-238030": [
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "계측·검사장비",
    "물류·창고 운영"
   ],
@@ -42123,8 +42183,8 @@
    "패키징·기판",
    "EMC·EMI",
    "신뢰성 평가",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "제조품질·QC",
    "수율·불량분석",
    "NPU·AI 반도체",
@@ -48035,8 +48095,8 @@
   ],
   "greeting-skylabs-240305": [
    "신뢰성 평가",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "수율·불량분석",
    "기사 자격",
    "PLC·산업제어",
@@ -50741,8 +50801,8 @@
    "EMC·EMI",
    "신뢰성 평가",
    "AMR·AGV",
-   "품질경영 ISO",
    "품질검사·QC",
+   "품질경영 ISO",
    "ADAS·자율주행",
    "경영기획·전략"
   ],
@@ -52752,7 +52812,7 @@
   "Python": {
    "slug": "python",
    "cat": "백엔드·언어",
-   "count": 999,
+   "count": 1001,
    "link": true
   },
   "LLM·생성형 AI": {
@@ -52788,25 +52848,25 @@
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 567,
+   "count": 568,
    "link": true
   },
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 550,
+   "count": 551,
    "link": true
   },
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 521,
+   "count": 522,
    "link": true
   },
   "리눅스·서버 운영": {
    "slug": "linux-server",
    "cat": "클라우드·인프라",
-   "count": 521,
+   "count": 522,
    "link": true
   },
   "Kubernetes·Docker": {
@@ -52818,19 +52878,19 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 458,
+   "count": 459,
    "link": true
   },
   "C·C++": {
    "slug": "c-cpp",
    "cat": "백엔드·언어",
-   "count": 428,
+   "count": 429,
    "link": true
   },
   "Java·Spring": {
    "slug": "java-spring",
    "cat": "백엔드·언어",
-   "count": 423,
+   "count": 424,
    "link": true
   },
   "CI/CD·IaC": {
@@ -52848,7 +52908,7 @@
   "서비스 기획·PO": {
    "slug": "po",
    "cat": "업무 영역 — 제품·서비스",
-   "count": 392,
+   "count": 393,
    "link": true
   },
   "장비 셋업·필드": {
@@ -52884,13 +52944,19 @@
   "공공사업·제안": {
    "slug": "public-sector-bid",
    "cat": "교육·공공",
-   "count": 332,
+   "count": 333,
    "link": true
   },
   "Azure·GCP": {
    "slug": "azure-gcp",
    "cat": "클라우드·인프라",
    "count": 306,
+   "link": true
+  },
+  "일본어": {
+   "slug": "japanese",
+   "cat": "어학",
+   "count": 292,
    "link": true
   },
   "Adobe 그래픽": {
@@ -52902,12 +52968,6 @@
   "머신러닝": {
    "slug": "machine-learning",
    "cat": "데이터·AI",
-   "count": 291,
-   "link": true
-  },
-  "일본어": {
-   "slug": "japanese",
-   "cat": "어학",
    "count": 291,
    "link": true
   },
@@ -52926,7 +52986,7 @@
   "임베디드·펌웨어": {
    "slug": "embedded-firmware",
    "cat": "임베디드·제어",
-   "count": 275,
+   "count": 277,
    "link": true
   },
   "Git·형상관리": {
@@ -52944,13 +53004,13 @@
   "중국어": {
    "slug": "chinese",
    "cat": "어학",
-   "count": 257,
+   "count": 258,
    "link": true
   },
   "물류·창고 운영": {
    "slug": "warehouse-logistics",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 244,
+   "count": 245,
    "link": true
   },
   "REST API 설계": {
@@ -52974,7 +53034,7 @@
   "영업기획·영업관리": {
    "slug": "sales-planning",
    "cat": "업무 영역 — 영업·고객",
-   "count": 237,
+   "count": 238,
    "link": true
   },
   "GA·퍼포먼스 마케팅": {
@@ -53010,7 +53070,7 @@
   "Figma·UI 툴": {
    "slug": "figma-ui",
    "cat": "디자인·툴",
-   "count": 213,
+   "count": 214,
    "link": true
   },
   "기술영업": {
@@ -53046,19 +53106,19 @@
   "Jira·협업툴": {
    "slug": "jira",
    "cat": "업무 시스템",
-   "count": 194,
+   "count": 195,
    "link": true
   },
   "총무·사무환경": {
    "slug": "general-affairs",
    "cat": "업무 영역 — 운영·지원",
-   "count": 185,
+   "count": 186,
    "link": true
   },
   "ISMS·인증": {
    "slug": "isms",
    "cat": "보안",
-   "count": 183,
+   "count": 184,
    "link": true
   },
   "투자·M&A": {
@@ -53076,7 +53136,7 @@
   "Node.js·TypeScript": {
    "slug": "nodejs-typescript",
    "cat": "백엔드·언어",
-   "count": 176,
+   "count": 177,
    "link": true
   },
   "SoC·IP 설계": {
@@ -53112,7 +53172,7 @@
   "보안 자격증": {
    "slug": "security-certification",
    "cat": "보안",
-   "count": 163,
+   "count": 164,
    "link": true
   },
   "RAG·검색증강": {
@@ -53127,16 +53187,16 @@
    "count": 162,
    "link": true
   },
-  "채용·HR 운영": {
-   "slug": "recruiting-hr",
+  "PMO·프로젝트관리": {
+   "slug": "pmo",
    "cat": "인사·구매·운영",
    "count": 160,
    "link": true
   },
-  "PMO·프로젝트관리": {
-   "slug": "pmo",
+  "채용·HR 운영": {
+   "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 159,
+   "count": 160,
    "link": true
   },
   "네트워크 보안·접근통제": {
@@ -53268,7 +53328,7 @@
   "SDV·차량 SW 플랫폼": {
    "slug": "sdv",
    "cat": "자동차·전장",
-   "count": 123,
+   "count": 124,
    "link": true
   },
   "RTOS·MCU": {
@@ -53280,19 +53340,19 @@
   "사무보조·어시스턴트": {
    "slug": "office-assistant",
    "cat": "업무 영역 — 운영·지원",
-   "count": 119,
+   "count": 120,
    "link": true
   },
   "애자일·스크럼": {
    "slug": "agile-scrum",
    "cat": "형상·협업 도구",
-   "count": 119,
+   "count": 120,
    "link": true
   },
   "Android·Kotlin": {
    "slug": "android-kotlin",
    "cat": "프론트·모바일",
-   "count": 119,
+   "count": 120,
    "link": true
   },
   "회로설계·PCB": {
@@ -53334,7 +53394,7 @@
   "ROS·로봇 SW": {
    "slug": "ros",
    "cat": "로봇·비전",
-   "count": 109,
+   "count": 110,
    "link": true
   },
   "해외영업": {
@@ -53475,15 +53535,15 @@
    "count": 89,
    "link": true
   },
-  "프론트엔드 개발": {
-   "slug": "frontend",
-   "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
-   "count": 88,
-   "link": true
-  },
   "영상·모션": {
    "slug": "video-motion",
    "cat": "디자인·툴",
+   "count": 89,
+   "link": true
+  },
+  "프론트엔드 개발": {
+   "slug": "frontend",
+   "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
    "count": 88,
    "link": true
   },
@@ -53541,6 +53601,12 @@
    "count": 78,
    "link": true
   },
+  "의학부·학술 MSL": {
+   "slug": "msl",
+   "cat": "업무 영역 — 의료·바이오",
+   "count": 78,
+   "link": true
+  },
   "대용량 트래픽·서버": {
    "slug": "high-traffic-server",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
@@ -53550,12 +53616,6 @@
   "수요예측·재고최적화": {
    "slug": "demand-planning",
    "cat": "물류·유통 운영",
-   "count": 77,
-   "link": true
-  },
-  "의학부·학술 MSL": {
-   "slug": "msl",
-   "cat": "업무 영역 — 의료·바이오",
    "count": 77,
    "link": true
   },
@@ -53571,6 +53631,12 @@
    "count": 74,
    "link": true
   },
+  "품질경영 ISO": {
+   "slug": "iso-quality",
+   "cat": "품질·안전·인증",
+   "count": 74,
+   "link": true
+  },
   "데이터 거버넌스": {
    "slug": "data-governance",
    "cat": "데이터 엔지니어링 세부",
@@ -53583,16 +53649,16 @@
    "count": 74,
    "link": true
   },
-  "품질경영 ISO": {
-   "slug": "iso-quality",
-   "cat": "품질·안전·인증",
-   "count": 73,
-   "link": true
-  },
   "HTML·CSS": {
    "slug": "html-css",
    "cat": "웹·API",
    "count": 73,
+   "link": true
+  },
+  "기능안전 ISO 26262": {
+   "slug": "iso-26262",
+   "cat": "자동차·전장",
+   "count": 72,
    "link": true
   },
   "금형·사출": {
@@ -53613,16 +53679,10 @@
    "count": 72,
    "link": true
   },
-  "기능안전 ISO 26262": {
-   "slug": "iso-26262",
-   "cat": "자동차·전장",
-   "count": 71,
-   "link": true
-  },
   "GraphQL·gRPC": {
    "slug": "graphql-grpc",
    "cat": "웹·API",
-   "count": 70,
+   "count": 71,
    "link": true
   },
   "운영 지원·오퍼레이션": {
@@ -53742,7 +53802,7 @@
   "매니퓰레이터·모션제어": {
    "slug": "motion-control",
    "cat": "로봇·비전",
-   "count": 60,
+   "count": 61,
    "link": true
   },
   "드론·UAV": {
@@ -53769,6 +53829,12 @@
    "count": 59,
    "link": true
   },
+  "번역·로컬라이제이션": {
+   "slug": "translation-localization",
+   "cat": "업무 영역 — 콘텐츠·언어",
+   "count": 58,
+   "link": true
+  },
   "디지털 헬스케어": {
    "slug": "digital-health",
    "cat": "의료기기·헬스케어",
@@ -53790,12 +53856,6 @@
   "TMS·배송": {
    "slug": "tms",
    "cat": "물류·유통 운영",
-   "count": 57,
-   "link": true
-  },
-  "번역·로컬라이제이션": {
-   "slug": "translation-localization",
-   "cat": "업무 영역 — 콘텐츠·언어",
    "count": 57,
    "link": true
   },
@@ -53847,15 +53907,15 @@
    "count": 51,
    "link": true
   },
-  "자산운용·트레이딩": {
-   "slug": "asset-management",
-   "cat": "금융·핀테크",
-   "count": 50,
-   "link": true
-  },
   "비서·임원지원": {
    "slug": "executive-assistant",
    "cat": "업무 영역 — 운영·지원",
+   "count": 51,
+   "link": true
+  },
+  "자산운용·트레이딩": {
+   "slug": "asset-management",
+   "cat": "금융·핀테크",
    "count": 50,
    "link": true
   },
@@ -53901,6 +53961,12 @@
    "count": 45,
    "link": true
   },
+  "ASPICE": {
+   "slug": "aspice",
+   "cat": "자동차·전장",
+   "count": 44,
+   "link": true
+  },
   "신뢰성 평가": {
    "slug": "reliability-testing",
    "cat": "QA·테스트",
@@ -53923,12 +53989,6 @@
    "slug": "real-estate-leasing",
    "cat": "업무 영역 — 기타",
    "count": 44,
-   "link": true
-  },
-  "ASPICE": {
-   "slug": "aspice",
-   "cat": "자동차·전장",
-   "count": 43,
    "link": true
   },
   "UX 리서치": {
@@ -54159,6 +54219,12 @@
    "count": 23,
    "link": true
   },
+  "AUTOSAR": {
+   "slug": "autosar",
+   "cat": "자동차·전장",
+   "count": 22,
+   "link": true
+  },
   "전기공사·전계장": {
    "slug": "electrical-construction",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
@@ -54175,12 +54241,6 @@
    "slug": "game-server",
    "cat": "게임",
    "count": 22,
-   "link": true
-  },
-  "AUTOSAR": {
-   "slug": "autosar",
-   "cat": "자동차·전장",
-   "count": 21,
    "link": true
   },
   "여신·심사": {
@@ -54333,6 +54393,12 @@
    "count": 14,
    "link": true
   },
+  "보험 보상·언더라이팅": {
+   "slug": "insurance-claims",
+   "cat": "업무 영역 — 금융 운영",
+   "count": 14,
+   "link": true
+  },
   "전력변환·인버터": {
    "slug": "power-conversion",
    "cat": "전력·배터리",
@@ -54360,12 +54426,6 @@
   "포토·리소그래피": {
    "slug": "photolithography",
    "cat": "반도체 공정·장비",
-   "count": 13,
-   "link": true
-  },
-  "보험 보상·언더라이팅": {
-   "slug": "insurance-claims",
-   "cat": "업무 영역 — 금융 운영",
    "count": 13,
    "link": true
   },
