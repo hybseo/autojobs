@@ -15,6 +15,18 @@
   "main": "./worker/index.js",
 
   /*
+   * 배포용 임시 주소 닫기 (2026-12-24 대표님 지시 "닫아 줘").
+   * autojobs.hyunbai-suh.workers.dev 와 버전별 미리보기 주소가 searchjob.co.kr 과
+   * 같은 사이트·같은 회원 데이터베이스로 열려 있어 쓸 일 없는 입구였습니다.
+   * searchjob.co.kr 은 대시보드 「Domains & Routes」의 Custom Domain 으로 붙어 있어 그대로입니다.
+   * 회원 알림·통계 작업의 NOTIFY_URL 도 searchjob.co.kr 을 씁니다(2026-12-24 확인).
+   * 확인한 문서: developers.cloudflare.com/workers/configuration/routing/workers-dev/
+   *              developers.cloudflare.com/workers/configuration/previews/
+   */
+  "workers_dev": false,
+  "preview_urls": false,
+
+  /*
    * Cloudflare 요청 기록 (2026-12-01 대표님 지시로 켬).
    * 로그인 단계별 시간(console.log 의 login_timing)을 대시보드 Workers 로그에서 볼 수 있습니다.
    * 회원 기능(/api/*, /auth/*) 요청만 Worker 를 거치므로 기록 양은 많지 않습니다.
