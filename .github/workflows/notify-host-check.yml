@@ -1,0 +1,26 @@
+# 임시 점검 (2026-12-24): 비밀값 NOTIFY_URL 이 어느 주소를 가리키는지 종류만 확인합니다.
+# 값 자체는 찍지 않습니다. 이 브랜치에서만 돌고 main 에는 넣지 않습니다.
+name: notify-host-check
+on:
+  push:
+    branches: [claude/notify-host-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 주소 종류
+        env:
+          U: ${{ secrets.NOTIFY_URL }}
+        run: |
+          h="${U#*://}"; h="${h%%/*}"
+          case "$h" in
+            searchjob.co.kr) echo "RESULT=custom-apex" ;;
+            www.searchjob.co.kr) echo "RESULT=custom-www" ;;
+            *.workers.dev) echo "RESULT=workers-dev" ;;
+            "") echo "RESULT=empty" ;;
+            *) echo "RESULT=other" ;;
+          esac
+          case "$U" in https://*) echo "SCHEME=https" ;; *) echo "SCHEME=other" ;; esac
