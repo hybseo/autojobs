@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-24 · 진행중 9689건 중 요약 있는 8869건을 훑어",
-  "8726건에 태그가 붙었습니다 (98.4%)."
+  "만든 날 2026-12-25 · 진행중 9672건 중 요약 있는 8852건을 훑어",
+  "8709건에 태그가 붙었습니다 (98.4%)."
  ],
  "tags": {
   "mobis-137318": [
@@ -123,8 +123,8 @@
    "SQL·데이터 추출"
   ],
   "yura-138347": [
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "해외영업",
    "어카운트·거래처 관리"
   ],
@@ -2566,8 +2566,8 @@
   ],
   "greeting-twinny-249139": [
    "해외영업",
-   "ADAS·자율주행",
    "B2B 영업",
+   "ADAS·자율주행",
    "기술영업",
    "어카운트·거래처 관리",
    "제휴·사업개발",
@@ -2667,8 +2667,8 @@
   "breezy-bear-robotics-e8e07f7a34e7": [
    "AMR·AGV",
    "WMS·창고관리",
-   "ADAS·자율주행",
    "B2B 영업",
+   "ADAS·자율주행",
    "기술영업",
    "물류·창고 운영",
    "제휴·사업개발"
@@ -5414,8 +5414,8 @@
    "구매·SCM"
   ],
   "greeting-seojinsystem-223280": [
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "정산·수수료",
    "결산·세무",
    "SAP·ERP",
@@ -5459,8 +5459,8 @@
    "기타 외국어"
   ],
   "greeting-seojinsystem-223139": [
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "영어 업무 가능"
   ],
   "greeting-seojinsystem-223136": [
@@ -13264,6 +13264,9 @@
   "greenhouse-toss-8009265003": [
    "심사·리스크 운영"
   ],
+  "greenhouse-toss-8010137003": [
+   "심사·리스크 운영"
+  ],
   "greenhouse-toss-4071449003": [
    "회계사",
    "투자·M&A",
@@ -13600,9 +13603,6 @@
    "임상·인허가",
    "재무·자금",
    "MD·상품기획"
-  ],
-  "greenhouse-toss-8010137003": [
-   "심사·리스크 운영"
   ],
   "greenhouse-toss-8220724003": [
    "문서 도구",
@@ -18221,36 +18221,6 @@
    "리테일·매장운영",
    "Adobe 그래픽"
   ],
-  "lotte-22028482": [
-   "노무사",
-   "인사기획·보상",
-   "채용·HR 운영",
-   "브랜드 마케팅"
-  ],
-  "lotte-22029098": [
-   "수요예측·재고최적화",
-   "인사기획·보상",
-   "WMS·창고관리",
-   "물류·창고 운영",
-   "구매·SCM",
-   "SAP·ERP",
-   "경영기획·전략"
-  ],
-  "lotte-22029139": [
-   "해외영업",
-   "B2B 영업",
-   "중국어",
-   "제휴·사업개발",
-   "SAP·ERP"
-  ],
-  "lotte-22029216": [
-   "데이터 라벨링",
-   "기타 외국어",
-   "해외영업",
-   "B2B 영업",
-   "고객상담·CS",
-   "SAP·ERP"
-  ],
   "daejoo-10821": [
    "생산직·제조 현장",
    "기타 외국어",
@@ -18309,8 +18279,8 @@
   ],
   "ninehire-c7469130-d36e-11": [
    "의학부·학술 MSL",
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "영어 업무 가능"
   ],
   "ninehire-1b1fa8b0-cd0b-11": [
@@ -23908,8 +23878,8 @@
    "LLM·생성형 AI"
   ],
   "greeting-linqalpha-196330": [
-   "객체 스토리지",
    "자산운용·트레이딩",
+   "객체 스토리지",
    "멀티모달·VLM",
    "데이터 모델링",
    "MSA·아키텍처",
@@ -25052,8 +25022,8 @@
   ],
   "greeting-zep-248953": [
    "급여·노무",
-   "IT 헬프데스크·자산",
    "인사기획·보상",
+   "IT 헬프데스크·자산",
    "정부과제·국책과제",
    "채용·HR 운영",
    "구매·SCM"
@@ -25077,8 +25047,8 @@
   "greeting-zimssa-240459": [
    "급여·노무",
    "Slack·사내 협업",
-   "IT 헬프데스크·자산",
    "인사기획·보상",
+   "IT 헬프데스크·자산",
    "총무·사무환경",
    "결산·세무",
    "재무·자금"
@@ -25093,8 +25063,8 @@
   ],
   "greeting-zimssa-245431": [
    "급여·노무",
-   "IT 헬프데스크·자산",
    "인사기획·보상",
+   "IT 헬프데스크·자산",
    "총무·사무환경",
    "결산·세무",
    "재무·자금"
@@ -25560,8 +25530,8 @@
   ],
   "greeting-gintlab-219693": [
    "영어 점수",
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "해외영업",
    "ADAS·자율주행",
    "중국어",
@@ -26519,6 +26489,10 @@
   "workday-samyang---PG---_R1407": [
    "화학합성·소재"
   ],
+  "workday-amat-Field-Service-Engineer-III--C3----N-Phoenix--AZ_R2615858-1": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
   "workday-amat-Etch---Process-Support-Engineer_R2636362": [
    "식각(Etch)",
    "생산·공정관리",
@@ -26543,10 +26517,6 @@
   "workday-amat-Supplier-Engineer_R2632951": [
    "제조품질·QC",
    "구매·SCM"
-  ],
-  "workday-amat-Field-Service-Engineer-III--C3----N-Phoenix--AZ_R2615858-1": [
-   "설비보전·정비",
-   "장비 셋업·필드"
   ],
   "workday-amat-Epitaxy-FEP-Customer-Engineer_R2634286": [
    "장비 셋업·필드"
@@ -31993,8 +31963,8 @@
    "MD·상품기획"
   ],
   "greeting-oliveyoung-239239": [
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "B2B 영업",
    "어카운트·거래처 관리",
    "MD·상품기획",
@@ -35871,9 +35841,6 @@
    "재무·자금",
    "경영기획·전략"
   ],
-  "lg-1002530": [
-   "안전·보건 관리"
-  ],
   "greenhouse-seoulrobotics-5510990008": [
    "AMR·AGV",
    "WMS·창고관리",
@@ -35924,14 +35891,6 @@
    "경영기획·전략",
    "영어 업무 가능"
   ],
-  "samsung-23664": [
-   "화학합성·소재",
-   "패키징·기판",
-   "일본어",
-   "생산·공정관리",
-   "구매·SCM",
-   "경영기획·전략"
-  ],
   "greeting-ecstel-230258": [
    "Node.js·TypeScript",
    "REST API 설계",
@@ -35948,10 +35907,6 @@
   "greeting-hecto-248829": [
    "게임 QA",
    "서비스 QA·검수"
-  ],
-  "nc-101511": [
-   "재무·자금",
-   "SAP·ERP"
   ],
   "neowiz-1a198c09-25d9-4318-9fa1-42ed8cc92a00": [
    "사무보조·어시스턴트",
@@ -35971,12 +35926,6 @@
   "daewoong-7afe920d16b41001": [
    "임상·인허가",
    "영어 업무 가능"
-  ],
-  "daewoong-4cba5cc3bab610021150c52909cd0000": [
-   "PR·홍보",
-   "브랜드 마케팅",
-   "콘텐츠·SNS 운영",
-   "경영기획·전략"
   ],
   "daewoong-4cba5cc3bab610020cc749c921cf0000": [
    "GMP·밸리데이션",
@@ -36003,21 +35952,8 @@
    "C·C++",
    "Python"
   ],
-  "sf-gc-4731650": [
-   "임상병리·진단검사",
-   "신약·후보물질",
-   "임상·인허가"
-  ],
-  "sf-gc-4731850": [
-   "임상병리·진단검사",
-   "임상·인허가",
-   "영어 업무 가능"
-  ],
   "ninehire-65656ed0-a0e4-11": [
    "제약영업·MR"
-  ],
-  "cowayhr-137119": [
-   "연구 보조·실험 지원"
   ],
   "greenhouse-toss-7995370003": [
    "데이터 거버넌스",
@@ -36218,11 +36154,6 @@
    "경영기획·전략",
    "영어 업무 가능"
   ],
-  "greeting-sment-248363": [
-   "중국어",
-   "제휴·사업개발",
-   "MD·상품기획"
-  ],
   "greeting-revu-241551": [
    "광고 운영·세일즈",
    "콘텐츠·SNS 운영"
@@ -36237,12 +36168,6 @@
   "greeting-pulmuone-248893": [
    "정산·수수료",
    "MD·상품기획"
-  ],
-  "hec-137614": [
-   "대외협력·대관"
-  ],
-  "hec-137615": [
-   "대외협력·대관"
   ],
   "greeting-dalba-249447": [
    "중국어",
@@ -36268,10 +36193,6 @@
   ],
   "greeting-aerok-recruiter-239501": [
    "여행·숙박 서비스"
-  ],
-  "eugene-137060": [
-   "자산운용·트레이딩",
-   "영어 업무 가능"
   ],
   "greeting-bithumbcorp-237531": [
    "블록체인·가상자산",
@@ -36309,13 +36230,6 @@
    "기사 자격",
    "안전·보건 관리",
    "설비보전·정비"
-  ],
-  "workday-pfizer-Senior-Manager--I-I-Real-World-Evidence-Scientist-Epidemiologist-_4969187": [
-   "디지털 헬스케어"
-  ],
-  "workday-pfizer-Senior-Manager--Internal-Medicine-Real-World-Evidence-Scientist---Epidemiologist_4969222": [
-   "디지털 헬스케어",
-   "제휴·사업개발"
   ],
   "greeting-hyundai-autoever-235625": [
    "개발 리더십·테크리드",
@@ -43623,8 +43537,8 @@
    "설비보전·정비"
   ],
   "greeting-oliveyoung-240970": [
-   "IT 헬프데스크·자산",
    "인사기획·보상",
+   "IT 헬프데스크·자산",
    "채용·HR 운영",
    "고객상담·CS",
    "MD·상품기획"
@@ -49567,8 +49481,8 @@
    "고객상담·CS"
   ],
   "greeting-musinsa-226202": [
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "중국어",
    "결산·세무",
    "생산·공정관리",
@@ -50669,8 +50583,8 @@
   ],
   "greeting-neubility-215304": [
    "게임 사업·퍼블리싱",
-   "ADAS·자율주행",
    "B2B 영업",
+   "ADAS·자율주행",
    "제휴·사업개발",
    "경영기획·전략"
   ],
@@ -51532,8 +51446,8 @@
   "greeting-autocrypt-216762": [
    "차량 사이버보안",
    "SDV·차량 SW 플랫폼",
-   "ADAS·자율주행",
    "B2B 영업",
+   "ADAS·자율주행",
    "제휴·사업개발"
   ],
   "greeting-acryl-233335": [
@@ -51637,8 +51551,8 @@
    "Python"
   ],
   "greeting-musinsa-218024": [
-   "수출입·통관",
    "기타 외국어",
+   "수출입·통관",
    "중국어",
    "결산·세무",
    "구매·SCM",
@@ -53693,7 +53607,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1089,
+   "count": 1087,
    "link": true
   },
   "Python": {
@@ -53711,7 +53625,7 @@
   "경영기획·전략": {
    "slug": "corporate-strategy",
    "cat": "업무 영역 — 인사·경영",
-   "count": 711,
+   "count": 708,
    "link": true
   },
   "SQL·데이터 추출": {
@@ -53723,7 +53637,7 @@
   "MD·상품기획": {
    "slug": "merchandising",
    "cat": "마케팅·커머스",
-   "count": 630,
+   "count": 629,
    "link": true
   },
   "AWS": {
@@ -53735,19 +53649,19 @@
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 581,
+   "count": 577,
    "link": true
   },
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 570,
+   "count": 569,
    "link": true
   },
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 533,
+   "count": 532,
    "link": true
   },
   "리눅스·서버 운영": {
@@ -53765,7 +53679,7 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 471,
+   "count": 469,
    "link": true
   },
   "CI/CD·IaC": {
@@ -53807,19 +53721,19 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 380,
+   "count": 379,
    "link": true
   },
   "제휴·사업개발": {
    "slug": "business-development",
    "cat": "영업·사업개발",
-   "count": 369,
+   "count": 366,
    "link": true
   },
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 361,
+   "count": 360,
    "link": true
   },
   "결산·세무": {
@@ -53843,7 +53757,7 @@
   "일본어": {
    "slug": "japanese",
    "cat": "어학",
-   "count": 301,
+   "count": 300,
    "link": true
   },
   "Adobe 그래픽": {
@@ -53861,7 +53775,7 @@
   "브랜드 마케팅": {
    "slug": "brand-marketing",
    "cat": "마케팅·커머스",
-   "count": 288,
+   "count": 286,
    "link": true
   },
   "데이터 파이프라인": {
@@ -53885,7 +53799,7 @@
   "중국어": {
    "slug": "chinese",
    "cat": "어학",
-   "count": 266,
+   "count": 264,
    "link": true
   },
   "RDBMS": {
@@ -53897,7 +53811,7 @@
   "물류·창고 운영": {
    "slug": "warehouse-logistics",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 249,
+   "count": 248,
    "link": true
   },
   "영업기획·영업관리": {
@@ -53966,28 +53880,28 @@
    "count": 213,
    "link": true
   },
-  "임상·인허가": {
-   "slug": "clinical-regulatory",
-   "cat": "바이오·제약·화학",
-   "count": 210,
-   "link": true
-  },
   "PLC·산업제어": {
    "slug": "plc",
    "cat": "임베디드·제어",
    "count": 208,
    "link": true
   },
-  "B2B 영업": {
-   "slug": "b2b-sales",
-   "cat": "영업·사업개발",
-   "count": 202,
+  "임상·인허가": {
+   "slug": "clinical-regulatory",
+   "cat": "바이오·제약·화학",
+   "count": 208,
    "link": true
   },
   "ADAS·자율주행": {
    "slug": "adas",
    "cat": "자동차·전장",
    "count": 201,
+   "link": true
+  },
+  "B2B 영업": {
+   "slug": "b2b-sales",
+   "cat": "영업·사업개발",
+   "count": 200,
    "link": true
   },
   "Jira·협업툴": {
@@ -54050,12 +53964,6 @@
    "count": 168,
    "link": true
   },
-  "채용·HR 운영": {
-   "slug": "recruiting-hr",
-   "cat": "인사·구매·운영",
-   "count": 167,
-   "link": true
-  },
   "설비보전·정비": {
    "slug": "equipment-maintenance",
    "cat": "업무 영역 — 생산·품질·설비",
@@ -54065,6 +53973,12 @@
   "결제·PG": {
    "slug": "payments",
    "cat": "금융·핀테크",
+   "count": 166,
+   "link": true
+  },
+  "채용·HR 운영": {
+   "slug": "recruiting-hr",
+   "cat": "인사·구매·운영",
    "count": 166,
    "link": true
   },
@@ -54116,12 +54030,6 @@
    "count": 149,
    "link": true
   },
-  "대외협력·대관": {
-   "slug": "government-relations",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 145,
-   "link": true
-  },
   "모니터링·관측": {
    "slug": "monitoring-observability",
    "cat": "클라우드·인프라",
@@ -54140,6 +54048,12 @@
    "count": 145,
    "link": true
   },
+  "대외협력·대관": {
+   "slug": "government-relations",
+   "cat": "업무 영역 — 인사·경영",
+   "count": 143,
+   "link": true
+  },
   "MLOps": {
    "slug": "mlops",
    "cat": "데이터·AI",
@@ -54149,7 +54063,7 @@
   "안전·보건 관리": {
    "slug": "safety-health",
    "cat": "품질·안전·인증",
-   "count": 141,
+   "count": 140,
    "link": true
   },
   "CATIA·3D CAD": {
@@ -54275,13 +54189,13 @@
   "WMS·창고관리": {
    "slug": "wms",
    "cat": "물류·유통 운영",
-   "count": 117,
+   "count": 116,
    "link": true
   },
   "해외영업": {
    "slug": "overseas-sales",
    "cat": "영업·사업개발",
-   "count": 112,
+   "count": 110,
    "link": true
   },
   "ROS·로봇 SW": {
@@ -54308,27 +54222,21 @@
    "count": 106,
    "link": true
   },
-  "기타 외국어": {
-   "slug": "other-languages",
-   "cat": "어학",
-   "count": 105,
-   "link": true
-  },
   "수출입·통관": {
    "slug": "trade-customs",
    "cat": "인사·구매·운영",
    "count": 104,
    "link": true
   },
-  "GPU·CUDA": {
-   "slug": "gpu-cuda",
-   "cat": "데이터·AI",
+  "기타 외국어": {
+   "slug": "other-languages",
+   "cat": "어학",
    "count": 104,
    "link": true
   },
-  "인사기획·보상": {
-   "slug": "hr-compensation",
-   "cat": "업무 영역 — 인사·경영",
+  "GPU·CUDA": {
+   "slug": "gpu-cuda",
+   "cat": "데이터·AI",
    "count": 104,
    "link": true
   },
@@ -54359,6 +54267,12 @@
   "시설관리·FM": {
    "slug": "facility-management",
    "cat": "업무 영역 — 운영·지원",
+   "count": 102,
+   "link": true
+  },
+  "인사기획·보상": {
+   "slug": "hr-compensation",
+   "cat": "업무 영역 — 인사·경영",
    "count": 102,
    "link": true
   },
@@ -54491,7 +54405,7 @@
   "수요예측·재고최적화": {
    "slug": "demand-planning",
    "cat": "물류·유통 운영",
-   "count": 80,
+   "count": 79,
    "link": true
   },
   "의학부·학술 MSL": {
@@ -54596,16 +54510,16 @@
    "count": 69,
    "link": true
   },
-  "데이터 라벨링": {
-   "slug": "data-labeling",
-   "cat": "업무 영역 — 디자인·콘텐츠 (2026-11-02 추가)",
-   "count": 69,
-   "link": true
-  },
   "블록체인·가상자산": {
    "slug": "blockchain",
    "cat": "금융·핀테크",
    "count": 69,
+   "link": true
+  },
+  "데이터 라벨링": {
+   "slug": "data-labeling",
+   "cat": "업무 영역 — 디자인·콘텐츠 (2026-11-02 추가)",
+   "count": 68,
    "link": true
   },
   "FPGA": {
@@ -54677,7 +54591,7 @@
   "PR·홍보": {
    "slug": "pr-communications",
    "cat": "마케팅·커머스",
-   "count": 63,
+   "count": 62,
    "link": true
   },
   "신호처리·DSP": {
@@ -54740,12 +54654,6 @@
    "count": 58,
    "link": true
   },
-  "디지털 헬스케어": {
-   "slug": "digital-health",
-   "cat": "의료기기·헬스케어",
-   "count": 57,
-   "link": true
-  },
   "AMR·AGV": {
    "slug": "amr-agv",
    "cat": "로봇·비전",
@@ -54761,6 +54669,12 @@
   "웹 표준·접근성": {
    "slug": "web-accessibility",
    "cat": "프론트·모바일",
+   "count": 55,
+   "link": true
+  },
+  "디지털 헬스케어": {
+   "slug": "digital-health",
+   "cat": "의료기기·헬스케어",
    "count": 55,
    "link": true
   },
@@ -54794,16 +54708,16 @@
    "count": 52,
    "link": true
   },
-  "자산운용·트레이딩": {
-   "slug": "asset-management",
-   "cat": "금융·핀테크",
-   "count": 52,
-   "link": true
-  },
   "비서·임원지원": {
    "slug": "executive-assistant",
    "cat": "업무 영역 — 운영·지원",
    "count": 52,
+   "link": true
+  },
+  "자산운용·트레이딩": {
+   "slug": "asset-management",
+   "cat": "금융·핀테크",
+   "count": 51,
    "link": true
   },
   "치공구·자동화설비": {
@@ -54974,12 +54888,6 @@
    "count": 37,
    "link": true
   },
-  "신약·후보물질": {
-   "slug": "drug-discovery",
-   "cat": "바이오·제약·화학",
-   "count": 37,
-   "link": true
-  },
   "모터 설계·제어": {
    "slug": "motor-control",
    "cat": "전력·배터리",
@@ -54994,6 +54902,12 @@
   },
   "분석·이화학": {
    "slug": "analytical-chemistry",
+   "cat": "바이오·제약·화학",
+   "count": 36,
+   "link": true
+  },
+  "신약·후보물질": {
+   "slug": "drug-discovery",
    "cat": "바이오·제약·화학",
    "count": 36,
    "link": true
@@ -55016,16 +54930,16 @@
    "count": 31,
    "link": true
   },
-  "패키징·기판": {
-   "slug": "packaging-substrate",
-   "cat": "반도체 공정·장비",
-   "count": 30,
-   "link": true
-  },
   "신재생·ESS": {
    "slug": "renewable-ess",
    "cat": "전력·배터리",
    "count": 30,
+   "link": true
+  },
+  "패키징·기판": {
+   "slug": "packaging-substrate",
+   "cat": "반도체 공정·장비",
+   "count": 29,
    "link": true
   },
   "Windows 서버": {
@@ -55070,16 +54984,16 @@
    "count": 26,
    "link": true
   },
-  "화학합성·소재": {
-   "slug": "chemical-synthesis",
-   "cat": "바이오·제약·화학",
-   "count": 25,
-   "link": true
-  },
   "CMP·세정": {
    "slug": "cmp-clean",
    "cat": "반도체 공정·장비",
    "count": 25,
+   "link": true
+  },
+  "화학합성·소재": {
+   "slug": "chemical-synthesis",
+   "cat": "바이오·제약·화학",
+   "count": 24,
    "link": true
   },
   "전기공사·전계장": {
@@ -55115,7 +55029,7 @@
   "노무사": {
    "slug": "labor-attorney",
    "cat": "전문 자격",
-   "count": 23,
+   "count": 22,
    "link": true
   },
   "DFT·테스트": {
@@ -55145,12 +55059,6 @@
   "플랜트 설계": {
    "slug": "plant-design",
    "cat": "건설·플랜트",
-   "count": 20,
-   "link": true
-  },
-  "임상병리·진단검사": {
-   "slug": "clinical-diagnostics",
-   "cat": "의료기기·헬스케어",
    "count": 20,
    "link": true
   },
@@ -55210,6 +55118,12 @@
   },
   "의료기기 설계": {
    "slug": "medical-device-design",
+   "cat": "의료기기·헬스케어",
+   "count": 18,
+   "link": true
+  },
+  "임상병리·진단검사": {
+   "slug": "clinical-diagnostics",
    "cat": "의료기기·헬스케어",
    "count": 18,
    "link": true
@@ -55316,12 +55230,6 @@
    "count": 13,
    "link": true
   },
-  "연구 보조·실험 지원": {
-   "slug": "research-assistant",
-   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
-   "count": 13,
-   "link": true
-  },
   "전력변환·인버터": {
    "slug": "power-conversion",
    "cat": "전력·배터리",
@@ -55337,6 +55245,12 @@
   "3D 프린팅": {
    "slug": "3d-printing",
    "cat": "기구·생산 세부",
+   "count": 12,
+   "link": true
+  },
+  "연구 보조·실험 지원": {
+   "slug": "research-assistant",
+   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
    "count": 12,
    "link": true
   },
