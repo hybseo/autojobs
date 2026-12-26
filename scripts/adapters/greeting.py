@@ -62,6 +62,8 @@ import html
 import ssl
 import urllib.request
 
+from loc_normalize import place_region
+
 UA = "Mozilla/5.0 (compatible; searchjob.co.kr job aggregator)"
 
 # 그리팅 careerType → 사이트 표기
@@ -172,69 +174,17 @@ def _career_label(positions):
     return "분야별상이"
 
 
-# 주소 앞머리의 시·도 이름. 사이트의 다른 화면과 같은 짧은 이름으로 맞춥니다.
-SIDO_SHORT = {
-    "서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구",
-    "인천광역시": "인천", "광주광역시": "광주", "대전광역시": "대전",
-    "울산광역시": "울산", "세종특별자치시": "세종",
-    "경기도": "경기", "강원도": "강원", "강원특별자치도": "강원",
-    "충청북도": "충북", "충청남도": "충남",
-    "전라북도": "전북", "전북특별자치도": "전북", "전라남도": "전남",
-    "경상북도": "경북", "경상남도": "경남",
-    "제주특별자치도": "제주", "제주도": "제주",
-}
-
-
-def _from_address(place):
-    """그리팅이 주는 전체 주소에서 앞 두 조각만 남깁니다.
-
-        "대한민국 서울특별시 강남구 자곡동 649 816호" → "서울 강남구"
-        "경기도 성남시 판교역로241번길 20 ..."        → "경기 성남시"
-
-    번지까지 그대로 쓰면 목록 카드가 주소 한 줄로 가득 찹니다. 지역을
-    알아보는 데 필요한 만큼만 남깁니다. 없는 지역을 만들지는 않습니다 —
-    적혀 있는 앞부분을 자르는 것뿐입니다.
-    """
-    s = re.sub(r"\s+", " ", str(place or "")).strip()
-    s = re.sub(r"^대한민국\s*", "", s)
-    if not s:
-        return ""
-    parts = s.split(" ")
-    head = SIDO_SHORT.get(parts[0], parts[0])
-    if len(parts) == 1:
-        return head
-    # 두 번째 조각이 구·시·군이면 함께 씁니다. 도로명이면 시·도만 둡니다.
-    second = parts[1]
-    if re.search(r"(시|군|구)$", second):
-        return f"{head} {second}"
-    return head
-
-
-def _is_company_name(v, company):
-    """근무지 칸에 회사 이름이 들어온 경우를 가립니다.
-
-    그리팅의 workspacePlace.location 은 회사가 자유롭게 적는 이름표입니다.
-    컬리는 "역삼" 처럼 지명을 적지만 덴티움은 "덴티움", 딥엑스는 "㈜딥엑스"
-    라고 적습니다. 회사 이름이 들어오면 근무지로 쓸 수 없습니다.
-    (2026-11-02: 그래서 덴티움 85건이 근무지 없이 올라가 있었습니다.)
-    """
-    norm = lambda s: re.sub(r"[\s()（）㈜.,·\-]|주식회사", "", str(s or "")).lower()
-    a, b = norm(v), norm(company)
-    if not a or not b:
-        return False
-    return a == b or a in b or b in a
-
-
 def _location(positions, company=""):
-    """근무지. 회사가 적은 이름표를 먼저 쓰고, 그것이 회사 이름이면 주소에서 만듭니다."""
+    """근무지. 이름표에 지명이 있으면 그것을, 없으면 같은 칸의 주소를 씁니다.
+
+    2026-12-26: 전에는 이름표가 회사 이름과 똑같을 때만 주소를 봤습니다. 「키다리/레진」,
+    「Rebellions | Korea」, 「FINDA」처럼 조금만 달라도 이름표를 골랐다가 뒤에서
+    지명이 아니라고 비워졌습니다. 고르는 규칙은 loc_normalize.place_region 에 있습니다.
+    """
     places = []
     for p in positions or []:
         wp = (p or {}).get("workspacePlace") or {}
-        label = str(wp.get("location") or "").strip()
-        if label and not _is_company_name(label, company):
-            loc = label
-        else:
-            loc = _from_address(wp.get("place"))
+        loc = place_region(wp.get("location"), wp.get("place"), company)
         if loc and loc not in places:
             places.append(loc)
     if not places:

@@ -357,6 +357,17 @@ def list_open(code, overseas=False, korea_only=False):
     return out
 
 
+def _places(x, info):
+    """근무지. 목록이 「2 Locations」처럼 개수만 주면 상세의 이름들을 씁니다 (2026-12-26)."""
+    t = str(x.get("locationsText") or "").strip()
+    if re.fullmatch(r"\d+\s*Locations?", t, re.I):
+        names = [info.get("location")] + list(info.get("additionalLocations") or [])
+        names = [str(n).strip() for n in names if str(n or "").strip()]
+        if names:
+            return " / ".join(names)
+    return t
+
+
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     name = company["name"]
@@ -455,7 +466,7 @@ def fetch(company):
             "unit": "공고",
             "company": name, "companySlug": slug,
             "title": x.get("title") or "",
-            "location": x.get("locationsText") or "",
+            "location": _places(x, info),
             # Workday 는 신입/경력을 구분해 주지 않습니다. 지어내지 않습니다.
             "career": "무관",
             # 게시일.

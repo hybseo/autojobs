@@ -87,6 +87,8 @@ import urllib.request
 
 import net
 
+from . import greeting
+
 LIST_URL = "https://shiftup.co.kr/recruit/recruit.php"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -229,6 +231,42 @@ def list_open():
     return rows
 
 
+def _career_site():
+    """{다듬은 제목: (공고번호, 근무지)} — 시프트업이 함께 쓰는 그리팅 채용 페이지.
+
+    recruit.php 에는 근무지가 없고, 「지원하기」 단추의 공고별 주소도 없어져서
+    모든 공고가 목록 주소를 가리키고 있었습니다 (2026-12-26). 같은 공고가
+    career.shiftup.co.kr 에 근무지·주소와 함께 있어 제목이 똑같은 것만 잇습니다.
+    못 열면 빈 표를 돌려주고 전처럼 근무지 없이 둡니다.
+    """
+    site = {"code": "shiftup", "domain": "career.shiftup.co.kr"}
+    out, twice = {}, set()
+    try:
+        for r in greeting.list_open(site):
+            k = _key(r.get("title"))
+            if k in out:
+                twice.add(k)
+            out[k] = r.get("openingId")
+    except Exception as e:
+        print(f"      · 시프트업: 채용 페이지를 못 열어 근무지 없이 둡니다 ({type(e).__name__})")
+        return {}
+    for k in twice:          # 같은 제목이 둘이면 어느 쪽인지 몰라 쓰지 않습니다.
+        out.pop(k, None)
+    return out
+
+
+def _key(t):
+    return re.sub(r"[^0-9a-z가-힣]", "", _text(t).lower())
+
+
+def _place(oid):
+    try:
+        d = greeting._next_data(f"https://career.shiftup.co.kr/ko/o/{oid}")
+        return greeting._location(greeting._detail_positions(d), "시프트업")
+    except Exception:
+        return ""
+
+
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     name = company["name"]
@@ -236,8 +274,16 @@ def fetch(company):
 
     rows = list_open()
 
+    site = _career_site()
+    linked = 0
+
     jobs, seen = [], {}
     for x in rows:
+        oid = x.get("oid") or site.get(_key(x["title"])) or ""
+        place = _place(oid) if oid else ""
+        linked += bool(oid)
+        if oid:
+            time.sleep(0.3)
         raw = x["body"]
         text = strip_html(raw)
         # 본문이 이미지뿐이면 세부 직무를 읽을 수 없습니다.
@@ -260,8 +306,8 @@ def fetch(company):
             "company": name,
             "companySlug": slug,
             "title": title,
-            # 근무지를 주지 않습니다. 지어내지 않습니다.
-            "location": "",
+            # 채용 페이지에 붙은 근무지입니다. 못 찾으면 비웁니다.
+            "location": place,
             "career": _career(x["career"]),
             # 게시일·마감일을 주지 않습니다. 상시채용으로 표시됩니다.
             "postedAt": "",
@@ -270,8 +316,8 @@ def fetch(company):
             "multiRole": image_only,
             "sourceTitle": "",
             # 공고별 주소가 있으면 그쪽으로 보냅니다. 없으면 목록입니다.
-            "sourceUrl": (f"https://career.shiftup.co.kr/ko/o/{x['oid']}"
-                          if x.get("oid") else LIST_URL),
+            "sourceUrl": (f"https://career.shiftup.co.kr/ko/o/{oid}"
+                          if oid else LIST_URL),
             "description": raw if not image_only else "",
         })
 
