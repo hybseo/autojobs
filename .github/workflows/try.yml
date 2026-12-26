@@ -28,11 +28,27 @@ on:
         required: false
         default: false
 
+# 시험은 한 번에 하나만. 겹쳐 돌면 같은 수집처를 동시에 열게 됩니다 (2026-12-26).
+concurrency:
+  group: try-adapters
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   try:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.full && 240 || 60 }}
     steps:
+      # 공고 갱신이 도는 중이면 시험하지 않습니다 (2026-12-26). 수집처가 두 배로 열려 막힐 수 있습니다.
+      - name: 공고 갱신과 겹치지 않는지 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow daily.yml --limit 5 --json status -q '[.[]|select(.status!="completed")]|length')
+          if [ "$n" != "0" ]; then echo "::error::공고 갱신이 도는 중입니다. 끝난 뒤에 시험하세요."; exit 1; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }

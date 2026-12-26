@@ -18,6 +18,15 @@ User-Agent·Accept(·Content-Type) 만 채워 COLLECT_RELAY_URL 로 보냅니다
 알면 또 한 번 돌려야 합니다. 개발 컨테이너는 외부 사이트에 접속할 수 없어
 여기서 미리 확인할 방법이 없었습니다.
 
+★ 수집처에 막히면 서비스가 멈춥니다 (2026-12-26 대표님 지시)
+-----------------------------------------------------------
+그날 임시 스크립트로 여섯 회사를 동시에 열었다가 채용 시스템(그리팅)이 시험
+서버를 막았습니다. 정규 수집은 무사했지만 다시 있어서는 안 됩니다.
+  · 시험은 이 도구로만, 한 곳씩 차례로. 동시에 여는 스크립트를 만들지 않습니다.
+  · 같은 채용 시스템은 한 번에 SAME_ATS_MAX 곳까지. 넘으면 시작하지 않습니다.
+  · 403·429 가 한 번이라도 나오면 그 채용 시스템의 나머지는 열지 않습니다.
+  · 공고 갱신이 도는 중에는 시험하지 않습니다 (.github/workflows/try.yml).
+
 후보는 scripts/candidates.json 에 companies.json 과 같은 모양으로 적습니다.
 여기서 공고가 실제로 잡히는 것을 본 뒤에 companies.json 으로 옮깁니다.
 """
@@ -35,6 +44,9 @@ import net  # noqa: E402
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+
+SAME_ATS_MAX = 10      # 한 번 시험에 같은 채용 시스템을 여는 회사 수
 
 
 def _why(url, e):
@@ -147,9 +159,15 @@ def main():
         reg = Path(__file__).resolve().parent.parent / "src" / "data" / "companies.json"
         cands = cands + [c for c in json.loads(reg.read_text(encoding="utf-8"))["companies"]
                          if c["slug"] in only and c["slug"] not in have]
+    todo = [c for c in cands if not only or c["slug"] in only]
+    over = {a: n for a, n in collections.Counter(c["ats"] for c in todo).items() if n > SAME_ATS_MAX}
+    if over:
+        sys.exit(f"시험하지 않습니다: 같은 채용 시스템은 한 번에 {SAME_ATS_MAX}곳까지입니다 {over}. 나눠서 돌리세요.")
     total = 0
-    for c in cands:
-        if only and c["slug"] not in only:
+    refused = set()
+    for c in todo:
+        if c["ats"] in refused:
+            print(f"=== 건너뜀 {c['name']} — 이 채용 시스템({c['ats']})이 접속을 거절해 더 열지 않습니다")
             continue
         print(f"=== TRY {c['name']} ({c['ats']} · {c['code']})")
         net.reset()
@@ -157,6 +175,8 @@ def main():
             got = adapters.load(c["ats"]).fetch(c)
         except Exception as e:
             print(f"  ! 실패 {type(e).__name__}: {str(e)[:400]}")
+            if getattr(e, "code", None) in (403, 429) or "HTTP Error 403" in str(e) or "HTTP Error 429" in str(e):
+                refused.add(c["ats"])
             continue
         total += len(got)
         cnt = collections.Counter(str(j.get("company")) for j in got)

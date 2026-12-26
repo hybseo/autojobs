@@ -319,7 +319,7 @@ def _career(v):
     return t
 
 
-def _location(v, company=""):
+def _location(v, company="", title=""):
     """jobLocations 는 배열입니다. 여러 곳이면 대표 한 곳만 적습니다.
 
     2026-12-26: 칸 이름이 placeName(이름표)·addressName(주소)입니다. 전에는 없는
@@ -329,7 +329,7 @@ def _location(v, company=""):
     for x in v if isinstance(v, list) else []:
         if not isinstance(x, dict):
             continue
-        n = place_region(x.get("placeName"), x.get("addressName"), company)
+        n = place_region(x.get("placeName"), x.get("addressName"), company, title)
         if n and n not in names:
             names.append(n)
     if not names:
@@ -479,7 +479,7 @@ def fetch(company):
             "company": name,
             "companySlug": slug,
             "title": title,
-            "location": _location(x.get("jobLocations"), name),
+            "location": _location(x.get("jobLocations"), name, title),
             "career": _career(x.get("career")),
             # 게시일을 주지 않습니다.
             "postedAt": "",

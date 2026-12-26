@@ -352,8 +352,20 @@ def _split_address(addr):
     return normalize_location(s) if s else ""
 
 
-def place_region(label, address, company=""):
-    """이름표에 지명이 있으면 그것을, 없으면 같은 칸의 주소를 씁니다."""
+def _title_elsewhere(title, region):
+    """제목이 다른 시·도를 말하는가. 「영업매니저 - 부산·울산·대구」 + 주소 서울 → 참."""
+    t = str(title or "")
+    if re.search(r"지역\s*무관|전국|지방|각\s*지역", t):
+        return True
+    named = {s for s in SIDO if re.search(rf"(?<![가-힣]){s}(?![가-힣])|(?<![가-힣]){s}(?=지역|지점|권|시|도|영업|센터|공장|사업장)", t)}
+    return bool(named) and region.split(" ")[0] not in named
+
+
+def place_region(label, address, company="", title=""):
+    """이름표에 지명이 있으면 그것을, 없으면 같은 칸의 주소를 씁니다.
+
+    제목이 다른 지역을 말하면 주소는 쓰지 않습니다(2026-12-26). 직방 「영업매니저 -
+    부산·울산·대구」처럼 주소 칸에 서울 본사를 넣어 두는 회사가 있습니다."""
     label = re.sub(r"\s+", " ", _LEGAL.sub(" ", str(label or ""))).strip()
     co = re.sub(r"\s+", " ", _LEGAL.sub(" ", str(company or ""))).strip()
     # 「서울반도체」·「경남제약」처럼 회사 이름에 든 지명을 근무지로 읽지 않습니다.
@@ -364,4 +376,5 @@ def place_region(label, address, company=""):
     # 「전국 영업지점」·「현장」은 주소가 대표 한 곳일 뿐이라 주소로 채우지 않습니다.
     if _SPREAD.search(bare):
         return ""
-    return _split_address(address)
+    got = _split_address(address)
+    return "" if got and _title_elsewhere(title, got) else got

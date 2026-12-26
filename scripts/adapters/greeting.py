@@ -174,7 +174,7 @@ def _career_label(positions):
     return "분야별상이"
 
 
-def _location(positions, company=""):
+def _location(positions, company="", title=""):
     """근무지. 이름표에 지명이 있으면 그것을, 없으면 같은 칸의 주소를 씁니다.
 
     2026-12-26: 전에는 이름표가 회사 이름과 똑같을 때만 주소를 봤습니다. 「키다리/레진」,
@@ -184,7 +184,7 @@ def _location(positions, company=""):
     places = []
     for p in positions or []:
         wp = (p or {}).get("workspacePlace") or {}
-        loc = place_region(wp.get("location"), wp.get("place"), company)
+        loc = place_region(wp.get("location"), wp.get("place"), company, title)
         if loc and loc not in places:
             places.append(loc)
     if not places:
@@ -365,7 +365,7 @@ def fetch(company):
             "title": r.get("title") or "",
             # 근무지·고용형태는 상세(dpos)에서 가져옵니다. 목록에는 없습니다.
             # 상세를 못 받았으면 목록 쪽으로 한 번 더 시도합니다.
-            "location": _location(dpos or positions, co_name),
+            "location": _location(dpos or positions, co_name, r.get("title")),
             "career": _career_label(positions),
             "employment": _employment(dpos),
             "postedAt": (r.get("openDate") or "")[:10],

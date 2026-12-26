@@ -193,7 +193,7 @@ def fetch(company):
             "title": (info.get("title") or "").strip() or x["title"],
             # 근무지·고용형태는 상세의 직무 목록에 있습니다(2026-11-02).
             # 없으면 비웁니다. 화면에서 「기재되지 않음」으로 보입니다.
-            "location": greeting._location(positions, name),
+            "location": greeting._location(positions, name, info.get("title") or x["title"]),
             "career": _career(info.get("title") or x["title"]),
             "employment": greeting._employment(positions),
             "postedAt": (info.get("openDate") or "")[:10],
