@@ -10,7 +10,7 @@ def one(slug):
     c = C[slug]
     try: return slug, adapters.load(c["ats"]).fetch(c), ""
     except Exception as e: return slug, [], f"{type(e).__name__}: {str(e)[:150]}"
-with ThreadPoolExecutor(6) as ex: res = list(ex.map(one, sys.argv[1].split(",")))
+with ThreadPoolExecutor(1) as ex: res = list(ex.map(one, sys.argv[1].split(",")))
 print("=== RESULT"); tot = collections.Counter()
 for slug, jobs, err in res:
     n = collections.Counter(); regs = collections.Counter(); diff = collections.Counter()

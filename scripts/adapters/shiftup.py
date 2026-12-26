@@ -321,4 +321,5 @@ def fetch(company):
             "description": raw if not image_only else "",
         })
 
+    print(f"      · 시프트업: {len(jobs)}건 중 공고별 주소·근무지를 이은 것 {linked}건")
     return jobs
