@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-25 · 진행중 9650건 중 요약 있는 8831건을 훑어",
-  "8688건에 태그가 붙었습니다 (98.4%)."
+  "만든 날 2026-12-26 · 진행중 9640건 중 요약 있는 8821건을 훑어",
+  "8678건에 태그가 붙었습니다 (98.4%)."
  ],
  "tags": {
   "mobis-137318": [
@@ -1003,8 +1003,8 @@
   ],
   "lg-1002288": [
    "UX 리서치",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "React·Next.js",
    "PLC·산업제어",
    "물류·창고 운영",
@@ -2305,8 +2305,8 @@
   ],
   "ashby-42dot-40536e76-a619-4c63-b68d-5853013209cf": [
    "ASPICE",
-   "기능안전 ISO 26262",
    "품질경영 ISO",
+   "기능안전 ISO 26262",
    "애자일·스크럼",
    "Jira·협업툴",
    "임베디드·펌웨어"
@@ -3025,8 +3025,8 @@
   ],
   "doosan-ce48d43c0b9d": [
    "IATF 16949",
-   "급여·노무",
    "품질경영 ISO",
+   "급여·노무",
    "생산·공정관리"
   ],
   "doosan-62f9d6723e5a": [
@@ -5220,8 +5220,8 @@
   "greeting-seojinsystem-248264": [
    "IATF 16949",
    "표면처리·도금",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "PLC·산업제어",
    "SAP·ERP"
   ],
@@ -11614,8 +11614,8 @@
    "경영기획·전략"
   ],
   "ninehire-aada2060-b0bf-11": [
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "기사 자격",
    "물류·창고 운영"
   ],
@@ -12157,8 +12157,8 @@
   ],
   "angel-67page2": [
    "금형·사출",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "제조품질·QC",
    "계측·검사장비",
    "회로설계·PCB",
@@ -12182,8 +12182,8 @@
    "EMC·EMI",
    "의료기기 인허가",
    "신뢰성 평가",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "제조품질·QC",
    "수율·불량분석",
    "회로설계·PCB",
@@ -12579,8 +12579,8 @@
   ],
   "sf-gc-4333350": [
    "품질검사·QC",
-   "계측·검사장비",
    "GMP·밸리데이션",
+   "계측·검사장비",
    "안전·보건 관리"
   ],
   "sf-gc-4333450": [
@@ -22202,8 +22202,8 @@
    "측정·검교정",
    "치공구·자동화설비",
    "게임 원화·컨셉아트",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "기사 자격",
    "PLC·산업제어",
    "생산·공정관리"
@@ -27676,8 +27676,8 @@
    "장비 셋업·필드"
   ],
   "workday-danaher-Junior-Field-Service-Engineer_R1323895": [
-   "의료기기 설계",
    "임상병리·진단검사",
+   "의료기기 설계",
    "설비보전·정비",
    "PLC·산업제어",
    "장비 셋업·필드"
@@ -35785,56 +35785,13 @@
    "고객상담·CS",
    "MD·상품기획"
   ],
-  "nc-101498": [
-   "게임 이펙트·애니메이션",
-   "언리얼 엔진"
-  ],
   "daewoong-4cba5cc3bab610015836811063220000": [
    "영어 업무 가능"
-  ],
-  "daewoong-bec4433fb0c310020f61158c56b90000": [
-   "의학부·학술 MSL"
-  ],
-  "daewoong-4cba5cc3bab610010e09cf8fc1240000": [
-   "디지털 헬스케어",
-   "브랜드 마케팅",
-   "LLM·생성형 AI"
-  ],
-  "daewoong-bec4433fb0c31002095c7bb26c090000": [
-   "제약영업·MR"
-  ],
-  "daewoong-c889ac4682ac1001": [
-   "세포·항체",
-   "분석·이화학",
-   "품질경영 ISO",
-   "GMP·밸리데이션",
-   "생산·공정관리"
-  ],
-  "sf-gc-4689150": [
-   "임상병리·진단검사",
-   "세포·항체",
-   "GMP·밸리데이션",
-   "임상·인허가"
   ],
   "workday-danaher-Bioprocess-Development-Leader---Korea_R1317823": [
    "신호처리·DSP",
    "어카운트·거래처 관리",
    "생산·공정관리"
-  ],
-  "hmc-2026N5309": [
-   "사무보조·어시스턴트",
-   "총무·사무환경",
-   "결산·세무",
-   "재무·자금",
-   "생산·공정관리"
-  ],
-  "hmc-2026N5307": [
-   "엑셀 고급",
-   "시설관리·FM",
-   "사무보조·어시스턴트",
-   "대외협력·대관",
-   "결산·세무",
-   "SAP·ERP"
   ],
   "greeting-kccglass-247533": [
    "결산·세무",
@@ -36329,11 +36286,6 @@
    "총무·사무환경",
    "경영기획·전략",
    "영어 업무 가능"
-  ],
-  "nc-101400": [
-   "게임 기획·레벨",
-   "게임 운영·라이브서비스",
-   "유니티"
   ],
   "nhn-4403955050458315720": [
    "모니터링·관측",
@@ -36935,9 +36887,6 @@
    "결산·세무",
    "구매·SCM"
   ],
-  "daewoong-f4b7b265776e1001": [
-   "제약영업·MR"
-  ],
   "greeting-cmesairobotics-241547": [
    "정부과제·국책과제",
    "PMO·프로젝트관리",
@@ -37220,8 +37169,8 @@
    "Git·형상관리"
   ],
   "greeting-carelabs-237190": [
-   "준법감시·내부통제",
    "디지털 헬스케어",
+   "준법감시·내부통제",
    "대외협력·대관",
    "임상·인허가",
    "계약·컴플라이언스"
@@ -38202,8 +38151,8 @@
    "유니티"
   ],
   "daewoong-a8d277160e1f100cb00bd6c6fb6e0000": [
-   "콘텐츠 검수·모니터링",
-   "제약영업·MR"
+   "제약영업·MR",
+   "콘텐츠 검수·모니터링"
   ],
   "greeting-neubility-248250": [
    "사무보조·어시스턴트"
@@ -38723,8 +38672,8 @@
    "PLC·산업제어"
   ],
   "greeting-seers-238030": [
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "계측·검사장비",
    "물류·창고 운영"
   ],
@@ -43228,8 +43177,8 @@
    "패키징·기판",
    "EMC·EMI",
    "신뢰성 평가",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "제조품질·QC",
    "수율·불량분석",
    "NPU·AI 반도체",
@@ -49125,8 +49074,8 @@
   ],
   "greeting-skylabs-240305": [
    "신뢰성 평가",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "수율·불량분석",
    "기사 자격",
    "PLC·산업제어",
@@ -51828,8 +51777,8 @@
    "EMC·EMI",
    "신뢰성 평가",
    "AMR·AGV",
-   "품질검사·QC",
    "품질경영 ISO",
+   "품질검사·QC",
    "ADAS·자율주행",
    "경영기획·전략"
   ],
@@ -53477,7 +53426,7 @@
   "LLM·생성형 AI": {
    "slug": "llm-ai",
    "cat": "데이터·AI",
-   "count": 899,
+   "count": 898,
    "link": true
   },
   "경영기획·전략": {
@@ -53507,7 +53456,7 @@
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 574,
+   "count": 573,
    "link": true
   },
   "콘텐츠·SNS 운영": {
@@ -53579,7 +53528,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 379,
+   "count": 377,
    "link": true
   },
   "제휴·사업개발": {
@@ -53591,13 +53540,13 @@
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 359,
+   "count": 358,
    "link": true
   },
   "결산·세무": {
    "slug": "accounting-closing",
    "cat": "재무·회계·법무",
-   "count": 358,
+   "count": 356,
    "link": true
   },
   "공공사업·제안": {
@@ -53633,7 +53582,7 @@
   "브랜드 마케팅": {
    "slug": "brand-marketing",
    "cat": "마케팅·커머스",
-   "count": 285,
+   "count": 284,
    "link": true
   },
   "데이터 파이프라인": {
@@ -53747,7 +53696,7 @@
   "임상·인허가": {
    "slug": "clinical-regulatory",
    "cat": "바이오·제약·화학",
-   "count": 207,
+   "count": 206,
    "link": true
   },
   "ADAS·자율주행": {
@@ -53777,7 +53726,7 @@
   "총무·사무환경": {
    "slug": "general-affairs",
    "cat": "업무 영역 — 운영·지원",
-   "count": 186,
+   "count": 185,
    "link": true
   },
   "투자·M&A": {
@@ -53909,7 +53858,7 @@
   "대외협력·대관": {
    "slug": "government-relations",
    "cat": "업무 영역 — 인사·경영",
-   "count": 142,
+   "count": 141,
    "link": true
   },
   "안전·보건 관리": {
@@ -53942,15 +53891,15 @@
    "count": 132,
    "link": true
   },
-  "유니티": {
-   "slug": "unity",
-   "cat": "게임",
-   "count": 130,
-   "link": true
-  },
   "SDV·차량 SW 플랫폼": {
    "slug": "sdv",
    "cat": "자동차·전장",
+   "count": 129,
+   "link": true
+  },
+  "유니티": {
+   "slug": "unity",
+   "cat": "게임",
    "count": 129,
    "link": true
   },
@@ -53960,15 +53909,15 @@
    "count": 129,
    "link": true
   },
-  "언리얼 엔진": {
-   "slug": "unreal-engine",
-   "cat": "게임",
-   "count": 129,
-   "link": true
-  },
   "기사 자격": {
    "slug": "engineer-license",
    "cat": "품질·안전·인증",
+   "count": 128,
+   "link": true
+  },
+  "언리얼 엔진": {
+   "slug": "unreal-engine",
+   "cat": "게임",
    "count": 128,
    "link": true
   },
@@ -53990,28 +53939,22 @@
    "count": 125,
    "link": true
   },
-  "사무보조·어시스턴트": {
-   "slug": "office-assistant",
-   "cat": "업무 영역 — 운영·지원",
-   "count": 124,
-   "link": true
-  },
   "RTOS·MCU": {
    "slug": "rtos-mcu",
    "cat": "임베디드·제어",
    "count": 123,
    "link": true
   },
+  "사무보조·어시스턴트": {
+   "slug": "office-assistant",
+   "cat": "업무 영역 — 운영·지원",
+   "count": 122,
+   "link": true
+  },
   "애자일·스크럼": {
    "slug": "agile-scrum",
    "cat": "형상·협업 도구",
    "count": 121,
-   "link": true
-  },
-  "게임 운영·라이브서비스": {
-   "slug": "game-live-operations",
-   "cat": "업무 영역 — 게임 제작",
-   "count": 120,
    "link": true
   },
   "테스트 자동화": {
@@ -54026,21 +53969,27 @@
    "count": 119,
    "link": true
   },
+  "게임 운영·라이브서비스": {
+   "slug": "game-live-operations",
+   "cat": "업무 영역 — 게임 제작",
+   "count": 119,
+   "link": true
+  },
   "회계사": {
    "slug": "cpa",
    "cat": "전문 자격",
    "count": 118,
    "link": true
   },
-  "게임 기획·레벨": {
-   "slug": "game-design",
-   "cat": "게임",
-   "count": 118,
-   "link": true
-  },
   "회로설계·PCB": {
    "slug": "circuit-design",
    "cat": "임베디드·제어",
+   "count": 117,
+   "link": true
+  },
+  "게임 기획·레벨": {
+   "slug": "game-design",
+   "cat": "게임",
    "count": 117,
    "link": true
   },
@@ -54071,7 +54020,7 @@
   "GMP·밸리데이션": {
    "slug": "gmp",
    "cat": "품질·안전·인증",
-   "count": 107,
+   "count": 105,
    "link": true
   },
   "계측·검사장비": {
@@ -54116,16 +54065,16 @@
    "count": 103,
    "link": true
   },
-  "시설관리·FM": {
-   "slug": "facility-management",
-   "cat": "업무 영역 — 운영·지원",
-   "count": 102,
-   "link": true
-  },
   "인사기획·보상": {
    "slug": "hr-compensation",
    "cat": "업무 영역 — 인사·경영",
    "count": 102,
+   "link": true
+  },
+  "시설관리·FM": {
+   "slug": "facility-management",
+   "cat": "업무 영역 — 운영·지원",
+   "count": 101,
    "link": true
   },
   "IT 헬프데스크·자산": {
@@ -54173,7 +54122,7 @@
   "엑셀 고급": {
    "slug": "advanced-excel",
    "cat": "업무 시스템",
-   "count": 96,
+   "count": 95,
    "link": true
   },
   "웹툰·웹소설 편집": {
@@ -54221,7 +54170,7 @@
   "게임 이펙트·애니메이션": {
    "slug": "game-effects-animation",
    "cat": "업무 영역 — 게임 제작",
-   "count": 86,
+   "count": 85,
    "link": true
   },
   "프론트엔드 개발": {
@@ -54266,12 +54215,6 @@
    "count": 79,
    "link": true
   },
-  "의학부·학술 MSL": {
-   "slug": "msl",
-   "cat": "업무 영역 — 의료·바이오",
-   "count": 79,
-   "link": true
-  },
   "대용량 트래픽·서버": {
    "slug": "high-traffic-server",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
@@ -54281,6 +54224,12 @@
   "Go·Rust": {
    "slug": "go-rust",
    "cat": "백엔드·언어",
+   "count": 78,
+   "link": true
+  },
+  "의학부·학술 MSL": {
+   "slug": "msl",
+   "cat": "업무 영역 — 의료·바이오",
    "count": 78,
    "link": true
   },
@@ -54296,16 +54245,16 @@
    "count": 74,
    "link": true
   },
-  "품질경영 ISO": {
-   "slug": "iso-quality",
-   "cat": "품질·안전·인증",
-   "count": 74,
-   "link": true
-  },
   "급여·노무": {
    "slug": "payroll-labor",
    "cat": "인사·구매·운영",
    "count": 74,
+   "link": true
+  },
+  "품질경영 ISO": {
+   "slug": "iso-quality",
+   "cat": "품질·안전·인증",
+   "count": 73,
    "link": true
   },
   "데이터 거버넌스": {
@@ -54398,12 +54347,6 @@
    "count": 67,
    "link": true
   },
-  "제약영업·MR": {
-   "slug": "pharma-sales",
-   "cat": "바이오·제약·화학",
-   "count": 67,
-   "link": true
-  },
   "콘텐츠 검수·모니터링": {
    "slug": "content-moderation",
    "cat": "업무 영역 — 디자인·콘텐츠 (2026-11-02 추가)",
@@ -54431,6 +54374,12 @@
   "클린룸·설비": {
    "slug": "cleanroom-facility",
    "cat": "반도체 공정·장비",
+   "count": 65,
+   "link": true
+  },
+  "제약영업·MR": {
+   "slug": "pharma-sales",
+   "cat": "바이오·제약·화학",
    "count": 65,
    "link": true
   },
@@ -54530,12 +54479,6 @@
    "count": 55,
    "link": true
   },
-  "디지털 헬스케어": {
-   "slug": "digital-health",
-   "cat": "의료기기·헬스케어",
-   "count": 55,
-   "link": true
-  },
   "준법감시·내부통제": {
    "slug": "compliance-internal-control",
    "cat": "업무 영역 — 인사·경영",
@@ -54551,6 +54494,12 @@
   "문서 도구": {
    "slug": "documentation-tools",
    "cat": "형상·협업 도구",
+   "count": 54,
+   "link": true
+  },
+  "디지털 헬스케어": {
+   "slug": "digital-health",
+   "cat": "의료기기·헬스케어",
    "count": 54,
    "link": true
   },
@@ -54758,12 +54707,6 @@
    "count": 36,
    "link": true
   },
-  "분석·이화학": {
-   "slug": "analytical-chemistry",
-   "cat": "바이오·제약·화학",
-   "count": 36,
-   "link": true
-  },
   "신약·후보물질": {
    "slug": "drug-discovery",
    "cat": "바이오·제약·화학",
@@ -54773,6 +54716,12 @@
   "간호사": {
    "slug": "nurse",
    "cat": "전문 자격",
+   "count": 35,
+   "link": true
+  },
+  "분석·이화학": {
+   "slug": "analytical-chemistry",
+   "cat": "바이오·제약·화학",
    "count": 35,
    "link": true
   },
@@ -54860,12 +54809,6 @@
    "count": 24,
    "link": true
   },
-  "세포·항체": {
-   "slug": "cell-antibody",
-   "cat": "바이오·제약·화학",
-   "count": 24,
-   "link": true
-  },
   "Flutter·RN": {
    "slug": "flutter-rn",
    "cat": "프론트·모바일",
@@ -54899,6 +54842,12 @@
   "게임 서버": {
    "slug": "game-server",
    "cat": "게임",
+   "count": 22,
+   "link": true
+  },
+  "세포·항체": {
+   "slug": "cell-antibody",
+   "cat": "바이오·제약·화학",
    "count": 22,
    "link": true
   },
@@ -54974,12 +54923,6 @@
    "count": 18,
    "link": true
   },
-  "임상병리·진단검사": {
-   "slug": "clinical-diagnostics",
-   "cat": "의료기기·헬스케어",
-   "count": 18,
-   "link": true
-  },
   "IATF 16949": {
    "slug": "iatf-16949",
    "cat": "자동차·전장",
@@ -55013,6 +54956,12 @@
   "게임 QA": {
    "slug": "game-qa",
    "cat": "QA·테스트",
+   "count": 17,
+   "link": true
+  },
+  "임상병리·진단검사": {
+   "slug": "clinical-diagnostics",
+   "cat": "의료기기·헬스케어",
    "count": 17,
    "link": true
   },
