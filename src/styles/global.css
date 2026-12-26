@@ -504,6 +504,10 @@ footer b{color:var(--ink-2);font-weight:500}
 .mem-kw-list{max-height:380px;overflow:auto}
 .mem-kw-list h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);margin:14px 0 6px}
 .mem-kw-list h3:first-child{margin-top:2px}
+.mem-cond{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+.mem-cond-r h3{font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 7px}
+.mem-cond .chips{display:flex;flex-wrap:wrap;gap:6px}
+.mem-cond-u{display:block;font-size:13.5px;color:var(--ink-2);padding:10px 0 2px}
 .head-row{display:block}
 .mem-slot{display:none}
 @media(min-width:960px){

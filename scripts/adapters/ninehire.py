@@ -96,6 +96,7 @@ import urllib.request
 import net
 
 import relay_client
+from loc_normalize import place_region
 
 API = "/_backend/identity-access/homepage/recruitments"
 
@@ -318,18 +319,18 @@ def _career(v):
     return t
 
 
-def _location(v):
-    """jobLocations 는 배열입니다. 여러 곳이면 대표 한 곳만 적습니다."""
-    if not isinstance(v, list) or not v:
-        return ""
+def _location(v, company=""):
+    """jobLocations 는 배열입니다. 여러 곳이면 대표 한 곳만 적습니다.
+
+    2026-12-26: 칸 이름이 placeName(이름표)·addressName(주소)입니다. 전에는 없는
+    칸(title·name·address)을 보고 있어서 이 시스템의 근무지가 전부 비어 있었습니다.
+    """
     names = []
-    for x in v:
-        if isinstance(x, dict):
-            n = x.get("title") or x.get("name") or x.get("address") or ""
-        else:
-            n = str(x)
-        n = str(n).strip()
-        if n:
+    for x in v if isinstance(v, list) else []:
+        if not isinstance(x, dict):
+            continue
+        n = place_region(x.get("placeName"), x.get("addressName"), company)
+        if n and n not in names:
             names.append(n)
     if not names:
         return ""
@@ -478,7 +479,7 @@ def fetch(company):
             "company": name,
             "companySlug": slug,
             "title": title,
-            "location": _location(x.get("jobLocations")),
+            "location": _location(x.get("jobLocations"), name),
             "career": _career(x.get("career")),
             # 게시일을 주지 않습니다.
             "postedAt": "",

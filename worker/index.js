@@ -17,6 +17,7 @@
  *   POST /api/bookmark {id, title, company, on}  공고 찜 켜기/끄기
  *   POST /api/search  {q, ind, on}               검색 저장 켜기/끄기
  *   POST /api/keyword                            내 키워드(산업·직무·태그, 최대 3개) 등록·해제
+ *   POST /api/alert-prefs                        내 키워드 알림의 지역·경력 조건
  *   POST /api/push/subscribe | /api/push/unsubscribe
  *   POST /api/alerts/read                        알림함 비우기
  *   POST /api/account/delete                     회원 탈퇴
@@ -53,6 +54,7 @@ import {
 } from './auth.js';
 import { pushReady, sendPush } from './push.js';
 import { json, fail, now, clean, safeEqual, allowedPushEndpoint, sha256Hex, randomToken } from './util.js';
+import { cleanPrefs, fromRow, passes } from './prefs.js';
 import { levelState, levelConsent, levelSave, levelDelete, levelPurgeStatements, levelEmail, levelVerify, levelRun, levelSend, levelEmailRemove, levelStats } from './level.js';
 
 const MAX_FOLLOWS = 200;
@@ -121,6 +123,7 @@ export default {
       if (path === '/api/bookmark') return await bookmark(env, user, body);
       if (path === '/api/search') return await saveSearch(env, user, body);
       if (path === '/api/keyword') return await saveKeyword(env, user, body);
+      if (path === '/api/alert-prefs') return await savePrefs(env, user, body);
       if (path === '/api/push/subscribe') return await subscribe(env, user, body);
       if (path === '/api/push/unsubscribe') return await unsubscribe(env, user, body);
       if (path === '/api/alerts/read') return await alertsRead(env, user);
@@ -158,7 +161,7 @@ async function me(req, env) {
   if (!user.consented) return json({ ...base, user: { nickname: user.nickname, provider: user.provider, consented: false } }, 200, hdr);
 
   const db = env.DB;
-  const [follows, bookmarks, searches, alerts, subs, keywords, alertN] = await Promise.all([
+  const [follows, bookmarks, searches, alerts, subs, keywords, alertN, prefs] = await Promise.all([
     db.prepare('SELECT company_slug AS slug, name FROM follows WHERE user_id = ?1 ORDER BY created_at DESC').bind(user.id).all(),
     db.prepare('SELECT job_id AS id, title, company FROM bookmarks WHERE user_id = ?1 ORDER BY created_at DESC').bind(user.id).all(),
     db.prepare('SELECT q, ind FROM saved_searches WHERE user_id = ?1 ORDER BY created_at DESC').bind(user.id).all(),
@@ -169,6 +172,7 @@ async function me(req, env) {
     db.prepare('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?1').bind(user.id).first(),
     db.prepare('SELECT kind, value FROM keywords WHERE user_id = ?1 ORDER BY created_at').bind(user.id).all(),
     db.prepare('SELECT COUNT(*) AS n FROM alerts WHERE user_id = ?1').bind(user.id).first(),
+    db.prepare('SELECT regions, career, skip_unset FROM alert_prefs WHERE user_id = ?1').bind(user.id).first(),
   ]);
   return json({
     ...base,
@@ -177,6 +181,7 @@ async function me(req, env) {
     bookmarks: bookmarks.results,
     searches: searches.results,
     keywords: keywords.results,
+    prefs: fromRow(prefs),
     alerts: alerts.results,
     pushDevices: subs ? subs.n : 0,
     alertCount: alertN ? alertN.n : 0, // 알림함에 쌓인 소식 수(60일) — 알림을 안 켠 회원에게 「켜기」 안내에 씀
@@ -250,6 +255,15 @@ async function saveKeyword(env, user, b) {
   return json({ ok: true });
 }
 
+async function savePrefs(env, user, b) {
+  const p = cleanPrefs(b);
+  await env.DB.prepare(
+    `INSERT INTO alert_prefs (user_id, regions, career, skip_unset, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
+     ON CONFLICT (user_id) DO UPDATE SET regions = ?2, career = ?3, skip_unset = ?4, updated_at = ?5`,
+  ).bind(user.id, p.regions.join(','), p.career, p.skipUnset ? 1 : 0, now()).run();
+  return json({ ok: true, prefs: p });
+}
+
 async function subscribe(env, user, b) {
   const endpoint = clean(b.endpoint, 600);
   const p256dh = clean(b.keys?.p256dh, 200);
@@ -288,6 +302,7 @@ async function purgeUser(env, id) {
     db.prepare('DELETE FROM alerts WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM saved_searches WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM keywords WHERE user_id = ?1').bind(id),
+    db.prepare('DELETE FROM alert_prefs WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM bookmarks WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM follows WHERE user_id = ?1').bind(id),
     ...levelPurgeStatements(db, id),
@@ -304,6 +319,7 @@ async function deleteAccount(req, env, user) {
     db.prepare('DELETE FROM alerts WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM saved_searches WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM keywords WHERE user_id = ?1').bind(id),
+    db.prepare('DELETE FROM alert_prefs WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM bookmarks WHERE user_id = ?1').bind(id),
     db.prepare('DELETE FROM follows WHERE user_id = ?1').bind(id),
     ...levelPurgeStatements(db, id),
@@ -332,7 +348,7 @@ const norm = (s) => String(s || '').toLowerCase();
 
 /*
  * 새로 올라온 공고와 마감 임박 공고를 받아 알림함에 넣습니다.
- *   body.fresh  [{id, title, co, slug, ind:[…]}]  새 공고
+ *   body.fresh  [{id, title, co, slug, ind:[…], role, tag, loc, place, car}]  새 공고
  *   body.closing [{id, title, co, days}]          마감 3일 이내 공고
  * 같은 공고를 두 번 보내와도 processed_jobs / alerts 의 UNIQUE 로 한 번만 처리됩니다.
  */
@@ -358,6 +374,8 @@ async function newJobs(env, b) {
   if (todo.length) {
     const searches = (await db.prepare('SELECT user_id, q, ind FROM saved_searches').all()).results;
     const kws = (await db.prepare('SELECT user_id, kind, value FROM keywords').all()).results;
+    const prefs = new Map((await db.prepare('SELECT user_id, regions, career, skip_unset FROM alert_prefs').all())
+      .results.map((r) => [r.user_id, fromRow(r)]));
     const stmts = [];
     for (const j of todo) {
       const id = String(j.id);
@@ -389,7 +407,10 @@ async function newJobs(env, b) {
         const hit = k.kind === 'ind' ? inds.includes(k.value)
           : k.kind === 'role' ? roleNames.includes(k.value)
             : tagNames.includes(k.value);
-        if (hit) targets.set(k.user_id, `내 키워드 「${k.value}」`);
+        if (!hit) continue;
+        // 회원이 고른 지역·경력 조건 (2026-12-26, worker/prefs.js)
+        const pass = passes(prefs.get(k.user_id), { place: clean(j.place, 80), car: clean(j.car, 20) });
+        if (pass.ok) targets.set(k.user_id, `내 키워드 「${k.value}」${pass.unset ? ' · 지역 미표기' : ''}`);
       }
       for (const [uid, reason] of targets) {
         stmts.push(db.prepare(
@@ -442,6 +463,7 @@ async function newJobs(env, b) {
       db.prepare('DELETE FROM alerts WHERE user_id = ?1').bind(u.id),
       db.prepare('DELETE FROM saved_searches WHERE user_id = ?1').bind(u.id),
       db.prepare('DELETE FROM keywords WHERE user_id = ?1').bind(u.id),
+      db.prepare('DELETE FROM alert_prefs WHERE user_id = ?1').bind(u.id),
       db.prepare('DELETE FROM bookmarks WHERE user_id = ?1').bind(u.id),
       db.prepare('DELETE FROM follows WHERE user_id = ?1').bind(u.id),
       ...levelPurgeStatements(db, u.id),
@@ -614,6 +636,7 @@ async function stats(env) {
       bookmark: await usersWith('bookmarks'),
       savedSearch: await usersWith('saved_searches'),
       keyword: await usersWith('keywords'),
+      prefs: (await one("SELECT COUNT(*) AS n FROM alert_prefs WHERE regions != '' OR career != ''")).n || 0,
     },
     companyRequests: {
       last24h: (await one('SELECT COUNT(*) AS n FROM company_requests WHERE created_at >= ?1', t - 86400)).n || 0,

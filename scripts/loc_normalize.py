@@ -150,6 +150,13 @@ ADDR_SIDO = re.compile(
 ADDR_STREET = re.compile(r"(?:로|길|대로)\s*\d|\d+번길|\d+-\d+\b|\d+번지")
 
 
+# 시·도 + 시·군·구 두 낱말
+METRO = ("서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "제주")
+SIDO_CITY = re.compile(
+    r"(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)"
+    r" ([가-힣]{1,4}?)[시군구]")
+
+
 def has_full_address(v):
     """시·도와 번지가 함께 적혀 있으면 참."""
     return bool(ADDR_SIDO.search(v) and ADDR_STREET.search(v))
@@ -262,8 +269,20 @@ def normalize_location(loc):
             v = (short + v[len(long):]).strip()
             break
 
+    # 「경기 광주시」·「전남 광양시」처럼 시·도와 시·군·구만 있으면 그대로 믿습니다
+    # (2026-12-26). 낱말로 찾으면 「경기 광주시」가 경기·광주 두 곳으로 읽혀 비워졌습니다.
+    if v == "경기 광주":          # 이미 정리한 값이 다시 들어와도 그대로
+        return v
+    m = SIDO_CITY.fullmatch(v)
+    if m:
+        return m.group(1) if m.group(1) in METRO else f"{m.group(1)} {m.group(2)}"
+
     if OVERSEAS.search(v):
         return "해외"
+    # 회사가 「전국」이라고 적은 것은 모르는 것이 아니라 정해진 근무지입니다
+    # (2026-12-26). 화면은 12월 16일부터 「전국·복수」로 묶어 보여 주고 있습니다.
+    if "전국" in v and not _hits(v):
+        return "전국"
     # 통째로 애매한 말일 때만 비웁니다 (「본사」·「Korea」·「3 Locations」).
     if AMBIGUOUS.fullmatch(v):
         return UNSET
@@ -299,3 +318,50 @@ def normalize_location(loc):
 
     # 남은 것은 회사명·브랜드명입니다.
     return UNSET
+
+
+# ── 근무지 이름표와 주소가 따로 오는 채용 시스템 ──────────────────
+#
+# 그리팅·나인하이어는 근무지마다 회사가 붙인 이름과 실제 주소를 따로 줍니다.
+#     이름 「키다리/레진」   주소 「대한민국 서울특별시 성동구 연무장11길 8」
+#     이름 「FINDA」         주소 「대한민국 서울특별시 강남구 테헤란로 518」
+# 이름만 보던 때는 지명이 아니라며 비워져서, 회사 공고에는 근무지가 있는데
+# 우리 화면에는 「제공정보 없음」으로 나갔습니다 (2026-12-26 대표님 질문으로 찾음).
+#
+# 회사 본사 주소로 추측하는 것이 아닙니다. 그 공고의 근무지 칸에 붙은 주소입니다.
+_LEGAL = re.compile(r"㈜|\(주\)|（주）|주식회사")
+_SPREAD = re.compile(r"전국|재택|지방|수도권|현장|각\s*지|순환|협의|미정|remote", re.I)
+
+
+def _split_address(addr):
+    """주소에서 「시·도 시군구」만 남깁니다. 못 읽으면 빈 문자열."""
+    s = re.sub(r"\s+", " ", str(addr or "")).strip()
+    s = re.sub(r"^(대한민국|한국)\s*", "", s)
+    s = re.sub(r"^\(?\d{5}\)?\s*", "", s)           # 우편번호
+    for long, short in LONG_SIDO:
+        if s.startswith(long):
+            s = short + " " + s[len(long):].strip()
+            break
+    m = re.match(SIDO_CITY.pattern + r"(?=\s|$)", s)
+    if m:
+        return m.group(0)
+    head = s.split(" ")[0] if s else ""
+    if head in SIDO:
+        return head
+    # 영문 주소(「20 Pangyoyeok-ro, Seongnam-si, Gyeonggi-do」)와 해외 주소
+    return normalize_location(s) if s else ""
+
+
+def place_region(label, address, company=""):
+    """이름표에 지명이 있으면 그것을, 없으면 같은 칸의 주소를 씁니다."""
+    label = re.sub(r"\s+", " ", _LEGAL.sub(" ", str(label or ""))).strip()
+    co = re.sub(r"\s+", " ", _LEGAL.sub(" ", str(company or ""))).strip()
+    # 「서울반도체」·「경남제약」처럼 회사 이름에 든 지명을 근무지로 읽지 않습니다.
+    bare = label.replace(co, " ").strip() if len(co) >= 2 else label
+    got = normalize_location(bare)
+    if got:
+        return got
+    # 「전국 영업지점」·「현장」은 주소가 대표 한 곳일 뿐이라 주소로 채우지 않습니다.
+    if _SPREAD.search(bare):
+        return ""
+    return _split_address(address)

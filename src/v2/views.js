@@ -14,6 +14,9 @@
  * 함수는 모두 D(데이터 묶음, src/v2/data.js)를 첫 인자로 받습니다.
  */
 
+import { UNSET, regionOf } from '../place.js';
+export { UNSET, regionOf };
+
 export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const num = (n) => Number(n || 0).toLocaleString('ko-KR');
@@ -23,19 +26,6 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
 /* 날짜 글자를 UTC 자정으로 읽습니다 — +09:00 으로 읽으면 하루 전 요일이 나옵니다. */
 export const wd = (d) => WD[new Date(`${d}T00:00:00Z`).getUTCDay()];
 
-/* 근무지 → 시·도. 지명만 적힌 것은 「지명 정리 대기」로 묶습니다.
-   회사 본사로 추측해 채우지 않는다는 결정(2026-11-01)을 그대로 따릅니다. */
-const SIDO = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남',
-  '전북', '전남', '경북', '경남', '제주'];
-export const UNSET = '제공정보 없음';
-export const regionOf = (loc) => {
-  const v = (loc || '').trim();
-  if (!v || v === UNSET || v === '미표기') return UNSET;
-  for (const s of SIDO) if (v.indexOf(s) === 0) return s;
-  if (/해외|Overseas/i.test(v)) return '해외';
-  if (/전국|복수|각지/.test(v)) return '전국·복수';
-  return '지명 정리 대기';
-};
 export const ddText = (j) => (j.al ? '상시' : j.d <= 0 ? '오늘' : `D-${j.d}`);
 export const hot = (j) => !j.al && j.d <= 3;
 const initial = (n) => (n || '?').trim().charAt(0);

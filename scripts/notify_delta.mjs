@@ -20,6 +20,7 @@
  */
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
+import { placeOf } from '../src/place.js';
 
 const dry = process.argv.includes('--dry');
 const URL_BASE = (process.env.NOTIFY_URL || '').replace(/\/$/, '');
@@ -81,6 +82,8 @@ let fresh = jobs
     role: rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) }).map(roleName), tag: TAG_BY_JOB[j.id] || [],
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
     loc: (j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
+    // 「내 키워드」 알림의 지역·경력 조건용. 근무지는 사이트의 지역 필터와 같은 규칙(src/place.js).
+    place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
   }));
 let closing = jobs
   .filter((j) => isOpen(j) && j.closesAt && daysLeft(j) >= 0 && daysLeft(j) <= 3)

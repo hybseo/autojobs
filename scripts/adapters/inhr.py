@@ -69,6 +69,7 @@ import urllib.error
 import urllib.request
 
 import net
+from loc_normalize import normalize_location
 
 API = "https://api.inhr.co.kr/v1/recruit/jd/list"
 
@@ -223,6 +224,12 @@ def list_open(code):
     return rows
 
 
+def _place(v):
+    """덧붙인 한 줄이 지명일 때만 근무지로 씁니다."""
+    s = re.sub(r"\s*근무(지)?\s*$", "", re.sub(r"\s+", " ", str(v or "")).strip())
+    return normalize_location(s) if s and len(s) <= 30 else ""
+
+
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     name = company["name"]
@@ -273,8 +280,10 @@ def fetch(company):
             "company": (x.get("coNm") or name).strip(),
             "companySlug": slug,
             "title": title,
-            # 근무지를 주지 않습니다. 지어내지 않습니다.
-            "location": "",
+            # 근무지 칸이 따로 없습니다. 회사가 목록에 덧붙이는 한 줄(etcInf1)에
+            # 「경기도 안성시」·「전북 군산시 근무」처럼 적는 곳이 있어 그것만 씁니다
+            # (2026-12-26). 지명이 아니면 비웁니다. 지어내지 않습니다.
+            "location": _place(x.get("etcInf1")),
             "career": CAREER.get((x.get("carrTypeGbcdNm") or "").strip(), "무관"),
             "postedAt": _date(x.get("rcrtAcptStrtDtm")),
             # 마감일이 없으면 상시채용으로 표시됩니다.

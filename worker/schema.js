@@ -81,6 +81,14 @@ export const SCHEMA = [
      PRIMARY KEY (user_id, kind, value)
    )`,
   `CREATE INDEX IF NOT EXISTS idx_kw_user ON keywords (user_id)`,
+  // 내 키워드 알림 조건 (2026-12-26). regions 는 시·도를 쉼표로, 빈칸이면 모든 지역. worker/prefs.js 참고.
+  `CREATE TABLE IF NOT EXISTS alert_prefs (
+     user_id INTEGER PRIMARY KEY,
+     regions TEXT NOT NULL DEFAULT '',
+     career TEXT NOT NULL DEFAULT '',
+     skip_unset INTEGER NOT NULL DEFAULT 0,
+     updated_at INTEGER NOT NULL
+   )`,
   // 알림 받을 브라우저. endpoint 는 브라우저가 준 주소(알림을 보낼 곳)입니다.
   `CREATE TABLE IF NOT EXISTS push_subs (
      endpoint TEXT PRIMARY KEY,

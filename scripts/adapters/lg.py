@@ -47,6 +47,7 @@ import html
 import urllib.request
 
 import net
+from loc_normalize import normalize_location
 
 API = "https://api.careers.lg.com/rmk/job"
 SITE = "https://careers.lg.com/apply/detail?id={}"
@@ -264,6 +265,10 @@ def fetch(company):
             place = str(det.get("workLocation") or "").strip()
         except Exception:
             body = ""
+        # 상세 칸이 비었거나 「본사」뿐이면 목록의 시·도를 씁니다 (2026-12-26). 근무지가
+        # 여러 곳인 공고는 목록에 첫 곳만 오므로 쓰지 않습니다.
+        if not normalize_location(place) and str(x.get("workLocationCnt") or "") == "1":
+            place = str(x.get("workLocationName") or "").strip() or place
 
         text = strip_html(body)
         # 본문이 이미지 한 장뿐인 공고가 있습니다. 억지로 분해하지 않고 원문으로 보냅니다.

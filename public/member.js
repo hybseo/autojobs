@@ -791,7 +791,8 @@
     var kwChips = el('div', { class: 'mem-kw-sel' });
     var kwOpen = el('button', { type: 'button', class: 'mem-btn on' }, '＋ 키워드 고르기');
     var kwPanel = el('div', { class: 'mem-kw-panel', hidden: '' });
-    sk.appendChild(kwLede); sk.appendChild(kwChips); sk.appendChild(kwOpen); sk.appendChild(kwPanel);
+    var kwCond = el('div', { class: 'mem-cond', hidden: '' });
+    sk.appendChild(kwLede); sk.appendChild(kwChips); sk.appendChild(kwOpen); sk.appendChild(kwPanel); sk.appendChild(kwCond);
     var kwData = null;
     function kwHas(kind, value) { return kws.some(function (k) { return k.kind === kind && k.value === value; }); }
     function kwToggle(kind, value, on) {
@@ -816,6 +817,67 @@
       kwOpen.hidden = kws.length >= KW_MAX;
       if (kws.length >= KW_MAX) kwPanel.hidden = true;
       if (!kwPanel.hidden) paintPanel();
+      paintCond();
+    }
+
+    /* 알림 조건 — 지역·경력 (2026-12-26 대표님 결정). 누르는 대로 저장합니다.
+       지역을 모르는 공고는 기본으로 함께 받고, 원하는 분만 뺍니다. 규칙은 worker/prefs.js. */
+    var pref = Object.assign({ regions: [], career: '', skipUnset: false }, s.prefs || {});
+    var REGS = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주', '해외'];
+    var prefWait = Promise.resolve();
+    function savePref(next) {
+      var before = pref;
+      pref = next; paintCond();
+      // 잇달아 누르면 누른 순서대로 저장합니다. 마지막에 누른 것이 남아야 합니다.
+      prefWait = prefWait.then(function () { return api('/api/alert-prefs', next); }).then(function (r) {
+        if (r.status === 401) return toLogin();
+        if (r.ok) return;
+        if (pref === next) { pref = before; paintCond(); }
+        toast('조건을 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+      }).catch(function () {
+        if (pref === next) { pref = before; paintCond(); }
+        toast('조건을 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+      });
+    }
+    function condRow(title, items) {
+      var row = el('div', { class: 'mem-cond-r' });
+      row.appendChild(el('h3', null, title));
+      var box = el('div', { class: 'chips' });
+      items.forEach(function (x) {
+        var c = el('button', { type: 'button', class: 'chip', 'aria-pressed': x.on ? 'true' : 'false' }, x.t);
+        c.addEventListener('click', function () { savePref(Object.assign({}, pref, x.set())); });
+        box.appendChild(c);
+      });
+      row.appendChild(box);
+      return row;
+    }
+    function paintCond() {
+      kwCond.hidden = !kws.length;
+      if (!kws.length) return;
+      kwCond.textContent = '';
+      kwCond.appendChild(condRow('지역 — ' + (pref.regions.length ? pref.regions.join(', ') : '전체'),
+        [{ t: '전체', on: !pref.regions.length, set: function () { return { regions: [], skipUnset: false }; } }].concat(REGS.map(function (r) {
+          var on = pref.regions.indexOf(r) >= 0;
+          return { t: r, on: on, set: function () {
+            var next = on ? pref.regions.filter(function (z) { return z !== r; }) : pref.regions.concat(r);
+            return { regions: next, skipUnset: next.length ? pref.skipUnset : false };
+          } };
+        }))));
+      if (pref.regions.length) {
+        var lab = el('label', { class: 'mem-cond-u' });
+        var chk = el('input', { type: 'checkbox' });
+        chk.checked = pref.skipUnset;
+        chk.addEventListener('change', function () { savePref(Object.assign({}, pref, { skipUnset: chk.checked })); });
+        lab.appendChild(chk);
+        lab.appendChild(document.createTextNode(' 지역 미표기 공고는 빼기'));
+        kwCond.appendChild(lab);
+      }
+      kwCond.appendChild(condRow('경력', [['전체', ''], ['신입', '신입'], ['경력', '경력']].map(function (x) {
+        return { t: x[0], on: pref.career === x[1], set: function () { return { career: x[1] }; } };
+      })));
+      kwCond.appendChild(el('p', { class: 'mem-fine' }, (pref.regions.length && !pref.skipUnset
+        ? '회사가 근무지를 적지 않은 공고는 「지역 미표기」로 표시해 함께 알려 드립니다. ' : '')
+        + '이 조건은 내 키워드 알림에만 쓰고, 팔로우한 기업과 저장한 검색 알림에는 쓰지 않습니다.'));
     }
     var kwFilter = '';
     function paintPanel() {

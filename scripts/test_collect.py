@@ -198,6 +198,27 @@ class Collect(unittest.TestCase):
         self.assertFalse(F.SCANS.exists())
 
 
+class Place(unittest.TestCase):
+    def test_label_then_address(self):
+        """근무지 이름표가 지명이 아니면 같은 칸의 주소를 씁니다 (2026-12-26)."""
+        from loc_normalize import normalize_location, place_region
+        final = lambda *a: normalize_location(place_region(*a))
+        for args, want in (
+            (("키다리/레진", "대한민국 서울특별시 성동구 연무장11길 8", "키다리스튜디오"), "서울"),
+            (("Rebellions | Korea", "경기도 성남시 분당구 정자일로156번길 6", "리벨리온"), "경기 성남"),
+            (("무신사 성수 오피스", None, "무신사"), "서울"),
+            (("일동제약 전국 영업지점", "대한민국 서울특별시", "일동제약"), "전국"),
+            (("일동제약 안성공장", "대한민국 경기도 안성시 신건지동 60-1", "일동제약"), "경기 안성"),
+            (("경남제약 본사", "", "경남제약"), ""),
+            (("본사", "경기도 광주시 오포읍 1", "가나"), "경기 광주"),
+            (("현장", "대한민국 서울특별시 중구 1", "가나"), ""),
+            (("APR USA", "7545 Irvine Center Dr, Irvine, CA 92618 USA", "에이피알"), "해외"),
+            (("천안사업장", None, "가나"), ""),
+        ):
+            self.assertEqual(final(*args), want, args)
+        self.assertEqual(normalize_location("경기 광주"), "경기 광주")
+
+
 class Net(unittest.TestCase):
     def setUp(self):
         self.waits, net.WAITS = net.WAITS, (0, 0)
