@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-26 · 진행중 9572건 중 요약 있는 8758건을 훑어",
-  "8614건에 태그가 붙었습니다 (98.4%)."
+  "만든 날 2026-12-26 · 진행중 9572건 중 요약 있는 8760건을 훑어",
+  "8616건에 태그가 붙었습니다 (98.4%)."
  ],
  "tags": {
   "mobis-137318": [
@@ -11671,8 +11671,8 @@
   ],
   "ninehire-ebca1d80-23f4-11": [
    "치공구·자동화설비",
-   "문서 도구",
    "매니퓰레이터·모션제어",
+   "문서 도구",
    "정밀가공·용접",
    "ROS·로봇 SW",
    "3D 그래픽 툴",
@@ -15706,6 +15706,10 @@
    "AWS",
    "LLM·생성형 AI"
   ],
+  "greeting-musinsa-249539": [
+   "문서 도구",
+   "MD·상품기획"
+  ],
   "greeting-musinsa-242044": [
    "네트워크",
    "Git·형상관리",
@@ -16094,6 +16098,16 @@
   "greeting-musinsa-246953": [
    "영업기획·영업관리",
    "MD·상품기획"
+  ],
+  "greeting-musinsa-249543": [
+   "B2B 영업",
+   "광고 운영·세일즈",
+   "GA·퍼포먼스 마케팅",
+   "고객상담·CS",
+   "콘텐츠·SNS 운영",
+   "MD·상품기획",
+   "경영기획·전략",
+   "영어 업무 가능"
   ],
   "greeting-musinsa-227874": [
    "중국어",
@@ -52864,7 +52878,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1079,
+   "count": 1080,
    "link": true
   },
   "Python": {
@@ -52882,7 +52896,7 @@
   "경영기획·전략": {
    "slug": "corporate-strategy",
    "cat": "업무 영역 — 인사·경영",
-   "count": 703,
+   "count": 704,
    "link": true
   },
   "SQL·데이터 추출": {
@@ -52894,7 +52908,7 @@
   "MD·상품기획": {
    "slug": "merchandising",
    "cat": "마케팅·커머스",
-   "count": 627,
+   "count": 629,
    "link": true
   },
   "AWS": {
@@ -52912,13 +52926,13 @@
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 561,
+   "count": 562,
    "link": true
   },
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 529,
+   "count": 530,
    "link": true
   },
   "리눅스·서버 운영": {
@@ -53080,7 +53094,7 @@
   "GA·퍼포먼스 마케팅": {
    "slug": "performance-marketing",
    "cat": "업무 시스템",
-   "count": 243,
+   "count": 244,
    "link": true
   },
   "어카운트·거래처 관리": {
@@ -53110,7 +53124,7 @@
   "광고 운영·세일즈": {
    "slug": "ad-operations",
    "cat": "업무 영역 — 영업·고객",
-   "count": 232,
+   "count": 233,
    "link": true
   },
   "AI 에이전트": {
@@ -53152,7 +53166,7 @@
   "B2B 영업": {
    "slug": "b2b-sales",
    "cat": "영업·사업개발",
-   "count": 198,
+   "count": 199,
    "link": true
   },
   "Jira·협업툴": {
@@ -53929,6 +53943,12 @@
    "count": 54,
    "link": true
   },
+  "문서 도구": {
+   "slug": "documentation-tools",
+   "cat": "형상·협업 도구",
+   "count": 54,
+   "link": true
+  },
   "디지털 헬스케어": {
    "slug": "digital-health",
    "cat": "의료기기·헬스케어",
@@ -53938,12 +53958,6 @@
   "프롬프트 엔지니어링": {
    "slug": "prompt-engineering",
    "cat": "LLM 세부",
-   "count": 53,
-   "link": true
-  },
-  "문서 도구": {
-   "slug": "documentation-tools",
-   "cat": "형상·협업 도구",
    "count": 53,
    "link": true
   },
