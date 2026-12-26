@@ -352,11 +352,10 @@ export function viewHome(D) {
      /scan/ 점검 기록 페이지가 같은 일을 합니다. */
   const todayHref = jobsHref({ day: m.at });
   const freshHref = jobsHref({ recent: m.ago7, sort: 'new' });
-  /* lead: 휴대폰에서 로그인·레벨 진단 안내보다 먼저 나오는 첫 공고 묶음 (global.css .home). */
-  if (today.length) h += '<section class="sect lead"><div class="sect-h"><h2>오늘 마감 · 아직 지원할 수 있습니다</h2>'
+  if (today.length) h += '<section class="sect"><div class="sect-h"><h2>오늘 마감 · 아직 지원할 수 있습니다</h2>'
     + `<a class="more" href="${todayHref}">${num(today.length)}건 전체 →</a></div>`
     + `${listOf(D, today, 5, 'link', todayHref)}</section>`;
-  if (fresh.length) h += `<section class="sect${today.length ? '' : ' lead'}">`
+  if (fresh.length) h += '<section class="sect">'
     + '<div class="sect-h"><h2>최근 7일 새로 열린 공고</h2>'
     + `<a class="more" href="${freshHref}">${num(fresh.length)}건 전체 →</a></div>`
     + `${listOf(D, fresh, 5, 'link', freshHref)}</section>`;

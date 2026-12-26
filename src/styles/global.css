@@ -679,19 +679,13 @@ body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-
   body:has(main.jobpage) #sj-report,body:has(main.jobpage) #sj-report.sjr-up{position:static;align-items:center;margin:0 auto 12px;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 }
 
-/* 휴대폰 홈 순서 (2026-12-26 대표님 승인). 전에는 안내 상자 두 개가 위를 차지해
-   첫 공고가 800px 아래에서 시작했습니다. */
+/* 휴대폰 홈 (2026-12-27 대표님 결정): 로그인 안내와 레벨 진단은 맨 위에 둡니다.
+   26일에 첫 공고 아래로 내렸다가 되돌렸습니다. 레벨 진단만 한 줄로 줄여 공고를 올립니다.
+   두 상자의 자리는 대표님께 먼저 여쭙고 바꿉니다. */
 @media(max-width:560px){
-  .home{display:flex;flex-direction:column}
-  .home>*{min-width:0;order:7}
-  .home>.graph{order:1;margin-top:0}
-  .home>.nums{order:2}
-  .home>.inds{order:3}
-  .home>.lead{order:4}
-  .home>.mem-band{order:5;margin:18px 0 0}
-  .home>.lv-promo{order:6;margin:10px 0 0;flex-direction:row;align-items:center}
+  .home>.mem-band{margin:0 0 10px}
+  .home>.lv-promo{margin:0 0 10px;flex-direction:row;align-items:center}
   .home>.lv-promo .lv-promo-t span{display:none}
-  .home .lead .list>:nth-child(n+4),.home .lead .more-btn{display:none}
 }
 /* 기업 페이지 채용 추이 (2026-12-26) */
 .statrow>a{background:var(--paper);padding:12px 13px;color:inherit;text-decoration:none}
