@@ -128,6 +128,9 @@ def dump(spec, via_relay=False):
 
 def main():
     args = sys.argv[1:]
+    if "--only" in args and args[args.index("--only") + 1].startswith("LOC:"):
+        import subprocess
+        sys.exit(subprocess.call([sys.executable, "-u", "scripts/loc_probe.py", args[args.index("--only") + 1][4:]]))
     dumps = [args[i + 1] for i, a in enumerate(args) if a == "--dump"]
     via_relay = "--relay" in args
     for d in dumps:
