@@ -500,6 +500,12 @@ def keep_recently_closed(fresh, old=None, summaries=None):
 
     kept, expired = [], 0
     redirect_adds = {}
+    ended = []          # 데이터에서 완전히 빠지는 공고 → 채용 이력
+    tags = {}
+    try:
+        tags = json.loads((ROOT / "src" / "data" / "job-tags.json").read_text(encoding="utf-8")).get("tags") or {}
+    except Exception:
+        pass            # 태그가 없어도 이력은 남깁니다
     for j in old:
         # 이번에도 잡혔으면 살아 있는 공고입니다. 새 것으로 갱신됩니다.
         if j.get("id") in have:
@@ -508,6 +514,7 @@ def keep_recently_closed(fresh, old=None, summaries=None):
         # 상세 페이지가 없던 공고는 404 도 나지 않습니다.
         page = has_page(j, summaries)
         if not page and len((j.get("description") or "").strip()) < 50:
+            ended.append(history_row(j, j.get("goneAt") or today_s, summaries, tags))
             continue
 
         # 사라진 날. 이미 적혀 있으면 그대로 두고, 처음이면 오늘로 적습니다.
@@ -533,6 +540,7 @@ def keep_recently_closed(fresh, old=None, summaries=None):
 
         if days > KEEP_DAYS:
             expired += 1
+            ended.append(history_row(j, gone_at, summaries, tags))
             slug = (j.get("companySlug") or "").strip()
             if slug:
                 redirect_adds[j.get("id")] = slug
@@ -552,6 +560,10 @@ def keep_recently_closed(fresh, old=None, summaries=None):
     if expired:
         print(f"  · 보관 기간이 끝난 공고 {expired}건을 내보냅니다")
     record_redirects(redirect_adds)
+    try:
+        record_history(ended)
+    except Exception as e:      # 이력 저장이 실패해도 수집은 계속합니다
+        print(f"  ! 채용 이력 저장 실패: {type(e).__name__}: {str(e)[:120]}")
     return fresh + kept
 
 
@@ -566,6 +578,60 @@ REGISTRY = ROOT / "src" / "data" / "companies.json"
 OUT = ROOT / "src" / "data" / "jobs.json"
 SCANS = ROOT / "src" / "data" / "scans.json"
 REDIRECTS = ROOT / "src" / "data" / "job-redirects.json"
+HISTORY = ROOT / "history"
+
+
+def history_row(job, gone, summaries=None, tags=None):
+    """끝난 공고 한 건을 채용 이력 한 줄로 줄입니다. 본문은 담지 않습니다."""
+    jid = job.get("id")
+    s = (summaries or {}).get(jid) or {}
+    row = {
+        "id": jid, "slug": job.get("companySlug") or "", "company": job.get("company") or "",
+        "title": job.get("title") or "", "loc": job.get("location") or "",
+        "career": job.get("career") or "",
+        "first": (job.get("firstSeenAt") or "")[:10], "posted": (job.get("postedAt") or "")[:10],
+        "closes": (job.get("closesAt") or "")[:10], "gone": gone,
+        "gist": s.get("gist") or "", "tags": (tags or {}).get(jid) or [],
+    }
+    return {k: v for k, v in row.items() if v}
+
+
+def record_history(rows):
+    """jobs.json 에서 완전히 빠지는 공고를 history/ended-jobs-연도.jsonl 에 한 줄씩 남깁니다
+    (2026-12-26 대표님 승인).
+
+    왜 필요한가
+    -----------
+    공고는 내려가고 60일이 지나면 데이터에서 지웁니다. 그러면 「이 회사가 작년에 무슨
+    직무를 얼마나 오래 뽑았나」를 알 길이 없습니다. 기업 페이지의 채용 추이와 채용시장
+    자료의 바탕이라, 회사·제목·근무지·경력·기간·요약 한 줄·기술 태그만 가볍게 모읍니다.
+
+    지금 jobs.json 에 있는 공고는 여기 없습니다. 둘을 합치면 2026-08-24 부터의 전체입니다.
+    사이트 화면은 이 파일을 읽지 않습니다.
+    """
+    if not rows:
+        return
+    HISTORY.mkdir(exist_ok=True)
+    added = 0
+    by_year = {}
+    for r in rows:
+        by_year.setdefault((r.get("gone") or "")[:4] or "0000", []).append(r)
+    for year, items in by_year.items():
+        path = HISTORY / f"ended-jobs-{year}.jsonl"
+        have = set()
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    o = json.loads(line)
+                    have.add((o.get("id"), o.get("gone")))
+                except ValueError:
+                    continue
+        new = [r for r in items if (r.get("id"), r.get("gone")) not in have]
+        with path.open("a", encoding="utf-8") as f:
+            for r in new:
+                f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+        added += len(new)
+    print(f"  · 끝난 공고 {added}건을 채용 이력(history/)에 남겼습니다")
 
 
 def record_redirects(adds):

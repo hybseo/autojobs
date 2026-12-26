@@ -105,6 +105,8 @@ export default {
       // 오류 신고 — 로그인 없이 받고, 회원 번호도 받지 않습니다.
       if (path === '/api/error-report') return await errorReport(req, env);
       if (path === '/api/error-report/note') return await errorNote(req, env);
+      // 공고별 조회·원문 이동 횟수 — 합계만 셉니다.
+      if (path === '/api/hit') return await hit(req, env);
 
       const user = await currentUser(req, env);
       if (!user) return await fail(401, '로그인이 필요합니다.');
@@ -545,6 +547,39 @@ async function companyRequest(req, env) {
   return json({ ok: true });
 }
 
+/*
+ * 공고별 조회(v)·원문 이동(c) 횟수 (2026-12-26 대표님 승인). public/hit.js 가 보냅니다.
+ * 날짜·공고별 합계에 1 을 더할 뿐, 회원 번호·접속 주소·브라우저 정보는 읽어서 저장하지 않습니다.
+ * 검색로봇·AI 로봇은 세지 않습니다. 형식이 틀리면 조용히 버립니다(화면에 영향 없음).
+ */
+const HIT_BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|python|curl|wget|facebookexternalhit/i;
+async function hit(req, env) {
+  const done = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  if (HIT_BOT.test(req.headers.get('User-Agent') || 'bot')) return done();
+  const b = await req.json().catch(() => ({}));
+  const id = String(b.j || ''); const slug = String(b.c || '');
+  if (!/^[A-Za-z0-9_.-]{3,160}$/.test(id) || !/^[a-z0-9-]{1,60}$/.test(slug) || (b.t !== 'v' && b.t !== 'c')) return done();
+  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const v = b.t === 'v' ? 1 : 0;
+  await env.DB.prepare(
+    `INSERT INTO job_hits (day, job_id, slug, views, clicks) VALUES (?1, ?2, ?3, ?4, ?5)
+     ON CONFLICT(day, job_id) DO UPDATE SET views = views + ?4, clicks = clicks + ?5`,
+  ).bind(day, id, slug, v, 1 - v).run();
+  return done();
+}
+
+/* 최근 7일(오늘 포함) 합계와 많이 본 회사·공고. */
+async function hitStats(db) {
+  const from = new Date(Date.now() + 9 * 3600e3 - 6 * 86400e3).toISOString().slice(0, 10);
+  const all = async (sql, ...b) => (await db.prepare(sql).bind(...b).all()).results;
+  return {
+    from,
+    days: await all('SELECT day, SUM(views) AS v, SUM(clicks) AS c, COUNT(*) AS jobs FROM job_hits WHERE day >= ?1 GROUP BY day ORDER BY day', from),
+    companies: await all('SELECT slug, SUM(views) AS v, SUM(clicks) AS c FROM job_hits WHERE day >= ?1 GROUP BY slug ORDER BY c DESC, v DESC LIMIT 15', from),
+    jobs: await all('SELECT job_id AS id, slug, SUM(views) AS v, SUM(clicks) AS c FROM job_hits WHERE day >= ?1 GROUP BY job_id, slug ORDER BY c DESC, v DESC LIMIT 10', from),
+  };
+}
+
 async function stats(env) {
   const db = env.DB;
   const t = now();
@@ -588,6 +623,7 @@ async function stats(env) {
         .bind(t - 7 * 86400).all()).results,
     },
     level: await levelStats(db, t),
+    hits: await hitStats(db),
     // 2026-12-01 점검: 이 서버(Cloudflare)에서 로그인 업체 주소까지 실제로 닿는지, 몇 ms 걸리는지.
     // 가짜 값으로 묻기 때문에 업체는 400/401 을 돌려주는 게 정상입니다(응답이 오는지만 봅니다).
     providerPing: await (async () => {

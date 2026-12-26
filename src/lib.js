@@ -4,8 +4,8 @@ import summaryDoc from './data/summaries.json';
 import tagDoc from './data/job-tags.json';
 import scanDoc from './data/scans.json';
 import { TAGS, TAG_TOP } from './tags.js';
-import { ROLE_RULES, stripTags, rolesOf, roleName } from './roles.js';
-export { rolesOf, roleName };
+import { ROLE_RULES, stripTags, rolesOf as rolesByRule, roleName } from './roles.js';
+export { roleName };
 
 export const COLLECTED_AT = raw.collectedAt;
 
@@ -74,9 +74,16 @@ export const parseDate = (s) => new Date(s + 'T00:00:00+09:00');
  * closesAt 이 비어 있는데 parseDate 를 태우면 Invalid Date 가 되고,
  * 그 뒤의 모든 날짜 비교가 조용히 false 가 됩니다. 반드시 여기서 먼저 걸러야 합니다.
  */
+/*
+ * 다만 마감이 60일 안으로 다가오면 기간이 아무리 길어도 마감 있는 공고입니다 (2026-12-26).
+ * 전에는 9월에 올라와 오늘 마감되는 공고가 「상시 · 12.26 마감」으로 나왔고, 연말에 끝나는
+ * 118건이 상시채용 탭에 묻혀 마감 임박 목록에 없었습니다.
+ */
 const ALWAYS_DAYS = 200;
+const SOON_DAYS = 60;
 export const isAlways = (j) => {
   if (!j.closesAt) return true;
+  if (daysLeft(j) <= SOON_DAYS) return false;
   const s = parseDate(j.postedAt), e = parseDate(j.closesAt);
   return (e - s) / day > ALWAYS_DAYS;
 };
@@ -512,7 +519,18 @@ export const byIndustry = (slug) => industries().find((i) => i.slug === slug);
  * 그래도 직무가 없는 공고는 기술 태그의 상위 분류로 분야를 보여줍니다
  * (rolesOrFields 참고). 둘을 합치면 86.3% 입니다.
  */
-/* 직무 규칙(ROLE_RULES)·rolesOf·roleName 은 src/roles.js 로 옮겼습니다. */
+/* 직무 규칙(ROLE_RULES)·roleName 은 src/roles.js 에 있습니다.
+   요약과 산업을 함께 넘겨야 제목에 직무가 없는 공고도 맞게 붙습니다 (2026-12-26).
+   알림 스크립트(scripts/notify_delta.mjs)도 똑같이 넘깁니다. 공고 하나에 한 번만 계산합니다. */
+const roleMemo = new WeakMap();
+export const rolesOf = (job) => {
+  let got = roleMemo.get(job);
+  if (!got) {
+    got = rolesByRule(job, { sum: summaryOf(job), inds: industriesOf(job) });
+    roleMemo.set(job, got);
+  }
+  return got;
+};
 
 
 /*

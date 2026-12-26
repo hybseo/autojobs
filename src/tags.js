@@ -40,6 +40,11 @@
  * 좁힌 뒤에는 반드시 "빠진 공고" 를 눈으로 확인하세요. BMS 를 좁혔다가
  * LG에너지솔루션 [CTO] Pack / BMS 개발 이 빠진 적이 있습니다.
  *
+ * 2026-12-26 점검: 다른 업종 공고에 붙은 태그를 모아 읽고 뜻이 다른 약어를 갈랐습니다.
+ *   OTA 여행사 / 무선 업데이트 · SOC 보안관제 / 반도체 SoC · P&R 약가 급여 / 배치배선
+ *   SEM 검색광고 / 전자현미경 · ICP 목표고객 / 성분분석 · OPC UA 통신 / 광근접보정
+ *   CRA 사이버복원력법 / 임상 · NDA 비밀유지 / 신약허가 · 「시스템 기획」은 게임 글일 때만
+ *
  * 이 파일은 scripts 의 사전에서 옮긴 것입니다. 직접 고쳐도 되지만,
  * 양쪽이 어긋나지 않게 주의하세요.
  */
@@ -50,7 +55,7 @@ export const TAGS = [
     ['ASPICE', /ASPICE|A-?SPICE/i],
     ['차량통신 CAN·LIN', /CAN\s*-?FD|\bCAN\b\s*(통신|버스|네트워크|스택|Bus|Network|Stack)|\bCAN\b\s*[,\/]\s*(LIN|ETH|FlexRay)|(LIN|ETH|FlexRay)\s*[,\/]\s*\bCAN\b|CANoe|CANalyzer|FlexRay|\bUDS\b|LIN\s*통신|\bBSW\b/i],
     ['ADAS·자율주행', /\bADAS\b|자율\s*주행|Autonomous\s+Driving|\bAEB\b|\bLKAS\b|운전자\s*보조/i],
-    ['SDV·차량 SW 플랫폼', /\bSDV\b|Software[- ]Defined\s+Vehicle|차량용?\s*(소프트웨어|SW)\s*플랫폼|\bIVI\b|인포테인먼트|\bOTA\b/i],
+    ['SDV·차량 SW 플랫폼', /\bSDV\b|Software[- ]Defined\s+Vehicle|차량용?\s*(소프트웨어|SW)\s*플랫폼|\bIVI\b|인포테인먼트|\bFOTA\b|\bOTA\b(?=[^\n]{0,15}(업데이트|펌웨어|프로세스|기능|배포|서버|솔루션\s*개발))|(차량|펌웨어|SW|무선)[^\n]{0,15}\bOTA\b/i],
     ['차량 사이버보안', /ISO\s*21434|차량\s*보안|\bTARA\b|\bV2X\b\s*보안/i],
     ['IATF 16949', /IATF\s*16949|TS\s*16949/i],
     ['차량 시험·평가', /내구\s*시험|주행\s*시험|차량\s*평가|\bNVH\b|충돌\s*시험/i],
@@ -66,13 +71,13 @@ export const TAGS = [
   ]],
   ['반도체 설계', [
     ['RTL·Verilog', /\bRTL\b|Verilog|VHDL|System\s*Verilog/i],
-    ['SoC·IP 설계', /\bSoC\b|반도체\s*IP|\bIP\s*설계|\bASIC\b/i],
-    ['물리설계·PnR', /물리\s*설계|\bP&R\b|\bPnR\b|\bSTA\b|Floorplan|Place\s*&?\s*Route/i],
+    ['SoC·IP 설계', /\bSo[Cc]\b|\b(SOC|soc)[\s-]*(설계|개발|검증|level)|반도체\s*IP|\bIP\s*설계|\bASIC\b/],
+    ['물리설계·PnR', /물리\s*설계|(?<!급여\()\bP&R\b(?!\s*프로세스)|\bP(n|N)R\b(?!·|\s*(처리|관리))|\bSTA\b|Floorplan|Place\s*&?\s*Route/],
     ['DFT·테스트', /\bDFT\b|\bATE\b|\bEDS\b|프로브\s*카드|번인|테스트\s*프로그램|\bScan\s*Chain\b/i],
-    ['아날로그·PMIC', /아날로그\s*(IC|회로|설계)|\bPMIC\b|\bADC\b|\bDAC\b|\bPLL\b|\bSerDes\b|\bLDO\b/i],
+    ['아날로그·PMIC', /아날로그\s*(IC|회로|설계)|\bPMIC\b|\bADC\b(?!\s*(등\s*핵심|치료|항체|약물|신약|링커|파이프라인))|\bDAC\b|\bPLL\b|\bSerDes\b|\bLDO\b/i],
     ['FPGA', /\bFPGA\b|Xilinx|Altera/i],
     ['EDA 툴', /\bEDA\b\s*(툴|도구|tool)|Cadence\s|Synopsys|Mentor\s*Graphics|Virtuoso/i],
-    ['NPU·AI 반도체', /\bNPU\b|AI\s*반도체|추론\s*가속|\bTPU\b/i],
+    ['NPU·AI 반도체', /\bNPU\b|AI\s*반도체|추론\s*가속|\bTPU\b(?!\s*사업)/i],
     ['HBM·메모리 설계', /\bHBM\b|\bDRAM\b|\bNAND\b|메모리\s*설계|\bCXL\b/i],
     ['고속 인터페이스', /\bPCIe\b|\bDDR[45]?\b|\bUSB\s*3|\bSerDes\b|시그널\s*인테그리티|\bSI\/PI\b/i],
   ]],
@@ -83,8 +88,8 @@ export const TAGS = [
     ['CMP·세정', /\bCMP\b|웨이퍼\s*세정|세정\s*(공정|기)|Wafer\s*Cleaner|\bEPI\b\s*(wafer|Cleaner)/i],
     ['확산·이온주입', /이온\s*주입|\bImplant\b|확산\s*공정|열처리\s*공정/i],
     ['패키징·기판', /패키지\s*설계|Package\s*Design|\bOSAT\b|\bFC-?BGA\b|\bTSV\b|\bTGV\b|본딩\s*공정|기판\s*설계|(반도체|후공정|어드밴스드|칩|웨이퍼)\s*패키징|패키징\s*(공정|기술|소재|개발|라인)/i],
-    ['수율·불량분석', /수율|\bYield\b|불량\s*분석|\bFA\b\s*분석|결함\s*분석/i],
-    ['계측·검사장비', /계측\s*장비|검사\s*장비|\bSEM\b|\bTEM\b|오버레이\s*계측|웨이퍼\s*검사/i],
+    ['수율·불량분석', /수율|\bYield\b|불량\s*분석|\bFA\b\s*분석/i],
+    ['계측·검사장비', /계측\s*장비|검사\s*장비|(?<!(SEO|검색광고)\s*[·,\/(]\s*)\bSEM\b(?!\s*[·,\/)]\s*(SEO|SA|DA))|\bTEM\b|오버레이\s*계측|웨이퍼\s*검사/i],
     ['클린룸·설비', /클린\s*룸|\bFAB\b\s*(설비|운영)|설비\s*엔지니어|장비\s*유지\s*보수/i],
   ]],
   ['로봇·비전', [
@@ -92,14 +97,14 @@ export const TAGS = [
     ['SLAM·측위', /\bSLAM\b|측위|\bLiDAR\b|라이다|센서\s*퓨전|Sensor\s*Fusion/i],
     ['매니퓰레이터·모션제어', /매니퓰레이터|로봇\s*팔|모션\s*제어|협동\s*로봇|역기구학|\b6축\b/i],
     ['AMR·AGV', /\bAMR\b|\bAGV\b|자율\s*이동\s*로봇|물류\s*로봇/i],
-    ['머신비전', /머신\s*비전|Machine\s*Vision|비전\s*검사|영상\s*처리|\bOpenCV\b/i],
+    ['머신비전', /머신\s*비전|Machine\s*Vision|비전\s*검사|(?<!동)영상\s*처리|\bOpenCV\b/i],
     ['드론·UAV', /드론|\bUAV\b|무인기|비행\s*제어/i],
   ]],
   ['기구·해석', [
     // Inventor·Creo 는 낱말 경계를 둡니다 — 「inventory」에 붙던 8건 (2026-12-16 점검)
-    ['CATIA·3D CAD', /CATIA|SolidWorks|\bNX\b|\bCreo\b|\bInventor\b|AutoCAD/i],
+    ['CATIA·3D CAD', /CATIA|SolidWorks|\bNX\b(?!\s*·?\s*Turborepo)|\bCreo\b|\bInventor\b|AutoCAD/i],
     ['금형·사출', /금형|사출|프레스|다이캐스팅/i],
-    ['CAE·구조해석', /\bCAE\b|구조\s*해석|ANSYS|Abaqus|내구\s*해석|진동\s*해석/i],
+    ['CAE·구조해석', /(?<!Encoding\()\bCAE\b|구조\s*해석|ANSYS|Abaqus|내구\s*해석|진동\s*해석/i],
     ['열·유동 해석', /열\s*해석|\bCFD\b|유동\s*해석|방열\s*설계|Ansys\s*Fluent|\bStar-?CCM\b|열유동/i],
     ['공차·GD&T', /공차\s*분석|\bGD&T\b|기하\s*공차/i],
     ['정밀가공·용접', /정밀\s*가공|\bCNC\b|선반|밀링|용접|판금/i],
@@ -135,7 +140,7 @@ export const TAGS = [
     ['React·Next.js', /\bReact\b|Next\.?js|Redux/i],
     ['Vue·Nuxt', /\bVue\b|Nuxt/i],
     ['Android·Kotlin', /\bAndroid\b|안드로이드\s*(개발|앱)/i],
-    ['iOS·Swift', /\biOS\b\s*(개발|앱)|\bSwift\b|SwiftUI/i],
+    ['iOS·Swift', /\b[iI]OS\b\s*(개발|앱)|\bSwift\b|SwiftUI/],
     ['Flutter·RN', /Flutter|React\s*Native/i],
     ['웹 표준·접근성', /웹\s*접근성|\bWCAG\b|시맨틱\s*마크업|퍼블리싱/i],
   ]],
@@ -172,8 +177,8 @@ export const TAGS = [
     ['언리얼 엔진', /언리얼|Unreal\s*Engine|\bUE4\b|\bUE5\b/i],
     // 「Opportunity」·「Community」 안의 unity 에 붙던 26건을 막으려 낱말 경계를 둡니다 (2026-12-16 점검)
     ['유니티', /유니티|\bUnity(\s*3D)?\b|\bUGUI\b|\bNGUI\b/i],
-    ['3D 그래픽 툴', /\bMaya\b|ZBrush|Substance|Blender|3ds\s*Max|Houdini|3D\s*(배경|에셋|모델링)|\bLOD\b|라이트맵|메쉬/i],
-    ['게임 기획·레벨', /게임\s*기획|레벨\s*(기획|디자인)|시스템\s*기획|밸런스\s*기획/i],
+    ['3D 그래픽 툴', /\bMaya\b|ZBrush|Substance|Blender|3ds\s*Max|Houdini|3D\s*(배경|에셋|모델링(?!\s*(,|및)\s*(CAE|2D\s*도면)))|\bLOD\b|라이트맵|메쉬/i],
+    ['게임 기획·레벨', /게임\s*기획|레벨\s*(기획|디자인)|밸런스\s*기획|시스템\s*기획(?=[\s\S]*(게임|전투|몬스터|RPG))|(게임|RPG|전투)[\s\S]*시스템\s*기획/i],
     ['테크니컬 아티스트', /테크니컬\s*아티스트|셰이더|Shader|리깅|Rigging/i],
     ['게임 서버', /게임\s*서버|실시간\s*동기화|매치\s*메이킹/i],
   ]],
@@ -266,7 +271,7 @@ export const TAGS = [
     ['기사 자격', /정보처리기사|품질경영기사|기계기사|전기기사|화공기사|위험물/i],
   ]],
   ['바이오·제약·화학', [
-    ['임상·인허가', /임상\s*(시험|개발|연구|프로토콜)|\bCRA\b|인허가|\bRA\b\s*(업무|담당|학술)|\bIND\b|\bNDA\b|제품\s*인증\s*(취득|갱신)|\bKC\b·?\bCE\b/i],
+    ['임상·인허가', /임상\s*(시험|개발|연구|프로토콜)|(?<!Act\s?\()\bCRA\b|인허가|\bRA\b\s*(업무|담당|학술)|\bIND\b|\bNDA\b(?=\s*(승인|신청|허가|제출|\/\s*BLA))|제품\s*인증\s*(취득|갱신)|\bKC\b·?\bCE\b/i],
     // 「로컬 MR(호남)」·「병의원 영업」은 태그로 쓰지 않습니다
     // (2026-11-02 대표님 지시). 제가 한때 이 둘을 넣었다가 되돌렸습니다.
     //
@@ -282,7 +287,7 @@ export const TAGS = [
     ['제약영업·MR', /\bMR\b\s*(직무|담당|경력)|제약\s*영업|약국\s*영업|병원\s*영업|\bETC\b\s*영업|전문\s*의약품\s*(영업|거래처)|질환군|처방\s*(명분|의약품|유도)|처방\s*유도/i],
     ['신약·후보물질', /신약\s*(개발|탐색)|후보\s*물질|비임상|전임상|\bCMC\b/i],
     ['세포·항체', /세포\s*배양|항체\s*(개발|정제)|\bCHO\b\s*세포|배지\s*개발|바이오\s*의약품|배양\s*공정|정제\s*공정|\bCDMO\b/i],
-    ['분석·이화학', /\bHPLC\b|\bGC-?MS\b|이화학\s*(분석|시험)|기기\s*분석|크로마토그래피|물성\s*(분석|평가)|\bICP\b|\bXRD\b/i],
+    ['분석·이화학', /\bHPLC\b|\bGC-?MS\b|이화학\s*(분석|시험)|기기\s*분석|크로마토그래피|물성\s*(분석|평가)|\bICP\b(?=\s*-?\s*\/?\s*(MS|OES|AES))|\bXRD\b/i],
     ['화학합성·소재', /화학\s*합성|고분자|촉매|배합\s*설계|첨가제/i],
   ]],
   ['건설·플랜트', [
@@ -327,7 +332,7 @@ export const TAGS = [
     ['화성·검사 공정', /화성\s*공정|포메이션|\bOCV\b\s*검사|셀\s*검사/i],
   ]],
   ['반도체 세부', [
-    ['포토마스크', /포토\s*마스크|레티클|\bOPC\b/i],
+    ['포토마스크', /포토\s*마스크|레티클|\bOPC\b(?![\s-]*UA)(?!\s*[·,\/]\s*PLC)/i],
     ['박막·소재 분석', /박막\s*(증착|분석)|\bXPS\b|\bAFM\b|\bSIMS\b|표면\s*분석/i],
     ['반도체 소재', /포토\s*레지스트|식각액|\bCMP\s*슬러리\b|전구체|특수\s*가스/i],
     ['장비 셋업·필드', /(장비|로봇)\s*(셋업|설치|유지보수)|현장\s*검증|\bPoC\b\s*진행|\bSet-?up\b\s*엔지니어|필드\s*서비스|\bField\s*Service\b|\bInstall(ation)?\s*Engineer\b|설치\s*엔지니어|고객\s*지원\s*엔지니어|기술\s*지원\s*(담당|엔지니어|전반)|Customer\s*(Support(ing)?|service)\s*[Ee]ngineer|Customer\s*Engineer|Application\s*Engineer|\bSFS\b\s*(제품|Product)|Configuration\s*Management|\bTPS\b|\bTSE\b|field\s*escalation|preventive\s*maintenance|에스컬레이션|\bA\/?S\b\s*(엔지니어|담당)/i],

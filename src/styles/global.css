@@ -437,6 +437,10 @@ footer b{color:var(--ink-2);font-weight:500}
 .closed-note{border-left:3px solid var(--warn);margin-bottom:8px;display:flex;flex-direction:column;gap:4px}
 .closed-note b{font-size:14px;font-weight:600;color:var(--ink)}
 .closed-note span{font-size:13px;color:var(--ink-2);line-height:1.6}
+/* 공고 상세 「비슷한 공고」 (2026-12-26) */
+.sim{margin-top:22px}
+.sim h2{font-size:15px;font-weight:600;margin-bottom:10px}
+.closed-note + .paper + .sim,.jhead + .sim{margin:16px 0 18px}
 .fromsrc{font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.6}
 .coline .nm a:hover,.crumb a:hover{color:var(--steel);text-decoration:underline}
 .jhead .ch span{white-space:nowrap}

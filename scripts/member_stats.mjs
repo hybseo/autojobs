@@ -52,6 +52,14 @@ if (Array.isArray(s.loginTimings)) {
   }
 }
 if (Array.isArray(s.providerPing)) console.log('로그인 업체 연결 점검(서치잡 서버에서): ' + s.providerPing.map((x) => `${x.name} ${x.status} ${x.ms}ms`).join(' · '));
+// 2026-12-26 공고별 조회·원문 이동 횟수
+if (s.hits) {
+  const H = s.hits;
+  console.log(`공고 조회·원문 이동(최근 7일, ${H.from}부터):`);
+  for (const d of H.days) console.log(`  · ${d.day} 조회 ${d.v} · 원문 이동 ${d.c} (공고 ${d.jobs}건)`);
+  if (H.companies.length) console.log('  회사별: ' + H.companies.map((x) => `${x.slug} ${x.v}/${x.c}`).join(' · ') + '  (조회/원문 이동)');
+  if (H.jobs.length) console.log('  공고별: ' + H.jobs.map((x) => `${x.id} ${x.v}/${x.c}`).join(' · '));
+}
 const er = s.errorReports;
 if (er) console.log(`오류 신고: 최근 24시간 버튼 ${er.manual24h}건 · 자동 기록 ${er.auto24h}건 · 보관 중 ${er.total}건 (내용은 「오류 신고」 작업으로 확인)`);
 console.log(`저장된 항목 — 팔로우 ${s.rows.follows} · 찜 ${s.rows.bookmarks} · 검색 ${s.rows.savedSearches} · 키워드 ${s.rows.keywords} · 새 소식 ${s.rows.alerts}`);

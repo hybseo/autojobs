@@ -52,9 +52,10 @@ class Collect(unittest.TestCase):
         (root / "src/data").mkdir(parents=True)
         d = root / "src/data"
         self.saved = {k: getattr(F, k) for k in
-                      ("ROOT", "OUT", "SCANS", "REDIRECTS", "REGISTRY", "SEED", "adapters")}
+                      ("ROOT", "OUT", "SCANS", "REDIRECTS", "REGISTRY", "SEED", "HISTORY", "adapters")}
         F.ROOT, F.OUT, F.SCANS = root, d / "jobs.json", d / "scans.json"
         F.REDIRECTS, F.REGISTRY, F.SEED = d / "job-redirects.json", d / "companies.json", d / "first-seen.json"
+        F.HISTORY = root / "history"
         self.d = d
         self.waits, net.WAITS = net.WAITS, (0, 0)
 
@@ -81,6 +82,20 @@ class Collect(unittest.TestCase):
 
     def cos(self, *names):
         return [{"name": n, "slug": n, "ats": a, "code": n} for n, a in names]
+
+    def test_history_keeps_ended_jobs_once(self):
+        """60일이 지나 지워지는 공고와 페이지 없이 사라지는 공고를 이력에 한 번만 남깁니다."""
+        body = "가" * 80
+        live = {"id": "d", "companySlug": "x", "company": "X", "title": "살아 있음", "description": body}
+        old = [{"id": "a", "companySlug": "x", "company": "X", "title": "옛 공고", "goneAt": "2026-01-01", "description": body},
+               {"id": "b", "companySlug": "x", "company": "X", "title": "그림", "description": ""},
+               {"id": "c", "companySlug": "x", "company": "X", "title": "방금 내려감", "description": body}, live]
+        with contextlib.redirect_stdout(io.StringIO()):
+            for _ in range(2):
+                kept = F.keep_recently_closed([live], old, {})
+        self.assertEqual([j["id"] for j in kept], ["d", "c"])
+        rows = [json.loads(x) for p in F.HISTORY.glob("*.jsonl") for x in p.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(sorted(r["id"] for r in rows), ["a", "b"])
 
     def test_lanes_run_together_and_keep_order(self):
         def slow(c):

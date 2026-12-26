@@ -140,8 +140,9 @@ const desc = isGone(job)
  * 화면 아래에 붙여 어디까지 내려도 보이게 합니다.
  * 그리는 함수는 src/v2/views.js 의 viewJob 입니다.
  *
- * 전에 아래에 붙이던 「같은 직무 · 같은 회사 · 같은 산업 진행중 공고」
- * 목록은 확정 시안에 없어 뺐습니다. 대신 「여기서 갈 수 있는 곳」이
+ * 2026-12-26: 「비슷한 공고」 카드를 다시 넣었습니다(대표님 승인). 방문의 절반이 이 쪽에서
+ * 시작하는데 다음에 볼 공고가 보이지 않았습니다. 고르는 기준은 views.js similar() 입니다.
+ * 그 전에는 목록이 확정 시안에 없어 빼 두었고, 「여기서 갈 수 있는 곳」이
  * 회사·기술·직무 쪽으로 가는 링크를 겁니다 — 검색로봇이 이 쪽에서 다른
  * 쪽으로 건너가는 길은 그대로 남습니다.
  */
@@ -150,5 +151,5 @@ const row = toRow(job, true);
 const html = viewJob(D, row, { closed: pastDeadline, gone: isGone(job) ? job.goneAt : '', archived });
 ---
 <Base title={title} description={desc} schema={archived ? undefined : schema} noindex={archived} nav="jobs">
-  <main class="wrap jobpage" set:html={html} />
+  <main class="wrap jobpage" data-j={job.id} data-c={job.companySlug} set:html={html} />
 </Base>

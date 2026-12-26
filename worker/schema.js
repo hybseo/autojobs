@@ -175,6 +175,17 @@ export const SCHEMA = [
    )`,
   `CREATE INDEX IF NOT EXISTS error_reports_at ON error_reports(created_at)`,
   `CREATE INDEX IF NOT EXISTS error_reports_ip ON error_reports(ip_hash, created_at)`,
+  /* 공고별 조회·원문 이동 횟수 (2026-12-26). 하루·공고 단위 합계만 있고 누가 봤는지는 없습니다.
+     day 는 한국 날짜(YYYY-MM-DD). 기업에 보여 줄 효과 자료의 바탕이라 지우지 않습니다. */
+  `CREATE TABLE IF NOT EXISTS job_hits (
+     day TEXT NOT NULL,
+     job_id TEXT NOT NULL,
+     slug TEXT NOT NULL,
+     views INTEGER NOT NULL DEFAULT 0,
+     clicks INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (day, job_id)
+   ) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS job_hits_slug ON job_hits(slug, day)`,
   `CREATE TABLE IF NOT EXISTS processed_jobs (
      job_id TEXT PRIMARY KEY,
      at INTEGER NOT NULL

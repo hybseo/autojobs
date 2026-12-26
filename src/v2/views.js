@@ -130,7 +130,7 @@ export function card(D, j, hidden = false) {
     + sum
     + `<div class="foot">${foot}</div>`;
   const h = hidden ? ' hidden' : '';
-  if (bare) return `<a class="card bare" href="${esc(j.u)}" target="_blank" rel="noopener nofollow"${h}>${inner}</a>`;
+  if (bare) return `<a class="card bare" data-j="${esc(j.id)}" data-c="${esc(j.c)}" href="${esc(j.u)}" target="_blank" rel="noopener nofollow"${h}>${inner}</a>`;
   return `<a class="card" href="/job/${esc(j.id)}/"${h}>${inner}</a>`;
 }
 
@@ -485,6 +485,72 @@ export function viewJobs(D, S) {
 
 /* ── 공고 상세 ─────────────────────────────────────── */
 /*
+ * 비슷한 공고 (2026-12-26 대표님 승인 「공고 상세 개선」)
+ * ------------------------------------------------------------
+ * 방문의 절반이 공고 상세에서 시작하는데, 다음에 볼 것이 건수 링크뿐이라 거기서 끝났습니다.
+ * 지금 지원할 수 있는 공고를 카드로 다섯 개까지 보여 줍니다.
+ *
+ * 점수: 같은 본업 4 · 다른 직무가 겹침 2 · 같은 기술 태그(드문 태그일수록 큼, 최대 2.5씩)
+ *       같은 산업 1.5 · 같은 지역 1 · 경력 조건이 맞음 1
+ * 직무나 태그가 하나도 안 겹치면 비슷한 공고로 치지 않습니다. 한 회사는 두 개까지만 싣습니다.
+ * 세 개가 안 되면 같은 회사의 다른 공고로 채웁니다. 그래도 없으면 칸을 만들지 않습니다.
+ */
+const simIndex = new WeakMap();
+const simIdx = (D) => {
+  let ix = simIndex.get(D);
+  if (!ix) {
+    ix = { r: {}, g: {}, c: {} };
+    const put = (m, k, j) => { (m[k] = m[k] || []).push(j); };
+    D.jobs.forEach((j) => {
+      j.r.forEach((k) => put(ix.r, k, j));
+      j.g.forEach((k) => put(ix.g, k, j));
+      put(ix.c, j.c, j);
+    });
+    simIndex.set(D, ix);
+  }
+  return ix;
+};
+const careerFit = (a, b) => {
+  const x = CAREER_OF(a); const y = CAREER_OF(b);
+  return x === y || x === '신입/경력' || y === '신입/경력' || x === '무관' || y === '무관';
+};
+const POOL_WORD = /인재\s*(풀|pool|db)|talent\s*pool|커피챗|상시\s*(모집|지원)/i;
+const sameKey = (x) => `${x.n}|${x.t.replace(/\s+/g, ' ').trim()}`;
+export function similar(D, j, n = 5) {
+  const ix = simIdx(D);
+  const reg = regionOf(j.l);
+  const known = reg !== UNSET && reg !== '지명 정리 대기';
+  const score = new Map();
+  const add = (x, p) => { if (x.id !== j.id) score.set(x, (score.get(x) || 0) + p); };
+  j.r.forEach((k) => (ix.r[k] || []).forEach((x) => add(x, k === j.r[0] && x.r[0] === k ? 4 : 2)));
+  j.g.forEach((k) => {
+    const list = ix.g[k] || [];
+    const w = Math.min(2.5, 6 / Math.log2(list.length + 4));
+    list.forEach((x) => add(x, w));
+  });
+  const rows = [...score.entries()].map(([x, p]) => [x, p
+    + (x.i.some((i) => j.i.indexOf(i) >= 0) ? 1.5 : 0)
+    + (known && regionOf(x.l) === reg ? 1 : 0)
+    + (careerFit(j.k, x.k) ? 1 : 0)
+    + (x.h ? 0.5 : -1.5)            // 요약이 없는 공고(그림·안내문)는 비슷한지 확신이 약합니다
+    - (POOL_WORD.test(x.t) ? 2 : 0)]);
+  rows.sort((a, b) => b[1] - a[1] || (b[0].f || '').localeCompare(a[0].f || '') || (a[0].id < b[0].id ? -1 : 1));
+  const out = []; const per = {}; const seen = new Set([sameKey(j)]);
+  const take = (x, cap) => {
+    const k = sameKey(x);
+    if (out.length >= n || seen.has(k) || (per[x.n] || 0) >= cap) return;
+    seen.add(k); per[x.n] = (per[x.n] || 0) + 1; out.push(x);
+  };
+  rows.forEach(([x, p]) => { if (p >= 5) take(x, 2); });
+  const close = out.length;
+  if (out.length < 3) {
+    (ix.c[j.c] || []).filter((x) => x.id !== j.id && (!coOf(D, j.c).g || x.n === j.n))
+      .forEach((x) => take(x, 3));
+  }
+  return { list: out, close };
+}
+
+/*
  * j 는 toRow 모양입니다. 진행중이 아닌 공고(마감·보관)도 여기로 옵니다.
  * opt.closed   마감일이 지났다
  * opt.gone     회사가 채용페이지에서 내렸다 (goneAt)
@@ -553,6 +619,10 @@ export function viewJob(D, j, opt = {}) {
     + '</div>';
 
   const ind0 = j.i[0];
+  /* 비슷한 공고. 내려갔거나 마감된 공고에서는 이것이 가장 쓸모 있으므로 제목 바로 아래에 둡니다. */
+  const sim = similar(D, j);
+  const simHtml = sim.list.length ? `<section class="sim"><h2>${sim.close ? '비슷한 공고' : `${esc(j.n || co.n)}의 다른 공고`}</h2>`
+    + `<div class="list">${sim.list.map((x) => card(D, x)).join('')}</div></section>` : '';
   let body = '<div><div class="crumb">'
     + (ind0 ? `<a href="${indHref(D, ind0)}">${esc(indLabel(ind0))}</a>` : '')
     + (ind0 && j.r[0] ? ' › ' : '')
@@ -586,6 +656,7 @@ export function viewJob(D, j, opt = {}) {
     + '</dl>'
     + '</div>';
 
+  if (!live) body += simHtml;
   if (s.g) body += `<p class="gist">${esc(s.g)}</p>`;
   const block = (title, items) => (!items || !items.length ? ''
     : `<div class="paper block"><h2>${title}</h2><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`);
@@ -613,6 +684,7 @@ export function viewJob(D, j, opt = {}) {
   }
   if (canGo) body += '<div class="acts tail" style="margin-top:12px">'
     + `<a class="go" href="${esc(j.u)}" target="_blank" rel="noopener nofollow">${goLabel}</a></div>`;
+  if (live) body += simHtml;
   body += '</div>';
 
   /* 폰: 화면 아래에 붙는 지원 줄 (2026-11-03 폰 시안) */

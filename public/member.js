@@ -287,11 +287,14 @@
     var on = false;
     var b = el('button', { type: 'button', class: 'mem-btn mem-cta-b' }, label());
     box.appendChild(t); box.appendChild(d); box.appendChild(b);
-    // 폰은 오른쪽 상자가 없어 맨 아래로 밀렸습니다. 한 줄 요약 바로 밑(첫 화면)에 둡니다 (2026-12-02 시안).
-    var anchor = mob ? (document.querySelector('main .gist') || document.querySelector('main .jhead'))
+    // 폰: 주요 업무보다 먼저 나와 본문을 밀어내므로, 본문이 끝난 자리(「비슷한 공고」 바로 위)로
+    // 내렸습니다 (2026-12-26 대표님 승인. 12-02 시안에서는 한 줄 요약 바로 밑이었음).
+    var sim = document.querySelector('main .sim');
+    var anchor = mob ? (document.querySelector('main .fromsrc') || document.querySelector('main .jhead'))
       : document.querySelector('main .rail .dbox');
     if (mob) box.classList.add('mem-cta-m');
-    if (anchor) anchor.insertAdjacentElement('afterend', box);
+    if (mob && !document.querySelector('main .fromsrc') && sim) sim.insertAdjacentElement('beforebegin', box);
+    else if (anchor) anchor.insertAdjacentElement('afterend', box);
     else { var h = document.querySelector('main h1'); if (!h) return null; h.insertAdjacentElement('afterend', box); }
     function paint() {
       b.textContent = label();
