@@ -260,6 +260,8 @@ jobs:
           # 2026-12-17: 회사별 수집 점검 결과도 함께 저장합니다. 점검이 실패해
           # 파일이 없어도 저장이 멈추지 않게 따로 add 합니다.
           git add src/data/collect-watch.json 2>/dev/null || true
+          # 2026-12-26: 끝난 공고의 채용 이력(fetch_jobs.py record_history)도 함께 저장합니다.
+          git add history 2>/dev/null || true
           git diff --cached --quiet || git commit -m "$MSG"
 
           for i in 1 2 3; do
@@ -274,6 +276,7 @@ jobs:
             cp src/data/scans.json /tmp/scans-new.json
             cp src/data/job-redirects.json /tmp/redirects-new.json
             cp src/data/collect-watch.json /tmp/watch-new.json 2>/dev/null || true
+            rm -rf /tmp/history-new && cp -r history /tmp/history-new 2>/dev/null || true
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/jobs-new.json src/data/jobs.json
@@ -291,9 +294,19 @@ jobs:
           cur.setdefault("redirects", {}).update(new.get("redirects", {}))
           with open(p, "w", encoding="utf-8") as f:
               json.dump(cur, f, ensure_ascii=False, indent=1)
+          # 채용 이력도 덮어쓰지 않고, 저장소에 없는 줄만 뒤에 붙입니다.
+          import pathlib
+          for src in sorted(pathlib.Path("/tmp/history-new").glob("*.jsonl")):
+              dst = pathlib.Path("history") / src.name
+              dst.parent.mkdir(exist_ok=True)
+              old = dst.read_text(encoding="utf-8").splitlines() if dst.exists() else []
+              have = set(old)
+              more = [x for x in src.read_text(encoding="utf-8").splitlines() if x not in have]
+              dst.write_text("\n".join(old + more) + "\n", encoding="utf-8")
           PY
             git add src/data/jobs.json src/data/job-tags.json src/data/scans.json src/data/job-redirects.json
             git add src/data/collect-watch.json 2>/dev/null || true
+            git add history 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "저장소에 있는 것과 같습니다. 더 할 일이 없습니다."
               exit 0

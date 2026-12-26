@@ -35,6 +35,8 @@ const TAG_BY_JOB = (JSON.parse(fs.readFileSync('src/data/job-tags.json', 'utf8')
 const SUMMARY = (() => {
   try { return JSON.parse(fs.readFileSync('src/data/summaries.json', 'utf8')).summaries || {}; } catch { return {}; }
 })();
+// lib.js summaryOf 와 같은 조건 — 안내문(skip)이나 업무가 없는 요약은 쓰지 않습니다.
+const sumOf = (j) => { const s = SUMMARY[j.id]; return s && !s.skip && (s.duties || []).length ? s : null; };
 const jobs = jobsDoc.jobs;
 
 // ── lib.js 와 같은 규칙 ──
@@ -76,7 +78,7 @@ let fresh = jobs
     id: String(j.id), title: j.title, co: coName[j.companySlug] || j.company || '',
     slug: j.companySlug, ind: industriesOf(j),
     // 「내 키워드」 알림용: 직무 이름과 기술·역량 태그 (사이트의 직무·태그와 같은 규칙)
-    role: rolesOf(j).map(roleName), tag: TAG_BY_JOB[j.id] || [],
+    role: rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) }).map(roleName), tag: TAG_BY_JOB[j.id] || [],
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
     loc: (j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
   }));

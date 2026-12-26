@@ -298,6 +298,8 @@ const url = canonical ?? (site + Astro.url.pathname);
   <script is:inline defer src="/member.js"></script>
   {/* 오류 신고 버튼 + 화면 오류 자동 기록 (2026-11-20). 내용은 public/report.js 주석 참고. */}
   <script is:inline defer src="/report.js"></script>
+  {/* 공고별 조회·원문 이동 횟수 (2026-12-26). 합계만 셉니다. 내용은 public/hit.js 주석 참고. */}
+  <script is:inline defer src="/hit.js"></script>
   <script type="module" defer src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "4da0c82f0e654b77806a517d1b4f94ad"}'></script>
 </body>
