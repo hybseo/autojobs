@@ -146,9 +146,14 @@ export const KEEP_DAYS = 60;
 
 /** 보관 기간이 지나지 않은 마감 공고. 페이지를 남겨둡니다. */
 export const isRecentlyClosed = (j) => {
-  if (!j.closesAt) return false;
-  const gone = (TODAY - parseDate(j.closesAt)) / day;
-  return gone > 0 && gone <= KEEP_DAYS;
+  /* 끝난 날은 회사가 내린 날과 마감일 중 빠른 쪽입니다 (2026-12-26). 전에는 마감일만 봐서,
+     마감일 없이 올렸다가 내린 공고 2,800여 건이 「최근 마감」에서 빠지고 0건으로 보이는
+     회사가 있었습니다(크래프톤 등). */
+  const off = (j.goneAt || '').slice(0, 10);
+  const end = [off, (j.closesAt || '').slice(0, 10)].filter(Boolean).sort()[0];
+  if (!end) return false;
+  const gone = (TODAY - parseDate(end)) / day;
+  return gone >= (off ? 0 : 1) && gone <= KEEP_DAYS;
 };
 
 /** 남은 일수. 마감일이 없으면 Infinity 입니다. 정렬에 쓸 때 주의하세요. */

@@ -314,7 +314,7 @@ export function viewHome(D) {
   }).join('');
   const xs = D.hist.map((h, i) => {
     const w = wd(h.day);
-    return `<span class="${w === '토' || w === '일' ? 'we' : ''}">${i === 0 ? md(h.day) : Number(h.day.slice(8, 10))}</span>`;
+    return `<span class="${w === '토' || w === '일' ? 'we' : ''}">${h.day.slice(8, 10) === '01' ? `${Number(h.day.slice(5, 7))}월` : `${Number(h.day.slice(8, 10))}${i === 0 ? '일' : ''}`}</span>`;
   }).join('');
 
   const inds = D.industries.slice().sort((a, b) => b.c - a.c).map((i) =>
@@ -323,8 +323,8 @@ export function viewHome(D) {
 
   const today = D.jobs.filter((j) => j.cl === m.at);
   const fresh = spread(D.jobs.filter((j) => j.f >= m.ago7).sort((a, b) => (b.f || '').localeCompare(a.f || '')), 3);
-  /* 오늘 마감도 넣습니다 — 산업·직무 페이지의 「3일 내 마감」과 같은 기준(2026-12-17 문구 점검). */
-  const soon = D.jobs.filter((j) => !j.al && j.d >= 0 && j.d <= 3).sort((a, b) => a.d - b.d);
+  /* 오늘 마감은 바로 위 칸에 있으므로 내일 것부터 보여 줍니다 (2026-12-26). 전에는 같은 카드가 두 번 나왔습니다. */
+  const soon = D.jobs.filter((j) => !j.al && j.d >= 1 && j.d <= 3).sort((a, b) => a.d - b.d);
 
   /* 캡션 숫자는 막대 14개를 더한 값입니다 (2026-12-17). 전에는 마감일 있는
      공고 전체(m.dated, 15일 뒤 마감 포함)를 「앞으로 14일」 옆에 써서 막대
@@ -352,13 +352,15 @@ export function viewHome(D) {
      /scan/ 점검 기록 페이지가 같은 일을 합니다. */
   const todayHref = jobsHref({ day: m.at });
   const freshHref = jobsHref({ recent: m.ago7, sort: 'new' });
-  if (today.length) h += '<section class="sect"><div class="sect-h"><h2>오늘 마감 · 아직 지원할 수 있습니다</h2>'
+  /* lead: 휴대폰에서 로그인·레벨 진단 안내보다 먼저 나오는 첫 공고 묶음 (global.css .home). */
+  if (today.length) h += '<section class="sect lead"><div class="sect-h"><h2>오늘 마감 · 아직 지원할 수 있습니다</h2>'
     + `<a class="more" href="${todayHref}">${num(today.length)}건 전체 →</a></div>`
     + `${listOf(D, today, 5, 'link', todayHref)}</section>`;
-  if (fresh.length) h += '<section class="sect"><div class="sect-h"><h2>최근 7일 새로 열린 공고</h2>'
+  if (fresh.length) h += `<section class="sect${today.length ? '' : ' lead'}">`
+    + '<div class="sect-h"><h2>최근 7일 새로 열린 공고</h2>'
     + `<a class="more" href="${freshHref}">${num(fresh.length)}건 전체 →</a></div>`
     + `${listOf(D, fresh, 5, 'link', freshHref)}</section>`;
-  h += '<section class="sect"><div class="sect-h"><h2>3일 안에 마감</h2>'
+  h += '<section class="sect"><div class="sect-h"><h2>내일부터 3일 안에 마감</h2>'
     + `<a class="more" href="/jobs/">${num(soon.length)}건 전체 →</a></div>`
     + `${listOf(D, soon, 5, 'link', '/jobs/')}</section>`;
   return h;
@@ -728,7 +730,30 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
 }
 
 /* ── 기업 상세 ─────────────────────────────────────── */
-export function viewCompany(D, slug) {
+/* 채용 추이 (2026-12-26 대표님 승인). 세는 규칙은 src/trend.js 에 있습니다.
+   두 달치가 안 되거나 세 건이 안 되면 그리지 않습니다 — 막대 한둘로는 추이가 아닙니다. */
+function trendBox(D, t) {
+  if (!t) return '';
+  const total = t.months.reduce((a, b) => a + b.n, 0);
+  const max = Math.max(...t.months.map((x) => x.n), 1);
+  const now = D.meta.at.slice(0, 7);
+  const chart = t.months.length >= 2 && total >= 3
+    ? `<div class="trend" role="img" aria-label="달마다 새로 올라온 공고: ${t.months.map((x) => `${Number(x.m.slice(5))}월 ${x.n}건`).join(', ')}">`
+      + t.months.map((x) => `<div class="${x.m === now ? 'now' : ''}"><span class="v">${num(x.n)}</span>`
+        + `<span class="b" style="height:${x.n ? Math.max(Math.round((x.n / max) * 72), 3) : 1}px"></span>`
+        + `<span class="x">${Number(x.m.slice(5))}월${x.m === now ? `<i>${Number(D.meta.at.slice(8, 10))}일까지</i>` : ''}</span></div>`).join('')
+      + '</div>' : '';
+  const facts = [];
+  if (t.ended >= 5) facts.push(`<li>끝난 공고 ${num(t.ended)}건은 보통 <b>${num(t.mid)}일</b> 동안 열려 있었습니다</li>`);
+  const again = t.again.slice(0, 3);
+  if (again.length) facts.push(`<li>다시 올라온 자리: ${again.map((a) => `${esc(a.title)} <b>${a.n}번</b>`).join(' · ')}${t.again.length > 3 ? ` 외 ${num(t.again.length - 3)}개` : ''}</li>`);
+  if (!chart && !facts.length) return '';
+  return '<section class="sect"><div class="sect-h"><h2>채용 추이</h2></div><div class="paper trendbox">'
+    + (chart ? `<p class="cap">달마다 새로 올라온 공고 · ${ymd(t.start)}부터 확인한 기록</p>${chart}` : '')
+    + (facts.length ? `<ul>${facts.join('')}</ul>` : '')
+    + '</div></section>';
+}
+export function viewCompany(D, slug, trend = null) {
   const c = coOf(D, slug);
   const mine = D.jobs.filter((j) => j.c === c.s);
   const rs = counts(mine, (j) => j.r);
@@ -745,11 +770,13 @@ export function viewCompany(D, slug) {
     + (c.b ? `<p style="margin-top:12px;font-size:13.5px;color:var(--ink-2);line-height:1.7">${esc(c.b)}</p>` : '')
     + '</div>'
     + '<div class="statrow">'
-    + `<div><span class="n">${num(c.o)}</span><span class="l">진행중</span></div>`
+    + (c.o ? `<a href="#open-jobs"><span class="n">${num(c.o)}</span><span class="l">진행중 보기 ↓</span></a>`
+      : '<div><span class="n">0</span><span class="l">진행중</span></div>')
     + `<div><span class="n">${num(c.w)}</span><span class="l">오늘 신규</span></div>`
     + `<div><span class="n">${num(c.x)}</span><span class="l">최근 마감 (60일 보관)</span></div>`
     + '</div>'
     + overview(D, mine, { name: c.n, company: true, roles: true })
+    + trendBox(D, trend)
     /* 그룹 통합 채용은 계열사별로 바로 좁혀 볼 수 있게 합니다 (2026-11-26). */
     + (c.g && Object.keys(afs).length > 1 ? '<section class="sect"><div class="sect-h"><h2>계열사별로 보기</h2></div>'
       + foldChips(topKeys(afs, 9999).map((n) => `<a class="chip" href="${jobsHref({ co: c.s, af: n })}">${esc(n)}`
@@ -757,7 +784,7 @@ export function viewCompany(D, slug) {
     + (Object.keys(rs).length ? '<section class="sect"><div class="sect-h"><h2>많이 뽑는 직무</h2></div>'
       + foldChips(topKeys(rs, 9999).map((r) => `<a class="chip" href="${roleHref(r)}">${esc(roleName(D, r))}`
         + `<span class="n">${rs[r]}</span></a>`).join('')) + '</section>' : '')
-    + `<section class="sect"><div class="sect-h"><h2>진행중 공고 ${num(mine.length)}건</h2></div>`
+    + `<section class="sect" id="open-jobs"><div class="sect-h"><h2>진행중 공고 ${num(mine.length)}건</h2></div>`
     + (mine.length ? listOf(D, sorted, 40, 'reveal') : '<div class="empty">지금은 진행중인 공고가 없습니다. 공고가 올라오면 이 자리에 나옵니다.</div>')
     + '</section>'
     + '<section class="sect"><div class="sect-h"><h2>점검 이력</h2></div><div class="paper"><div class="hist">'
