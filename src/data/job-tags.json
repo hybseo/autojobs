@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-26 · 진행중 9572건 중 요약 있는 8760건을 훑어",
-  "8616건에 태그가 붙었습니다 (98.4%)."
+  "만든 날 2026-12-27 · 진행중 9568건 중 요약 있는 8756건을 훑어",
+  "8612건에 태그가 붙었습니다 (98.4%)."
  ],
  "tags": {
   "mobis-137318": [
@@ -261,16 +261,16 @@
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "영어 업무 가능"
   ],
   "greeting-hyundai-autoever-247840": [
    "MSA·아키텍처",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "SQL·데이터 추출",
    "LLM·생성형 AI"
@@ -285,8 +285,8 @@
   "greeting-hyundai-autoever-247830": [
    "테스트 자동화",
    "MSA·아키텍처",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker"
   ],
   "greeting-hyundai-autoever-247425": [
@@ -559,9 +559,9 @@
    "Go·Rust",
    "ROS·로봇 SW",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -1112,8 +1112,8 @@
    "AI 에이전트",
    "Git·형상관리",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "LLM·생성형 AI",
@@ -1176,8 +1176,8 @@
    "ADAS·자율주행",
    "딥러닝·비전모델",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Python"
   ],
   "greeting-stradvision-166196": [
@@ -1433,8 +1433,8 @@
    "PLC·산업제어",
    "임베디드·펌웨어",
    "장비 셋업·필드",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Python"
   ],
   "greeting-stradvision-214497": [
@@ -1647,8 +1647,8 @@
    "RTOS·MCU",
    "서비스 QA·검수",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -1732,8 +1732,8 @@
    "자율주행 시뮬레이션",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -1742,9 +1742,9 @@
    "SDV·차량 SW 플랫폼",
    "Android·Kotlin",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "Python"
@@ -1985,8 +1985,8 @@
    "ROS·로봇 SW",
    "RTOS·MCU",
    "ADAS·자율주행",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -2138,8 +2138,8 @@
    "Android·Kotlin",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영"
   ],
   "ashby-42dot-b7f83e13-751e-4785-aae4-aef13a569ace": [
@@ -2320,8 +2320,8 @@
    "테스트 자동화",
    "서비스 QA·검수",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "LLM·생성형 AI",
    "Python"
   ],
@@ -2338,8 +2338,8 @@
    "서비스 QA·검수",
    "임베디드·펌웨어",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "AWS",
    "Python"
@@ -2357,8 +2357,8 @@
    "자율주행 시뮬레이션",
    "차량통신 CAN·LIN",
    "SDV·차량 SW 플랫폼",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Python"
   ],
   "ashby-42dot-32f38d13-e8f8-44de-88ec-d86c4f95d313": [
@@ -2514,8 +2514,8 @@
    "객체 스토리지",
    "메시징·스트리밍",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "SQL·데이터 추출",
    "Python"
@@ -2650,8 +2650,8 @@
   ],
   "greenhouse-seoulrobotics-5409079008": [
    "ADAS·자율주행",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -3602,8 +3602,8 @@
    "SoC·IP 설계",
    "NPU·AI 반도체",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -3810,8 +3810,8 @@
    "Git·형상관리",
    "임베디드·펌웨어",
    "머신러닝",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -4001,8 +4001,8 @@
    "Git·형상관리",
    "데이터 파이프라인",
    "머신러닝",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI",
    "Python"
@@ -4539,8 +4539,8 @@
    "임베디드·펌웨어",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -4550,8 +4550,8 @@
   "greeting-xcena-224149": [
    "HBM·메모리 설계",
    "GPU·CUDA",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영"
   ],
   "greeting-xcena-235024": [
@@ -4563,8 +4563,8 @@
   "greeting-xcena-147042": [
    "테스트 자동화",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "Python"
   ],
@@ -4885,8 +4885,8 @@
    "SoC·IP 설계",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -6822,8 +6822,8 @@
   "greeting-estfamily-241870": [
    "네트워크 보안·접근통제",
    "Git·형상관리",
-   "CI/CD·IaC",
-   "C·C++"
+   "C·C++",
+   "CI/CD·IaC"
   ],
   "greeting-estfamily-241259": [
    "모듈·팩 설계",
@@ -6925,8 +6925,8 @@
    "REST API 설계",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "AWS"
   ],
@@ -7109,8 +7109,8 @@
    "Node.js·TypeScript",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "AWS"
   ],
   "greeting-crowdworks-243544": [
@@ -7242,8 +7242,8 @@
    "메시징·스트리밍",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "SQL·데이터 추출"
@@ -7464,8 +7464,8 @@
    "프론트엔드 개발",
    "테스트 자동화",
    "React·Next.js",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greeting-hecto-240136": [
    "제휴·사업개발"
@@ -8030,8 +8030,8 @@
    "테스트 자동화",
    "ADAS·자율주행",
    "AI 에이전트",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영"
   ],
@@ -8130,8 +8130,8 @@
    "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -8148,8 +8148,8 @@
    "Git·형상관리",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -9022,16 +9022,16 @@
    "추론 서빙·최적화",
    "NoSQL·캐시",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI"
   ],
   "nhn-4413318345634587442": [
    "가상화·오픈스택",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "Python"
   ],
@@ -10978,9 +10978,9 @@
    "NoSQL·캐시",
    "REST API 설계",
    "RDBMS",
-   "CI/CD·IaC",
    "C·C++",
    "Java·Spring",
+   "CI/CD·IaC",
    "AWS",
    "Python"
   ],
@@ -12549,8 +12549,8 @@
   "sf-gc-4764850": [
    "수처리·환경설비",
    "생산직·제조 현장",
-   "시설관리·FM",
    "GMP·밸리데이션",
+   "시설관리·FM",
    "설비보전·정비"
   ],
   "sf-gc-4495250": [
@@ -12669,9 +12669,6 @@
   "sf-gc-4611850": [
    "클린룸·설비",
    "GMP·밸리데이션"
-  ],
-  "sf-gc-4713350": [
-   "고객상담·CS"
   ],
   "sf-gc-4713250": [
    "임상병리·진단검사",
@@ -13625,8 +13622,8 @@
    "NoSQL·캐시",
    "REST API 설계",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "AWS",
    "Python"
   ],
@@ -13921,8 +13918,8 @@
    "MSA·아키텍처",
    "메시징·스트리밍",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영"
   ],
   "greenhouse-toss-5918135003": [
@@ -14419,8 +14416,8 @@
    "모니터링·관측",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -14485,8 +14482,8 @@
    "테스트 자동화",
    "서비스 QA·검수",
    "AI 에이전트",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "SQL·데이터 추출",
    "LLM·생성형 AI"
   ],
@@ -15002,8 +14999,8 @@
    "모니터링·관측",
    "Node.js·TypeScript",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "Python"
@@ -15111,8 +15108,8 @@
    "데이터 파이프라인",
    "Azure·GCP",
    "서비스 기획·PO",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -15128,8 +15125,8 @@
    "REST API 설계",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -15155,8 +15152,8 @@
    "MSA·아키텍처",
    "AI 에이전트",
    "REST API 설계",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -15198,8 +15195,8 @@
    "데이터 파이프라인",
    "Azure·GCP",
    "서비스 기획·PO",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -15217,8 +15214,8 @@
    "MSA·아키텍처",
    "ISMS·인증",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -15526,8 +15523,8 @@
    "RDBMS",
    "중국어",
    "일본어",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -15611,8 +15608,8 @@
    "네트워크 보안·접근통제",
    "Node.js·TypeScript",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -15751,8 +15748,8 @@
    "NoSQL·캐시",
    "RDBMS",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI"
@@ -15781,8 +15778,8 @@
    "RDBMS",
    "중국어",
    "일본어",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -15812,16 +15809,16 @@
    "메시징·스트리밍",
    "REST API 설계",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
   "greeting-musinsa-246491": [
    "메시징·스트리밍",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -16290,8 +16287,8 @@
    "React·Next.js",
    "Node.js·TypeScript",
    "NoSQL·캐시",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "고객상담·CS",
    "AWS",
    "Python"
@@ -16530,8 +16527,8 @@
    "네트워크",
    "네트워크 보안·접근통제",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "Python"
@@ -16942,8 +16939,8 @@
    "MSA·아키텍처",
    "RDBMS",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -17515,8 +17512,8 @@
    "MSA·아키텍처",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -19355,8 +19352,8 @@
   ],
   "greeting-mycle-231842": [
    "Node.js·TypeScript",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "AWS",
    "Python"
   ],
@@ -19637,8 +19634,8 @@
    "물류·창고 운영",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Python"
   ],
   "greeting-riibotics-220819": [
@@ -19742,8 +19739,8 @@
   "greeting-proteina-241431": [
    "클린룸·설비",
    "제조품질·QC",
-   "시설관리·FM",
    "GMP·밸리데이션",
+   "시설관리·FM",
    "생산·공정관리",
    "구매·SCM",
    "SAP·ERP"
@@ -20199,8 +20196,8 @@
    "ISMS·인증",
    "RDBMS",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "Python"
   ],
@@ -20336,9 +20333,9 @@
    "여행·숙박 서비스",
    "AI 에이전트",
    "REST API 설계",
-   "CI/CD·IaC",
    "C·C++",
    "Java·Spring",
+   "CI/CD·IaC",
    "LLM·생성형 AI",
    "Python"
   ],
@@ -20346,9 +20343,9 @@
    "개발 리더십·테크리드",
    "테스트 자동화",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -21659,8 +21656,8 @@
    "Python"
   ],
   "greeting-healingpaper-241755": [
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Python"
   ],
   "greeting-healingpaper-96884": [
@@ -21668,8 +21665,8 @@
    "Android·Kotlin",
    "테스트 자동화",
    "Figma·UI 툴",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greeting-healingpaper-5161": [
    "대용량 트래픽·서버",
@@ -21943,8 +21940,8 @@
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI"
   ],
@@ -22974,8 +22971,8 @@
    "RDBMS",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -23382,8 +23379,8 @@
    "MSA·아키텍처",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -23785,8 +23782,8 @@
    "데이터 파이프라인",
    "머신러닝",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "SQL·데이터 추출",
@@ -24669,8 +24666,8 @@
    "객체 스토리지",
    "Jira·협업툴",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "고객상담·CS",
    "AWS",
    "SQL·데이터 추출"
@@ -25214,8 +25211,8 @@
    "메시징·스트리밍",
    "NoSQL·캐시",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI"
   ],
@@ -27959,8 +27956,8 @@
   "greenhouse-ujet-4709322005": [
    "설비보전·정비",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -28055,8 +28052,8 @@
    "NoSQL·캐시",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "AWS",
    "LLM·생성형 AI",
@@ -28215,8 +28212,8 @@
    "REST API 설계",
    "RDBMS",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS"
@@ -28231,8 +28228,8 @@
   ],
   "hmc-2026N299": [
    "ISMS·인증",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -28462,8 +28459,8 @@
    "Android·Kotlin",
    "React·Next.js",
    "Git·형상관리",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "nhqv-113339": [
    "애자일·스크럼",
@@ -28478,8 +28475,8 @@
    "대용량 트래픽·서버",
    "애자일·스크럼",
    "React·Next.js",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영"
   ],
@@ -29961,8 +29958,8 @@
    "RDBMS",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "SQL·데이터 추출",
@@ -30656,8 +30653,8 @@
    "ISMS·인증",
    "B2B 영업",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "SAP·ERP",
    "AWS"
@@ -31437,8 +31434,8 @@
    "Node.js·TypeScript",
    "메시징·스트리밍",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Python"
   ],
   "greeting-oliveyoung-246306": [
@@ -32239,8 +32236,8 @@
    "RDBMS",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "AWS",
    "MD·상품기획",
@@ -32256,8 +32253,8 @@
    "애자일·스크럼",
    "REST API 설계",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "MD·상품기획"
   ],
@@ -34199,15 +34196,15 @@
   "greenhouse-coupang-8127212": [
    "테스트 자동화",
    "Node.js·TypeScript",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Python"
   ],
   "greenhouse-coupang-8107804": [
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -34577,8 +34574,8 @@
    "AI 에이전트",
    "Azure·GCP",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -34717,8 +34714,8 @@
    "Node.js·TypeScript",
    "Git·형상관리",
    "서비스 기획·PO",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greenhouse-coupang-8172668": [
    "Windows 서버",
@@ -34865,8 +34862,8 @@
    "AI 에이전트",
    "Git·형상관리",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -34923,8 +34920,8 @@
   "kbank-137919": [
    "금융 오퍼레이션",
    "MSA·아키텍처",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -34963,8 +34960,8 @@
   "kbank-138091": [
    "RDBMS",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker"
   ],
   "kbank-138218": [
@@ -35033,8 +35030,8 @@
   "inhr-RC20261218040985": [
    "모니터링·관측",
    "REST API 설계",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker"
   ],
   "inhr-RC20261215040810": [
@@ -35647,25 +35644,6 @@
    "고객상담·CS",
    "MD·상품기획"
   ],
-  "nc-101410": [
-   "게임 기획·레벨",
-   "게임 운영·라이브서비스",
-   "C·C++",
-   "Java·Spring",
-   "SQL·데이터 추출",
-   "Python"
-  ],
-  "daewoong-6a02049eda871006075b997b55310000": [
-   "채용·HR 운영",
-   "총무·사무환경",
-   "생산·공정관리"
-  ],
-  "daewoong-808727455e631001": [
-   "수율·불량분석",
-   "생산직·제조 현장",
-   "GMP·밸리데이션",
-   "생산·공정관리"
-  ],
   "cj-J20261218041185": [
    "정산·수수료",
    "시공·현장관리",
@@ -35981,8 +35959,8 @@
   "greenhouse-bluehole-8478565002": [
    "게임 운영·라이브서비스",
    "언리얼 엔진",
-   "CI/CD·IaC",
-   "C·C++"
+   "C·C++",
+   "CI/CD·IaC"
   ],
   "greenhouse-bluehole-8509520002": [
    "게임 운영·라이브서비스",
@@ -36227,8 +36205,8 @@
    "NoSQL·캐시",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "AWS",
    "SQL·데이터 추출"
   ],
@@ -37403,8 +37381,8 @@
    "REST API 설계",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -38105,8 +38083,8 @@
    "Node.js·TypeScript",
    "메시징·스트리밍",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -38519,8 +38497,8 @@
    "테스트 자동화",
    "모니터링·관측",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영"
   ],
@@ -38719,8 +38697,8 @@
    "추론 서빙·최적화",
    "메시징·스트리밍",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "SQL·데이터 추출",
@@ -39100,8 +39078,8 @@
   "greenhouse-coupang-8212664": [
    "모니터링·관측",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -39222,8 +39200,8 @@
    "RTOS·MCU",
    "서비스 QA·검수",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -39511,8 +39489,8 @@
    "MSA·아키텍처",
    "메시징·스트리밍",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "구매·SCM",
    "Kubernetes·Docker",
    "SAP·ERP",
@@ -39666,8 +39644,8 @@
    "테스트 자동화",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "LLM·생성형 AI",
    "Python"
@@ -40157,8 +40135,8 @@
    "REST API 설계",
    "Git·형상관리",
    "데이터 파이프라인",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "Python"
@@ -40202,8 +40180,8 @@
    "ADAS·자율주행",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "Python"
@@ -40304,8 +40282,8 @@
    "RTOS·MCU",
    "서비스 QA·검수",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -41764,8 +41742,8 @@
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -42185,8 +42163,8 @@
    "PLC·산업제어",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI"
   ],
@@ -42532,8 +42510,8 @@
    "Python"
   ],
   "ninehire-2bd61710-c163-11": [
-   "시설관리·FM",
    "GMP·밸리데이션",
+   "시설관리·FM",
    "대외협력·대관",
    "물류·창고 운영"
   ],
@@ -42603,8 +42581,8 @@
   ],
   "greenhouse-coupang-8392212": [
    "Android·Kotlin",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greenhouse-coupang-8384903": [
    "Flutter·RN",
@@ -42681,8 +42659,8 @@
    "SDV·차량 SW 플랫폼",
    "보안관제·SOC",
    "ADAS·자율주행",
-   "CI/CD·IaC",
-   "C·C++"
+   "C·C++",
+   "CI/CD·IaC"
   ],
   "ashby-42dot-17f5f7af-b165-491b-adcc-0bc64e5cb767": [
    "차량통신 CAN·LIN",
@@ -42690,8 +42668,8 @@
    "SDV·차량 SW 플랫폼",
    "Android·Kotlin",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영"
   ],
   "greeting-xcena-235031": [
@@ -42844,9 +42822,9 @@
    "Android·Kotlin",
    "React·Next.js",
    "Node.js·TypeScript",
-   "CI/CD·IaC",
    "C·C++",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greeting-wrtn-240059": [
    "프론트엔드 개발",
@@ -43110,8 +43088,8 @@
    "결산·세무",
    "서비스 기획·PO",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "SAP·ERP",
    "AWS",
@@ -43276,8 +43254,8 @@
   ],
   "greenhouse-coupang-8212656": [
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS"
@@ -43767,8 +43745,8 @@
    "GPU·CUDA",
    "ROS·로봇 SW",
    "PLC·산업제어",
-   "CI/CD·IaC",
-   "C·C++"
+   "C·C++",
+   "CI/CD·IaC"
   ],
   "greeting-cmesairobotics-244464": [
    "서비스 기획·PO"
@@ -44045,8 +44023,8 @@
    "RDBMS",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python",
@@ -44071,8 +44049,8 @@
    "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "SAP·ERP",
    "AWS",
    "SQL·데이터 추출",
@@ -44155,8 +44133,8 @@
   "greenhouse-coupang-8222501": [
    "모니터링·관측",
    "계약·컴플라이언스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -44400,8 +44378,8 @@
    "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI",
    "Python"
@@ -44496,8 +44474,8 @@
    "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI",
    "Python"
@@ -44825,8 +44803,8 @@
    "Git·형상관리",
    "머신러닝",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI",
@@ -44873,8 +44851,8 @@
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI",
    "Python"
@@ -44887,8 +44865,8 @@
    "디자인 시스템",
    "REST API 설계",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "AWS",
    "LLM·생성형 AI"
   ],
@@ -44926,8 +44904,8 @@
    "REST API 설계",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -45083,8 +45061,8 @@
    "Node.js·TypeScript",
    "REST API 설계",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -45404,8 +45382,8 @@
    "MSA·아키텍처",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "SQL·데이터 추출"
   ],
@@ -45502,8 +45480,8 @@
    "PLC·산업제어",
    "REST API 설계",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "구매·SCM",
    "Kubernetes·Docker",
    "SAP·ERP",
@@ -45663,8 +45641,8 @@
    "메시징·스트리밍",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker"
   ],
   "ninehire-e5393af0-a84c-11": [
@@ -46223,8 +46201,8 @@
   "greeting-gccompany-239174": [
    "여행·숙박 서비스",
    "Android·Kotlin",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greeting-musinsa-242543": [
    "콘텐츠·SNS 운영"
@@ -46381,8 +46359,8 @@
    "REST API 설계",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS",
@@ -46524,8 +46502,8 @@
    "NoSQL·캐시",
    "RDBMS",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "SQL·데이터 추출",
    "Python"
   ],
@@ -46693,8 +46671,8 @@
    "메시징·스트리밍",
    "NoSQL·캐시",
    "RDBMS",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
   ],
@@ -47317,8 +47295,8 @@
    "메시징·스트리밍",
    "AI 에이전트",
    "REST API 설계",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker"
   ],
   "greeting-musinsa-222471": [
@@ -47562,8 +47540,8 @@
    "GraphQL·gRPC",
    "메시징·스트리밍",
    "REST API 설계",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker"
   ],
   "greeting-musinsa-240512": [
@@ -47797,8 +47775,8 @@
    "테스트 자동화",
    "REST API 설계",
    "장비 셋업·필드",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "sk-R262381": [
    "클린룸·설비",
@@ -47936,8 +47914,8 @@
    "NoSQL·캐시",
    "AI 에이전트",
    "REST API 설계",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "SQL·데이터 추출",
@@ -48047,8 +48025,8 @@
    "PMO·프로젝트관리",
    "Git·형상관리",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "AWS"
   ],
@@ -48706,8 +48684,8 @@
    "RTOS·MCU",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -49269,8 +49247,8 @@
    "RDBMS",
    "데이터 파이프라인",
    "Azure·GCP",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
    "LLM·생성형 AI"
@@ -50059,8 +50037,8 @@
    "SoC·IP 설계",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -50277,8 +50255,8 @@
   "greeting-mycle-234123": [
    "Android·Kotlin",
    "모니터링·관측",
-   "CI/CD·IaC",
-   "Java·Spring"
+   "Java·Spring",
+   "CI/CD·IaC"
   ],
   "greeting-skylabs-239781": [
    "Wi-Fi·BLE",
@@ -50503,8 +50481,8 @@
    "Jira·협업툴",
    "REST API 설계",
    "Git·형상관리",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "Python"
   ],
   "greeting-vatechnetworks-216357": [
@@ -50900,8 +50878,8 @@
   ],
   "nhn-4345782544040635308": [
    "와이어링 하네스",
-   "CI/CD·IaC",
    "Java·Spring",
+   "CI/CD·IaC",
    "Kubernetes·Docker",
    "LLM·생성형 AI"
   ],
@@ -51929,8 +51907,8 @@
   "greeting-pharmaresearch_hr-236309": [
    "M365·협업 환경",
    "게임 원화·컨셉아트",
-   "IT 헬프데스크·자산",
    "GMP·밸리데이션",
+   "IT 헬프데스크·자산",
    "네트워크 보안·접근통제",
    "계약·컴플라이언스"
   ],
@@ -52508,8 +52486,8 @@
    "서비스 QA·검수",
    "임베디드·펌웨어",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "AWS",
    "LLM·생성형 AI",
    "Python"
@@ -52532,8 +52510,8 @@
    "서비스 QA·검수",
    "임베디드·펌웨어",
    "Azure·GCP",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "AWS",
    "LLM·생성형 AI",
@@ -52548,8 +52526,8 @@
    "테스트 자동화",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "LLM·생성형 AI",
    "Python"
@@ -52758,8 +52736,8 @@
    "RTOS·MCU",
    "서비스 QA·검수",
    "임베디드·펌웨어",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -52771,8 +52749,8 @@
    "ROS·로봇 SW",
    "RTOS·MCU",
    "ADAS·자율주행",
-   "CI/CD·IaC",
    "C·C++",
+   "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
   ],
@@ -52884,7 +52862,7 @@
   "Python": {
    "slug": "python",
    "cat": "백엔드·언어",
-   "count": 1007,
+   "count": 1006,
    "link": true
   },
   "LLM·생성형 AI": {
@@ -52902,7 +52880,7 @@
   "SQL·데이터 추출": {
    "slug": "sql",
    "cat": "데이터·AI",
-   "count": 687,
+   "count": 686,
    "link": true
   },
   "MD·상품기획": {
@@ -52932,7 +52910,7 @@
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 530,
+   "count": 529,
    "link": true
   },
   "리눅스·서버 운영": {
@@ -52953,22 +52931,22 @@
    "count": 467,
    "link": true
   },
-  "Java·Spring": {
-   "slug": "java-spring",
-   "cat": "백엔드·언어",
-   "count": 427,
-   "link": true
-  },
   "CI/CD·IaC": {
    "slug": "ci-cd-iac",
    "cat": "클라우드·인프라",
    "count": 427,
    "link": true
   },
+  "Java·Spring": {
+   "slug": "java-spring",
+   "cat": "백엔드·언어",
+   "count": 426,
+   "link": true
+  },
   "C·C++": {
    "slug": "c-cpp",
    "cat": "백엔드·언어",
-   "count": 427,
+   "count": 426,
    "link": true
   },
   "계약·컴플라이언스": {
@@ -52992,7 +52970,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 375,
+   "count": 373,
    "link": true
   },
   "제휴·사업개발": {
@@ -53190,7 +53168,7 @@
   "총무·사무환경": {
    "slug": "general-affairs",
    "cat": "업무 영역 — 운영·지원",
-   "count": 184,
+   "count": 183,
    "link": true
   },
   "투자·M&A": {
@@ -53223,15 +53201,15 @@
    "count": 167,
    "link": true
   },
-  "채용·HR 운영": {
-   "slug": "recruiting-hr",
-   "cat": "인사·구매·운영",
-   "count": 166,
-   "link": true
-  },
   "결제·PG": {
    "slug": "payments",
    "cat": "금융·핀테크",
+   "count": 165,
+   "link": true
+  },
+  "채용·HR 운영": {
+   "slug": "recruiting-hr",
+   "cat": "인사·구매·운영",
    "count": 165,
    "link": true
   },
@@ -53433,12 +53411,6 @@
    "count": 117,
    "link": true
   },
-  "게임 운영·라이브서비스": {
-   "slug": "game-live-operations",
-   "cat": "업무 영역 — 게임 제작",
-   "count": 117,
-   "link": true
-  },
   "WMS·창고관리": {
    "slug": "wms",
    "cat": "물류·유통 운영",
@@ -53448,6 +53420,12 @@
   "Android·Kotlin": {
    "slug": "android-kotlin",
    "cat": "프론트·모바일",
+   "count": 116,
+   "link": true
+  },
+  "게임 운영·라이브서비스": {
+   "slug": "game-live-operations",
+   "cat": "업무 영역 — 게임 제작",
    "count": 116,
    "link": true
   },
@@ -53511,12 +53489,6 @@
    "count": 101,
    "link": true
   },
-  "GMP·밸리데이션": {
-   "slug": "gmp",
-   "cat": "품질·안전·인증",
-   "count": 101,
-   "link": true
-  },
   "계측·검사장비": {
    "slug": "metrology-inspection",
    "cat": "반도체 공정·장비",
@@ -53526,6 +53498,12 @@
   "시설관리·FM": {
    "slug": "facility-management",
    "cat": "업무 영역 — 운영·지원",
+   "count": 100,
+   "link": true
+  },
+  "GMP·밸리데이션": {
+   "slug": "gmp",
+   "cat": "품질·안전·인증",
    "count": 100,
    "link": true
   },
@@ -53565,16 +53543,16 @@
    "count": 96,
    "link": true
   },
-  "생산직·제조 현장": {
-   "slug": "production-operator",
-   "cat": "업무 영역 — 생산·품질·설비",
-   "count": 95,
-   "link": true
-  },
   "엑셀 고급": {
    "slug": "advanced-excel",
    "cat": "업무 시스템",
    "count": 95,
+   "link": true
+  },
+  "생산직·제조 현장": {
+   "slug": "production-operator",
+   "cat": "업무 영역 — 생산·품질·설비",
+   "count": 94,
    "link": true
   },
   "웹툰·웹소설 편집": {
@@ -53613,15 +53591,15 @@
    "count": 87,
    "link": true
   },
-  "수율·불량분석": {
-   "slug": "yield-analysis",
-   "cat": "반도체 공정·장비",
-   "count": 86,
-   "link": true
-  },
   "IR·공시": {
    "slug": "ir-disclosure",
    "cat": "재무·회계·법무",
+   "count": 85,
+   "link": true
+  },
+  "수율·불량분석": {
+   "slug": "yield-analysis",
+   "cat": "반도체 공정·장비",
    "count": 85,
    "link": true
   },
@@ -53685,16 +53663,16 @@
    "count": 78,
    "link": true
   },
-  "게임 기획·레벨": {
-   "slug": "game-design",
-   "cat": "게임",
-   "count": 77,
-   "link": true
-  },
   "의학부·학술 MSL": {
    "slug": "msl",
    "cat": "업무 영역 — 의료·바이오",
    "count": 77,
+   "link": true
+  },
+  "게임 기획·레벨": {
+   "slug": "game-design",
+   "cat": "게임",
+   "count": 76,
    "link": true
   },
   "기능안전 ISO 26262": {
