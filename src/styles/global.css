@@ -212,22 +212,6 @@ main{padding-block:20px 60px}
 /* ── 목록 화면 두 기둥 ────────────────────────────── */
 .cols{display:grid;gap:18px}
 @media(min-width:960px){.cols{grid-template-columns:230px 1fr;align-items:start}}
-.side{display:flex;flex-direction:column;gap:16px}
-.side h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-3);margin-bottom:7px}
-.side .f{display:flex;flex-direction:column;gap:1px}
-.side .f button{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:4px 7px;
-  color:var(--ink-2);border-left:2px solid transparent}
-.side .f button:hover{background:var(--paper)}
-.side .f button[aria-pressed="true"]{background:var(--paper);border-left-color:var(--steel);
-  color:var(--ink);font-weight:500}
-.side .f button .n{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
-.sidebox{background:var(--paper);border:1px solid var(--line);padding:13px 14px}
-.filter-toggle{display:flex;gap:8px;align-items:center;background:var(--paper);
-  border:1px solid var(--line);padding:9px 12px;font-size:12.5px;width:100%}
-@media(min-width:960px){.filter-toggle{display:none}.side{display:flex!important}}
-@media(max-width:959px){.side[data-narrow-hide] .f,.side[data-narrow-hide] h4{display:none}
-  .side[data-narrow-hide]{gap:0}}
 
 .count{font-family:var(--mono);font-size:12px;color:var(--ink-3);
   display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
@@ -444,8 +428,12 @@ footer b{color:var(--ink-2);font-weight:500}
 .fromsrc{font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.6}
 .coline .nm a:hover,.crumb a:hover{color:var(--steel);text-decoration:underline}
 .jhead .ch span{white-space:nowrap}
-/* 검색창은 폼입니다. 검색 단추는 두지 않고 Enter 로 보냅니다. */
-.search form{flex:1;display:flex;min-width:0}
+/* 검색창은 폼입니다. 돋보기 단추나 Enter 로 보냅니다 (단추는 2026-12-27 대표님 승인). */
+.search form{flex:1;display:flex;min-width:0;position:relative}
+.search input{padding-right:40px}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{position:absolute;right:0;top:0;bottom:0;width:40px;display:grid;place-items:center;color:var(--steel);cursor:pointer}
+.search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .scanbar .stale{color:#A03A2B;background:#FBE9E7;padding:1px 8px;border-radius:999px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 탭은 머리줄(로고·메뉴, 위에 붙어 있음) 바로 밑에 붙습니다. 머리줄 높이: 넓은 화면 109px · 폰 108px */
@@ -710,3 +698,48 @@ body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-
 .found b{color:var(--urgent);font-weight:700}
 .found button:hover{text-decoration:underline;text-underline-offset:3px}
 #mem-slot-m:not(:empty){margin-top:12px}
+
+/* ── 조건 검색 (2026-12-27 대표님 확정: 버튼 한 줄, 누른 것만 열림) ── */
+.fbar{position:relative;margin-bottom:18px}
+.fpills{position:relative;z-index:26;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px;margin:-5px}
+.fpills::-webkit-scrollbar{display:none}
+.fpill{flex:none;white-space:nowrap;min-height:38px;padding:6px 15px;border:1px solid #A9B0AC;border-radius:999px;
+  background:#fff;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.fpill:hover{border-color:var(--ink-2)}
+.fpill.on{background:var(--steel);border-color:var(--steel);color:#fff;font-weight:600}
+.fpill[aria-expanded="true"]{box-shadow:0 0 0 1px var(--steel);border-color:var(--steel)}
+.fclear{flex:none;padding:0 6px;font-size:14px;font-weight:600;color:var(--steel);cursor:pointer}
+.fback{position:fixed;inset:0;width:100%;z-index:24;cursor:default}
+.fpanel{position:absolute;z-index:25;top:calc(100% + 8px);left:var(--x,0);width:340px;max-height:min(480px,62vh);
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 32px rgba(0,0,0,.16);outline:0}
+.fp-h{display:none}
+.fp-f{padding:12px 14px 4px}
+.fp-f input{width:100%;border:1px solid #A9B0AC;border-radius:4px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.fp-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0}
+.fp-l h3{padding:12px 16px 4px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.fp-l p{padding:14px 16px;font-size:14px;color:var(--ink-2)}
+.fo{display:flex;align-items:center;gap:11px;padding:7px 16px;min-height:38px;font-size:14px;cursor:pointer}
+.fo[hidden],.fgp[hidden],.fp-none[hidden]{display:none}
+.fo:hover{background:var(--surface)}
+.fo.in{padding-left:30px}
+.fo input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--steel)}
+.fo span{flex:1}
+.fo i{font-style:normal;font-size:13px;color:#666C73}
+.fp-b{flex:none;display:flex;gap:9px;padding:10px 14px;border-top:1px solid var(--line)}
+.fp-b button{min-height:42px;padding:0 18px;border:1px solid #A9B0AC;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.fp-b .go{flex:1;background:var(--steel);border-color:var(--steel);color:#fff}
+.card .ch .nq{border-style:dashed}
+@media(max-width:719px){
+  html.fopen,html.fopen body{overflow:hidden}
+  .fpills{z-index:auto;gap:7px;margin:-5px -16px;padding:5px 16px}
+  .fpill{padding:6px 13px}
+  .fback{z-index:70;background:rgba(22,24,28,.45)}
+  .fpanel{position:fixed;z-index:71;top:auto;left:0;right:0;bottom:0;width:auto;max-height:76vh;max-height:76dvh;
+    border:0;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .fp-h{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 6px 16px;border-bottom:1px solid var(--line)}
+  .fp-h h2{font-size:17px;font-weight:700}
+  .fp-h button{width:44px;height:44px;font-size:18px;cursor:pointer}
+  .fp-f input{font-size:16px}
+  .fo{min-height:44px;font-size:15px}
+  .fp-b button{min-height:48px;font-size:15px}
+}

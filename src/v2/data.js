@@ -21,6 +21,7 @@ import {
 import registry from '../data/companies.json';
 import introDoc from '../data/company-intro.json';
 import tagDoc from '../data/job-tags.json';
+import { isTemp, minYears } from '../years.js';
 
 const INTRO = introDoc.intro || {};
 /* 그룹 통합 채용(삼성·한화 등)은 공고마다 계열사가 달라 그룹 전체 소개 한
@@ -45,7 +46,7 @@ export const plusDays = (n) =>
  *   id c(회사 slug) t(제목) k(경력) l(근무지) cl(마감일) f(처음 본 날)
  *   u(원문 주소) i(산업) r(직무) g(태그) al(상시) d(남은 일수)
  *   s(요약 { g 한 줄, d 업무, q 자격, p 우대, l 근무지 원문 })
- *   h(우리 상세 페이지가 있는가)
+ *   h(우리 상세 페이지가 있는가) y(회사가 요구하는 최소 연차) tp(계약직·인턴)
  */
 export const toRow = (j, full = true) => {
   const s = summaryOf(j);
@@ -67,6 +68,10 @@ export const toRow = (j, full = true) => {
   // 찾게 합니다(2026-11-26). 별칭이 있는 회사에만 붙여 데이터가 커지지 않게 합니다.
   const alias = searchAlias(j.company);
   if (alias) row.a = alias;
+  // 조건 검색용 (2026-12-27): y 요구 연차 · tp 계약직·인턴. 없으면 넣지 않아 용량을 아낍니다.
+  const y = minYears(j.title, s);
+  if (y) row.y = y;
+  if (isTemp(j.title, s)) row.tp = 1;
   if (isAlways(j)) row.al = 1;
   else row.d = daysLeft(j);
   const abio = AFFILIATE_INTRO[j.company];
