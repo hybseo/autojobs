@@ -55,6 +55,7 @@ import {
 import { pushReady, sendPush } from './push.js';
 import { json, fail, now, clean, safeEqual, allowedPushEndpoint, sha256Hex, randomToken } from './util.js';
 import { cleanPrefs, fromRow, passes } from './prefs.js';
+import { matcher } from '../src/search.js';
 import { levelState, levelConsent, levelSave, levelDelete, levelPurgeStatements, levelEmail, levelVerify, levelRun, levelSend, levelEmailRemove, levelStats } from './level.js';
 
 const MAX_FOLLOWS = 200;
@@ -344,8 +345,6 @@ async function internal(req, env, path) {
   return fail(404, 'not found');
 }
 
-const norm = (s) => String(s || '').toLowerCase();
-
 /*
  * 새로 올라온 공고와 마감 임박 공고를 받아 알림함에 넣습니다.
  *   body.fresh  [{id, title, co, slug, ind:[…], role, tag, loc, place, car}]  새 공고
@@ -377,6 +376,8 @@ async function newJobs(env, b) {
     const prefs = new Map((await db.prepare('SELECT user_id, regions, career, skip_unset FROM alert_prefs').all())
       .results.map((r) => [r.user_id, fromRow(r)]));
     const stmts = [];
+    const hits = new Map();
+    const hitOf = (q) => { if (!hits.has(q)) hits.set(q, matcher(q)); return hits.get(q); };
     for (const j of todo) {
       const id = String(j.id);
       const title = clean(j.title, 200);
@@ -386,7 +387,8 @@ async function newJobs(env, b) {
       // 전에는 제목·회사만 봐서 「백엔드 서울」 같은 검색은 알림이 오지 않았습니다 (2026-12-16 점검).
       const roleList = Array.isArray(j.role) ? j.role.map(String) : [];
       const tagList = Array.isArray(j.tag) ? j.tag.map(String) : [];
-      const hay = norm(`${title} ${co} ${roleList.join(' ')} ${tagList.join(' ')} ${clean(j.loc, 80)}`);
+      // 맞추는 규칙도 사이트 검색과 같은 파일(src/search.js)을 씁니다 (2026-12-27).
+      const cells = [title, co, clean(j.name, 80), clean(j.alias, 120), clean(j.loc, 80), clean(j.car, 20)].concat(tagList);
       // 팔로우한 기업
       const fs = await db.prepare('SELECT user_id FROM follows WHERE company_slug = ?1').bind(clean(j.slug, 80)).all();
       const targets = new Map(); // user_id → reason
@@ -394,8 +396,7 @@ async function newJobs(env, b) {
       // 저장 검색: 단어가 모두 들어 있고(q), 산업이 맞으면(ind)
       for (const s of searches) {
         if (targets.has(s.user_id)) continue;
-        const words = norm(s.q).split(/\s+/).filter(Boolean);
-        if (!words.every((w) => hay.includes(w))) continue;
+        if (!hitOf(s.q)(cells, roleList)) continue;
         if (s.ind && !inds.includes(s.ind)) continue;
         targets.set(s.user_id, `저장 검색 「${[s.q, s.ind].filter(Boolean).join(' · ')}」`);
       }

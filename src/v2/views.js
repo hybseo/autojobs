@@ -15,6 +15,7 @@
  */
 
 import { REGIONS, UNSET, regionOf } from '../place.js';
+import { matcher } from '../search.js';
 export { UNSET, regionOf };
 
 export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) =>
@@ -408,8 +409,6 @@ const regOf = (j) => { const r = regionOf(j.l); return r === UNSET || r === '지
 const NOT_NEW = new Set(['경력', '기간제(경력)']);
 const NOT_EXP = new Set(['신입', '인턴', '산학장학생']);
 
-const qWords = (q) => String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-const hasAll = (hay, ws) => ws.every((w) => hay.indexOf(w) >= 0);
 const some = (a, b) => a.some((x) => b.indexOf(x) >= 0);
 
 /* 칸마다 하나씩. true 면 통과입니다. */
@@ -437,14 +436,14 @@ const blanks = (j, f) => (f.reg.length && !regOf(j) ? 1 : 0) + (f.car === '경�
 export function filtered(D, S, skip = '') {
   const f = S.f;
   // 검색어는 띄어쓰기로 나눠 모든 낱말이 들어 있는 공고만 남깁니다(「삼성 엔지니어」 → 삼성 그리고 엔지니어).
-  const qs = qWords(S.q);
+  // 띄어쓰기·다른 표기·직무 이름까지 살피는 규칙은 src/search.js 에 있습니다(2026-12-27).
+  const hit = S.q.trim() ? matcher(S.q) : null;
   const X = idx(D);
   return D.jobs.filter((j) => {
     if (!TESTS.every((k) => k === skip || TEST[k](j, f, D))) return false;
-    if (qs.length) {
+    if (hit) {
       const co = X.co[j.c];
-      const hay = `${j.t} ${co ? co.n : j.n} ${j.n} ${j.a || ''} ${j.g.join(' ')} ${j.l || ''} ${j.r.map((r) => X.role[r] || r).join(' ')}`.toLowerCase();
-      if (!hasAll(hay, qs)) return false;
+      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k].concat(j.g), j.r.map((r) => X.role[r] || r))) return false;
     }
     return true;
   });
@@ -811,8 +810,8 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   let cs = D.companies.slice();
   if (S.ind) cs = cs.filter((c) => (c.i || []).indexOf(S.ind) >= 0);
   if (S.q && S.q.trim()) {
-    const ws = qWords(S.q);
-    cs = cs.filter((c) => hasAll(`${c.n} ${c.b || ''}`.toLowerCase(), ws));
+    const hit = matcher(S.q);
+    cs = cs.filter((c) => hit([c.n, c.b], []));
   }
   if (S.sort === 'new') cs.sort((a, b) => b.w - a.w || b.o - a.o);
   else if (S.sort === 'ko') cs.sort((a, b) => a.n.localeCompare(b.n, 'ko'));
