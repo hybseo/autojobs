@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
 import { placeOf } from '../src/place.js';
+import { searchAlias } from '../src/search.js';
 
 const dry = process.argv.includes('--dry');
 const URL_BASE = (process.env.NOTIFY_URL || '').replace(/\/$/, '');
@@ -78,6 +79,7 @@ let fresh = jobs
   .map((j) => ({
     id: String(j.id), title: j.title, co: coName[j.companySlug] || j.company || '',
     slug: j.companySlug, ind: industriesOf(j),
+    name: j.company || '', alias: searchAlias(j.company),   // 저장 검색용: 계열사 이름과 한글 이름
     // 「내 키워드」 알림용: 직무 이름과 기술·역량 태그 (사이트의 직무·태그와 같은 규칙)
     role: rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) }).map(roleName), tag: TAG_BY_JOB[j.id] || [],
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
