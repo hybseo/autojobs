@@ -1,158 +1,166 @@
 {
- "count": 10518,
+ "count": 11696,
  "byStatus": {
   "307": 1,
-  "200": 10517
+  "200": 11694,
+  "301": 1
  },
- "p50ms": 158,
- "p95ms": 221,
+ "p50ms": 153,
+ "p95ms": 205,
  "bad": [
   {
    "u": "/404.html",
    "s": 307,
-   "ms": 296,
+   "ms": 203,
    "loc": "/404",
+   "cache": ""
+  },
+  {
+   "u": "/preview/",
+   "s": 301,
+   "ms": 12,
+   "loc": "/",
    "cache": ""
   }
  ],
  "slow": [
   {
-   "u": "/job/greeting-storelink-239850/",
+   "u": "/company/pharmaresearch/",
    "s": 200,
-   "ms": 3089,
+   "ms": 544,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/woorifg-120/",
+   "u": "/tech/dsp/",
    "s": 200,
-   "ms": 1823,
+   "ms": 544,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/sk-R260562/",
+   "u": "/job/greenhouse-factorialenergy-6217855004/",
    "s": 200,
-   "ms": 716,
+   "ms": 498,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-xcena-147033/",
-   "s": 200,
-   "ms": 676,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/hmc-2026N2420/",
-   "s": 200,
-   "ms": 626,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/nhn-4267007229666866441/",
-   "s": 200,
-   "ms": 611,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/breezy-bear-robotics-3ad392d6c3f0/",
-   "s": 200,
-   "ms": 604,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-nice-238198/",
-   "s": 200,
-   "ms": 594,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/company/foodnamoohr/",
-   "s": 200,
-   "ms": 571,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-dalba-243088/",
-   "s": 200,
-   "ms": 529,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/role/lawyer_kr/",
-   "s": 200,
-   "ms": 520,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/workday-alcon-Surgical-Sales-----_R-2026-50946/",
-   "s": 200,
-   "ms": 518,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/hmc-2026N2104/",
-   "s": 200,
-   "ms": 516,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/tech/account-management/",
-   "s": 200,
-   "ms": 516,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-rebellions-154319/",
-   "s": 200,
-   "ms": 515,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/ninehire-56b7e920-07e3-11/",
-   "s": 200,
-   "ms": 515,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/industry/it/",
-   "s": 200,
-   "ms": 506,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/ninehire-277ea140-cf57-11/",
-   "s": 200,
-   "ms": 503,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/nhn-4280735627757681916/",
-   "s": 200,
-   "ms": 499,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-ex-em-232070/",
+   "u": "/company/innospace/",
    "s": 200,
    "ms": 491,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-dalba-231176/",
+   "s": 200,
+   "ms": 486,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/company/nuua/",
+   "s": 200,
+   "ms": 466,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/workday-danaher-Sr-Director--Head-of-Global-Strategic-Accounts-APAC_R1303141/",
+   "s": 200,
+   "ms": 459,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-kakaogames-245294/",
+   "s": 200,
+   "ms": 458,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-rebellions-101166/",
+   "s": 200,
+   "ms": 456,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-hugel-243119/",
+   "s": 200,
+   "ms": 454,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-dno-200774/",
+   "s": 200,
+   "ms": 448,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greenhouse-daangn-7995038003/",
+   "s": 200,
+   "ms": 445,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-nearthlab-189175/",
+   "s": 200,
+   "ms": 445,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-echomarketing-245259/",
+   "s": 200,
+   "ms": 441,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/hdec-2657/",
+   "s": 200,
+   "ms": 416,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-zep-227053/",
+   "s": 200,
+   "ms": 411,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-kstd-lezhin-247942/",
+   "s": 200,
+   "ms": 401,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-neubility-238351/",
+   "s": 200,
+   "ms": 400,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greenhouse-toss-7342236003/",
+   "s": 200,
+   "ms": 397,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/lg-1002394/",
+   "s": 200,
+   "ms": 392,
    "loc": "",
    "cache": "MISS"
   }
@@ -174,7 +182,7 @@
    "status": 200,
    "headers": {
     "Content-Type": "text/html",
-    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Cache-Control": "public, max-age=300",
     "Content-Security-Policy": "frame-ancestors 'none'",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -200,7 +208,7 @@
    "status": 404,
    "headers": {
     "Content-Type": "text/html",
-    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Cache-Control": "public, max-age=300",
     "Content-Security-Policy": "frame-ancestors 'none'",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Referrer-Policy": "strict-origin-when-cross-origin",
