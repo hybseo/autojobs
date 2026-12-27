@@ -228,7 +228,7 @@ function overview(D, arr, o) {
   else if (known.length) p.push(`근무지는 ${listN(rg, known)}입니다.`);
   /* 2026-12-17 문구 점검: 오늘 포함 7일(홈 「최근 7일」과 같은 기준). 전에는 8일치를 셌습니다. */
   const ago7 = new Date(Date.parse(`${at}T00:00:00Z`) - 6 * 86400000).toISOString().slice(0, 10);
-  const week = arr.filter((j) => j.f && j.f >= ago7).length;
+  const week = arr.filter((j) => j.f && j.f >= ago7 && !j.od).length;
   const soon = arr.filter((j) => !j.al && j.d <= 3).length;
   const always = arr.filter((j) => j.al).length;
   const fresh = [`최근 7일 동안 새로 올라온 공고는 ${num(week)}건`];
@@ -241,6 +241,7 @@ function overview(D, arr, o) {
 }
 
 /* 한 회사가 연달아 maxRun 건을 넘기지 않게 흩뜨립니다 (미리보기 주석 그대로). */
+export const isNew = (D, j) => j.f >= D.meta.ago7 && !j.od;
 export function spread(arr, maxRun) {
   const pool = arr.slice();
   const out = [];
@@ -323,7 +324,7 @@ export function viewHome(D) {
     + `<span class="n">${num(i.c)}${i.w ? `<span class="w">오늘 +${i.w}</span>` : ''}</span></a>`).join('');
 
   const today = D.jobs.filter((j) => j.cl === m.at);
-  const fresh = spread(D.jobs.filter((j) => j.f >= m.ago7).sort((a, b) => (b.f || '').localeCompare(a.f || '')), 3);
+  const fresh = spread(D.jobs.filter((j) => isNew(D, j)).sort((a, b) => (b.f || '').localeCompare(a.f || '')), 3);
   /* 오늘 마감은 바로 위 칸에 있으므로 내일 것부터 보여 줍니다 (2026-12-26). 전에는 같은 카드가 두 번 나왔습니다. */
   const soon = D.jobs.filter((j) => !j.al && j.d >= 1 && j.d <= 3).sort((a, b) => a.d - b.d);
 
@@ -423,7 +424,7 @@ const TEST = {
   yr: (j, f) => f.car !== '경력' || !f.yr.length || (j.y ? f.yr.indexOf(yearBin(j.y)) >= 0 : f.ex.indexOf('blank') < 0),
   ind: (j, f) => !f.ind.length || some(j.i, f.ind),
   when: (j, f, D) => !f.when.length || (f.when.indexOf('soon') >= 0 && !j.al && j.d >= 0 && j.d <= 3)
-    || (f.when.indexOf('new') >= 0 && j.f >= D.meta.ago7),
+    || (f.when.indexOf('new') >= 0 && isNew(D, j)),
   tag: (j, f) => !f.tag.length || some(j.g, f.tag),
   ex: (j, f) => f.ex.indexOf('temp') < 0 || !j.tp,
   one: (j, f) => (!f.co || j.c === f.co) && (!f.af || j.n === f.af) && (!f.day || j.cl === f.day),
@@ -500,7 +501,7 @@ function filterBar(D, S, total) {
     } else if (k === 'reg') rows = many('reg', REG_ORDER.concat(f.reg.filter((r) => REG_ORDER.indexOf(r) < 0)), tally('reg', regOf));
     else if (k === 'ind') rows = many('ind', D.industries.map((i) => i.n), tally('ind', (j) => j.i), indLabel);
     else if (k === 'when') {
-      rows = many('when', ['soon', 'new'], tally('when', (j) => [!j.al && j.d >= 0 && j.d <= 3 ? 'soon' : '', j.f >= D.meta.ago7 ? 'new' : ''].filter(Boolean)), label.when);
+      rows = many('when', ['soon', 'new'], tally('when', (j) => [!j.al && j.d >= 0 && j.d <= 3 ? 'soon' : '', isNew(D, j) ? 'new' : ''].filter(Boolean)), label.when);
     } else if (k === 'tag') {
       const m = tally('tag', (j) => j.g);
       const ks = topKeys(m, 9999);
@@ -547,9 +548,14 @@ export function viewJobs(D, S) {
     else if (tab === '상시' && !always.length && dated.length) tab = '마감';
   }
   const narrowed = Boolean(S.q.trim()) || anyFilter(f);
-  const what = S.q.trim() ? `「${esc(S.q.trim())}」 검색 결과` : narrowed ? '조건에 맞는 공고' : '공고';
+  /* 새 공고만 볼 때는 마감·상시를 나누지 않고 등록일 순 한 목록으로 보입니다 (2026-12-27).
+     새로 올라온 상시채용이 마감 탭에 가려 안 보였습니다. */
+  const oneList = f.when.length === 1 && f.when[0] === 'new' && !f.day;
+  const what = oneList && !S.q.trim() ? (MULTI.some((k) => k !== 'when' && f[k].length) || SINGLE.some((k) => f[k]) ? '조건에 맞는 새 공고' : '최근 7일 새 공고')
+    : S.q.trim() ? `「${esc(S.q.trim())}」 검색 결과` : narrowed ? '조건에 맞는 공고' : '공고';
   const split = narrowed && arr.length
-    ? '<p class="found">'
+    ? oneList ? `<p class="found"><span>마감 있는 공고 <b>${num(dated.length)}건</b></span><span aria-hidden="true">·</span><span>상시채용 <b>${num(always.length)}건</b></span></p>`
+    : '<p class="found">'
       + `<button data-tab="마감">마감 있는 공고 <b>${num(dated.length)}건</b></button><span aria-hidden="true">·</span>`
       + `<button data-tab="상시">상시채용 <b>${num(always.length)}건</b></button></p>` : '';
   const vague = arr.filter((j) => blanks(j, f)).length;
@@ -569,13 +575,17 @@ export function viewJobs(D, S) {
   if (onAlways || S.sort === 'new') {
     pool = spread(pool.slice().sort((a, b) => (b.f || '').localeCompare(a.f || '') || a.t.localeCompare(b.t, 'ko')), 3);
   }
+  if (oneList) {
+    const days = [...new Set(arr.map((j) => j.f))].sort().reverse();
+    pool = days.flatMap((d) => spread(arr.filter((j) => j.f === d), 3));   // 회사 흩뜨리기는 같은 날 안에서만
+  }
   if (vague) pool = [0, 1, 2].flatMap((n) => pool.filter((j) => blanks(j, f) === n));
   const none = arr.length && !pool.length
     ? `<div class="empty">${onAlways ? '상시채용 공고는 없습니다' : '마감 있는 공고는 없습니다'}. ${onAlways ? '마감 있는 공고' : '상시채용'} ${num(arr.length)}건이 있습니다.</div>` : '';
-  const main = tabs(tab, dated.length, always.length)
+  const main = (oneList ? '' : tabs(tab, dated.length, always.length))
     + `<div class="count"><span>보이는 공고 <b>${num(Math.min(S.n, pool.length))}</b> / ${num(pool.length)}</span>`
     + '<span class="sorts">'
-    + (onAlways ? '<button data-sort="new" aria-pressed="true">최근 등록순</button>'
+    + (onAlways || oneList ? '<button data-sort="new" aria-pressed="true">최근 등록순</button>'
       : `<button data-sort="dl" aria-pressed="${S.sort === 'dl'}">마감 임박순</button>`
         + `<button data-sort="new" aria-pressed="${S.sort === 'new'}">최근 등록순</button>`)
     + `</span></div>${none || listOf(D, pool, S.n, 'state', '/jobs/', (j) => (f.car === '경력' && f.yr.length && !j.y ? '연차 미표기' : ''))}`;

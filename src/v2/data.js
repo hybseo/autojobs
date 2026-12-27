@@ -48,6 +48,11 @@ export const plusDays = (n) =>
  *   s(요약 { g 한 줄, d 업무, q 자격, p 우대, l 근무지 원문 })
  *   h(우리 상세 페이지가 있는가) y(회사가 요구하는 최소 연차) tp(계약직·인턴)
  */
+const isOldPost = (j) => {
+  const seen = Date.parse((j.firstSeenAt || '').slice(0, 10));
+  const post = Date.parse((j.postedAt || '').slice(0, 10));
+  return seen - post > 30 * DAY;   // 날짜가 없으면 NaN 이라 거짓
+};
 export const toRow = (j, full = true) => {
   const s = summaryOf(j);
   const row = {
@@ -72,6 +77,9 @@ export const toRow = (j, full = true) => {
   const y = minYears(j.title, s);
   if (y) row.y = y;
   if (isTemp(j.title, s)) row.tp = 1;
+  /* 「새 공고」 기준 (2026-12-27): 서치잡에 처음 들어온 지 7일 이내이고, 들어올 때 이미 회사가 올린 지
+     30일이 넘은 공고(od)는 새 공고로 치지 않습니다. 게시일을 모르는 공고는 그대로 새 공고입니다. */
+  if (isOldPost(j)) row.od = 1;
   if (isAlways(j)) row.al = 1;
   else row.d = daysLeft(j);
   const abio = AFFILIATE_INTRO[j.company];
@@ -169,7 +177,7 @@ export const getData = () => {
     scanTimes: todayRun ? todayRun.t : [],
     open: open.length,
     todayNew: open.filter((j) => (j.firstSeenAt || '').slice(0, 10) === TODAY).length,
-    week: open.filter((j) => (j.firstSeenAt || '').slice(0, 10) >= ago7).length,
+    week: open.filter((j) => (j.firstSeenAt || '').slice(0, 10) >= ago7 && !isOldPost(j)).length,
     ago7,
     todayClose: open.filter((j) => j.closesAt === TODAY).length,
     dated: open.filter((j) => !isAlways(j)).length,
