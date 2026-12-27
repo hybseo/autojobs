@@ -153,6 +153,9 @@ const url = canonical ?? (site + Astro.url.pathname);
             다른 쪽에서는 Enter 로 넘어갑니다. 기업 목록에서는 기업을 거릅니다. */}
         <form action="/jobs/" method="get" role="search">
           <input id="q" name="q" type="search" placeholder="직무 · 기업 · 기술로 찾기" autocomplete="off" value={q} aria-label="공고 검색" />
+          <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
+          {/* 폰은 칸이 좁아 긴 안내가 잘립니다 */}
+          <script is:inline>if (matchMedia('(max-width:520px)').matches) document.getElementById('q').placeholder = '공고 검색';</script>
         </form>
       </div>
       {/* 로그인 (2026-11-05). 로그인한 브라우저에서는 /member.js 가 「마이페이지」로 바꿉니다. */}

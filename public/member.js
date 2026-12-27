@@ -336,7 +336,9 @@
     var wide = window.matchMedia ? window.matchMedia('(min-width:960px)') : { matches: false };
     function cur() {
       var p = new URLSearchParams(location.search);
-      return { q: (p.get('q') || '').trim(), ind: p.get('ind') || '' };
+      /* 검색 알림은 산업을 하나만 저장할 수 있습니다. 여럿 고르면(쉼표) 검색어만 반영합니다 (2026-12-27 조건 검색). */
+      var ind = p.get('ind') || '';
+      return { q: (p.get('q') || '').trim(), ind: ind.indexOf(',') < 0 ? ind : '' };
     }
     /* PC: 제목 줄 오른쪽 칸(#mem-slot)에 붙입니다. 글이 다시 그려질 때마다 칸이 새로 생기므로 그때마다 옮깁니다.
        모바일: 검색 결과 건수 아래 칸(#mem-slot-m) (2026-12-27 — 전에는 결과보다 위에, 왼쪽 여백 없이 붙었습니다). */
@@ -364,7 +366,7 @@
       b.classList.toggle('off', empty);
       hint.textContent = empty
         ? '검색어를 입력하거나 산업을 고르면 켤 수 있습니다.'
-        : '검색어「' + [c.q, c.ind].filter(Boolean).join(' · ') + '」에 맞는 새 공고를 알려 드립니다. (검색어·산업만 반영)';
+        : '검색어「' + [c.q, c.ind].filter(Boolean).join(' · ') + '」에 맞는 새 공고를 알려 드립니다. (검색어와 산업 한 개만 반영)';
       b.dataset.on = on ? '1' : '';
     }
     if (flagged() || pending) loadMe().then(function (s) {

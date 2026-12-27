@@ -6,52 +6,64 @@ import { viewJobs, newState } from '../../v2/views.js';
 /*
  * 공고 목록 (버전2 · 2026-11-03)
  * ============================================================
- * 왼쪽 거르개(산업·기술·경력·근무지) + 탭(마감 있는 공고 / 상시채용) +
- * 정렬 + 「더 보기」. 11-02 확정본의 공고 목록 화면 그대로입니다.
+ * 조건 버튼 한 줄(직무·지역·경력·산업·시기·기술·제외, 2026-12-27) +
+ * 탭(마감 있는 공고 / 상시채용) + 정렬 + 「더 보기」.
  *
  * 처음 40건은 서버가 그려 둡니다(자바스크립트가 늦거나 꺼져 있어도
  * 공고가 보이게). 그 뒤 브라우저가 /v2/jobs.json 을 받아 같은 함수
  * (src/v2/views.js 의 viewJobs)로 다시 그립니다.
  *
- * 주소로 조건을 받습니다 — 홈의 그래프 막대(?day=), 「최근 7일」(?recent=),
+ * 주소로 조건을 받습니다 — 홈의 그래프 막대(?day=), 「최근 7일」(?when=new, 예전 ?recent=),
  * 공고 상세의 「여기서 갈 수 있는 곳」(?ind=&role=, ?reg=), 검색창(?q=).
+ * 여러 개 고른 조건은 쉼표로 잇습니다 (?reg=서울,경기).
  * 조건을 바꾸면 주소도 바꿔 둡니다. 뒤로 가기와 링크 공유가 됩니다.
  */
 const D = getData();
 const html = viewJobs(D, newState());
 const title = '채용공고 전체 | 서치잡';
-const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산업·기술·경력·근무지로 걸러 봅니다. 마감 있는 공고와 상시채용을 나눠 보여줍니다.';
+const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 직무·지역·경력·산업·기술로 걸러 봅니다. 마감 있는 공고와 상시채용을 나눠 보여줍니다.';
 ---
 <Base title={title} description={desc} nav="jobs">
   <main class="wrap" id="app" set:html={html} />
 </Base>
 
 <script>
-  import { viewJobs, newState, CLEAR } from '../../v2/views.js';
+  import { viewJobs, newState, CLEAR, MULTI, SINGLE, anyFilter } from '../../v2/views.js';
+  import { REGIONS } from '../../place.js';
 
   const app = document.getElementById('app');
   const qbox = document.getElementById('q');
   const S = newState();
-  const KEYS = ['ind', 'tag', 'car', 'reg', 'role', 'co', 'af', 'day', 'recent'];
+  const PLACES = [...REGIONS, '해외', '전국·복수'];
   let D = null;
 
-  /* 주소 ↔ 상태 */
+  /* 주소 ↔ 상태. 하나만 고르던 때의 주소(?ind=게임 · ?recent=날짜 · ?car=경력)도 그대로 열립니다. */
   const readUrl = () => {
     const p = new URLSearchParams(location.search);
     S.f = CLEAR();
-    KEYS.forEach((k) => { if (p.get(k)) S.f[k] = p.get(k); });
+    MULTI.forEach((k) => { S.f[k] = [...new Set((p.get(k) || '').split(',').filter(Boolean))]; });
+    SINGLE.forEach((k) => { S.f[k] = p.get(k) || ''; });
+    if (p.get('recent') && !S.f.when.length) S.f.when = ['new'];
+    S.f.reg = S.f.reg.filter((v) => PLACES.includes(v));
+    S.f.yr = S.f.yr.filter((v) => /^[0-3]$/.test(v));
+    S.f.when = S.f.when.filter((v) => v === 'soon' || v === 'new');
+    S.f.ex = S.f.ex.filter((v) => v === 'temp' || v === 'blank');
+    if (!['신입', '경력'].includes(S.f.car)) S.f.car = '';
+    if (S.f.car !== '경력') S.f.yr = [];
     S.q = p.get('q') || '';
     S.sort = p.get('sort') === 'new' ? 'new' : 'dl';
     S.tab = p.get('tab') === '상시' ? '상시' : '마감';
     if (qbox) qbox.value = S.q;
   };
+  const dirty = () => S.q || S.sort !== 'dl' || S.tab !== '마감' || anyFilter(S.f);
   const writeUrl = () => {
     const p = new URLSearchParams();
     if (S.q.trim()) p.set('q', S.q.trim());
-    KEYS.forEach((k) => { if (S.f[k]) p.set(k, S.f[k]); });
+    MULTI.forEach((k) => { if (S.f[k].length) p.set(k, S.f[k].join(',')); });
+    SINGLE.forEach((k) => { if (S.f[k]) p.set(k, S.f[k]); });
     if (S.sort === 'new') p.set('sort', 'new');
     if (S.tab === '상시') p.set('tab', '상시');
-    const qs = p.toString();
+    const qs = p.toString().replace(/%2C/g, ',');
     history.replaceState(null, '', `/jobs/${qs ? `?${qs}` : ''}`);
   };
   /* 목록 데이터(약 3MB)를 받는 동안 고른 조건은 기억해 두었다가 받자마자 적용합니다.
@@ -68,9 +80,45 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
   };
   const render = (top) => {
     if (!D) { touched = true; showBusy(); return; }
+    /* 다시 그리면 열어 둔 목록이 맨 위로 튀므로, 보던 자리·찾던 글자·누른 칸을 되돌립니다. */
+    const old = app.querySelector('.fpanel');
+    const keep = old && old.dataset.panel === S.open
+      ? { y: old.querySelector('.fp-l').scrollTop, w: (old.querySelector('[data-find]') || {}).value || '' } : null;
+    const act = document.activeElement;
+    const at = act && app.contains(act) ? ['data-pick', 'data-open'].filter((k) => act.hasAttribute(k)).map((k) =>
+      `[${k}="${act.getAttribute(k)}"]${k === 'data-pick' ? `[data-v="${CSS.escape(act.getAttribute('data-v'))}"]` : ''}`)[0] : '';
+    const pills = app.querySelector('.fpills');
+    const x = pills ? pills.scrollLeft : 0;
     app.innerHTML = viewJobs(D, S);
+    app.querySelector('.fpills').scrollLeft = x;
+    const panel = app.querySelector('.fpanel');
+    document.documentElement.classList.toggle('fopen', Boolean(panel));
+    if (panel) {
+      /* PC 는 누른 버튼 바로 아래에 엽니다(오른쪽 끝을 넘으면 왼쪽으로 당깁니다). 폰은 CSS 가 화면 아래에 붙입니다. */
+      const bar = app.querySelector('.fbar').getBoundingClientRect();
+      const btn = app.querySelector('[aria-expanded="true"]').getBoundingClientRect();
+      panel.style.setProperty('--x', `${Math.max(0, Math.min(btn.left - bar.left, bar.width - 340))}px`);
+      if (keep) {
+        const w = panel.querySelector('[data-find]');
+        if (w && keep.w) { w.value = keep.w; findIn(w); }
+        panel.querySelector('.fp-l').scrollTop = keep.y;
+      }
+    }
+    const back = at && app.querySelector(at);
+    if (back) back.focus({ preventScroll: true });
+    else if (panel && !keep) panel.focus({ preventScroll: true });
     writeUrl();
     if (top) window.scrollTo(0, 0);
+  };
+
+  /* 직무·기술 목록에서 글자로 찾기. 묶음 제목은 맞는 항목이 없으면 함께 숨깁니다. */
+  const findIn = (box) => {
+    const w = box.value.trim().toLowerCase();
+    const list = box.closest('.fpanel').querySelector('.fp-l');
+    let hit = 0;
+    list.querySelectorAll('.fo').forEach((o) => { o.hidden = o.dataset.l.indexOf(w) < 0; if (!o.hidden) hit += 1; });
+    list.querySelectorAll('.fgp').forEach((g) => { g.hidden = !g.querySelector('.fo:not([hidden])'); });
+    list.querySelector('.fp-none').hidden = hit > 0;
   };
 
   readUrl();
@@ -102,8 +150,7 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
       D = d;
       const fb = failBox(); if (fb) fb.remove();
       const lb = document.getElementById('jobs-loading'); if (lb) lb.remove();
-      const dirty = S.q || S.sort !== 'dl' || S.tab !== '마감' || KEYS.some((k) => S.f[k]);
-      if (dirty || touched) render(false);
+      if (dirty() || touched) render(false);
     })
     .catch(() => {
       const lb = document.getElementById('jobs-loading'); if (lb && attempt >= 1) lb.remove();
@@ -114,33 +161,66 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
     });
   load(0);
   // 주소에 검색어·필터가 붙어 왔으면 받는 동안 안내를 띄웁니다(화면은 아직 걸러지기 전 목록입니다).
-  if (S.q || S.sort !== 'dl' || S.tab !== '마감' || KEYS.some((k) => S.f[k])) showBusy();
+  if (dirty()) showBusy();
+
+  const again = () => { S.pick = false; S.n = 40; render(false); };
+  const shut = () => {
+    if (!S.open) return;
+    const k = S.open;
+    S.open = '';
+    render(false);
+    const b = app.querySelector(`[data-open="${k}"]`);
+    if (b) b.focus({ preventScroll: true });
+  };
 
   app.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-f],[data-q],[data-tab],[data-sort],[data-more],[data-side]');
+    const t = e.target.closest('[data-open],[data-close],[data-clear],[data-reset],[data-drop],[data-tab],[data-sort],[data-more]');
     if (!t) return;
     e.preventDefault();
-    if (t.hasAttribute('data-f')) {
-      S.f[t.getAttribute('data-f')] = t.getAttribute('data-v') || null;
-      S.pick = false;
-      S.n = 40; return render(false);
+    if (t.hasAttribute('data-open')) {
+      const k = t.getAttribute('data-open');
+      S.open = S.open === k ? '' : k;
+      return render(false);
     }
-    if (t.hasAttribute('data-q')) { S.q = ''; S.pick = false; if (qbox) qbox.value = ''; S.n = 40; return render(false); }
+    if (t.hasAttribute('data-close')) return shut();
+    if (t.hasAttribute('data-clear')) {
+      const k = t.getAttribute('data-clear');
+      S.f[k] = k === 'car' ? '' : [];
+      if (k === 'car') S.f.yr = [];
+      return again();
+    }
+    if (t.hasAttribute('data-reset')) { S.f = CLEAR(); S.q = ''; S.open = ''; if (qbox) qbox.value = ''; return again(); }
+    if (t.hasAttribute('data-drop')) {
+      if (t.getAttribute('data-drop') === 'day') S.f.day = ''; else { S.f.co = ''; S.f.af = ''; }
+      return again();
+    }
     if (t.hasAttribute('data-tab')) {
       S.tab = t.getAttribute('data-tab');
       S.pick = true;                       // 직접 누른 탭은 0건이어도 그대로 보여 줍니다
-      if (S.tab === '마감') S.f.recent = S.f.recent; // 그대로
       S.n = 40; return render(false);
     }
     if (t.hasAttribute('data-sort')) { S.sort = t.getAttribute('data-sort'); S.n = 40; return render(false); }
     if (t.hasAttribute('data-more')) { S.n += 60; return render(false); }
-    if (t.hasAttribute('data-side')) { S.sidedown = !S.sidedown; return render(false); }
   });
+  app.addEventListener('change', (e) => {
+    const t = e.target.closest('[data-pick]');
+    if (!t) return;
+    const k = t.getAttribute('data-pick');
+    const v = t.getAttribute('data-v');
+    if (k === 'car') { S.f.car = v; if (v !== '경력') S.f.yr = []; }
+    else S.f[k] = t.checked ? S.f[k].concat(v) : S.f[k].filter((x) => x !== v);
+    again();
+  });
+  app.addEventListener('input', (e) => { if (e.target.hasAttribute('data-find')) findIn(e.target); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
 
   /* 이 쪽에서는 검색창이 치는 대로 거릅니다. Enter 로 다시 불러오지 않습니다. */
   if (qbox) {
     let tm = null;
-    qbox.form && qbox.form.addEventListener('submit', (e) => e.preventDefault());
+    /* 돋보기·Enter: 바로 거르고, 폰에서는 자판을 내립니다. */
+    qbox.form && qbox.form.addEventListener('submit', (e) => {
+      e.preventDefault(); clearTimeout(tm); S.q = qbox.value; again(); qbox.blur(); window.scrollTo(0, 0);
+    });
     qbox.addEventListener('input', () => {
       clearTimeout(tm);
       tm = setTimeout(() => { S.q = qbox.value; S.pick = false; S.n = 40; render(false); }, 180);
