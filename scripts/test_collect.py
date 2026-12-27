@@ -119,6 +119,45 @@ class Collect(unittest.TestCase):
         many, _ = self.run_main(cos, [], {"x": f, "y": f})
         self.assertEqual(one, many)
 
+    def test_stops_lane_after_refusals(self):
+        """연달아 세 번 거절되면 그 줄만 멈추고 지난 공고를 둡니다 (2026-12-27)."""
+        import tempfile, urllib.error
+        opened = Path(tempfile.mkdtemp()) / "opened"
+
+        def refuse(c):
+            with opened.open("a") as f:
+                f.write(c["slug"])
+            if c["slug"] == "a":
+                return [job("a", 1)]
+            raise urllib.error.HTTPError("u", 429 if c["slug"] == "c" else 403, "Forbidden", {}, None)
+        cos = self.cos(*[(s, "x") for s in "abcdef"], ("z", "y"))
+        prev = [job(s, 1) for s in "abcdef"]
+        for extra in ((), ("--workers", "1")):
+            opened.write_text("")
+            doc, log = self.run_main(cos, prev, {"x": refuse, "y": lambda c: [job("z", 1)]}, *extra)
+            self.assertEqual(opened.read_text(), "abcd")          # e·f 는 열지 않음
+            live = [j["companySlug"] for j in doc["jobs"] if not j.get("goneAt")]
+            self.assertEqual(sorted(live), list("abcdefz"))        # 공고는 모두 남음
+            self.assertIn("e: [차단] 접속 거절이 이어져", log)
+        # 다음 회차는 못 받은 회사부터
+        opened.write_text("")
+        self.run_main(cos, doc["jobs"], {"x": refuse, "y": lambda c: [job("z", 1)]})
+        self.assertEqual(opened.read_text(), "bcd")
+
+    def test_single_refusals_do_not_stop(self):
+        """띄엄띄엄 거절되거나 다른 오류면 멈추지 않습니다."""
+        import urllib.error
+
+        def f(c):
+            if c["slug"] in "bdf":
+                raise urllib.error.HTTPError("u", 403, "Forbidden", {}, None)
+            if c["slug"] in "hij":
+                raise RuntimeError("HTTP Error 404: Not Found")
+            return [job(c["slug"], 1)]
+        _, log = self.run_main(self.cos(*[(s, "x") for s in "abcdefghijk"]), [], {"x": f})
+        self.assertIn("  k: 1건", log)
+        self.assertNotIn("이어져", log)
+
     def test_same_host_shares_a_lane(self):
         self.assertEqual(F.SAME_HOST["recruiter_v1"], "recruiter")
         running = F.multiprocessing.get_context("fork").Value("i", 0)

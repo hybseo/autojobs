@@ -320,6 +320,7 @@ def evaluate(state, prev, cur, companies, failed, today, now):
                 del d[slug]
 
     return {"new": newly, "fixed": fixed, "mass": len(fails) if mass else 0,
+            "refused": sum(1 for v in fails.values() if "접속 거절이 이어져" in str(v)),
             "failed": len(fails)}
 
 
@@ -354,7 +355,10 @@ def describe(s):
 def summary_lines(state, result, now):
     sus = state.get("suspects", {})
     lines = []
-    if result["mass"]:
+    if result.get("refused"):
+        lines.append(f"채용 시스템이 접속을 거절해 {result['refused']}곳을 이번 회차에 열지 않았습니다. "
+                     "지난 공고를 유지하고 다음 회차에 먼저 엽니다 (fetch_jobs.py REFUSE_LIMIT).")
+    elif result["mass"]:
         lines.append(f"이번 회차에 {result['mass']}곳이 한꺼번에 실패했습니다. "
                      "회사 쪽보다 수집 서버 쪽 네트워크 문제로 보여 회사별로 세지 않았습니다.")
     new_slugs = {x["slug"] for x in result["new"]}

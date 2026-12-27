@@ -175,6 +175,33 @@ def fetch_with_limit(adapter, company):
 WORKERS = 4
 SAME_HOST = {"greeting_link": "greeting", "recruiter_v1": "recruiter"}
 
+# 접속 거절이 이어지면 그 채용 시스템은 이번 회차에 더 열지 않습니다 (2026-12-27 대표님 승인)
+# --------------------------------------------------------------------------------
+# 그리팅 하나를 273곳이 함께 씁니다. 거절당한 뒤에도 남은 회사를 끝까지 두드리면
+# 차단이 길어질 수 있습니다. 한 줄에서 연달아 REFUSE_LIMIT 번 거절(403·429)되면
+# 그 줄의 나머지는 열지 않고 지난 공고를 그대로 둡니다(carry_over, 최대 STALE_DAYS 일).
+# 다음 회차에는 못 연 회사부터 엽니다. 그래야 늘 뒤쪽 회사만 빠지는 일이 없습니다.
+# 회사 한 곳만 늘 거절하는 경우(풍산)는 연달아가 아니라서 걸리지 않습니다.
+REFUSE_LIMIT = 3
+REFUSED = re.compile(r"\b(?:HTTP Error|HTTP|status)\s*:?\s*(?:403|429)\b", re.I)
+
+
+def collect_lane(lane):
+    """한 줄의 회사를 차례로 수집합니다. (순번, 결과) 를 하나씩 내놓습니다."""
+    row, stopped = 0, False
+    for idx, company in lane:
+        if stopped:
+            yield idx, ([], f"{BLOCKED}접속 거절이 이어져 이번 회차는 열지 않았습니다. 지난 공고를 유지합니다", "", 0.0)
+            continue
+        res = collect_one(company)
+        msg = res[1]
+        if msg is None:
+            row = 0
+        elif REFUSED.search(msg):
+            row += 1
+            stopped = row >= REFUSE_LIMIT
+        yield idx, res
+
 
 def load_previous():
     """지난 회차의 jobs.json 을 읽습니다. 없거나 깨졌으면 빈 목록입니다."""
@@ -217,23 +244,24 @@ def _lane_worker(lanes, results):
             lane = lanes.get(timeout=10)
         except queue.Empty:
             return
-        for idx, company in lane:
-            results.put((idx, collect_one(company)))
+        for item in collect_lane(lane):
+            results.put(item)
 
 
-def collect_all(companies, workers):
+def collect_all(companies, workers, first=()):
     """모든 회사를 수집하며 (순번, 결과) 를 끝나는 대로 하나씩 내놓습니다.
 
     결과를 못 돌려준 회사(프로세스가 통째로 죽은 경우 등)는 오류로 내놓습니다.
     그러면 다른 실패와 똑같이 지난 회차 공고가 유지됩니다.
+    first 는 지난 회차에 못 받은 회사 slug 입니다. 자기 줄에서 먼저 엽니다.
     """
     lanes = {}
-    for i, c in enumerate(companies):
+    for i, c in sorted(enumerate(companies), key=lambda x: x[1]["slug"] not in first):
         lanes.setdefault(SAME_HOST.get(c["ats"], c["ats"]), []).append((i, c))
     workers = min(workers, len(lanes))
     if workers <= 1 or "fork" not in multiprocessing.get_all_start_methods():
-        for i, c in enumerate(companies):
-            yield i, collect_one(c)
+        for lane in lanes.values():
+            yield from collect_lane(lane)
         return
 
     ctx = multiprocessing.get_context("fork")
@@ -953,8 +981,9 @@ def main():
     # 바뀌어 변경 기록이 통째로 다시 쌓입니다.
     by_company = [[] for _ in companies]
     failed, blocked, carried, bodies = [], [], 0, 0
+    late = {j.get("companySlug") for j in previous if j.get("staleSince") and not j.get("goneAt")}
     took = []
-    for idx, (got, msg, log, secs) in collect_all(companies, workers):
+    for idx, (got, msg, log, secs) in collect_all(companies, workers, late):
         c = companies[idx]
         took.append((secs, c["name"]))
         if log:
