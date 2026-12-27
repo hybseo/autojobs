@@ -703,8 +703,9 @@ export function viewJob(D, j, opt = {}) {
   });
   const reg = regionOf(j.l);
   if (reg !== UNSET && reg !== '지명 정리 대기') {
-    const n3 = D.jobs.filter((x) => regionOf(x.l) === reg).length;
-    if (n3) doors.push([jobsHref({ reg }), `${reg} 공고`, n3]);
+    /* 숫자와 눌렀을 때 건수가 같게: 「전국」 공고를 함께 세고, 근무지를 안 적은 공고는 뺀 목록으로 보냅니다 (2026-12-27). */
+    const n3 = D.jobs.filter((x) => { const r = regionOf(x.l); return r === reg || r === '전국·복수'; }).length;
+    if (n3) doors.push([jobsHref({ reg, ex: 'blank' }), `${reg} 공고`, n3]);
   }
   doors.sort((a, b) => a[2] - b[2]);
 
