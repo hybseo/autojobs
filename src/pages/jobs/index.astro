@@ -122,11 +122,13 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
     e.preventDefault();
     if (t.hasAttribute('data-f')) {
       S.f[t.getAttribute('data-f')] = t.getAttribute('data-v') || null;
+      S.pick = false;
       S.n = 40; return render(false);
     }
-    if (t.hasAttribute('data-q')) { S.q = ''; if (qbox) qbox.value = ''; S.n = 40; return render(false); }
+    if (t.hasAttribute('data-q')) { S.q = ''; S.pick = false; if (qbox) qbox.value = ''; S.n = 40; return render(false); }
     if (t.hasAttribute('data-tab')) {
       S.tab = t.getAttribute('data-tab');
+      S.pick = true;                       // 직접 누른 탭은 0건이어도 그대로 보여 줍니다
       if (S.tab === '마감') S.f.recent = S.f.recent; // 그대로
       S.n = 40; return render(false);
     }
@@ -141,7 +143,7 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 산
     qbox.form && qbox.form.addEventListener('submit', (e) => e.preventDefault());
     qbox.addEventListener('input', () => {
       clearTimeout(tm);
-      tm = setTimeout(() => { S.q = qbox.value; S.n = 40; render(false); }, 180);
+      tm = setTimeout(() => { S.q = qbox.value; S.pick = false; S.n = 40; render(false); }, 180);
     });
   }
 </script>

@@ -339,10 +339,10 @@
       return { q: (p.get('q') || '').trim(), ind: p.get('ind') || '' };
     }
     /* PC: 제목 줄 오른쪽 칸(#mem-slot)에 붙입니다. 글이 다시 그려질 때마다 칸이 새로 생기므로 그때마다 옮깁니다.
-       모바일: 예전처럼 목록 바로 위. */
+       모바일: 검색 결과 건수 아래 칸(#mem-slot-m) (2026-12-27 — 전에는 결과보다 위에, 왼쪽 여백 없이 붙었습니다). */
     function place() {
-      var slot = document.getElementById('mem-slot');
-      if (wide.matches && slot) { if (wrap.parentNode !== slot) slot.appendChild(wrap); }
+      var slot = document.getElementById(wide.matches ? 'mem-slot' : 'mem-slot-m');
+      if (slot) { if (wrap.parentNode !== slot) slot.appendChild(wrap); }
       else if (wrap.parentNode !== app.parentNode || wrap.nextSibling !== app) app.parentNode.insertBefore(wrap, app);
     }
     function paint() {

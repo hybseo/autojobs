@@ -703,3 +703,10 @@ body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-
 .trendbox li{font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
 
 .legal-next{background:#E8EFF3;color:var(--ink);line-height:1.75}
+
+/* 검색 결과 맨 위 건수 (2026-12-27 대표님) */
+.found{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px;font-size:15.5px;color:var(--ink-2)}
+.found button{border:0;background:none;padding:5px 0;font:inherit;color:inherit;cursor:pointer}
+.found b{color:var(--urgent);font-weight:700}
+.found button:hover{text-decoration:underline;text-underline-offset:3px}
+#mem-slot-m:not(:empty){margin-top:12px}

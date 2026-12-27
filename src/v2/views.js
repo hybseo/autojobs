@@ -397,8 +397,8 @@ export function filtered(D, S) {
   });
 }
 
-function tabs(S, dn, an) {
-  const one = (key, label, n) => `<button class="tab" data-tab="${key}" aria-selected="${S.tab === key}">`
+function tabs(tab, dn, an) {
+  const one = (key, label, n) => `<button class="tab" data-tab="${key}" aria-selected="${tab === key}">`
     + `${label} <span class="tn">${num(n)}</span></button>`;
   return `<div class="tabs" role="tablist">${one('마감', '마감 있는 공고', dn)}${one('상시', '상시채용', an)}</div>`;
 }
@@ -450,26 +450,43 @@ export function viewJobs(D, S) {
   always = spread(always, 3);
 
   if (f.day) S.tab = '마감';            // 그래프에서 날짜를 고르면 마감 쪽입니다
-  const head = `<div class="head-row"><h1 class="h1">공고 ${num(arr.length)}건</h1><div id="mem-slot" class="mem-slot"></div></div>`
+  /* 검색·필터 결과는 맨 위에 마감 몇 건·상시 몇 건인지 글로 알립니다 (2026-12-27 대표님).
+     마감 탭이 먼저 열려서, 마감 1건·상시 10건이면 1건이 전부인 줄 알 수 있었습니다.
+     마감이 0건이면 상시 탭을 먼저 엽니다. 직접 누른 탭(S.pick)은 그대로 둡니다. */
+  let tab = S.tab;
+  if (!S.pick && !f.day) {
+    if (tab === '마감' && !dated.length && always.length) tab = '상시';
+    else if (tab === '상시' && !always.length && dated.length) tab = '마감';
+  }
+  const narrowed = Boolean(S.q.trim()) || arr.length !== all.length;
+  const what = S.q.trim() ? `「${esc(S.q.trim())}」 검색 결과` : narrowed ? '고른 조건의 공고' : '공고';
+  const split = narrowed && arr.length
+    ? '<p class="found">'
+      + `<button data-tab="마감">마감 있는 공고 <b>${num(dated.length)}건</b></button><span aria-hidden="true">·</span>`
+      + `<button data-tab="상시">상시채용 <b>${num(always.length)}건</b></button></p>` : '';
+  const head = `<div class="head-row"><div><h1 class="h1">${what} ${num(arr.length)}건</h1>${split}</div><div id="mem-slot" class="mem-slot"></div></div>`
     + `<p class="sub">${arr.length !== all.length ? `전체 ${num(all.length)}건 가운데`
       : `${num(D.meta.watched)}개사 공식 채용페이지 · ${esc(D.meta.at)} 기준`}</p>`
     + (chosen.length ? `<div class="chips" style="margin-top:12px">${chosen.join('')}</div>` : '')
     + '<button class="filter-toggle" data-side="1" style="margin-top:12px">'
-    + `${S.sidedown ? '필터 접기 ▲' : '산업 · 기술 · 경력 · 근무지로 좁히기 ▼'}</button>`;
+    + `${S.sidedown ? '필터 접기 ▲' : '산업 · 기술 · 경력 · 근무지로 좁히기 ▼'}</button>`
+    + '<div id="mem-slot-m"></div>';
 
   /* 상시채용에는 마감일이 없어 마감 임박순이 뜻을 잃습니다 — 그 탭은 최근 등록순만. */
-  const onAlways = S.tab === '상시';
+  const onAlways = tab === '상시';
   let pool = onAlways ? always : dated;
   if (onAlways || S.sort === 'new') {
     pool = spread(pool.slice().sort((a, b) => (b.f || '').localeCompare(a.f || '') || a.t.localeCompare(b.t, 'ko')), 3);
   }
-  const main = tabs(S, dated.length, always.length)
+  const none = arr.length && !pool.length
+    ? `<div class="empty">${onAlways ? '상시채용 공고는 없습니다' : '마감 있는 공고는 없습니다'}. ${onAlways ? '마감 있는 공고' : '상시채용'} ${num(arr.length)}건이 있습니다.</div>` : '';
+  const main = tabs(tab, dated.length, always.length)
     + `<div class="count"><span>보이는 공고 <b>${num(Math.min(S.n, pool.length))}</b> / ${num(pool.length)}</span>`
     + '<span class="sorts">'
     + (onAlways ? '<button data-sort="new" aria-pressed="true">최근 등록순</button>'
       : `<button data-sort="dl" aria-pressed="${S.sort === 'dl'}">마감 임박순</button>`
         + `<button data-sort="new" aria-pressed="${S.sort === 'new'}">최근 등록순</button>`)
-    + `</span></div>${listOf(D, pool, S.n, 'state')}`;
+    + `</span></div>${none || listOf(D, pool, S.n, 'state')}`;
 
   return `${head}<div class="cols" style="margin-top:16px">${side}<div>${main}</div></div>`;
 }
