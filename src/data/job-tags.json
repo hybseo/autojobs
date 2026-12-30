@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-29 · 진행중 9430건 중 요약 있는 8653건을 훑어",
-  "8517건에 태그가 붙었습니다 (98.4%)."
+  "만든 날 2026-12-30 · 진행중 9445건 중 요약 있는 8642건을 훑어",
+  "8507건에 태그가 붙었습니다 (98.4%)."
  ],
  "tags": {
   "hlcompany-46525": [
@@ -498,8 +498,8 @@
   "lg-1001743": [
    "공조·열관리",
    "BMS·배터리",
-   "기타 외국어",
    "GMP·밸리데이션",
+   "기타 외국어",
    "공공사업·제안",
    "영어 업무 가능"
   ],
@@ -561,8 +561,8 @@
   ],
   "lg-1002500": [
    "Figma·UI 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "lg-1002502": [
@@ -638,8 +638,8 @@
   ],
   "lg-1002287": [
    "품질경영 ISO",
-   "PMO·프로젝트관리",
    "React·Next.js",
+   "PMO·프로젝트관리",
    "PLC·산업제어",
    "REST API 설계",
    "Java·Spring"
@@ -670,9 +670,9 @@
   "lg-1002199": [
    "머신비전",
    "멀티모달·VLM",
+   "React·Next.js",
    "PMO·프로젝트관리",
    "RAG·검색증강",
-   "React·Next.js",
    "AI 에이전트",
    "Git·형상관리",
    "Java·Spring",
@@ -729,8 +729,8 @@
   ],
   "lg-1001677": [
    "Vue·Nuxt",
-   "PMO·프로젝트관리",
    "React·Next.js",
+   "PMO·프로젝트관리",
    "MSA·아키텍처",
    "Git·형상관리",
    "일본어",
@@ -751,9 +751,9 @@
   ],
   "lg-1001506": [
    "머신비전",
+   "React·Next.js",
    "PMO·프로젝트관리",
    "RAG·검색증강",
-   "React·Next.js",
    "AI 에이전트",
    "Git·형상관리",
    "데이터 파이프라인",
@@ -1359,15 +1359,15 @@
    "SDV·차량 SW 플랫폼",
    "Jira·협업툴",
    "ADAS·자율주행",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "CI/CD·IaC"
   ],
   "ashby-42dot-08d5a10e-10f6-4821-ba21-66cda54064ef": [
    "임베디드 리눅스",
    "자율주행 시뮬레이션",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "CI/CD·IaC",
    "리눅스·서버 운영",
@@ -1739,8 +1739,8 @@
    "Go·Rust",
    "SDV·차량 SW 플랫폼",
    "Android·Kotlin",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "CI/CD·IaC",
    "리눅스·서버 운영"
@@ -2441,8 +2441,8 @@
    "테스트 자동화",
    "ADAS·자율주행",
    "딥러닝·비전모델",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "머신러닝",
    "Azure·GCP",
    "CI/CD·IaC",
@@ -2458,8 +2458,8 @@
   "breezy-bear-robotics-adc315f17e05": [
    "테스트 자동화",
    "ADAS·자율주행",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "Azure·GCP",
    "AWS",
    "Python",
@@ -2772,8 +2772,8 @@
    "고속 인터페이스",
    "SoC·IP 설계",
    "Jira·협업툴",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "CI/CD·IaC",
    "리눅스·서버 운영"
   ],
@@ -2858,8 +2858,8 @@
   ],
   "greeting-deepx-248502": [
    "추론 서빙·최적화",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "리눅스·서버 운영"
   ],
   "greeting-deepx-244700": [
@@ -3221,8 +3221,8 @@
    "CPU·아키텍처",
    "RTOS·MCU",
    "SoC·IP 설계",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "리눅스·서버 운영"
   ],
   "greeting-deepx-146372": [
@@ -3341,8 +3341,8 @@
    "SoC·IP 설계",
    "NPU·AI 반도체",
    "Jira·협업툴",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "머신러닝",
    "C·C++",
    "CI/CD·IaC",
@@ -4057,8 +4057,8 @@
    "테스트 자동화",
    "Jira·협업툴",
    "RDBMS",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "데이터 파이프라인",
    "Azure·GCP",
    "C·C++",
@@ -4405,8 +4405,8 @@
    "테스트 자동화",
    "서비스 QA·검수",
    "SoC·IP 설계",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "CI/CD·IaC",
    "리눅스·서버 운영",
@@ -5804,8 +5804,8 @@
    "멀티모달·VLM",
    "MLOps",
    "추론 서빙·최적화",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "NoSQL·캐시",
    "AI 에이전트",
    "딥러닝·비전모델",
@@ -5983,8 +5983,8 @@
    "AUTOSAR",
    "RTOS·MCU",
    "SoC·IP 설계",
-   "임베디드·펌웨어",
-   "Git·형상관리"
+   "Git·형상관리",
+   "임베디드·펌웨어"
   ],
   "greeting-autocrypt-219814": [
    "차량통신 CAN·LIN",
@@ -6068,8 +6068,8 @@
    "GPU·CUDA",
    "정부과제·국책과제",
    "MLOps",
-   "PMO·프로젝트관리",
    "React·Next.js",
+   "PMO·프로젝트관리",
    "공공사업·제안",
    "서비스 기획·PO",
    "Kubernetes·Docker",
@@ -7803,8 +7803,8 @@
   "nc-101564": [
    "영상·모션",
    "GA·퍼포먼스 마케팅",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "공공사업·제안",
    "재무·자금",
    "MD·상품기획"
@@ -7909,9 +7909,6 @@
   "nc-101515": [
    "번역·로컬라이제이션"
   ],
-  "nc-101514": [
-   "언리얼 엔진"
-  ],
   "nc-101513": [
    "번역·로컬라이제이션",
    "기타 외국어"
@@ -8008,14 +8005,6 @@
   ],
   "nc-101412": [
    "게임 시나리오·내러티브"
-  ],
-  "nc-101336": [
-   "게임 사업·퍼블리싱",
-   "웹 표준·접근성",
-   "투자·M&A",
-   "일본어",
-   "제휴·사업개발",
-   "구매·SCM"
   ],
   "nc-101259": [
    "게임 사업·퍼블리싱",
@@ -8926,6 +8915,226 @@
   "nexon-10737": [
    "3D 그래픽 툴"
   ],
+  "shiftup-485fcfd378": [
+   "시설관리·FM",
+   "총무·사무환경"
+  ],
+  "shiftup-250a0a555f": [
+   "Slack·사내 협업",
+   "게임 운영·라이브서비스",
+   "Jira·협업툴",
+   "중국어",
+   "Git·형상관리",
+   "영어 업무 가능"
+  ],
+  "shiftup-344050f2f2": [
+   "게임 원화·컨셉아트",
+   "3D 그래픽 툴",
+   "언리얼 엔진"
+  ],
+  "shiftup-f624d363a8": [
+   "조직문화·사내소통",
+   "인사기획·보상",
+   "고객상담·CS"
+  ],
+  "shiftup-86f6b357e6": [
+   "결산·세무",
+   "재무·자금",
+   "영어 업무 가능"
+  ],
+  "shiftup-39f8c81037": [
+   "테크니컬 아티스트",
+   "게임 이펙트·애니메이션",
+   "유니티"
+  ],
+  "shiftup-5345a0695d": [
+   "프로덕트 디자인",
+   "유니티"
+  ],
+  "shiftup-8a776f29b5": [
+   "게임 시나리오·내러티브"
+  ],
+  "shiftup-48eb0f039e": [
+   "게임 서버",
+   "Git·형상관리",
+   "데이터 파이프라인",
+   "C·C++",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "shiftup-2ad91eaaad": [
+   "게임 시나리오·내러티브",
+   "언리얼 엔진"
+  ],
+  "shiftup-bcc19e98e3": [
+   "언리얼 엔진"
+  ],
+  "shiftup-71b0f6e1eb": [
+   "언리얼 엔진"
+  ],
+  "shiftup-67cd9b2515": [
+   "웹 표준·접근성",
+   "영상·모션",
+   "브랜드 마케팅",
+   "Adobe 그래픽",
+   "제휴·사업개발",
+   "영어 업무 가능"
+  ],
+  "shiftup-c4fed67d99": [
+   "게임 원화·컨셉아트",
+   "게임 운영·라이브서비스",
+   "콘텐츠·SNS 운영"
+  ],
+  "shiftup-2102ee542d": [
+   "게임 QA",
+   "게임 시나리오·내러티브",
+   "게임 기획·레벨",
+   "언리얼 엔진",
+   "콘텐츠·SNS 운영"
+  ],
+  "shiftup-250a0a555f-2": [
+   "Slack·사내 협업",
+   "Jira·협업툴",
+   "중국어",
+   "일본어",
+   "콘텐츠·SNS 운영"
+  ],
+  "shiftup-d02cd56154": [
+   "게임 원화·컨셉아트",
+   "유니티"
+  ],
+  "shiftup-344050f2f2-2": [
+   "게임 원화·컨셉아트",
+   "3D 그래픽 툴",
+   "언리얼 엔진"
+  ],
+  "shiftup-d444e7d59b": [
+   "IR·공시",
+   "결산·세무"
+  ],
+  "shiftup-f3af98a562": [
+   "정산·수수료",
+   "결산·세무",
+   "재무·자금",
+   "고객상담·CS",
+   "SAP·ERP"
+  ],
+  "shiftup-1fd9db222b": [
+   "테크니컬 아티스트",
+   "게임 이펙트·애니메이션",
+   "3D 그래픽 툴",
+   "언리얼 엔진"
+  ],
+  "shiftup-7ceb3d45c0": [
+   "게임 기획·레벨",
+   "언리얼 엔진",
+   "콘텐츠·SNS 운영"
+  ],
+  "shiftup-f917b6a01d": [
+   "유니티",
+   "언리얼 엔진",
+   "서비스 기획·PO"
+  ],
+  "shiftup-18133f6b68": [
+   "테크니컬 아티스트",
+   "3D 그래픽 툴",
+   "언리얼 엔진",
+   "C·C++",
+   "Python"
+  ],
+  "shiftup-9a59301216": [
+   "게임 시나리오·내러티브",
+   "언리얼 엔진"
+  ],
+  "shiftup-5eda593f52": [
+   "게임 이펙트·애니메이션"
+  ],
+  "shiftup-1f7ef50a79": [
+   "게임 원화·컨셉아트"
+  ],
+  "shiftup-d02cd56154-2": [
+   "게임 원화·컨셉아트",
+   "게임 기획·레벨"
+  ],
+  "shiftup-8d1ba139d0": [
+   "게임 원화·컨셉아트",
+   "3D 그래픽 툴"
+  ],
+  "shiftup-1d532c544b": [
+   "게임 기획·레벨",
+   "언리얼 엔진",
+   "임베디드·펌웨어"
+  ],
+  "shiftup-fe6257c309": [
+   "iOS·Swift",
+   "유니티",
+   "언리얼 엔진",
+   "C·C++",
+   "Java·Spring"
+  ],
+  "shiftup-328bda64d1": [
+   "게임 서버",
+   "채용·HR 운영",
+   "Git·형상관리",
+   "데이터 파이프라인",
+   "C·C++",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "shiftup-57e37447bc": [
+   "게임 서버",
+   "채용·HR 운영",
+   "Git·형상관리",
+   "데이터 파이프라인",
+   "C·C++",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "shiftup-8a776f29b5-2": [
+   "게임 시나리오·내러티브"
+  ],
+  "shiftup-2a2b46610d": [
+   "게임 서버",
+   "Android·Kotlin",
+   "REST API 설계",
+   "Git·형상관리",
+   "데이터 파이프라인",
+   "C·C++",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "shiftup-9e884ce23a": [
+   "게임 서버",
+   "Android·Kotlin",
+   "REST API 설계",
+   "Git·형상관리",
+   "데이터 파이프라인",
+   "C·C++",
+   "Kubernetes·Docker",
+   "리눅스·서버 운영",
+   "LLM·생성형 AI",
+   "Python"
+  ],
+  "shiftup-683b09a62d": [
+   "게임 운영·라이브서비스",
+   "C·C++",
+   "Java·Spring"
+  ],
+  "shiftup-6db30cf754": [
+   "게임 서버",
+   "NoSQL·캐시",
+   "RDBMS",
+   "C·C++",
+   "Java·Spring"
+  ],
   "soop-ALWAYS-2248-112": [
    "추천·검색",
    "MLOps",
@@ -9625,8 +9834,8 @@
   ],
   "greeting-pharmaresearch_hr-246767": [
    "프로덕트 디자인",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greeting-pharmaresearch_hr-246766": [
    "사무보조·어시스턴트",
@@ -9930,12 +10139,6 @@
    "CATIA·3D CAD",
    "임베디드·펌웨어"
   ],
-  "greeting-dentium-246018": [
-   "영상·모션",
-   "3D 그래픽 툴",
-   "Adobe 그래픽",
-   "콘텐츠·SNS 운영"
-  ],
   "greeting-dentium-244547": [
    "연구 보조·실험 지원"
   ],
@@ -10236,8 +10439,8 @@
   ],
   "greeting-dentium-97151": [
    "의료기기 인허가",
-   "기타 외국어",
    "GMP·밸리데이션",
+   "기타 외국어",
    "임상·인허가",
    "중국어"
   ],
@@ -10976,8 +11179,8 @@
    "EMC·EMI",
    "매니퓰레이터·모션제어",
    "RTOS·MCU",
-   "임베디드·펌웨어",
-   "Git·형상관리"
+   "Git·형상관리",
+   "임베디드·펌웨어"
   ],
   "angel-73": [
    "ROS·로봇 SW",
@@ -13294,8 +13497,8 @@
    "SQL·데이터 추출"
   ],
   "greeting-kurly-240024": [
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "greeting-kurly-237835": [
@@ -15229,8 +15432,8 @@
   ],
   "ninehire-b5f92070-a040-11": [
    "모니터링·관측",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Azure·GCP",
    "계약·컴플라이언스",
    "CI/CD·IaC",
@@ -15569,8 +15772,8 @@
   "ninehire-57b37600-36dc-11": [
    "HTML·CSS",
    "영어 점수",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "AI 에이전트",
    "RDBMS",
@@ -15785,8 +15988,8 @@
    "파인튜닝·정렬",
    "Go·Rust",
    "MLOps",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "REST API 설계",
    "Git·형상관리",
@@ -16336,6 +16539,9 @@
    "LLM·생성형 AI",
    "Python"
   ],
+  "kakao-P14618": [
+   "MD·상품기획"
+  ],
   "kakao-S4812": [
    "치공구·자동화설비",
    "운영 지원·오퍼레이션",
@@ -16359,17 +16565,8 @@
   "kakao-S4805": [
    "UX 리서치"
   ],
-  "kakao-P14618": [
-   "MD·상품기획"
-  ],
   "kakao-S4804": [
    "Wi-Fi·BLE"
-  ],
-  "kakao-P14615": [
-   "Figma·UI 툴",
-   "광고 운영·세일즈",
-   "Adobe 그래픽",
-   "MD·상품기획"
   ],
   "kakao-P14589": [
    "영상·모션",
@@ -16395,6 +16592,12 @@
    "품질검사·QC",
    "서비스 QA·검수",
    "고객상담·CS"
+  ],
+  "kakao-P14615": [
+   "Figma·UI 툴",
+   "광고 운영·세일즈",
+   "Adobe 그래픽",
+   "MD·상품기획"
   ],
   "kakao-P14607": [
    "이커머스 운영",
@@ -17284,8 +17487,8 @@
   "greeting-mobilinthire-212524": [
    "SDV·차량 SW 플랫폼",
    "Android·Kotlin",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "Java·Spring",
    "리눅스·서버 운영"
@@ -17297,8 +17500,8 @@
    "RTOS·MCU",
    "SoC·IP 설계",
    "NPU·AI 반도체",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "리눅스·서버 운영"
   ],
@@ -17818,17 +18021,6 @@
    "제휴·사업개발",
    "경영기획·전략"
   ],
-  "greeting-interxlab-234678": [
-   "데이터 모델링",
-   "회로설계·PCB",
-   "MLOps",
-   "PMO·프로젝트관리",
-   "PLC·산업제어",
-   "공공사업·제안",
-   "구매·SCM",
-   "SAP·ERP",
-   "LLM·생성형 AI"
-  ],
   "greeting-interxlab-234703": [
    "PMO·프로젝트관리",
    "RAG·검색증강",
@@ -18266,8 +18458,8 @@
    "파인튜닝·정렬",
    "프론트엔드 개발",
    "추론 서빙·최적화",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "AI 에이전트",
    "REST API 설계",
@@ -18336,8 +18528,8 @@
    "PLC·산업제어",
    "딥러닝·비전모델",
    "물류·창고 운영",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "CI/CD·IaC",
    "Python"
@@ -19656,8 +19848,8 @@
    "영상·모션",
    "프로덕트 디자인",
    "광고 운영·세일즈",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "greeting-lululab-173268": [
@@ -19719,8 +19911,8 @@
   ],
   "greeting-lawcompany-241380": [
    "프롬프트 엔지니어링",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "Azure·GCP",
    "Kubernetes·Docker",
@@ -20287,8 +20479,8 @@
    "게임 원화·컨셉아트",
    "영상·모션",
    "웹툰·웹소설 편집",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "greeting-echomarketing-249082": [
@@ -20902,8 +21094,8 @@
   "greeting-wrtn-227428": [
    "영상·모션",
    "Figma·UI 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "일본어",
    "콘텐츠·SNS 운영",
    "LLM·생성형 AI"
@@ -20959,8 +21151,8 @@
    "영상·모션",
    "웹툰·웹소설 편집",
    "Figma·UI 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영",
    "LLM·생성형 AI"
   ],
@@ -21566,8 +21758,8 @@
    "물리보안·출입통제",
    "계측·검사장비",
    "RTOS·MCU",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "리눅스·서버 운영"
   ],
   "greeting-hr-suprema-112204": [
@@ -21681,8 +21873,8 @@
    "SLAM·측위",
    "RTOS·MCU",
    "ADAS·자율주행",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++"
   ],
   "greeting-innospace-247899": [
@@ -22991,8 +23183,8 @@
    "매니퓰레이터·모션제어",
    "ROS·로봇 SW",
    "RTOS·MCU",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "리눅스·서버 운영",
    "Python"
@@ -23902,8 +24094,8 @@
    "ROS·로봇 SW",
    "RTOS·MCU",
    "ADAS·자율주행",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "리눅스·서버 운영",
    "Python"
@@ -24275,8 +24467,8 @@
    "디바이스 드라이버",
    "GMP·밸리데이션",
    "RTOS·MCU",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "Azure·GCP",
    "C·C++"
   ],
@@ -24531,8 +24723,8 @@
    "네트워크",
    "RTOS·MCU",
    "메시징·스트리밍",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
@@ -25163,12 +25355,6 @@
    "생산·공정관리",
    "장비 셋업·필드",
    "영어 업무 가능"
-  ],
-  "workday-amat-DDP-MDP-Module-Process-Engineer_R2632157": [
-   "HBM·메모리 설계",
-   "수율·불량분석",
-   "생산·공정관리",
-   "장비 셋업·필드"
   ],
   "workday-amat-Principal--Staff-Engineer--Advanced-Packaging-Process-Integration_R2622505": [
    "패키징·기판"
@@ -26189,8 +26375,8 @@
    "영어 업무 가능"
   ],
   "workday-bdx-Sr-Customer-Quality-Specialist_R-545648-1": [
-   "기타 외국어",
    "GMP·밸리데이션",
+   "기타 외국어",
    "장비 셋업·필드",
    "고객상담·CS"
   ],
@@ -26732,8 +26918,8 @@
    "EMC·EMI",
    "기능안전 ISO 26262",
    "회로설계·PCB",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "Python",
    "영어 업무 가능"
@@ -26889,8 +27075,8 @@
    "SDV·차량 SW 플랫폼",
    "테스트 자동화",
    "서비스 QA·검수",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "Azure·GCP",
    "CI/CD·IaC",
    "영어 업무 가능"
@@ -27468,15 +27654,15 @@
   "hdec-3006": [
    "영어 업무 가능"
   ],
-  "hdec-2657": [
-   "계약·컴플라이언스"
-  ],
   "hdec-3067": [
    "시공·현장관리"
   ],
   "hdec-3056": [
    "시공·현장관리",
    "생산·공정관리"
+  ],
+  "hdec-2657": [
+   "계약·컴플라이언스"
   ],
   "hdec-3167": [
    "공조·열관리",
@@ -27579,8 +27765,8 @@
   "greeting-hybe-248864": [
    "스타일링·의상",
    "영상·모션",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "재무·자금",
    "콘텐츠·SNS 운영"
   ],
@@ -27829,11 +28015,8 @@
    "서비스 QA·검수"
   ],
   "greeting-hybe-243406": [
-   "Adobe 그래픽",
-   "브랜드 마케팅"
-  ],
-  "greeting-hybe-243317": [
-   "고객상담·CS"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greeting-hybe-243292": [
    "조직문화·사내소통",
@@ -27876,14 +28059,6 @@
   ],
   "greeting-hybe-241675": [
    "브랜드 마케팅",
-   "영어 업무 가능"
-  ],
-  "greeting-hybe-241179": [
-   "중국어",
-   "Adobe 그래픽",
-   "결산·세무",
-   "고객상담·CS",
-   "SAP·ERP",
    "영어 업무 가능"
   ],
   "greeting-hybe-240922": [
@@ -28022,8 +28197,8 @@
    "서비스 기획·PO"
   ],
   "greeting-hybe-236826": [
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "영어 업무 가능"
   ],
   "greeting-hybe-236366": [
@@ -28097,8 +28272,8 @@
    "영어 업무 가능"
   ],
   "greeting-hybe-228231": [
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "greeting-hybe-228218": [
@@ -28157,8 +28332,8 @@
   ],
   "greeting-hybe-218230": [
    "포장·패키지 디자인",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "영어 업무 가능"
   ],
   "greeting-hybe-217617": [
@@ -28213,8 +28388,8 @@
    "콘텐츠·SNS 운영"
   ],
   "greeting-hybe-207011": [
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영",
    "MD·상품기획"
   ],
@@ -28272,8 +28447,8 @@
   ],
   "greeting-hybe-177837": [
    "영상·모션",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greeting-hybe-165706": [
    "신호처리·DSP",
@@ -30120,8 +30295,8 @@
    "금형·사출",
    "디자인 시스템",
    "프로덕트 디자인",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "MD·상품기획"
   ],
   "greeting-oliveyoung-241450": [
@@ -30465,8 +30640,8 @@
    "금형·사출",
    "디자인 시스템",
    "프로덕트 디자인",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "MD·상품기획"
   ],
   "greeting-oliveyoung-232189": [
@@ -31015,8 +31190,8 @@
   "greeting-oliveyoung-211198": [
    "CATIA·3D CAD",
    "Figma·UI 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "MD·상품기획"
   ],
   "greeting-oliveyoung-211186": [
@@ -31213,8 +31388,8 @@
   ],
   "greeting-dalba-245830": [
    "기타 외국어",
-   "해외영업",
    "사무보조·어시스턴트",
+   "해외영업",
    "물류·창고 운영"
   ],
   "greeting-dalba-244271": [
@@ -31289,8 +31464,8 @@
   ],
   "greeting-dalba-204439": [
    "기타 외국어",
-   "해외영업",
    "사무보조·어시스턴트",
+   "해외영업",
    "물류·창고 운영"
   ],
   "greeting-dalba-190966": [
@@ -31750,12 +31925,12 @@
    "AI 에이전트",
    "LLM·생성형 AI"
   ],
-  "greenhouse-coupang-8440541": [
+  "greenhouse-coupang-8508371": [
    "어카운트·거래처 관리",
    "영업기획·영업관리",
    "제휴·사업개발"
   ],
-  "greenhouse-coupang-8508371": [
+  "greenhouse-coupang-8440541": [
    "어카운트·거래처 관리",
    "영업기획·영업관리",
    "제휴·사업개발"
@@ -31869,8 +32044,8 @@
   "greenhouse-coupang-8305359": [
    "영상·모션",
    "프로덕트 디자인",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greenhouse-coupang-8455844": [
    "부동산·임대차",
@@ -32893,10 +33068,6 @@
    "Java·Spring",
    "Python"
   ],
-  "greenhouse-coupang-8203471": [
-   "Android·Kotlin",
-   "보안관제·SOC"
-  ],
   "greenhouse-coupang-8258098": [
    "애자일·스크럼"
   ],
@@ -33044,17 +33215,17 @@
    "AWS",
    "영어 업무 가능"
   ],
+  "greenhouse-coupang-8236155": [
+   "대용량 트래픽·서버",
+   "애자일·스크럼",
+   "MSA·아키텍처",
+   "Java·Spring"
+  ],
   "greenhouse-coupang-8345259": [
    "개발 리더십·테크리드",
    "애자일·스크럼",
    "MSA·아키텍처",
    "결제·PG",
-   "Java·Spring"
-  ],
-  "greenhouse-coupang-8236155": [
-   "대용량 트래픽·서버",
-   "애자일·스크럼",
-   "MSA·아키텍처",
    "Java·Spring"
   ],
   "greenhouse-coupang-8472675": [
@@ -33104,8 +33275,8 @@
   ],
   "greenhouse-coupang-8460992": [
    "Vue·Nuxt",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "메시징·스트리밍",
    "데이터 파이프라인",
@@ -33888,6 +34059,47 @@
    "고객상담·CS",
    "MD·상품기획"
   ],
+  "nc-101514": [
+   "언리얼 엔진"
+  ],
+  "greeting-dentium-246018": [
+   "영상·모션",
+   "3D 그래픽 툴",
+   "Adobe 그래픽",
+   "콘텐츠·SNS 운영"
+  ],
+  "greeting-interxlab-234678": [
+   "데이터 모델링",
+   "회로설계·PCB",
+   "MLOps",
+   "PMO·프로젝트관리",
+   "PLC·산업제어",
+   "공공사업·제안",
+   "구매·SCM",
+   "SAP·ERP",
+   "LLM·생성형 AI"
+  ],
+  "workday-amat-DDP-MDP-Module-Process-Engineer_R2632157": [
+   "HBM·메모리 설계",
+   "수율·불량분석",
+   "생산·공정관리",
+   "장비 셋업·필드"
+  ],
+  "greeting-hybe-243317": [
+   "고객상담·CS"
+  ],
+  "greeting-hybe-241179": [
+   "중국어",
+   "Adobe 그래픽",
+   "결산·세무",
+   "고객상담·CS",
+   "SAP·ERP",
+   "영어 업무 가능"
+  ],
+  "greenhouse-coupang-8203471": [
+   "Android·Kotlin",
+   "보안관제·SOC"
+  ],
   "greeting-samkee-237980": [
    "중국어",
    "생산·공정관리"
@@ -33988,11 +34200,6 @@
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS"
-  ],
-  "naver-30005852": [
-   "사무보조·어시스턴트",
-   "고객상담·CS",
-   "SQL·데이터 추출"
   ],
   "greenhouse-krafton-8636227002": [
    "AI 에이전트",
@@ -34155,247 +34362,13 @@
    "게임 운영·라이브서비스",
    "유니티"
   ],
-  "shiftup-485fcfd378": [
-   "시설관리·FM",
-   "총무·사무환경"
-  ],
-  "shiftup-250a0a555f": [
-   "Slack·사내 협업",
-   "게임 운영·라이브서비스",
-   "Jira·협업툴",
-   "중국어",
-   "Git·형상관리",
-   "영어 업무 가능"
-  ],
-  "shiftup-344050f2f2": [
-   "게임 원화·컨셉아트",
-   "3D 그래픽 툴",
-   "언리얼 엔진"
-  ],
-  "shiftup-f624d363a8": [
-   "조직문화·사내소통",
-   "인사기획·보상",
-   "고객상담·CS"
-  ],
-  "shiftup-86f6b357e6": [
-   "결산·세무",
-   "재무·자금",
-   "영어 업무 가능"
-  ],
-  "shiftup-39f8c81037": [
-   "테크니컬 아티스트",
-   "게임 이펙트·애니메이션",
-   "유니티"
-  ],
-  "shiftup-5345a0695d": [
-   "프로덕트 디자인",
-   "유니티"
-  ],
-  "shiftup-8a776f29b5": [
-   "게임 시나리오·내러티브"
-  ],
-  "shiftup-48eb0f039e": [
-   "게임 서버",
-   "Git·형상관리",
-   "데이터 파이프라인",
-   "C·C++",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "shiftup-2ad91eaaad": [
-   "게임 시나리오·내러티브",
-   "언리얼 엔진"
-  ],
-  "shiftup-bcc19e98e3": [
-   "언리얼 엔진"
-  ],
-  "shiftup-71b0f6e1eb": [
-   "언리얼 엔진"
-  ],
-  "shiftup-67cd9b2515": [
-   "웹 표준·접근성",
-   "영상·모션",
-   "Adobe 그래픽",
-   "브랜드 마케팅",
-   "제휴·사업개발",
-   "영어 업무 가능"
-  ],
-  "shiftup-c4fed67d99": [
-   "게임 원화·컨셉아트",
-   "게임 운영·라이브서비스",
-   "콘텐츠·SNS 운영"
-  ],
-  "shiftup-2102ee542d": [
-   "게임 QA",
-   "게임 시나리오·내러티브",
-   "게임 기획·레벨",
-   "언리얼 엔진",
-   "콘텐츠·SNS 운영"
-  ],
-  "shiftup-250a0a555f-2": [
-   "Slack·사내 협업",
-   "Jira·협업툴",
-   "중국어",
-   "일본어",
-   "콘텐츠·SNS 운영"
-  ],
-  "shiftup-d02cd56154": [
-   "게임 원화·컨셉아트",
-   "유니티"
-  ],
-  "shiftup-344050f2f2-2": [
-   "게임 원화·컨셉아트",
-   "3D 그래픽 툴",
-   "언리얼 엔진"
-  ],
-  "shiftup-d444e7d59b": [
-   "IR·공시",
-   "결산·세무"
-  ],
-  "shiftup-f3af98a562": [
-   "정산·수수료",
-   "결산·세무",
-   "재무·자금",
-   "고객상담·CS",
-   "SAP·ERP"
-  ],
-  "shiftup-1fd9db222b": [
-   "테크니컬 아티스트",
-   "게임 이펙트·애니메이션",
-   "3D 그래픽 툴",
-   "언리얼 엔진"
-  ],
-  "shiftup-7ceb3d45c0": [
-   "게임 기획·레벨",
-   "언리얼 엔진",
-   "콘텐츠·SNS 운영"
-  ],
-  "shiftup-f917b6a01d": [
-   "유니티",
-   "언리얼 엔진",
-   "서비스 기획·PO"
-  ],
-  "shiftup-18133f6b68": [
-   "테크니컬 아티스트",
-   "3D 그래픽 툴",
-   "언리얼 엔진",
-   "C·C++",
-   "Python"
-  ],
-  "shiftup-9a59301216": [
-   "게임 시나리오·내러티브",
-   "언리얼 엔진"
-  ],
-  "shiftup-5eda593f52": [
-   "게임 이펙트·애니메이션"
-  ],
-  "shiftup-1f7ef50a79": [
-   "게임 원화·컨셉아트"
-  ],
-  "shiftup-d02cd56154-2": [
-   "게임 원화·컨셉아트",
-   "게임 기획·레벨"
-  ],
-  "shiftup-8d1ba139d0": [
-   "게임 원화·컨셉아트",
-   "3D 그래픽 툴"
-  ],
-  "shiftup-1d532c544b": [
-   "게임 기획·레벨",
-   "언리얼 엔진",
-   "임베디드·펌웨어"
-  ],
-  "shiftup-fe6257c309": [
-   "iOS·Swift",
-   "유니티",
-   "언리얼 엔진",
-   "C·C++",
-   "Java·Spring"
-  ],
-  "shiftup-328bda64d1": [
-   "게임 서버",
-   "채용·HR 운영",
-   "Git·형상관리",
-   "데이터 파이프라인",
-   "C·C++",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "shiftup-57e37447bc": [
-   "게임 서버",
-   "채용·HR 운영",
-   "Git·형상관리",
-   "데이터 파이프라인",
-   "C·C++",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "shiftup-8a776f29b5-2": [
-   "게임 시나리오·내러티브"
-  ],
-  "shiftup-2a2b46610d": [
-   "게임 서버",
-   "Android·Kotlin",
-   "REST API 설계",
-   "Git·형상관리",
-   "데이터 파이프라인",
-   "C·C++",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "shiftup-9e884ce23a": [
-   "게임 서버",
-   "Android·Kotlin",
-   "REST API 설계",
-   "Git·형상관리",
-   "데이터 파이프라인",
-   "C·C++",
-   "Kubernetes·Docker",
-   "리눅스·서버 운영",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "shiftup-683b09a62d": [
-   "게임 운영·라이브서비스",
-   "C·C++",
-   "Java·Spring"
-  ],
-  "shiftup-6db30cf754": [
-   "게임 서버",
-   "NoSQL·캐시",
-   "RDBMS",
-   "C·C++",
-   "Java·Spring"
-  ],
   "daewoong-7afe920d16b41001a8c3df8167720000": [
-   "제약영업·MR"
-  ],
-  "daewoong-a8d277160e1f100b": [
-   "세포·항체",
-   "분석·이화학",
-   "제약영업·MR",
-   "품질경영 ISO",
-   "GMP·밸리데이션",
-   "생산·공정관리"
-  ],
-  "daewoong-7b581efe35da1001": [
    "제약영업·MR"
   ],
   "daewoong-2007baa710bf1001f456263492bc0000-e5b76": [
    "영업기획·영업관리",
    "브랜드 마케팅",
    "고객상담·CS"
-  ],
-  "daewoong-2007baa710bf1001b1c6aa3052660000-1d43d": [
-   "제약영업·MR"
   ],
   "greeting-dentium-235907": [
    "해외영업",
@@ -34505,13 +34478,6 @@
    "회계사",
    "결산·세무"
   ],
-  "cowayhr-137441": [
-   "기사 자격",
-   "설비보전·정비",
-   "PLC·산업제어",
-   "재무·자금",
-   "생산·공정관리"
-  ],
   "greenhouse-toss-7665305003": [
    "배송·운전"
   ],
@@ -34603,28 +34569,6 @@
   "workday-amat-Manager--PDC-Customer-Engineer_R2629712": [
    "장비 셋업·필드"
   ],
-  "hmc-2026N5311": [
-   "Vue·Nuxt",
-   "개발 리더십·테크리드",
-   "React·Next.js",
-   "Node.js·TypeScript",
-   "Jira·협업툴",
-   "NoSQL·캐시",
-   "REST API 설계",
-   "Git·형상관리",
-   "Java·Spring",
-   "CI/CD·IaC",
-   "리눅스·서버 운영",
-   "AWS",
-   "LLM·생성형 AI",
-   "Python"
-  ],
-  "hmc-2026N5312": [
-   "고객 성공·온보딩",
-   "채용·HR 운영",
-   "브랜드 마케팅",
-   "영어 업무 가능"
-  ],
   "ninehire-a34616b0-d8f6-11": [
    "리테일·매장운영",
    "결제·PG",
@@ -34685,17 +34629,6 @@
    "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS"
-  ],
-  "hec-138217": [
-   "대외협력·대관",
-   "시공·현장관리"
-  ],
-  "hec-138282": [
-   "물류·창고 운영",
-   "결산·세무",
-   "재무·자금",
-   "구매·SCM",
-   "SAP·ERP"
   ],
   "greenhouse-coupang-8302569": [
    "회계사",
@@ -34816,8 +34749,8 @@
    "MLOps",
    "모니터링·관측",
    "추론 서빙·최적화",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "AI 에이전트",
    "데이터 파이프라인",
@@ -36358,8 +36291,8 @@
    "자율주행 시뮬레이션",
    "Go·Rust",
    "NPU·AI 반도체",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++"
   ],
   "greeting-kstd-lezhin-235969": [
@@ -36524,8 +36457,8 @@
    "영어 업무 가능"
   ],
   "greeting-musinsa-244414": [
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greeting-musinsa-235784": [
    "AI 에이전트",
@@ -36588,8 +36521,8 @@
   "greeting-modoodoc-159507": [
    "추천·검색",
    "React·Next.js",
-   "기술영업",
    "NoSQL·캐시",
+   "기술영업",
    "Git·형상관리",
    "제휴·사업개발",
    "Java·Spring",
@@ -36871,8 +36804,8 @@
    "CPU·아키텍처",
    "머신비전",
    "SoC·IP 설계",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "리눅스·서버 운영",
    "Python"
@@ -36949,8 +36882,8 @@
   "nexon-10616": [
    "영상·모션",
    "3D 그래픽 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "SQL·데이터 추출",
    "LLM·생성형 AI"
   ],
@@ -37168,8 +37101,8 @@
    "스타일링·의상",
    "영상·모션",
    "Figma·UI 툴",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greeting-nextsecurities-246660": [
    "고객 성공·온보딩",
@@ -37179,8 +37112,8 @@
   "greeting-nextsecurities-234280": [
    "그로스·A/B 테스트",
    "Figma·UI 툴",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greeting-vacatio-200310": [
    "고객상담·CS"
@@ -38285,8 +38218,8 @@
   "glink-bucketplace-234818": [
    "와이어링 하네스",
    "테스트 자동화",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "메시징·스트리밍",
    "Git·형상관리",
@@ -39188,8 +39121,8 @@
   ],
   "greeting-hybe-217387": [
    "영상·모션",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "cj-J20261027041080": [
@@ -39292,8 +39225,8 @@
   ],
   "greenhouse-coupang-8382145": [
    "GA·퍼포먼스 마케팅",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영",
    "MD·상품기획"
   ],
@@ -39425,8 +39358,8 @@
    "SLAM·측위",
    "ROS·로봇 SW",
    "딥러닝·비전모델",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "리눅스·서버 운영",
    "Python"
@@ -39824,8 +39757,8 @@
    "Go·Rust",
    "SDV·차량 SW 플랫폼",
    "테스트 자동화",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "CI/CD·IaC",
    "리눅스·서버 운영",
@@ -41107,8 +41040,8 @@
   ],
   "sf-amorepacific-1370944066": [
    "리테일·매장운영",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "일본어",
    "영어 업무 가능"
   ],
@@ -42168,8 +42101,8 @@
   ],
   "greenhouse-coupang-8428304": [
    "Vue·Nuxt",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "메시징·스트리밍",
    "데이터 파이프라인",
@@ -42280,8 +42213,8 @@
    "SDV·차량 SW 플랫폼",
    "Android·Kotlin",
    "Jira·협업툴",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "장비 셋업·필드",
    "CI/CD·IaC",
    "리눅스·서버 운영"
@@ -42556,8 +42489,8 @@
    "콘텐츠·SNS 운영"
   ],
   "greeting-jype1-243615": [
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "MD·상품기획"
   ],
   "greeting-jype1-229313": [
@@ -43601,8 +43534,8 @@
   ],
   "greenhouse-toss-7913976003": [
    "Figma·UI 툴",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greenhouse-toss-8039736003": [
    "금융 오퍼레이션",
@@ -44092,8 +44025,8 @@
   "greeting-wrtn-218408": [
    "영상·모션",
    "Figma·UI 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영",
    "LLM·생성형 AI"
   ],
@@ -44101,8 +44034,8 @@
    "영상·모션",
    "웹툰·웹소설 편집",
    "Figma·UI 툴",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영",
    "LLM·생성형 AI"
   ],
@@ -44189,8 +44122,8 @@
   "greeting-hybe-235338": [
    "Slack·사내 협업",
    "데이터 모델링",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "AI 에이전트",
    "데이터 파이프라인",
    "Azure·GCP",
@@ -45530,8 +45463,8 @@
    "SQL·데이터 추출"
   ],
   "ninehire-aa336a20-d8c1-11": [
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "Figma·UI 툴",
    "AI 에이전트",
@@ -45930,8 +45863,8 @@
   ],
   "greeting-lululab-227584": [
    "영상·모션",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "greeting-sianalytics-232002": [
@@ -46330,8 +46263,8 @@
   ],
   "greenhouse-daangn-8197459003": [
    "영상·모션",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영",
    "LLM·생성형 AI"
   ],
@@ -47646,8 +47579,8 @@
   "greenhouse-toss-5748739003": [
    "문서 도구",
    "Figma·UI 툴",
-   "Adobe 그래픽",
-   "브랜드 마케팅"
+   "브랜드 마케팅",
+   "Adobe 그래픽"
   ],
   "greenhouse-toss-7847718003": [
    "기타 외국어",
@@ -47890,8 +47823,8 @@
    "SDV·차량 SW 플랫폼",
    "Jira·협업툴",
    "ADAS·자율주행",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "장비 셋업·필드",
    "CI/CD·IaC",
    "리눅스·서버 운영"
@@ -48816,8 +48749,8 @@
    "고속 인터페이스",
    "RTOS·MCU",
    "테스트 자동화",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++",
    "CI/CD·IaC",
    "리눅스·서버 운영",
@@ -49161,8 +49094,8 @@
    "메모리·스토리지",
    "Go·Rust",
    "추론 서빙·최적화",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "REST API 설계",
    "C·C++",
    "Kubernetes·Docker",
@@ -50406,8 +50339,8 @@
    "RTOS·MCU",
    "회로설계·PCB",
    "Jira·협업툴",
-   "임베디드·펌웨어",
    "Git·형상관리",
+   "임베디드·펌웨어",
    "C·C++"
   ],
   "workday-amat-TSE-Engineer_R2631324": [
@@ -50766,8 +50699,8 @@
   "greenhouse-daangn-8002134003": [
    "게임 이펙트·애니메이션",
    "영상·모션",
-   "Adobe 그래픽",
    "브랜드 마케팅",
+   "Adobe 그래픽",
    "콘텐츠·SNS 운영"
   ],
   "greeting-musinsa-238239": [
@@ -50871,8 +50804,8 @@
    "Wi-Fi·BLE",
    "디바이스 드라이버",
    "RTOS·MCU",
-   "임베디드·펌웨어",
-   "Git·형상관리"
+   "Git·형상관리",
+   "임베디드·펌웨어"
   ],
   "greeting-opn-215555": [
    "부동산·임대차"
@@ -51210,8 +51143,8 @@
    "MLOps",
    "추론 서빙·최적화",
    "네트워크 보안·접근통제",
-   "RAG·검색증강",
    "React·Next.js",
+   "RAG·검색증강",
    "Node.js·TypeScript",
    "AI 에이전트",
    "RDBMS",
@@ -52132,19 +52065,19 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1047,
+   "count": 1046,
    "link": true
   },
   "Python": {
    "slug": "python",
    "cat": "백엔드·언어",
-   "count": 990,
+   "count": 989,
    "link": true
   },
   "LLM·생성형 AI": {
    "slug": "llm-ai",
    "cat": "데이터·AI",
-   "count": 878,
+   "count": 877,
    "link": true
   },
   "경영기획·전략": {
@@ -52156,7 +52089,7 @@
   "SQL·데이터 추출": {
    "slug": "sql",
    "cat": "데이터·AI",
-   "count": 677,
+   "count": 676,
    "link": true
   },
   "MD·상품기획": {
@@ -52168,7 +52101,7 @@
   "AWS": {
    "slug": "aws",
    "cat": "클라우드·인프라",
-   "count": 572,
+   "count": 571,
    "link": true
   },
   "콘텐츠·SNS 운영": {
@@ -52180,19 +52113,19 @@
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 554,
+   "count": 553,
    "link": true
   },
   "고객상담·CS": {
    "slug": "cs",
    "cat": "업무 영역 — 영업·고객",
-   "count": 515,
+   "count": 514,
    "link": true
   },
   "리눅스·서버 운영": {
    "slug": "linux-server",
    "cat": "클라우드·인프라",
-   "count": 513,
+   "count": 512,
    "link": true
   },
   "Kubernetes·Docker": {
@@ -52204,19 +52137,19 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 462,
+   "count": 460,
    "link": true
   },
   "CI/CD·IaC": {
    "slug": "ci-cd-iac",
    "cat": "클라우드·인프라",
-   "count": 420,
+   "count": 419,
    "link": true
   },
   "Java·Spring": {
    "slug": "java-spring",
    "cat": "백엔드·언어",
-   "count": 412,
+   "count": 411,
    "link": true
   },
   "계약·컴플라이언스": {
@@ -52246,25 +52179,25 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 360,
+   "count": 358,
    "link": true
   },
   "제휴·사업개발": {
    "slug": "business-development",
    "cat": "영업·사업개발",
-   "count": 358,
+   "count": 357,
    "link": true
   },
   "재무·자금": {
    "slug": "corporate-finance",
    "cat": "업무 영역 — 인사·경영",
-   "count": 351,
+   "count": 349,
    "link": true
   },
   "결산·세무": {
    "slug": "accounting-closing",
    "cat": "재무·회계·법무",
-   "count": 345,
+   "count": 344,
    "link": true
   },
   "공공사업·제안": {
@@ -52282,7 +52215,7 @@
   "일본어": {
    "slug": "japanese",
    "cat": "어학",
-   "count": 296,
+   "count": 295,
    "link": true
   },
   "머신러닝": {
@@ -52300,7 +52233,7 @@
   "브랜드 마케팅": {
    "slug": "brand-marketing",
    "cat": "마케팅·커머스",
-   "count": 283,
+   "count": 282,
    "link": true
   },
   "데이터 파이프라인": {
@@ -52309,15 +52242,15 @@
    "count": 277,
    "link": true
   },
-  "Git·형상관리": {
-   "slug": "git",
-   "cat": "형상·협업 도구",
-   "count": 268,
-   "link": true
-  },
   "임베디드·펌웨어": {
    "slug": "embedded-firmware",
    "cat": "임베디드·제어",
+   "count": 267,
+   "link": true
+  },
+  "Git·형상관리": {
+   "slug": "git",
+   "cat": "형상·협업 도구",
    "count": 267,
    "link": true
   },
@@ -52330,7 +52263,7 @@
   "물류·창고 운영": {
    "slug": "warehouse-logistics",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 249,
+   "count": 248,
    "link": true
   },
   "GA·퍼포먼스 마케팅": {
@@ -52360,7 +52293,7 @@
   "REST API 설계": {
    "slug": "rest-api",
    "cat": "웹·API",
-   "count": 239,
+   "count": 238,
    "link": true
   },
   "딥러닝·비전모델": {
@@ -52393,22 +52326,22 @@
    "count": 215,
    "link": true
   },
-  "NoSQL·캐시": {
-   "slug": "nosql",
-   "cat": "백엔드·언어",
-   "count": 212,
-   "link": true
-  },
   "기술영업": {
    "slug": "technical-sales",
    "cat": "영업·사업개발",
    "count": 211,
    "link": true
   },
+  "NoSQL·캐시": {
+   "slug": "nosql",
+   "cat": "백엔드·언어",
+   "count": 211,
+   "link": true
+  },
   "PLC·산업제어": {
    "slug": "plc",
    "cat": "임베디드·제어",
-   "count": 204,
+   "count": 203,
    "link": true
   },
   "B2B 영업": {
@@ -52432,7 +52365,7 @@
   "Jira·협업툴": {
    "slug": "jira",
    "cat": "업무 시스템",
-   "count": 189,
+   "count": 188,
    "link": true
   },
   "ISMS·인증": {
@@ -52444,7 +52377,7 @@
   "투자·M&A": {
    "slug": "m-a",
    "cat": "업무 영역 — 인사·경영",
-   "count": 178,
+   "count": 177,
    "link": true
   },
   "총무·사무환경": {
@@ -52462,18 +52395,12 @@
   "Node.js·TypeScript": {
    "slug": "nodejs-typescript",
    "cat": "백엔드·언어",
-   "count": 168,
+   "count": 167,
    "link": true
   },
   "채용·HR 운영": {
    "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 166,
-   "link": true
-  },
-  "설비보전·정비": {
-   "slug": "equipment-maintenance",
-   "cat": "업무 영역 — 생산·품질·설비",
    "count": 165,
    "link": true
   },
@@ -52481,6 +52408,12 @@
    "slug": "payments",
    "cat": "금융·핀테크",
    "count": 165,
+   "link": true
+  },
+  "설비보전·정비": {
+   "slug": "equipment-maintenance",
+   "cat": "업무 영역 — 생산·품질·설비",
+   "count": 164,
    "link": true
   },
   "보안 자격증": {
@@ -52510,7 +52443,7 @@
   "React·Next.js": {
    "slug": "react-nextjs",
    "cat": "프론트·모바일",
-   "count": 158,
+   "count": 157,
    "link": true
   },
   "네트워크 보안·접근통제": {
@@ -52540,7 +52473,7 @@
   "시공·현장관리": {
    "slug": "construction-management",
    "cat": "건설·플랜트",
-   "count": 150,
+   "count": 149,
    "link": true
   },
   "추론 서빙·최적화": {
@@ -52582,7 +52515,7 @@
   "대외협력·대관": {
    "slug": "government-relations",
    "cat": "업무 영역 — 인사·경영",
-   "count": 138,
+   "count": 137,
    "link": true
   },
   "MLOps": {
@@ -52618,7 +52551,7 @@
   "기사 자격": {
    "slug": "engineer-license",
    "cat": "품질·안전·인증",
-   "count": 128,
+   "count": 127,
    "link": true
   },
   "언리얼 엔진": {
@@ -52663,12 +52596,6 @@
    "count": 117,
    "link": true
   },
-  "사무보조·어시스턴트": {
-   "slug": "office-assistant",
-   "cat": "업무 영역 — 운영·지원",
-   "count": 115,
-   "link": true
-  },
   "WMS·창고관리": {
    "slug": "wms",
    "cat": "물류·유통 운영",
@@ -52679,6 +52606,12 @@
    "slug": "agile-scrum",
    "cat": "형상·협업 도구",
    "count": 115,
+   "link": true
+  },
+  "사무보조·어시스턴트": {
+   "slug": "office-assistant",
+   "cat": "업무 영역 — 운영·지원",
+   "count": 114,
    "link": true
   },
   "해외영업": {
@@ -52717,15 +52650,15 @@
    "count": 105,
    "link": true
   },
-  "GMP·밸리데이션": {
-   "slug": "gmp",
-   "cat": "품질·안전·인증",
-   "count": 105,
-   "link": true
-  },
   "기타 외국어": {
    "slug": "other-languages",
    "cat": "어학",
+   "count": 104,
+   "link": true
+  },
+  "GMP·밸리데이션": {
+   "slug": "gmp",
+   "cat": "품질·안전·인증",
    "count": 104,
    "link": true
   },
@@ -52930,7 +52863,7 @@
   "품질경영 ISO": {
    "slug": "iso-quality",
    "cat": "품질·안전·인증",
-   "count": 76,
+   "count": 75,
    "link": true
   },
   "대용량 트래픽·서버": {
@@ -53023,16 +52956,16 @@
    "count": 68,
    "link": true
   },
-  "개발 리더십·테크리드": {
-   "slug": "tech-leadership",
-   "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
-   "count": 68,
-   "link": true
-  },
   "블록체인·가상자산": {
    "slug": "blockchain",
    "cat": "금융·핀테크",
    "count": 68,
+   "link": true
+  },
+  "개발 리더십·테크리드": {
+   "slug": "tech-leadership",
+   "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
+   "count": 67,
    "link": true
   },
   "의료기기 영업": {
@@ -53089,12 +53022,6 @@
    "count": 64,
    "link": true
   },
-  "제약영업·MR": {
-   "slug": "pharma-sales",
-   "cat": "바이오·제약·화학",
-   "count": 64,
-   "link": true
-  },
   "게임 시나리오·내러티브": {
    "slug": "game-narrative",
    "cat": "업무 영역 — 게임 제작",
@@ -53125,6 +53052,12 @@
    "count": 61,
    "link": true
   },
+  "제약영업·MR": {
+   "slug": "pharma-sales",
+   "cat": "바이오·제약·화학",
+   "count": 61,
+   "link": true
+  },
   "식각(Etch)": {
    "slug": "etch",
    "cat": "반도체 공정·장비",
@@ -53146,7 +53079,7 @@
   "고객 성공·온보딩": {
    "slug": "customer-success",
    "cat": "업무 영역 — 서비스·운영 (2026-11-02 추가)",
-   "count": 59,
+   "count": 58,
    "link": true
   },
   "TMS·배송": {
@@ -53161,12 +53094,6 @@
    "count": 55,
    "link": true
   },
-  "웹 표준·접근성": {
-   "slug": "web-accessibility",
-   "cat": "프론트·모바일",
-   "count": 55,
-   "link": true
-  },
   "차량통신 CAN·LIN": {
    "slug": "can-lin",
    "cat": "자동차·전장",
@@ -53176,6 +53103,12 @@
   "매니퓰레이터·모션제어": {
    "slug": "motion-control",
    "cat": "로봇·비전",
+   "count": 54,
+   "link": true
+  },
+  "웹 표준·접근성": {
+   "slug": "web-accessibility",
+   "cat": "프론트·모바일",
    "count": 54,
    "link": true
   },
@@ -53275,12 +53208,6 @@
    "count": 45,
    "link": true
   },
-  "게임 사업·퍼블리싱": {
-   "slug": "game-publishing",
-   "cat": "업무 영역 — 게임 제작",
-   "count": 45,
-   "link": true
-  },
   "소비자보호·민원": {
    "slug": "consumer-protection",
    "cat": "업무 영역 — 금융 운영",
@@ -53290,6 +53217,12 @@
   "와이어링 하네스": {
    "slug": "wiring-harness",
    "cat": "자동차 부품·시스템",
+   "count": 44,
+   "link": true
+  },
+  "게임 사업·퍼블리싱": {
+   "slug": "game-publishing",
+   "cat": "업무 영역 — 게임 제작",
    "count": 44,
    "link": true
   },
@@ -53401,16 +53334,16 @@
    "count": 36,
    "link": true
   },
-  "Vue·Nuxt": {
-   "slug": "vue-nuxt",
-   "cat": "프론트·모바일",
-   "count": 36,
-   "link": true
-  },
   "iOS·Swift": {
    "slug": "ios-swift",
    "cat": "프론트·모바일",
    "count": 36,
+   "link": true
+  },
+  "Vue·Nuxt": {
+   "slug": "vue-nuxt",
+   "cat": "프론트·모바일",
+   "count": 35,
    "link": true
   },
   "자율주행 시뮬레이션": {
@@ -53467,12 +53400,6 @@
    "count": 28,
    "link": true
   },
-  "분석·이화학": {
-   "slug": "analytical-chemistry",
-   "cat": "바이오·제약·화학",
-   "count": 28,
-   "link": true
-  },
   "실시간 처리": {
    "slug": "stream-processing",
    "cat": "데이터 엔지니어링 세부",
@@ -53482,6 +53409,12 @@
   "모듈·팩 설계": {
    "slug": "battery-pack-design",
    "cat": "배터리 세부",
+   "count": 27,
+   "link": true
+  },
+  "분석·이화학": {
+   "slug": "analytical-chemistry",
+   "cat": "바이오·제약·화학",
    "count": 27,
    "link": true
   },
@@ -53527,12 +53460,6 @@
    "count": 24,
    "link": true
   },
-  "세포·항체": {
-   "slug": "cell-antibody",
-   "cat": "바이오·제약·화학",
-   "count": 23,
-   "link": true
-  },
   "임상 교육·어플리케이션": {
    "slug": "clinical-application-specialist",
    "cat": "업무 영역 — 의료·바이오",
@@ -53548,6 +53475,12 @@
   "게임 서버": {
    "slug": "game-server",
    "cat": "게임",
+   "count": 22,
+   "link": true
+  },
+  "세포·항체": {
+   "slug": "cell-antibody",
+   "cat": "바이오·제약·화학",
    "count": 22,
    "link": true
   },
