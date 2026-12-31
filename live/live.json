@@ -1,166 +1,166 @@
 {
- "count": 11696,
+ "count": 11740,
  "byStatus": {
   "307": 1,
-  "200": 11694,
+  "200": 11738,
   "301": 1
  },
- "p50ms": 153,
- "p95ms": 205,
+ "p50ms": 132,
+ "p95ms": 194,
  "bad": [
   {
    "u": "/404.html",
    "s": 307,
-   "ms": 203,
+   "ms": 270,
    "loc": "/404",
    "cache": ""
   },
   {
    "u": "/preview/",
    "s": 301,
-   "ms": 12,
+   "ms": 16,
    "loc": "/",
    "cache": ""
   }
  ],
  "slow": [
   {
-   "u": "/company/pharmaresearch/",
+   "u": "/job/greenhouse-coupang-8518396/",
    "s": 200,
-   "ms": 544,
+   "ms": 559,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/tech/dsp/",
+   "u": "/job/greenhouse-toss-8096691003/",
    "s": 200,
-   "ms": 544,
+   "ms": 531,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greenhouse-factorialenergy-6217855004/",
+   "u": "/job/greeting-dentium-140652/",
    "s": 200,
-   "ms": 498,
+   "ms": 527,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/company/innospace/",
+   "u": "/job/greeting-kakaopay-248018/",
    "s": 200,
-   "ms": 491,
+   "ms": 501,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-dalba-231176/",
+   "u": "/job/lg-1002199/",
    "s": 200,
-   "ms": 486,
+   "ms": 479,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/company/nuua/",
+   "u": "/job/kakao-S4811/",
    "s": 200,
-   "ms": 466,
+   "ms": 472,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/workday-danaher-Sr-Director--Head-of-Global-Strategic-Accounts-APAC_R1303141/",
+   "u": "/job/hanwha-20290/",
    "s": 200,
-   "ms": 459,
+   "ms": 453,
+   "loc": "",
+   "cache": "HIT"
+  },
+  {
+   "u": "/job/greenhouse-coupang-8412845/",
+   "s": 200,
+   "ms": 449,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-kakaogames-245294/",
-   "s": 200,
-   "ms": 458,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-rebellions-101166/",
-   "s": 200,
-   "ms": 456,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-hugel-243119/",
-   "s": 200,
-   "ms": 454,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-dno-200774/",
+   "u": "/job/workday-entegris-Cleanroom-Technician_REQ-16101/",
    "s": 200,
    "ms": 448,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greenhouse-daangn-7995038003/",
+   "u": "/job/hmc-2026N2342/",
    "s": 200,
-   "ms": 445,
+   "ms": 446,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-nearthlab-189175/",
+   "u": "/job/angel-73/",
    "s": 200,
-   "ms": 445,
+   "ms": 443,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-echomarketing-245259/",
+   "u": "/job/greenhouse-daangn-4300801003/",
    "s": 200,
-   "ms": 441,
+   "ms": 439,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/hdec-2657/",
+   "u": "/job/greenhouse-toss-5015455003/",
+   "s": 200,
+   "ms": 432,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-fadu-109722/",
+   "s": 200,
+   "ms": 431,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/workday-amat-Epitaxy-FEP-Process-Support-Engineer_R2625813-1/",
+   "s": 200,
+   "ms": 430,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-dozn-227157/",
+   "s": 200,
+   "ms": 422,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/greeting-healingpaper-246837/",
+   "s": 200,
+   "ms": 418,
+   "loc": "",
+   "cache": "MISS"
+  },
+  {
+   "u": "/job/ashby-42dot-464eb98e-07e6-4cd4-af5d-2d9e9322a3cc/",
    "s": 200,
    "ms": 416,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-zep-227053/",
+   "u": "/job/greenhouse-coupang-8118849/",
    "s": 200,
-   "ms": 411,
+   "ms": 405,
    "loc": "",
    "cache": "MISS"
   },
   {
-   "u": "/job/greeting-kstd-lezhin-247942/",
+   "u": "/job/greeting-danbiedu-233441/",
    "s": 200,
-   "ms": 401,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greeting-neubility-238351/",
-   "s": 200,
-   "ms": 400,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/greenhouse-toss-7342236003/",
-   "s": 200,
-   "ms": 397,
-   "loc": "",
-   "cache": "MISS"
-  },
-  {
-   "u": "/job/lg-1002394/",
-   "s": 200,
-   "ms": 392,
+   "ms": 389,
    "loc": "",
    "cache": "MISS"
   }
