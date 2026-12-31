@@ -81,10 +81,16 @@ const tagHref = (D, name) => {
   const t = D.tagIndex[name];
   return t && t.k ? `/tech/${t.s}/` : jobsHref({ tag: name });
 };
+/* 좁히기 버튼: 숫자는 지금 보는 페이지 안에서 센 것이라, 누르면 그만큼만 나오는 목록으로 갑니다
+   (2026-12-31 대표님. 전에는 자동차부품의 「Python 64」를 누르면 전체 671건이 나왔습니다).
+   전체 건수와 같으면 그 회사·기술 페이지로 그대로 갑니다. 조건이 붙은 목록 주소는 수만 가지라
+   검색로봇이 거기서 시간을 쓰지 않게 nofollow 를 붙입니다. 결과: href 속성 */
+const narrow = (n, total, page, p) => (n === total ? `href="${page}"` : `href="${esc(jobsHref(p))}" rel="nofollow"`);
 const jobHref = (j) => (j.h ? `/job/${j.id}/` : j.u);
 /* 칩 묶음을 두 줄까지만 보이고 「+ 더보기」로 전부 펴게 합니다 (2026-11-27 대표님 지시).
    서버는 칩을 전부 그려 둡니다(검색엔진·자바스크립트 꺼진 화면은 전부 보임).
    두 줄로 자르고 버튼을 붙이는 건 Base.astro 의 작은 스크립트(data-fold)가 합니다. */
+const roleN = (D, code) => (D.roles.find((r) => r.code === code) || {}).c;
 const foldChips = (inner) => `<div class="chips" data-fold>${inner}</div>`;
 
 /* ── 공고 카드 ─────────────────────────────────────── */
@@ -380,12 +386,12 @@ export function viewHome(D) {
  *
  * S.f  ind tag role reg  고른 값들(배열)     car '' | 신입 | 경력     yr 연차 칸 번호들
  *      when  soon(3일 안에 마감) new(최근 7일)  ex  temp(계약직·인턴 빼기) blank(미표기 빼기)
- *      co af day         다른 쪽 링크에서만 들어오는 값. 목록 위에 ✕ 칩으로 보입니다.
+ *      co af day wt      (wt: 함께 요구하는 기술 하나 — tag 와 둘 다 있는 공고만) 다른 쪽 링크에서만 들어오는 값. 목록 위에 ✕ 칩으로 보입니다.
  * S.open  지금 열린 칸.  화면 조작은 src/pages/jobs/index.astro 가 합니다.
  */
 export const MULTI = ['role', 'reg', 'yr', 'ind', 'when', 'tag', 'ex'];
-export const SINGLE = ['car', 'co', 'af', 'day'];
-export const CLEAR = () => ({ role: [], reg: [], yr: [], ind: [], when: [], tag: [], ex: [], car: '', co: '', af: '', day: '' });
+export const SINGLE = ['car', 'co', 'af', 'day', 'wt'];
+export const CLEAR = () => ({ role: [], reg: [], yr: [], ind: [], when: [], tag: [], ex: [], car: '', co: '', af: '', day: '', wt: '' });
 export const newState = () => ({ q: '', sort: 'dl', tab: '마감', f: CLEAR(), n: 40, open: '' });
 export const anyFilter = (f) => MULTI.some((k) => f[k].length) || SINGLE.some((k) => f[k]);
 
@@ -426,7 +432,8 @@ const TEST = {
     || (f.when.indexOf('new') >= 0 && isNew(D, j)),
   tag: (j, f) => !f.tag.length || some(j.g, f.tag),
   ex: (j, f) => f.ex.indexOf('temp') < 0 || !j.tp,
-  one: (j, f) => (!f.co || j.c === f.co) && (!f.af || j.n === f.af) && (!f.day || j.cl === f.day),
+  one: (j, f) => (!f.co || j.c === f.co) && (!f.af || j.n === f.af) && (!f.day || j.cl === f.day)
+    && (!f.wt || j.g.indexOf(f.wt) >= 0),
 };
 const TESTS = Object.keys(TEST);
 /* 고른 조건에 대해 회사가 안 적은 것이 몇 가지인가 (0 이면 확실히 맞음) */
@@ -560,9 +567,9 @@ export function viewJobs(D, S) {
   const vague = arr.filter((j) => blanks(j, f)).length;
   const sub = !narrowed ? `${num(D.meta.watched)}개사 공식 채용페이지 · ${esc(D.meta.at)} 기준`
     : vague ? `${[f.reg.length && '지역', f.car === '경력' && f.yr.length && '연차'].filter(Boolean).join('·')} 미표기 ${num(vague)}건 포함 (목록 뒤쪽)` : '';
-  /* 다른 쪽에서 링크로 들어온 조건(계열사·마감일)만 ✕ 칩으로 보여 줍니다. */
-  const extra = [f.af || (f.co && coOf(D, f.co).n), f.day && `${ymd(f.day)} 마감`]
-    .map((t, i) => (t ? `<button class="chip" aria-pressed="true" data-drop="${i ? 'day' : 'co'}">${esc(t)} ✕</button>` : '')).join('');
+  /* 다른 쪽에서 링크로 들어온 조건(회사·계열사·마감일·함께 요구하는 기술)만 ✕ 칩으로 보여 줍니다. */
+  const extra = [f.af || (f.co && coOf(D, f.co).n), f.day && `${ymd(f.day)} 마감`, f.wt && `${f.wt}도 요구`]
+    .map((t, i) => (t ? `<button class="chip" aria-pressed="true" data-drop="${['co', 'day', 'wt'][i]}">${esc(t)} ✕</button>` : '')).join('');
   const head = `<div class="head-row"><div><h1 class="h1">${what} ${num(arr.length)}건</h1>${split}</div><div id="mem-slot" class="mem-slot"></div></div>`
     + (sub ? `<p class="sub">${sub}</p>` : '')
     + (extra ? `<div class="chips" style="margin-top:12px">${extra}</div>` : '')
@@ -900,7 +907,7 @@ export function viewCompany(D, slug, trend = null) {
       + foldChips(topKeys(afs, 9999).map((n) => `<a class="chip" href="${jobsHref({ co: c.s, af: n })}">${esc(n)}`
         + `<span class="n">${afs[n]}</span></a>`).join('')) + '</section>' : '')
     + (Object.keys(rs).length ? '<section class="sect"><div class="sect-h"><h2>많이 뽑는 직무</h2></div>'
-      + foldChips(topKeys(rs, 9999).map((r) => `<a class="chip" href="${roleHref(r)}">${esc(roleName(D, r))}`
+      + foldChips(topKeys(rs, 9999).map((r) => `<a class="chip" ${narrow(rs[r], roleN(D, r), roleHref(r), { co: c.s, role: r })}>${esc(roleName(D, r))}`
         + `<span class="n">${rs[r]}</span></a>`).join('')) + '</section>' : '')
     + `<section class="sect" id="open-jobs"><div class="sect-h"><h2>진행중 공고 ${num(mine.length)}건</h2></div>`
     + (mine.length ? listOf(D, sorted, 40, 'reveal') : '<div class="empty">지금은 진행중인 공고가 없습니다. 공고가 올라오면 이 자리에 나옵니다.</div>')
@@ -943,8 +950,8 @@ function scopeView(D, title, sub, arr, extra, ov, kw, within = {}) {
   const coChip = (k) => {
     const [s, af] = k.split(SEP);
     return af
-      ? `<a class="chip" href="${jobsHref({ co: s, af, ...within })}">${esc(af)}<span class="n">${cCo[k]}</span></a>`
-      : `<a class="chip" href="${coHref(s)}">${esc(coOf(D, s).n)}<span class="n">${cCo[k]}</span></a>`;
+      ? `<a class="chip" href="${esc(jobsHref({ co: s, af, ...within }))}" rel="nofollow">${esc(af)}<span class="n">${cCo[k]}</span></a>`
+      : `<a class="chip" ${narrow(cCo[k], coOf(D, s).o, coHref(s), { co: s, ...within })}>${esc(coOf(D, s).n)}<span class="n">${cCo[k]}</span></a>`;
   };
   const fresh = arr.filter((j) => j.f === D.meta.at).length;
   const soon = arr.filter((j) => !j.al && j.d <= 3).length;
@@ -962,7 +969,7 @@ function scopeView(D, title, sub, arr, extra, ov, kw, within = {}) {
     + (ov || '')
     + (extra || '')
     + '<section class="sect"><div class="sect-h"><h2>기술로 좁히기</h2></div>'
-    + foldChips(topKeys(cTag, 9999).map((t) => `<a class="chip" href="${tagHref(D, t)}">${esc(t)}<span class="n">${cTag[t]}</span></a>`).join(''))
+    + foldChips(topKeys(cTag, 9999).map((t) => `<a class="chip" ${narrow(cTag[t], D.tagIndex[t].n, tagHref(D, t), within.tag ? { ...within, wt: t } : { ...within, tag: t })}>${esc(t)}<span class="n">${cTag[t]}</span></a>`).join(''))
     + '</section>'
     + '<section class="sect"><div class="sect-h"><h2>이 분야 기업</h2></div>'
     + foldChips(topKeys(cCo, 9999).map(coChip).join(''))
@@ -1010,7 +1017,7 @@ export function viewTech(D, t) {
   const withs = {};
   arr.forEach((j) => { j.g.forEach((o) => { if (o !== t) withs[o] = (withs[o] || 0) + 1; }); });
   const extra = '<section class="sect"><div class="sect-h"><h2>이 기술을 요구하는 공고가 함께 요구하는 것</h2></div>'
-    + `<div class="rows">${topKeys(withs, 6).map((o) => `<a class="row" href="${tagHref(D, o)}">`
+    + `<div class="rows">${topKeys(withs, 6).map((o) => `<a class="row" ${narrow(withs[o], D.tagIndex[o].n, tagHref(D, o), { tag: t, wt: o })}>`
       + `<span class="nm">${esc(o)}</span><span class="rt"><span class="n">${withs[o]}</span>`
       + `<span class="z">${arr.length}건 중 겹침</span></span></a>`).join('')}</div></section>`;
   return `<div class="crumb"><a href="/tech/">← 기술 전체</a>${meta.c ? ` · ${esc(meta.c)}` : ''}</div>`

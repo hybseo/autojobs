@@ -191,7 +191,7 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 직
     }
     if (t.hasAttribute('data-reset')) { S.f = CLEAR(); S.q = ''; S.open = ''; if (qbox) qbox.value = ''; return again(); }
     if (t.hasAttribute('data-drop')) {
-      if (t.getAttribute('data-drop') === 'day') S.f.day = ''; else { S.f.co = ''; S.f.af = ''; }
+      const k = t.getAttribute('data-drop'); S.f[k] = ''; if (k === 'co') S.f.af = '';
       return again();
     }
     if (t.hasAttribute('data-tab')) {
