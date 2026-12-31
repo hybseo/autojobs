@@ -3,7 +3,7 @@
 등록된 모든 기업의 접수중 공고를 수집해 src/data/jobs.json 을 갱신합니다.
 
   python scripts/fetch_jobs.py                 전체 수집
-  python scripts/fetch_jobs.py --ats recruiter  특정 ATS 만 (다른 회사 공고는 그대로 둠)
+  python scripts/fetch_jobs.py --ats recruiter  특정 ATS 만 (다른 회사 공고는 그대로 둠, 쉼표로 여럿)
   python scripts/fetch_jobs.py --dry-run        파일을 쓰지 않고 건수만 확인
   python scripts/fetch_jobs.py --workers 1      동시에 돌리지 않고 한 줄로
 
@@ -977,7 +977,7 @@ def load_companies(only_ats=None):
         slugs.add(c["slug"])
         if c.get("enabled") is False:
             continue
-        if only_ats and c["ats"] != only_ats:
+        if only_ats and c["ats"] not in only_ats.split(","):
             continue
         out.append(c)
     return out

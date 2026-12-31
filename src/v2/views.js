@@ -931,18 +931,19 @@ export function viewRoles(D) {
     + '<p class="sub">공고 제목에서 먼저 읽고, 제목에 없으면 본문에서 읽습니다</p>'
     + `<div class="rows" style="margin-top:16px">${rows}</div>`;
 }
-function scopeView(D, title, sub, arr, extra, ov, kw) {
+function scopeView(D, title, sub, arr, extra, ov, kw, within = {}) {
   const cTag = counts(arr, (j) => j.g);
   /* 「이 분야 기업」 칩. 그룹 통합 채용은 계열사마다 산업이 달라서, 그룹 이름 하나로
      묶으면 게임·엔터 페이지의 「CJ그룹」을 눌렀을 때 푸드빌·대한통운까지 나왔습니다
      (2026-11-26 대표님 지적). 그룹은 계열사 이름으로 세고, 누르면 그 계열사 공고만
-     보이는 목록으로 보냅니다. 열쇠는 「회사slug\u0001계열사명」입니다. */
+     보이는 목록으로 보냅니다. 옆의 숫자는 이 분야 안에서 센 것이라, 누른 목록도 이 분야로
+     함께 좁힙니다(within, 2026-12-31. 전에는 「비즈테크아이 2」를 누르면 32건이 나왔습니다). 열쇠는 「회사slug\u0001계열사명」입니다. */
   const SEP = '\u0001';
   const cCo = counts(arr, (j) => (coOf(D, j.c).g && j.n ? `${j.c}${SEP}${j.n}` : j.c));
   const coChip = (k) => {
     const [s, af] = k.split(SEP);
     return af
-      ? `<a class="chip" href="${jobsHref({ co: s, af })}">${esc(af)}<span class="n">${cCo[k]}</span></a>`
+      ? `<a class="chip" href="${jobsHref({ co: s, af, ...within })}">${esc(af)}<span class="n">${cCo[k]}</span></a>`
       : `<a class="chip" href="${coHref(s)}">${esc(coOf(D, s).n)}<span class="n">${cCo[k]}</span></a>`;
   };
   const fresh = arr.filter((j) => j.f === D.meta.at).length;
@@ -977,7 +978,7 @@ export function viewIndustry(D, name) {
   return '<div class="crumb"><a href="/industry/">← 산업</a></div>'
     + scopeView(D, `${indLabel(name)} 채용`, `진행중 공고 · ${esc(D.meta.at)} 기준`, arr, extra,
       overview(D, arr, { name: `${indLabel(name)} 분야`, about: IND_ABOUT[name], roles: true }),
-      { kind: 'ind', value: name, label: `${indLabel(name)} 분야` });
+      { kind: 'ind', value: name, label: `${indLabel(name)} 분야` }, { ind: name });
 }
 export function viewRole(D, code) {
   const arr = D.jobs.filter((j) => j.r.indexOf(code) >= 0);
@@ -985,7 +986,7 @@ export function viewRole(D, code) {
     + scopeView(D, `${roleName(D, code)} 채용`,
       '제목에서 읽은 직무를 먼저 쓰고, 제목에 없으면 본문에서 읽었습니다', arr, '',
       overview(D, arr, { name: `${roleName(D, code)} 직무`, inds: true }),
-      { kind: 'role', value: roleName(D, code), label: `${roleName(D, code)} 직무` });
+      { kind: 'role', value: roleName(D, code), label: `${roleName(D, code)} 직무` }, { role: code });
 }
 
 /* ── 기술 ───────────────────────────────────────────── */
@@ -1015,7 +1016,7 @@ export function viewTech(D, t) {
   return `<div class="crumb"><a href="/tech/">← 기술 전체</a>${meta.c ? ` · ${esc(meta.c)}` : ''}</div>`
     + scopeView(D, `${t} 채용공고`, '이 기술을 요구하는 진행중 공고', arr, extra,
       overview(D, arr, { name: `${t}${particle(t) || '를'} 요구하는`, roles: true, inds: true }),
-      { kind: 'tag', value: t, label: `${t}${particle(t) || '를'} 요구하는 공고` });
+      { kind: 'tag', value: t, label: `${t}${particle(t) || '를'} 요구하는 공고` }, { tag: t });
 }
 
 /* ── 점검 기록 ─────────────────────────────────────── */

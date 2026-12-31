@@ -37,6 +37,9 @@ const CITY_TO_SIDO = {
   포항: '경북', 구미: '경북', 경주: '경북', 김천: '경북',
   창원: '경남', 김해: '경남', 양산: '경남',
   익산: '전북', 전주: '전북', 광양: '전남', 여수: '전남',
+  // 2026-12-31: 「음성공장」·「고양하이테크센터」처럼 공장·지점 이름에만 지명이 있던 공고에서 확인
+  고양: '경기', 시화: '경기', 안성: '경기', 음성: '충북', 오송: '충북', 제천: '충북', 홍성: '충남', 창녕: '경남',
+  신논현: '서울',
 };
 
 export const addressRegion = (location) => {
@@ -72,6 +75,13 @@ export const stated = (v) => {
   return s;
 };
 
+/* 「본사」·「샤시공장」·「국내현장」처럼 어디인지 알 수 없는 이름은 근무지로 내보내지 않고
+   「제공정보 없음」으로 둡니다. 본사 주소로 채우지는 않습니다 (2026-12-31).
+   지역을 짐작할 말이 함께 있으면(강남 또는 과천·수도권·재택) 적힌 그대로 보여 줍니다. */
+const LABEL_ONLY = /본사|사옥|공장|사무소|사업장|현장|센터|오피스|한국|korea/i;
+const HINT = /경인|수도권|전라|경상|충청|영남|호남|강남|과천|재택|remote/i;
+const ABROAD = /사우디|리야드|루마니아|파나마|칠레|태국|방콕|베트남|멕시코|폴란드|헝가리|인도네시아|세르비아|미국|독일|중국|일본/;
+
 /* 공고 하나의 근무지. 수집한 값이 먼저고, 없으면 요약의 근무지 칸에서 시·도만 뽑습니다.
    까닭은 lib.js jobPlace 위 설명을 보세요. */
 export const placeOf = (j, sum) => {
@@ -82,7 +92,8 @@ export const placeOf = (j, sum) => {
   const sido = addressRegion(raw);
   if (sido) return sido;
   if (/전국/.test(raw)) return '전국';
-  if (/해외|overseas/i.test(raw)) return '해외';
+  if (/해외|overseas/i.test(raw) || ABROAD.test(raw)) return '해외';
+  if (LABEL_ONLY.test(raw) && !HINT.test(raw)) return '';
   return raw.length <= 20 ? raw : '';
 };
 

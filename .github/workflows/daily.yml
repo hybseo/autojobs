@@ -28,6 +28,14 @@ name: 공고 갱신
 
 on:
   workflow_dispatch:
+    inputs:
+      # 어댑터를 고친 뒤 그 회사만 다시 수집할 때 씁니다 (2026-12-31). 다른 회사 공고와
+      # 수집 기록(scans.json)은 건드리지 않습니다. 비우면 평소처럼 전부 수집합니다.
+      ats:
+        description: '이 채용 시스템만 수집 (쉼표로 여럿, 비우면 전체)'
+        type: string
+        required: false
+        default: ''
   schedule:
     - cron: '17 15 * * *'
     - cron: '17 0 * * *'
@@ -170,11 +178,12 @@ jobs:
         env:
           COLLECT_RELAY_URL: ${{ secrets.COLLECT_RELAY_URL }}
           COLLECT_RELAY_KEY: ${{ secrets.COLLECT_RELAY_KEY }}
+          ONLY_ATS: ${{ inputs.ats }}
         # pipefail 이 없으면 파이썬이 오류로 죽어도 tee 가 성공해서 이 단계가
         # 초록불이 됩니다 (2026-12-22 코드 점검에서 재현).
         run: |
           set -o pipefail
-          python -u scripts/fetch_jobs.py | tee /tmp/fetch.log
+          python -u scripts/fetch_jobs.py ${ONLY_ATS:+--ats "$ONLY_ATS"} | tee /tmp/fetch.log
 
       # 수집 뒤 두 단계 (2026-11-02 추가)
       # ---------------------------------
@@ -218,7 +227,8 @@ jobs:
       #
       # 점검이 실패해도 공고 갱신은 계속합니다(continue-on-error).
       - name: 회사별 수집 점검
-        if: steps.gate.outputs.skip != 'true'
+        # 일부만 돌린 회차는 회사별 기록을 어긋나게 하므로 건너뜁니다.
+        if: steps.gate.outputs.skip != 'true' && !inputs.ats
         continue-on-error: true
         run: python scripts/watch_collect.py --log /tmp/fetch.log
 
