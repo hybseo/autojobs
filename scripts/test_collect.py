@@ -144,6 +144,32 @@ class Collect(unittest.TestCase):
         self.run_main(cos, doc["jobs"], {"x": refuse, "y": lambda c: [job("z", 1)]})
         self.assertEqual(opened.read_text(), "bcd")
 
+    def test_unread_page_is_not_zero(self):
+        """화면을 못 읽어 0건이면 지난 공고를 마감시키지 않습니다 (2026-12-31)."""
+        def unread(c):
+            print("  ! a: 공고 블록을 찾지 못했습니다. (https://x)")
+            return []
+
+        def quiet(c):
+            return []
+        prev = [job("a", 1), job("a", 2)] + [job("b", i) for i in range(6)] + [job("c", 1)]
+        cos = self.cos(("a", "x"), ("b", "y"), ("c", "y"))
+        doc, log = self.run_main(cos, prev, {"x": unread, "y": quiet})
+        live = lambda d: sorted(j["id"] for j in d["jobs"] if not j.get("goneAt"))
+        # a 는 못 읽음, b 는 6건이 한꺼번에 0건 → 유지.  c 는 한 건이 내려간 것뿐이라 그대로 믿습니다
+        self.assertEqual(live(doc), ["a-1", "a-2"] + [f"b-{i}" for i in range(6)])
+        self.assertIn("  ! a: 공고 화면을 읽지 못했습니다", log)
+        # 이틀 뒤에도 0건이면 b 는 정말 내린 것이고, a 는 7일까지 둡니다
+        import datetime as dt
+        ago = lambda n: (dt.datetime.now(F.KST).date() - dt.timedelta(days=n)).isoformat()
+        for n, want in ((1, ["a", "b"]), (2, ["a"]), (8, [])):
+            old = [dict(j, staleSince=ago(n)) for j in prev if j["companySlug"] != "c"]
+            doc, _ = self.run_main(cos, old, {"x": unread, "y": quiet})
+            self.assertEqual(sorted({j["companySlug"] for j in doc["jobs"] if not j.get("goneAt")}), want, n)
+        # 마감일이 지나 0건이 된 것은 정상입니다
+        doc, _ = self.run_main(self.cos(("b", "y")), [job("b", i, closesAt=ago(1)) for i in range(6)], {"y": quiet})
+        self.assertEqual(live(doc), [])
+
     def test_single_refusals_do_not_stop(self):
         """띄엄띄엄 거절되거나 다른 오류면 멈추지 않습니다."""
         import urllib.error

@@ -185,12 +185,9 @@ def list_open():
     blocks = page.split('class="recruit_list"')[1:]
 
     if not blocks:
-        # HTML 파싱이라 화면이 바뀌면 조용히 0건이 됩니다.
-        print(f"  ! 시프트업: 공고 블록을 찾지 못했습니다. ({LIST_URL})")
-        print(f"    받은 HTML {len(page)}자 · "
-              f"'recruit_list' {page.count('recruit_list')}회 · "
-              f"'<h4' {page.count('<h4')}회")
-        return []
+        # 빈 목록을 돌려주면 전부 마감으로 나갑니다. 2026-12-31 아침에 잠깐 다른
+        # 화면(1만 2천 자)이 와서 38건이 그렇게 됐습니다. 오류로 알립니다.
+        raise RuntimeError(f"공고 블록을 찾지 못했습니다. 받은 HTML {len(page)}자. {LIST_URL}")
 
     rows, closed = [], 0
     for b in blocks:

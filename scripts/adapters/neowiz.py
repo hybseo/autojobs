@@ -153,8 +153,27 @@ def _get(url):
     raise last
 
 
+# 2026-12-29 무렵 화면이 바뀌어 const serverData 대신 이 칸에 JSON 이 통째로 들어옵니다.
+#   <script type="application/json" id="browse-job-data"> { "jobs": [ … ], "labels": [ … ] } </script>
+# jobs 의 항목 구조(id·categories·text·tags)와 상세 화면은 그대로입니다 (2026-12-31 확인 18건).
+DATA_TAG = re.compile(r'<script[^>]*\bid="browse-job-data"[^>]*>(.*?)</script>', re.S | re.I)
+
+
+def _job_data(page):
+    """목록 화면의 공고 배열. 새 구조를 먼저 보고, 없으면 예전 serverData 를 봅니다."""
+    m = DATA_TAG.search(page or "")
+    if m:
+        try:
+            rows = json.loads(m.group(1)).get("jobs")
+        except Exception:
+            rows = None
+        if isinstance(rows, list):
+            return rows
+    return _server_data(page)
+
+
 def _server_data(page):
-    """<script> 안의 serverData 배열을 꺼냅니다.
+    """<script> 안의 serverData 배열을 꺼냅니다(2026-12-29 이전 구조).
 
     괄호 짝을 세어 배열 끝을 찾습니다. 정규식으로 [ ... ] 를 잡으면
     본문 안의 대괄호에 걸려 중간에서 잘립니다.
@@ -205,18 +224,13 @@ def _location(text):
 def list_open(include_pool=False):
     """공고 목록. probe 용으로 밖에서도 씁니다."""
     page = _get(LIST_URL)
-    rows = _server_data(page)
+    rows = _job_data(page)
 
     if rows is None:
-        # 화면이 바뀌면 조용히 0건이 됩니다.
-        # "구조가 바뀌었다" 는 말만으로는 무엇을 고칠지 알 수 없습니다.
-        print("  ! 네오위즈: serverData 를 찾지 못했습니다.")
-        print(f"    받은 HTML {len(page)}자 · "
-              f"'serverData' {page.count('serverData')}회 · "
-              f"'browse-job__job-posting' {page.count('browse-job__job-posting')}회")
-        print(f"    {LIST_URL} 의 <script> 안에 const serverData 가 "
-              f"아직 있는지 확인하세요.")
-        return []
+        # 빈 목록을 돌려주면 「회사가 공고를 전부 내렸다」가 됩니다. 2026-12-29 에
+        # 그렇게 15건이 마감으로 나갔습니다. 못 읽은 것은 오류로 알립니다.
+        raise RuntimeError(
+            f"공고 목록(browse-job-data)을 찾지 못했습니다. 받은 HTML {len(page)}자. {LIST_URL} 의 구조가 바뀌었는지 보세요.")
 
     if not include_pool:
         rows = [x for x in rows if not POOL.search(str(x.get("text") or ""))]

@@ -173,7 +173,7 @@ def fetch_with_limit(adapter, company):
 # 줄마다 프로세스를 따로 씁니다. 회사별 시간 상한(SIGALRM)이 프로세스의 주
 # 스레드에서만 걸리기 때문에 스레드로는 할 수 없습니다.
 WORKERS = 4
-SAME_HOST = {"greeting_link": "greeting", "recruiter_v1": "recruiter"}
+SAME_HOST = {"greeting_link": "greeting", "recruiter_v1": "recruiter", "krafton": "greenhouse"}
 
 # 접속 거절이 이어지면 그 채용 시스템은 이번 회차에 더 열지 않습니다 (2026-12-27 대표님 승인)
 # --------------------------------------------------------------------------------
@@ -391,7 +391,42 @@ def stamp_first_seen(jobs, previous, seed, today_s):
     return jobs
 
 
-def carry_over(previous, company, today):
+# 「0건」을 그대로 믿지 않습니다 (2026-12-31 대표님 승인)
+# --------------------------------------------------------------------------------
+# 어댑터 여럿이 화면을 못 읽으면 경고만 찍고 빈 목록을 돌려줍니다. 그러면 「회사가 공고를
+# 전부 내렸다」와 구분되지 않아 멀쩡한 공고가 한꺼번에 마감으로 나갔습니다(2026-12-29 네오위즈
+# 15건, 12-31 시프트업 38건). 0건이 오면 두 가지로 나눠 봅니다.
+#   1) 어댑터가 「못 읽었다」고 적었으면 수집 실패입니다 → 지난 공고를 STALE_DAYS 일 유지
+#   2) 그런 말은 없지만 어제까지 ZERO_MIN 건 넘게 열려 있었으면 ZERO_DAYS 일만 더 지켜봅니다.
+#      그 뒤에도 0건이면 정말 내린 것으로 봅니다.
+# 새 어댑터는 못 읽었을 때 빈 목록 대신 오류(raise)를 내는 것이 맞습니다.
+UNREAD = re.compile(
+    r"블록을 찾지 못|데이터를 (?:찾|읽)지 못|데이터베이스가 없|성공이 아닙니다|배열이 아닙니다"
+    r"|화면 내용이 없는|칸\([^)]*\)을 찾지 못|하나도 (?:찾|받)지 못|한 줄도 읽지 못|목록을 (?:찾지 못|못 열)"
+    r"|목록이 비었거나 실패|공고를 받지 못|접수중 공고를 찾지 못|링크를 찾지 못"
+    r"|공고를 찾지 못했습니다\. ?(?:받은 HTML|\(http)")
+ZERO_MIN = 5
+ZERO_DAYS = 1       # 처음 0건이 된 날과 그다음 날까지
+
+
+def doubt_zero(previous, company, log, today):
+    """0건을 믿어도 되는가. (오류 글, 유지할 날수) 또는 None(믿어도 됨)."""
+    today_s = today.isoformat()
+    live = sum(1 for j in previous
+               if j.get("companySlug") == company["slug"] and not (j.get("goneAt") or "").strip()
+               and (not j.get("closesAt") or j["closesAt"] >= today_s))
+    if not live:
+        return None
+    m = UNREAD.search(log or "")
+    if m:
+        line = next((x.strip(" !·") for x in log.splitlines() if m.group(0) in x), m.group(0))
+        return f"공고 화면을 읽지 못했습니다 — {line[:120]}", STALE_DAYS
+    if live >= ZERO_MIN:
+        return f"공고 {live}건이 한꺼번에 0건이 되어 하루 더 확인합니다.", ZERO_DAYS
+    return None
+
+
+def carry_over(previous, company, today, max_days=STALE_DAYS):
     """수집에 실패한 회사의 지난 공고를 STALE_DAYS 일간 그대로 돌려줍니다.
 
     보관(goneAt) 된 공고는 들고 가지 않습니다. 그것들은 이미
@@ -422,7 +457,7 @@ def carry_over(previous, company, today):
         if days < 0:                 # 시계 문제로 미래 날짜가 적힌 경우
             since, days = today_s, 0
 
-        if days > STALE_DAYS:
+        if days > max_days:
             too_old += 1
             continue
 
@@ -432,9 +467,9 @@ def carry_over(previous, company, today):
 
     if kept:
         print(f"      · 지난 회차 공고 {len(kept)}건을 그대로 둡니다 "
-              f"(수집 실패, 최대 {STALE_DAYS}일)")
+              f"(수집 실패, 최대 {max_days}일)")
     if too_old:
-        print(f"      · {STALE_DAYS}일 넘게 수집되지 않아 {too_old}건을 뺍니다")
+        print(f"      · {max_days}일 넘게 수집되지 않아 {too_old}건을 뺍니다")
     return kept
 
 
@@ -988,6 +1023,11 @@ def main():
         took.append((secs, c["name"]))
         if log:
             print(log.rstrip("\n"))
+        keep_days = STALE_DAYS
+        if msg is None and not got:
+            doubt = doubt_zero(previous, c, log, today)
+            if doubt:
+                msg, keep_days = doubt
         if msg is not None:
             if msg.startswith(BLOCKED):
                 # 상대가 방화벽으로 막은 경우입니다. 고칠 것이 없으니
@@ -1001,7 +1041,7 @@ def main():
                 failed.append(c["name"])
             # 못 받았다는 것은 공고가 내려갔다는 뜻이 아닙니다.
             # 지난 회차 공고를 그대로 두고 다음 회차에 다시 확인합니다.
-            old = carry_over(previous, c, today)
+            old = carry_over(previous, c, today, keep_days)
             by_company[idx] = old
             carried += len(old)
             continue

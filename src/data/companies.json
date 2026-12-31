@@ -2292,13 +2292,17 @@
   {
    "name": "크래프톤",
    "slug": "krafton",
-   "ats": "greenhouse",
+   "ats": "krafton",
    "code": "krafton",
    "industry": [
     "게임·엔터·미디어"
    ],
    "enabled": true,
-   "note": "게임(배틀그라운드). 코스피 10조. 홈페이지 채용 화면이 자체 구현이라 탐지기가 Greenhouse 흔적을 못 봤습니다. 구글 검색으로 job-boards.greenhouse.io/krafton 을 찾았습니다"
+   "skipBoards": [
+    "pubgcorporation",
+    "bluehole"
+   ],
+   "note": "2026-12-31: ats 를 greenhouse 에서 krafton 으로 바꿨습니다. 12-29 부터 공고를 스튜디오별 보드로 나눠 옮겨 krafton 보드에는 2건만 남았습니다. 회사 홈페이지 목록(krafton.com/careers/jobs)을 읽어 보드를 찾아갑니다. / 게임(배틀그라운드). 코스피 10조. 홈페이지 채용 화면이 자체 구현이라 탐지기가 Greenhouse 흔적을 못 봤습니다. 구글 검색으로 job-boards.greenhouse.io/krafton 을 찾았습니다"
   },
   {
    "name": "포스코그룹",

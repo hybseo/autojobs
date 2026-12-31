@@ -63,6 +63,7 @@ import re
 import time
 import urllib.error
 import urllib.parse
+import urllib.parse
 import urllib.request
 
 import net
@@ -79,7 +80,11 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 TITLE = re.compile(r'class="rb-job-title-text"[^>]*>(.*?)</span>', re.S | re.I)
 DEPT = re.compile(r'class="rb-job-department"[^>]*>(.*?)</span>', re.S | re.I)
 SUMMARY = re.compile(r'class="rb-job-summary"[^>]*>(.*?)</span>', re.S | re.I)
-LINK = re.compile(r'href="([^"]*uid=(\d+)[^"]*)"', re.I)
+# 공고 번호. 2026-12-30 무렵 홈페이지가 새로 바뀌면서 주소가 ?mod=document&uid=181 에서
+# /ko/careers/jobs/job-181 로 바뀌었습니다. 번호는 그대로라 id 도 그대로 이어집니다.
+LINK = re.compile(r'href="([^"]*(?:uid=|/jobs/job-)(\d+)[^"]*)"', re.I)
+# 새 화면은 칸마다 이름표가 함께 들어 있습니다: <span class="cell-k">근무지</span><span class="cell-v">판교</span>
+CELL_K = re.compile(r'<span[^>]*class="[^"]*\bcell-k\b[^"]*"[^>]*>.*?</span>', re.S | re.I)
 LOC = re.compile(r'class="[^"]*rb-job-location-cell[^"]*"[^>]*>(.*?)</td>', re.S | re.I)
 TYPE = re.compile(r'class="[^"]*rb-job-type-cell[^"]*"[^>]*>(.*?)</td>', re.S | re.I)
 EMP = re.compile(r'class="[^"]*rb-job-employment-cell[^"]*"[^>]*>(.*?)</td>', re.S | re.I)
@@ -114,6 +119,11 @@ def _get(url):
 def _text(s):
     s = re.sub(r"<[^>]+>", " ", s or "")
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def _cell(m):
+    """표의 한 칸에서 이름표를 뺀 값."""
+    return _text(CELL_K.sub(" ", m.group(1))) if m else ""
 
 
 def _date(v):
@@ -183,7 +193,7 @@ def list_open():
     # 공고 한 건이 rb-job-title-cell 로 시작합니다.
     blocks = page.split("rb-job-title-cell")[1:]
 
-    rows, seen = [], set()
+    rows, seen, lost = [], set(), 0
     for b in blocks:
         chunk = b[:2500]
         t = TITLE.search(chunk)
@@ -195,11 +205,15 @@ def list_open():
             continue
 
         m = LINK.search(chunk)
-        uid = m.group(2) if m else ""
-        if uid and uid in seen:
+        if not m:
+            # 번호를 못 읽은 공고는 담지 않습니다. 2026-12-31 에 제목으로 번호를
+            # 지어 붙였다가 회차마다 번호가 바뀌어 같은 10건이 매번 새 공고가 됐습니다.
+            lost += 1
             continue
-        if uid:
-            seen.add(uid)
+        uid = m.group(2)
+        if uid in seen:
+            continue
+        seen.add(uid)
 
         d = DEPT.search(chunk)
         s = SUMMARY.search(chunk)
@@ -210,21 +224,18 @@ def list_open():
 
         rows.append({
             "uid": uid,
+            "url": urllib.parse.urljoin(LIST_URL, html.unescape(m.group(1))),
             "title": title,
             "dept": _text(d.group(1)) if d else "",
             "summary": _text(s.group(1)) if s else "",
-            "location": _text(lo.group(1)) if lo else "",
-            "type": _text(ty.group(1)) if ty else "",
-            "employment": _text(em.group(1)) if em else "",
-            "deadline": _text(dl.group(1)) if dl else "",
+            "location": _cell(lo),
+            "type": _cell(ty),
+            "employment": _cell(em),
+            "deadline": _cell(dl),
         })
 
-    if not rows:
-        # HTML 파싱이라 화면이 바뀌면 조용히 0건이 됩니다.
-        print(f"  ! 레인보우로보틱스: 공고를 찾지 못했습니다. ({LIST_URL})")
-        print(f"    받은 HTML {len(page)}자 · "
-              f"'rb-job-title-cell' {page.count('rb-job-title-cell')}회 · "
-              f"'rb-job-title-text' {page.count('rb-job-title-text')}회")
+    if lost or not rows:
+        raise RuntimeError(f"공고 표를 읽지 못했습니다(번호 없는 공고 {lost}건). 받은 HTML {len(page)}자. {LIST_URL}")
     return rows
 
 
@@ -247,11 +258,10 @@ def fetch(company):
         if emp and emp != "정규직" and emp not in title:
             title = f"{title} ({emp})"
 
-        url = (f"{LIST_URL}?mod=document&uid={x['uid']}"
-               if x["uid"] else LIST_URL)
+        url = x["url"]
 
         jobs.append({
-            "id": f"rainbow-{x['uid']}" if x["uid"] else f"rainbow-{abs(hash(x['title'])) % 10**8}",
+            "id": f"rainbow-{x['uid']}",
             "unit": "공고",
             "company": name,
             "companySlug": slug,
@@ -267,7 +277,7 @@ def fetch(company):
             "sourceTitle": "",
             "sourceUrl": url,
             # 목록에는 본문이 없어 상세 화면에서 읽습니다(위 _detail).
-            "description": _detail(url) if x["uid"] else "",
+            "description": _detail(url),
         })
         if jobs[-1]["description"]:
             got += 1
