@@ -152,6 +152,9 @@ class Collect(unittest.TestCase):
 
         def quiet(c):
             return []
+
+        def one(c):
+            return [job("z", 1)]
         prev = [job("a", 1), job("a", 2)] + [job("b", i) for i in range(6)] + [job("c", 1)]
         cos = self.cos(("a", "x"), ("b", "y"), ("c", "y"))
         doc, log = self.run_main(cos, prev, {"x": unread, "y": quiet})
@@ -164,11 +167,11 @@ class Collect(unittest.TestCase):
         ago = lambda n: (dt.datetime.now(F.KST).date() - dt.timedelta(days=n)).isoformat()
         for n, want in ((1, ["a", "b"]), (2, ["a"]), (8, [])):
             old = [dict(j, staleSince=ago(n)) for j in prev if j["companySlug"] != "c"]
-            doc, _ = self.run_main(cos, old, {"x": unread, "y": quiet})
-            self.assertEqual(sorted({j["companySlug"] for j in doc["jobs"] if not j.get("goneAt")}), want, n)
+            doc, _ = self.run_main(cos + self.cos(("z", "w")), old, {"x": unread, "y": quiet, "w": one})
+            self.assertEqual(sorted({j["companySlug"] for j in doc["jobs"] if not j.get("goneAt")}), want + ["z"], n)
         # 마감일이 지나 0건이 된 것은 정상입니다
-        doc, _ = self.run_main(self.cos(("b", "y")), [job("b", i, closesAt=ago(1)) for i in range(6)], {"y": quiet})
-        self.assertEqual(live(doc), [])
+        doc, _ = self.run_main(self.cos(("b", "y"), ("z", "w")), [job("b", i, closesAt=ago(1)) for i in range(6)], {"y": quiet, "w": one})
+        self.assertEqual(live(doc), ["z-1"])
 
     def test_single_refusals_do_not_stop(self):
         """띄엄띄엄 거절되거나 다른 오류면 멈추지 않습니다."""
