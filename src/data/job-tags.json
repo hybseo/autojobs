@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2026-12-31 · 진행중 9510건 중 요약 있는 8682건을 훑어",
-  "8544건에 태그가 붙었습니다 (98.4%)."
+  "만든 날 2026-12-31 · 진행중 9510건 중 요약 있는 8711건을 훑어",
+  "8573건에 태그가 붙었습니다 (98.4%)."
  ],
  "tags": {
   "mobis-138451": [
@@ -345,6 +345,12 @@
    "생산직·제조 현장",
    "시설관리·FM",
    "물류·창고 운영"
+  ],
+  "kpgroup-138856": [
+   "수출입·통관",
+   "어카운트·거래처 관리",
+   "중국어",
+   "구매·SCM"
   ],
   "lg-1002559": [
    "안전·보건 관리"
@@ -2753,6 +2759,123 @@
    "영업기획·영업관리",
    "어카운트·거래처 관리"
   ],
+  "greeting-hites-250265": [
+   "C·C++",
+   "Java·Spring",
+   "Python"
+  ],
+  "greeting-hites-250264": [
+   "매니퓰레이터·모션제어",
+   "C·C++",
+   "Java·Spring",
+   "Python"
+  ],
+  "greeting-hites-250263": [
+   "플랜트 설계",
+   "CATIA·3D CAD"
+  ],
+  "greeting-hites-249910": [
+   "WMS·창고관리",
+   "물류·창고 운영",
+   "구매·SCM",
+   "SAP·ERP"
+  ],
+  "greeting-hites-249909": [
+   "RF·안테나",
+   "회로설계·PCB"
+  ],
+  "greeting-hites-249908": [
+   "DFT·테스트",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249906": [
+   "DFT·테스트",
+   "식각(Etch)",
+   "HBM·메모리 설계",
+   "일본어",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249905": [
+   "모듈·팩 설계",
+   "증착(CVD·PVD·ALD)",
+   "CATIA·3D CAD"
+  ],
+  "greeting-hites-249904": [
+   "CAE·구조해석"
+  ],
+  "greeting-hites-249902": [
+   "증착(CVD·PVD·ALD)",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249899": [
+   "박막·소재 분석",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249897": [
+   "증착(CVD·PVD·ALD)",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249896": [
+   "박막·소재 분석",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249892": [
+   "안전·보건 관리"
+  ],
+  "greeting-hites-249890": [
+   "PLC·산업제어"
+  ],
+  "greeting-hites-249887": [
+   "영어 점수",
+   "PMO·프로젝트관리",
+   "중국어",
+   "경영기획·전략"
+  ],
+  "greeting-hites-249885": [
+   "투자·M&A",
+   "제휴·사업개발",
+   "계약·컴플라이언스"
+  ],
+  "greeting-hites-249884": [
+   "전력반도체",
+   "OLED·LCD 공정",
+   "영업기획·영업관리",
+   "중국어"
+  ],
+  "greeting-hites-249883": [
+   "CATIA·3D CAD",
+   "중국어"
+  ],
+  "greeting-hites-249880": [
+   "증착(CVD·PVD·ALD)",
+   "생산·공정관리",
+   "영어 업무 가능"
+  ],
+  "greeting-hites-249878": [
+   "설비보전·정비"
+  ],
+  "greeting-hites-249877": [
+   "증착(CVD·PVD·ALD)",
+   "생산·공정관리"
+  ],
+  "greeting-hites-249874": [
+   "증착(CVD·PVD·ALD)"
+  ],
+  "greeting-hites-249873": [
+   "설비보전·정비",
+   "중국어",
+   "장비 셋업·필드"
+  ],
+  "greeting-hites-249871": [
+   "박막·소재 분석",
+   "증착(CVD·PVD·ALD)",
+   "식각(Etch)",
+   "수율·불량분석",
+   "중국어",
+   "생산·공정관리"
+  ],
   "greeting-fadu-109722": [
    "EDA 툴",
    "메모리·스토리지",
@@ -2776,8 +2899,8 @@
    "리눅스·서버 운영"
   ],
   "greeting-fadu-109731": [
-   "CAE·구조해석",
    "메모리·스토리지",
+   "CAE·구조해석",
    "HBM·메모리 설계",
    "고속 인터페이스",
    "회로설계·PCB",
@@ -2935,8 +3058,8 @@
    "기술영업",
    "임베디드·펌웨어",
    "일본어",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "장비 셋업·필드"
   ],
   "greeting-deepx-219523": [
@@ -10570,8 +10693,8 @@
    "PLC·산업제어",
    "딥러닝·비전모델",
    "머신러닝",
-   "C·C++",
    "계약·컴플라이언스",
+   "C·C++",
    "리눅스·서버 운영",
    "LLM·생성형 AI",
    "Python"
@@ -10656,8 +10779,8 @@
   ],
   "ninehire-ebca1d80-23f4-11": [
    "치공구·자동화설비",
-   "매니퓰레이터·모션제어",
    "문서 도구",
+   "매니퓰레이터·모션제어",
    "정밀가공·용접",
    "ROS·로봇 SW",
    "3D 그래픽 툴",
@@ -10797,8 +10920,8 @@
    "매니퓰레이터·모션제어",
    "ROS·로봇 SW",
    "임베디드·펌웨어",
-   "C·C++",
    "계약·컴플라이언스",
+   "C·C++",
    "Python"
   ],
   "greeting-neubility-240247": [
@@ -11140,8 +11263,8 @@
   ],
   "greeting-wirobotics-230832": [
    "모터 설계·제어",
-   "CAE·구조해석",
    "와이어링 하네스",
+   "CAE·구조해석",
    "특허·IP",
    "CATIA·3D CAD"
   ],
@@ -14635,8 +14758,8 @@
   ],
   "greeting-musinsa-227874": [
    "중국어",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "구매·SCM"
   ],
   "greeting-musinsa-233113": [
@@ -15890,6 +16013,11 @@
    "정산·수수료",
    "고객상담·CS",
    "SAP·ERP"
+  ],
+  "kolon-KLS202612300002": [
+   "생산직·제조 현장",
+   "기사 자격",
+   "물류·창고 운영"
   ],
   "kolon-KLS202612300001": [
    "생산직·제조 현장",
@@ -17737,8 +17865,8 @@
    "정밀가공·용접",
    "PMO·프로젝트관리",
    "설비보전·정비",
-   "생산·공정관리",
-   "제휴·사업개발"
+   "제휴·사업개발",
+   "생산·공정관리"
   ],
   "greeting-interxlab-243203": [
    "패키징·기판",
@@ -17822,8 +17950,8 @@
   "greeting-interxlab-223474": [
    "기술영업",
    "일본어",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "구매·SCM",
    "LLM·생성형 AI"
   ],
@@ -21492,8 +21620,8 @@
    "플랜트 설계",
    "위성·발사체",
    "정부과제·국책과제",
-   "CATIA·3D CAD",
    "대외협력·대관",
+   "CATIA·3D CAD",
    "안전·보건 관리",
    "임상·인허가",
    "공공사업·제안"
@@ -22094,8 +22222,8 @@
    "리눅스·서버 운영"
   ],
   "greeting-moreh-224173": [
-   "모듈·팩 설계",
    "경로계획·판단",
+   "모듈·팩 설계",
    "드론·UAV",
    "SLAM·측위",
    "ROS·로봇 SW",
@@ -25198,8 +25326,8 @@
    "장비 셋업·필드"
   ],
   "workday-kla-Division-Customer-Engagement-Applications-Engineer---_2641906-5": [
-   "증착(CVD·PVD·ALD)",
    "MATLAB·Simulink",
+   "증착(CVD·PVD·ALD)",
    "식각(Etch)",
    "수율·불량분석",
    "생산·공정관리",
@@ -25333,8 +25461,8 @@
    "식각(Etch)",
    "HBM·메모리 설계",
    "PLC·산업제어",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "고객상담·CS"
   ],
   "workday-entegris-Director--Global-Field-Serivces_REQ-16340": [
@@ -25733,8 +25861,8 @@
   ],
   "workday-airliquidehr-EPC-Project-Director_R10104211": [
    "산업용 가스",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "구매·SCM"
   ],
   "workday-airliquidehr----------Medical-Equipment-Technician_R10103250": [
@@ -26600,6 +26728,12 @@
   ],
   "knbank-137989": [
    "보훈·장애인 채용"
+  ],
+  "ninehire-c9790e20-042d-11": [
+   "기타 외국어",
+   "이커머스 운영",
+   "콘텐츠·SNS 운영",
+   "경영기획·전략"
   ],
   "ninehire-022f42b0-0416-11": [
    "콘텐츠·SNS 운영",
@@ -27907,6 +28041,10 @@
   "sf-amorepacific-1371530266": [
    "영어 업무 가능"
   ],
+  "cj-8887": [
+   "생산직·제조 현장",
+   "생산·공정관리"
+  ],
   "cj-J20261230041535": [
    "간호사",
    "산업보건·간호",
@@ -28302,8 +28440,8 @@
    "영어 업무 가능"
   ],
   "cj-J20261029040605": [
-   "CATIA·3D CAD",
    "대외협력·대관",
+   "CATIA·3D CAD",
    "안전·보건 관리",
    "시공·현장관리",
    "PMO·프로젝트관리"
@@ -33437,8 +33575,8 @@
    "Slack·사내 협업",
    "게임 운영·라이브서비스",
    "Jira·협업툴",
-   "중국어",
    "Git·형상관리",
+   "중국어",
    "영어 업무 가능"
   ],
   "shiftup-344050f2f2": [
@@ -35512,8 +35650,8 @@
   ],
   "greeting-jype1-236048": [
    "수출입·통관",
-   "생산·공정관리",
-   "제휴·사업개발"
+   "제휴·사업개발",
+   "생산·공정관리"
   ],
   "greeting-oliveyoung-244624": [
    "특허·IP",
@@ -37365,8 +37503,8 @@
   "greeting-musinsa-246831": [
    "품질검사·QC",
    "결산·세무",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "구매·SCM"
   ],
   "kakao-P14608": [
@@ -43611,8 +43749,8 @@
    "조직문화·사내소통",
    "언리얼 엔진",
    "Jira·협업툴",
-   "중국어",
-   "Git·형상관리"
+   "Git·형상관리",
+   "중국어"
   ],
   "ninehire-6ffda340-e6f7-11": [
    "Figma·UI 툴",
@@ -45654,8 +45792,8 @@
    "고객상담·CS"
   ],
   "workday-kla-Division-CAPRES-Customer-Engagement-Applications-Engineer_2639817-5": [
-   "증착(CVD·PVD·ALD)",
    "MATLAB·Simulink",
+   "증착(CVD·PVD·ALD)",
    "식각(Etch)",
    "수율·불량분석",
    "계측·검사장비",
@@ -46069,8 +46207,8 @@
    "심사·리스크 운영",
    "영업기획·영업관리",
    "공공사업·제안",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "ninehire-822cccb0-97a8-11": [
@@ -46136,8 +46274,8 @@
    "기술영업",
    "영업기획·영업관리",
    "공공사업·제안",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "계약·컴플라이언스",
    "구매·SCM",
    "SAP·ERP",
@@ -49260,8 +49398,8 @@
    "자산운용·트레이딩",
    "블록체인·가상자산",
    "투자·M&A",
-   "중국어",
    "Git·형상관리",
+   "중국어",
    "제휴·사업개발",
    "구매·SCM"
   ],
@@ -49935,8 +50073,8 @@
    "무선충전",
    "PLC·산업제어",
    "기술영업",
-   "생산·공정관리",
    "제휴·사업개발",
+   "생산·공정관리",
    "서비스 기획·PO",
    "경영기획·전략",
    "영어 업무 가능"
@@ -52253,13 +52391,13 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 1051,
+   "count": 1052,
    "link": true
   },
   "Python": {
    "slug": "python",
    "cat": "백엔드·언어",
-   "count": 991,
+   "count": 993,
    "link": true
   },
   "LLM·생성형 AI": {
@@ -52271,7 +52409,7 @@
   "경영기획·전략": {
    "slug": "corporate-strategy",
    "cat": "업무 영역 — 인사·경영",
-   "count": 706,
+   "count": 708,
    "link": true
   },
   "SQL·데이터 추출": {
@@ -52295,13 +52433,13 @@
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 566,
+   "count": 567,
    "link": true
   },
   "SAP·ERP": {
    "slug": "sap-erp",
    "cat": "업무 시스템",
-   "count": 556,
+   "count": 557,
    "link": true
   },
   "고객상담·CS": {
@@ -52325,7 +52463,7 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 463,
+   "count": 465,
    "link": true
   },
   "CI/CD·IaC": {
@@ -52337,19 +52475,19 @@
   "Java·Spring": {
    "slug": "java-spring",
    "cat": "백엔드·언어",
-   "count": 410,
-   "link": true
-  },
-  "계약·컴플라이언스": {
-   "slug": "contract-compliance",
-   "cat": "재무·회계·법무",
-   "count": 409,
+   "count": 412,
    "link": true
   },
   "C·C++": {
    "slug": "c-cpp",
    "cat": "백엔드·언어",
-   "count": 409,
+   "count": 411,
+   "link": true
+  },
+  "계약·컴플라이언스": {
+   "slug": "contract-compliance",
+   "cat": "재무·회계·법무",
+   "count": 410,
    "link": true
   },
   "서비스 기획·PO": {
@@ -52361,19 +52499,19 @@
   "장비 셋업·필드": {
    "slug": "equipment-field-service",
    "cat": "반도체 세부",
-   "count": 371,
-   "link": true
-  },
-  "제휴·사업개발": {
-   "slug": "business-development",
-   "cat": "영업·사업개발",
-   "count": 361,
+   "count": 372,
    "link": true
   },
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 355,
+   "count": 365,
+   "link": true
+  },
+  "제휴·사업개발": {
+   "slug": "business-development",
+   "cat": "영업·사업개발",
+   "count": 362,
    "link": true
   },
   "재무·자금": {
@@ -52403,7 +52541,7 @@
   "일본어": {
    "slug": "japanese",
    "cat": "어학",
-   "count": 296,
+   "count": 297,
    "link": true
   },
   "브랜드 마케팅": {
@@ -52436,22 +52574,22 @@
    "count": 267,
    "link": true
   },
+  "중국어": {
+   "slug": "chinese",
+   "cat": "어학",
+   "count": 266,
+   "link": true
+  },
   "Git·형상관리": {
    "slug": "git",
    "cat": "형상·협업 도구",
    "count": 266,
    "link": true
   },
-  "중국어": {
-   "slug": "chinese",
-   "cat": "어학",
-   "count": 260,
-   "link": true
-  },
   "물류·창고 운영": {
    "slug": "warehouse-logistics",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 252,
+   "count": 254,
    "link": true
   },
   "GA·퍼포먼스 마케팅": {
@@ -52463,13 +52601,13 @@
   "어카운트·거래처 관리": {
    "slug": "account-management",
    "cat": "업무 영역 — 영업·고객",
-   "count": 243,
+   "count": 244,
    "link": true
   },
   "영업기획·영업관리": {
    "slug": "sales-planning",
    "cat": "업무 영역 — 영업·고객",
-   "count": 242,
+   "count": 243,
    "link": true
   },
   "RDBMS": {
@@ -52529,7 +52667,7 @@
   "PLC·산업제어": {
    "slug": "plc",
    "cat": "임베디드·제어",
-   "count": 206,
+   "count": 207,
    "link": true
   },
   "B2B 영업": {
@@ -52556,16 +52694,16 @@
    "count": 186,
    "link": true
   },
+  "투자·M&A": {
+   "slug": "m-a",
+   "cat": "업무 영역 — 인사·경영",
+   "count": 180,
+   "link": true
+  },
   "ISMS·인증": {
    "slug": "isms",
    "cat": "보안",
    "count": 180,
-   "link": true
-  },
-  "투자·M&A": {
-   "slug": "m-a",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 179,
    "link": true
   },
   "메시징·스트리밍": {
@@ -52586,6 +52724,12 @@
    "count": 167,
    "link": true
   },
+  "설비보전·정비": {
+   "slug": "equipment-maintenance",
+   "cat": "업무 영역 — 생산·품질·설비",
+   "count": 166,
+   "link": true
+  },
   "결제·PG": {
    "slug": "payments",
    "cat": "금융·핀테크",
@@ -52596,12 +52740,6 @@
    "slug": "nodejs-typescript",
    "cat": "백엔드·언어",
    "count": 165,
-   "link": true
-  },
-  "설비보전·정비": {
-   "slug": "equipment-maintenance",
-   "cat": "업무 영역 — 생산·품질·설비",
-   "count": 164,
    "link": true
   },
   "보안 자격증": {
@@ -52619,13 +52757,13 @@
   "PMO·프로젝트관리": {
    "slug": "pmo",
    "cat": "인사·구매·운영",
-   "count": 159,
+   "count": 160,
    "link": true
   },
   "이커머스 운영": {
    "slug": "ecommerce-operations",
    "cat": "물류·유통 운영",
-   "count": 159,
+   "count": 160,
    "link": true
   },
   "RAG·검색증강": {
@@ -52679,7 +52817,7 @@
   "안전·보건 관리": {
    "slug": "safety-health",
    "cat": "품질·안전·인증",
-   "count": 142,
+   "count": 143,
    "link": true
   },
   "보안관제·SOC": {
@@ -52694,16 +52832,16 @@
    "count": 141,
    "link": true
   },
+  "CATIA·3D CAD": {
+   "slug": "catia-3d-cad",
+   "cat": "기구·해석",
+   "count": 140,
+   "link": true
+  },
   "서비스 QA·검수": {
    "slug": "qa",
    "cat": "업무 영역 — 제품·서비스",
    "count": 140,
-   "link": true
-  },
-  "CATIA·3D CAD": {
-   "slug": "catia-3d-cad",
-   "cat": "기구·해석",
-   "count": 137,
    "link": true
   },
   "대외협력·대관": {
@@ -52739,7 +52877,7 @@
   "기사 자격": {
    "slug": "engineer-license",
    "cat": "품질·안전·인증",
-   "count": 128,
+   "count": 129,
    "link": true
   },
   "언리얼 엔진": {
@@ -52775,13 +52913,13 @@
   "회로설계·PCB": {
    "slug": "circuit-design",
    "cat": "임베디드·제어",
-   "count": 117,
+   "count": 118,
    "link": true
   },
   "WMS·창고관리": {
    "slug": "wms",
    "cat": "물류·유통 운영",
-   "count": 117,
+   "count": 118,
    "link": true
   },
   "회계사": {
@@ -52835,7 +52973,7 @@
   "기타 외국어": {
    "slug": "other-languages",
    "cat": "어학",
-   "count": 107,
+   "count": 108,
    "link": true
   },
   "시설관리·FM": {
@@ -52847,7 +52985,7 @@
   "수출입·통관": {
    "slug": "trade-customs",
    "cat": "인사·구매·운영",
-   "count": 105,
+   "count": 106,
    "link": true
   },
   "ROS·로봇 SW": {
@@ -52928,6 +53066,12 @@
    "count": 95,
    "link": true
   },
+  "생산직·제조 현장": {
+   "slug": "production-operator",
+   "cat": "업무 영역 — 생산·품질·설비",
+   "count": 94,
+   "link": true
+  },
   "멀티모달·VLM": {
    "slug": "vlm",
    "cat": "LLM 세부",
@@ -52950,12 +53094,6 @@
    "slug": "webtoon-editing",
    "cat": "업무 영역 — 콘텐츠·언어",
    "count": 93,
-   "link": true
-  },
-  "생산직·제조 현장": {
-   "slug": "production-operator",
-   "cat": "업무 영역 — 생산·품질·설비",
-   "count": 92,
    "link": true
   },
   "Slack·사내 협업": {
@@ -52991,7 +53129,7 @@
   "수율·불량분석": {
    "slug": "yield-analysis",
    "cat": "반도체 공정·장비",
-   "count": 85,
+   "count": 86,
    "link": true
   },
   "SLAM·측위": {
@@ -53051,7 +53189,7 @@
   "영어 점수": {
    "slug": "english-score",
    "cat": "어학",
-   "count": 76,
+   "count": 77,
    "link": true
   },
   "품질경영 ISO": {
@@ -53162,6 +53300,12 @@
    "count": 67,
    "link": true
   },
+  "HBM·메모리 설계": {
+   "slug": "hbm",
+   "cat": "반도체 설계",
+   "count": 67,
+   "link": true
+  },
   "데이터 라벨링": {
    "slug": "data-labeling",
    "cat": "업무 영역 — 디자인·콘텐츠 (2026-11-02 추가)",
@@ -53176,12 +53320,6 @@
   },
   "FPGA": {
    "slug": "fpga",
-   "cat": "반도체 설계",
-   "count": 66,
-   "link": true
-  },
-  "HBM·메모리 설계": {
-   "slug": "hbm",
    "cat": "반도체 설계",
    "count": 66,
    "link": true
@@ -53228,6 +53366,12 @@
    "count": 62,
    "link": true
   },
+  "식각(Etch)": {
+   "slug": "etch",
+   "cat": "반도체 공정·장비",
+   "count": 62,
+   "link": true
+  },
   "머신비전": {
    "slug": "machine-vision",
    "cat": "로봇·비전",
@@ -53243,12 +53387,6 @@
   "드론·UAV": {
    "slug": "drone-uav",
    "cat": "로봇·비전",
-   "count": 59,
-   "link": true
-  },
-  "식각(Etch)": {
-   "slug": "etch",
-   "cat": "반도체 공정·장비",
    "count": 59,
    "link": true
   },
@@ -53288,6 +53426,12 @@
    "count": 54,
    "link": true
   },
+  "매니퓰레이터·모션제어": {
+   "slug": "motion-control",
+   "cat": "로봇·비전",
+   "count": 54,
+   "link": true
+  },
   "AMR·AGV": {
    "slug": "amr-agv",
    "cat": "로봇·비전",
@@ -53321,12 +53465,6 @@
   "비서·임원지원": {
    "slug": "executive-assistant",
    "cat": "업무 영역 — 운영·지원",
-   "count": 53,
-   "link": true
-  },
-  "매니퓰레이터·모션제어": {
-   "slug": "motion-control",
-   "cat": "로봇·비전",
    "count": 53,
    "link": true
   },
@@ -53372,6 +53510,12 @@
    "count": 48,
    "link": true
   },
+  "CAE·구조해석": {
+   "slug": "cae",
+   "cat": "기구·해석",
+   "count": 46,
+   "link": true
+  },
   "부동산·임대차": {
    "slug": "real-estate-leasing",
    "cat": "업무 영역 — 기타",
@@ -53384,6 +53528,12 @@
    "count": 46,
    "link": true
   },
+  "증착(CVD·PVD·ALD)": {
+   "slug": "cvd-pvd-ald",
+   "cat": "반도체 공정·장비",
+   "count": 45,
+   "link": true
+  },
   "인지(Perception)": {
    "slug": "perception",
    "cat": "ADAS 세부",
@@ -53393,12 +53543,6 @@
   "와이어링 하네스": {
    "slug": "wiring-harness",
    "cat": "자동차 부품·시스템",
-   "count": 45,
-   "link": true
-  },
-  "CAE·구조해석": {
-   "slug": "cae",
-   "cat": "기구·해석",
    "count": 45,
    "link": true
   },
@@ -53483,12 +53627,6 @@
   "모터 설계·제어": {
    "slug": "motor-control",
    "cat": "전력·배터리",
-   "count": 37,
-   "link": true
-  },
-  "증착(CVD·PVD·ALD)": {
-   "slug": "cvd-pvd-ald",
-   "cat": "반도체 공정·장비",
    "count": 37,
    "link": true
   },
@@ -53588,6 +53726,12 @@
    "count": 28,
    "link": true
   },
+  "모듈·팩 설계": {
+   "slug": "battery-pack-design",
+   "cat": "배터리 세부",
+   "count": 28,
+   "link": true
+  },
   "분석·이화학": {
    "slug": "analytical-chemistry",
    "cat": "바이오·제약·화학",
@@ -53597,12 +53741,6 @@
   "실시간 처리": {
    "slug": "stream-processing",
    "cat": "데이터 엔지니어링 세부",
-   "count": 27,
-   "link": true
-  },
-  "모듈·팩 설계": {
-   "slug": "battery-pack-design",
-   "cat": "배터리 세부",
    "count": 27,
    "link": true
   },
@@ -53648,15 +53786,21 @@
    "count": 24,
    "link": true
   },
+  "DFT·테스트": {
+   "slug": "dft",
+   "cat": "반도체 설계",
+   "count": 24,
+   "link": true
+  },
   "임상 교육·어플리케이션": {
    "slug": "clinical-application-specialist",
    "cat": "업무 영역 — 의료·바이오",
    "count": 23,
    "link": true
   },
-  "DFT·테스트": {
-   "slug": "dft",
-   "cat": "반도체 설계",
+  "플랜트 설계": {
+   "slug": "plant-design",
+   "cat": "건설·플랜트",
    "count": 22,
    "link": true
   },
@@ -53687,12 +53831,6 @@
   "전기공사·전계장": {
    "slug": "electrical-construction",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
-   "count": 21,
-   "link": true
-  },
-  "플랜트 설계": {
-   "slug": "plant-design",
-   "cat": "건설·플랜트",
    "count": 21,
    "link": true
   },
@@ -53738,6 +53876,12 @@
    "count": 18,
    "link": true
   },
+  "OLED·LCD 공정": {
+   "slug": "oled-lcd",
+   "cat": "디스플레이·광학",
+   "count": 18,
+   "link": true
+  },
   "공차·GD&T": {
    "slug": "gdt",
    "cat": "기구·해석",
@@ -53777,12 +53921,6 @@
   "세무사": {
    "slug": "tax-accountant",
    "cat": "전문 자격",
-   "count": 17,
-   "link": true
-  },
-  "OLED·LCD 공정": {
-   "slug": "oled-lcd",
-   "cat": "디스플레이·광학",
    "count": 17,
    "link": true
   },
@@ -53924,10 +54062,22 @@
    "count": 11,
    "link": true
   },
+  "전력반도체": {
+   "slug": "power-semiconductor",
+   "cat": "전력·배터리",
+   "count": 10,
+   "link": true
+  },
   "카메라·이미지 센서": {
    "slug": "camera-image-sensor",
    "cat": "ADAS 세부",
    "count": 10,
+   "link": true
+  },
+  "RF·안테나": {
+   "slug": "rf-antenna",
+   "cat": "임베디드·제어",
+   "count": 9,
    "link": true
   },
   "저전력 설계": {
@@ -53939,12 +54089,6 @@
   "분말야금·절삭공구": {
    "slug": "cutting-tools",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
-   "count": 9,
-   "link": true
-  },
-  "전력반도체": {
-   "slug": "power-semiconductor",
-   "cat": "전력·배터리",
    "count": 9,
    "link": true
   },
@@ -53963,12 +54107,6 @@
   "상용차·특장": {
    "slug": "commercial-vehicle",
    "cat": "자동차 부품·시스템 (추가)",
-   "count": 8,
-   "link": true
-  },
-  "RF·안테나": {
-   "slug": "rf-antenna",
-   "cat": "임베디드·제어",
    "count": 8,
    "link": true
   },
@@ -53993,6 +54131,12 @@
   "약가·급여 등재": {
    "slug": "drug-pricing-reimbursement",
    "cat": "업무 영역 — 의료·바이오",
+   "count": 7,
+   "link": true
+  },
+  "박막·소재 분석": {
+   "slug": "thin-film-analysis",
+   "cat": "반도체 세부",
    "count": 7,
    "link": true
   },
@@ -54041,12 +54185,6 @@
   "무기체계": {
    "slug": "weapon-systems",
    "cat": "항공·방산·조선",
-   "count": 4,
-   "link": true
-  },
-  "박막·소재 분석": {
-   "slug": "thin-film-analysis",
-   "cat": "반도체 세부",
    "count": 4,
    "link": true
   },
