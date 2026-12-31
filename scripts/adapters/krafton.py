@@ -124,7 +124,7 @@ def fetch(company):
             by_title.setdefault(_key(j["title"]), []).append((board, j))
         time.sleep(0.5)
 
-    picked, opened, out_kr, sep = {}, 0, 0, 0
+    picked, opened, out_kr, sep, apart = {}, 0, 0, 0, []
     for no, title in rows:
         hit = [x for x in by_title.get(_key(title), []) if x[1]["id"] not in picked]
         if hit:
@@ -139,12 +139,13 @@ def fetch(company):
             board = m.group(1).lower()
             if board in skip:
                 sep += 1
+                apart.append(f"{board}/{m.group(2)}")
                 continue
             if board not in boards:
                 read(board)
             j = boards[board].get(f"greenhouse-{board}-{m.group(2)}")
             if j is None:
-                lost.append(title)
+                lost.append(f"{title} ({board}/{m.group(2)})")
                 continue
         if not greenhouse.KOREA.search(j["location"] or ""):
             out_kr += 1
@@ -154,7 +155,9 @@ def fetch(company):
     print(f"      · 크래프톤: 홈페이지 {len(rows)}건 · 보드 {({b: len(v) for b, v in boards.items()})} · 상세 {opened}번 열음 "
           f"→ 한국 공고 {len(picked)}건 (해외 {out_kr}건·따로 담는 보드 {sep}건 제외)")
     if lost:
-        print(f"      · 크래프톤: 원문을 찾지 못한 공고 {len(lost)}건: {lost[:3]}")
+        print(f"      · 크래프톤: 원문을 찾지 못한 공고 {len(lost)}건: {lost[:10]}")
+    if apart:
+        print(f"      · 크래프톤: 따로 담는 보드 {apart[:10]}")
     if rows and len(lost) > len(rows) / 2:
         raise RuntimeError(f"공고 {len(rows)}건 중 {len(lost)}건의 원문을 찾지 못했습니다. 상세 화면 구조가 바뀌었는지 보세요.")
     return list(picked.values())
