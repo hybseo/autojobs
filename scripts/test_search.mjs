@@ -182,4 +182,20 @@ assert.ok(seek('경기 광주', '물류', { tags: ['경기 광주'] }) && !seek(
 assert.ok(!seek('sk on', '담당자', { co: 'SK telecom', slug: 'sk-on' }) && seek('sk on', '담당자', { co: 'SK on', slug: 'sk-on' }));
 assert.equal(conditionLine('<p>※ 지원 시 포트폴리오 필수 제출</p>', { quals: [] }), '포트폴리오 제출 필수'); assert.equal(conditionLine('<p>자유양식의 이력서(필수), 포트폴리오를 첨부</p><p>일부 포지션에서는 포트폴리오 제출이 필수입니다.</p>', { quals: [] }), '');
 assert.ok(!role('임상병리사 채용').includes('clinical') && role('임상시험 모니터링').includes('clinical'));
+/* 셋째 점검(많이 치는 말 329개): 두 이름을 함께 적은 태그, 직무 이름에 걸리던 말, 회사 이름 속 글자 */
+const askFor = (q, title, { co = "회사", roles = [], tags = [], quals = [], duties = [] }) => matcher(q)([title, co, co, '', '서울', '경력', toolWords(title, { quals, duties })].concat(tags), roles, '', []);
+const cad = { tags: ['CATIA·3D CAD'], quals: ['SolidWorks 사용 경험'] };
+assert.ok(!askFor('카티아', '기구 설계', cad) && askFor('솔리드웍스', '기구 설계', cad) && askFor('catia', '기구 설계', { tags: ['CATIA·3D CAD'], quals: ['CATIA V5 능숙'] }));
+assert.ok(askFor('카티아', '기구 설계', { tags: ['CATIA·3D CAD'] }));                 // 본문에 이름이 없으면 태그를 믿습니다
+assert.ok(!askFor('sap', '회계', { tags: ['SAP·ERP'], quals: ['더존 사용'] }) && askFor('erp', '회계', { tags: ['SAP·ERP'], quals: ['더존 사용'] }));
+assert.ok(!askFor('스프링', '서버', { roles: ['백엔드'], tags: ['Java·Spring'], quals: ['Kotlin 경험'] }) && !askFor('자금', '상품기획', { tags: ['재무·자금'], duties: ['재무 분석'] }));
+assert.ok(!askFor('카티아', '이커머스', { tags: ['C#·.NET'] }) && askFor('로봇', '개발', { tags: ['ROS·로봇 SW'], quals: ['ROS2'] }));
+for (const [q, title, o] of [['일반사무', '구매부문 사무행정보조', {}], ['무역사무', '수출입 행정 지원', {}], ['조리사', '구내식당 조리직(찬모)', {}], ['은행원', '피크타이머(초단시간근로 텔러)', {}], ['쿠팡물류', '물류 데이터 분석', { co: '쿠팡' }], ['테스터', 'QA Tester', {}],
+  ['제품 디자이너', '프로덕트 디자이너', {}], ['연구원', 'AI Researcher', {}], ['생산기술', 'Engineer II, Manufacturing Engineering', {}], ['품질보증', 'QA팀 경력직', {}], ['sre', 'Senior Site Reliability Engineer', {}], ['게임클라이언트', '[게임] 클라이언트 프로그래머', {}], ['홍보', '인플루언서 마케팅(PR)', {}],
+  ['dba', 'Database Engineer', {}], ['게임 개발자', '[리니지W] 게임 서버 프로그래머', { co: 'NC', roles: ['게임개발'] }], ['cs', 'CS 매니저', {}], ['개발자', '게임 서버 프로그래머', {}]]) assert.ok(askFor(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
+for (const [q, title, o] of [['dba', '인재DB 공고', { co: 'DB하이텍' }], ['클라우드 엔지니어', '[메가존클라우드] AI Research Engineer', { co: '메가존클라우드', roles: ['AI·머신러닝'] }], ['게임 개발자', '전투 기획자', { co: 'NC', roles: ['게임개발'] }], ['devops', '네트워크 운영 담당자', { roles: ['인프라·DevOps'] }],
+  ['cs', 'Chief Strategy Officer (CSO)', { tags: ['고객상담·CS'] }], ['서버 개발자', 'Security Engineer', { roles: ['보안'], tags: ['리눅스·서버 운영'] }], ['웹디자이너', '[네이버웹툰] Marketing Design', { co: '네이버웹툰', roles: ['마케팅'] }], ['기획', 'China Sales', { tags: ['영업기획·영업관리'] }], ['드라이버', 'F/W개발 서보드라이버', {}],
+  ['게임 개발자', '백엔드 개발자', { co: '키다리스튜디오', roles: ['백엔드'] }], ['브랜드 마케터', '브랜드디자인', { roles: ['디자인'], tags: ['브랜드 마케팅'] }]]) assert.ok(!askFor(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+assert.ok(!/cpa/.test(toolWords('x', { quals: ['ROAS, CPA, CTR 지표 분석'] })) && /cpa/.test(toolWords('x', { prefs: ['CPA 보유자'] })) && !/ga4/.test(toolWords('GA 총무', { duties: ['GA 업무'] })) && /ga4/.test(toolWords('x', { quals: ['GA, Amplitude 사용'] })) && !/unity/.test(toolWords('x', { quals: ['Databricks Unity Catalog'] })));
+assert.equal(conditionLine('<p>외국 국적의 경우</p><p>3) 해외출장 시 비자 발급에 결격사유가 없으신 분</p>', { quals: [] }), '');
 console.log('검색어 맞추기: 모두 통과');

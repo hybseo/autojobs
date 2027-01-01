@@ -388,7 +388,7 @@ async function newJobs(env, b) {
       const roleList = Array.isArray(j.role) ? j.role.map(String) : [];
       const tagList = Array.isArray(j.tag) ? j.tag.map(String) : [];
       // 맞추는 규칙도 사이트 검색과 같은 파일(src/search.js)을 씁니다 (2026-12-27).
-      const cells = [title, co, clean(j.name, 80), clean(j.alias, 120), clean(j.loc, 80), clean(j.car, 20), clean(j.kw, 200)].concat(tagList);
+      const cells = [title, co, clean(j.name, 80), clean(j.alias, 120), clean(j.loc, 80), clean(j.car, 20), clean(j.kw, 600)].concat(tagList);
       const spots = `${clean(j.lo, 200)} ${slugWords(clean(j.slug, 80))}`; // 요약의 근무지 칸에서 읽은 동네 이름 (2027-01-01, 사이트 검색과 같게)
       // 팔로우한 기업
       const fs = await db.prepare('SELECT user_id FROM follows WHERE company_slug = ?1').bind(clean(j.slug, 80)).all();
