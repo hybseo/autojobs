@@ -36,11 +36,25 @@ const TOOLS = [
   ['azure', /\bazure\b|애저/i], ['gcp', /\bGCP\b|google\s*cloud|구글\s*클라우드/i], ['react', /\breact(?:\.?js)?\b|리액트/i], ['next.js', /next\.?js|넥스트\s*js/i], ['vue', /\bvue(?:\.?js)?\b|nuxt/i],
   ['android', /android|안드로이드/i], ['ios', /\bios\b/i], ['swift', /\bswift(?:ui)?\b/i], ['c#', /\bC#|C\s*샵/i], ['.net', /\.net\b|닷넷/i], ['c++', /\bC\+\+|C\/C\+\+/i], ['graphql', /graphql/i], ['grpc', /\bgrpc\b/i], ['html', /\bhtml5?\b/i], ['css', /\bcss3?\b/i],
   ['inventor', /\binventor\b|인벤터/i], ['simulink', /simulink|시뮬링크/i], ['rtl', /\bRTL\b/], ['verilog', /verilog|베릴로그/i], ['salesforce', /salesforce|세일즈포스/i], ['crm', /\bCRM\b/], ['ros', /\bROS\s*[12]?\b/],
+  /* 외국어·자격증·도구 (넷째 점검): 공고에는 있는데 검색으로는 안 나오던 말 */
+  ['베트남어', /베트남어|vietnamese/i], ['독일어', /독일어|\bgerman\b/i], ['스페인어', /스페인어|spanish/i], ['프랑스어', /프랑스어|불어(?![가-힣])|\bfrench\b/i], ['태국어', /태국어|\bthai\b/i], ['러시아어', /러시아어|\brussian\b/i], ['인도네시아어', /인도네시아어|indonesian/i], ['아랍어', /아랍어|arabic/i],
+  ['이탈리아어', /이탈리아어|\bitalian\b/i], ['포르투갈어', /포르투갈어|portuguese/i], ['헝가리어', /헝가리어|hungarian/i], ['폴란드어', /폴란드어|\bpolish\b(?=[^\n]{0,20}(?:language|speak|fluen))/i], ['튀르키예어', /튀르키예어|터키어|turkish/i],
+  ['정보보안기사', /정보보안\s*(?:산업)?기사/], ['환경기사', /(?:수질|대기|폐기물|토양)?(?:처리|환경)\s*(?:산업)?기사/], ['소방설비기사', /소방(?:설비)?\s*(?:산업)?기사|소방설비사/], ['컴활', /컴활|컴퓨터\s*활용\s*(?:능력|자격)/], ['건축기사', /건축(?:설비)?\s*(?:산업)?기사/], ['토목기사', /토목\s*(?:산업)?기사/], ['가스기사', /가스\s*(?:산업)?기사/],
+  ['위험물', /위험물\s*(?:산업기사|기능사|기능장|안전관리자|자격|취급)/], ['품질경영기사', /품질(?:경영|관리)\s*(?:산업)?기사/], ['화공기사', /화공\s*(?:산업)?기사/], ['일반기계기사', /기계(?:설계|설비)?\s*(?:산업)?기사/], ['전자기사', /전자\s*(?:산업)?기사/], ['공조냉동', /공조\s*냉동/], ['에너지관리기사', /에너지관리\s*(?:산업)?기사/],
+  ['사회복지사', /사회복지사/], ['공인노무사', /노무사/], ['세무사', /세무사/], ['변리사', /변리사/], ['관세사', /관세사/], ['공인중개사', /공인중개사/], ['보험계리사', /계리사/], ['cfa', /\bCFA\b/], ['frm', /\bFRM\b/], ['ccna', /\bCCNA\b/i], ['ccnp', /\bCCNP\b/i], ['sqld', /\bSQLD\b/i], ['adsp', /\bADsP\b/i], ['텝스', /텝스|\bTEPS\b/i],
+  ['초대졸', /초대졸|전문대|전문학사/], ['고졸', /고졸|고등학교\s*졸업|고교\s*졸업/], ['석사', /석사\s*(?:학위\s*)?(?:이상|급|학위|졸업)|석·박사|master[’']?s/i], ['박사', /박사\s*(?:학위\s*)?(?:이상|급|학위|졸업|과정)|석·박사|\bph\.?\s?d/i],
+  ['altium', /altium|알티움/i], ['orcad', /\borcad\b/i], ['pads', /\bPADS\b/], ['allegro', /\ballegro\b/i], ['canoe', /\bCANoe\b/i], ['canape', /\bCANape\b/i], ['cadence', /\bcadence\b/i], ['virtuoso', /\bvirtuoso\b/i], ['hfss', /\bHFSS\b/i], ['abaqus', /abaqus/i], ['labview', /labview|랩뷰/i], ['eplan', /\beplan\b/i], ['revit', /\brevit\b|레빗/i], ['bim', /\bBIM\b/],
+  ['minitab', /minitab|미니탭/i], ['spss', /\bSPSS\b/i], ['sas', /\bSAS\b/], ['고분자', /고분자|polymer/i], ['zbrush', /zbrush|지브러시/i], ['substance', /substance\s*(?:3d|painter|designer)|섭스턴스/i], ['houdini', /houdini|후디니/i], ['spine', /\bspine\b(?=[^\n]{0,30}(?:애니|2d|툴|live))|스파인/i], ['cinema4d', /cinema\s*4d|\bC4D\b|시네마\s*4D/i], ['midjourney', /midjourney|미드저니/i],
+  ['github', /github|깃허브/i], ['gitlab', /gitlab/i], ['jenkins', /jenkins|젠킨스/i], ['grafana', /grafana|그라파나/i], ['prometheus', /prometheus|프로메테우스/i], ['datadog', /datadog|데이터독/i], ['splunk', /splunk|스플렁크/i], ['hadoop', /hadoop|하둡/i], ['hive', /\bhive\b/i], ['databricks', /databricks|데이터브릭스/i], ['dbt', /\bdbt\b/], ['mlflow', /mlflow/i], ['kubeflow', /kubeflow/i],
+  ['langchain', /langchain|랭체인/i], ['langgraph', /langgraph/i], ['opencv', /opencv/i], ['tensorrt', /tensorrt/i], ['ros2', /\bROS\s*2\b/i], ['gazebo', /\bgazebo\b/i], ['yocto', /\byocto\b/i], ['rtos', /rtos/i], ['qt', /\bQt\b/], ['mfc', /\bMFC\b/], ['wpf', /\bWPF\b/i], ['jsp', /\bJSP\b/i], ['전자정부', /전자정부\s*(?:표준)?\s*프레임|e-?gov\s*frame/i], ['mybatis', /mybatis/i], ['nestjs', /nest\.?js/i],
+  ['svelte', /svelte/i], ['angular', /angular/i], ['jquery', /jquery/i], ['three.js', /three\.?js/i], ['webgl', /webgl/i], ['compose', /jetpack\s*compose/i], ['hmi', /\bHMI\b/], ['scada', /\bSCADA\b/i], ['plc', /\bPLC\b/], ['siem', /\bSIEM\b/], ['edr', /\bEDR\b/], ['방화벽', /방화벽|firewall/i], ['hubspot', /hubspot|허브스팟/i], ['amplitude', /\bamplitude\b|앰플리튜드/i], ['braze', /\bbraze\b|브레이즈/i], ['appsflyer', /apps\s*flyer|앱스플라이어/i],
   ['nlp', /\bNLP\b|자연어\s*처리|자연어\s*이해/i], ['gpt', /gpt/i], ['toeic', /toeic|토익/i], ['opic', /\bopic\b|오픽/i],
 ];
-/* 하는 일에 적혀 있을 때만 넣는 말. 자격요건의 「건축 전공」·「재무제표 이해」까지 넣으면 엉뚱한 공고가 나옵니다. */
+/* 하는 일에 적혀 있을 때만 넣는 말. 태그를 믿을지 정하는 데만 씁니다(src/search.js DUTY_TAG). 자격요건의 「건축 전공」·「재무제표 이해」까지 넣으면 엉뚱한 공고가 나옵니다. */
 const DUTIES = [
-  ['재무', /재무\s*(?:기획|관리|모델|분석|회계|전략|보고|담당|팀|제표\s*작성)|\bFP&A\b/i], ['자금', /자금\s*(?:관리|운용|운영|계획|수지|집행|조달|팀|담당|업무|일보)|\btreasury\b/i], ['건축', /건축\s*(?:설계|시공|공사|사업|현장|구조|마감|허가|인허가|담당|물|기획)|architectural/i], ['토목', /토목|civil\s+engineer/i], ['생산관리', /생산\s*(?:관리|계획)|production\s*(?:planning|control|management)/i], ['공정관리', /공정\s*관리|process\s*control/i],
+  ['~구매', /구매\s*(?:관리|업무|담당|계약|전략|기획|원가|협상|조달|팀|부서|발주|프로세스|품의|정책|단가|·)|자재\s*(?:구매|조달|수급)|조달|소싱|procurement|purchas/i], ['~scm', /\bSCM\b|공급망|supply\s*chain|수급|S&OP|수요\s*예측/i],
+  ['~대외협력', /대외\s*협력|대관|정책\s*(?:대응|협력)|public\s*affairs|government\s*(?:relations|affairs)|국회|정부\s*기관/i],
+  ['~재무', /재무\s*(?:기획|관리|모델|분석|회계|전략|보고|담당|팀|제표\s*작성)|\bFP&A\b/i], ['~자금', /자금\s*(?:관리|운용|운영|계획|수지|집행|조달|팀|담당|업무|일보)|\btreasury\b/i], ['~건축', /건축\s*(?:설계|시공|공사|사업|현장|구조|마감|허가|인허가|담당|물|기획)|architectural/i], ['~토목', /토목|civil\s+engineer/i], ['~생산관리', /생산\s*(?:관리|계획)|production\s*(?:planning|control|management)/i], ['~공정관리', /공정\s*관리|process\s*control/i],
 ];
 export const toolWords = (title, s) => {
   const x = s || {};

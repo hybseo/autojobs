@@ -198,4 +198,16 @@ for (const [q, title, o] of [['dba', '인재DB 공고', { co: 'DB하이텍' }], 
   ['게임 개발자', '백엔드 개발자', { co: '키다리스튜디오', roles: ['백엔드'] }], ['브랜드 마케터', '브랜드디자인', { roles: ['디자인'], tags: ['브랜드 마케팅'] }]]) assert.ok(!askFor(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
 assert.ok(!/cpa/.test(toolWords('x', { quals: ['ROAS, CPA, CTR 지표 분석'] })) && /cpa/.test(toolWords('x', { prefs: ['CPA 보유자'] })) && !/ga4/.test(toolWords('GA 총무', { duties: ['GA 업무'] })) && /ga4/.test(toolWords('x', { quals: ['GA, Amplitude 사용'] })) && !/unity/.test(toolWords('x', { quals: ['Databricks Unity Catalog'] })));
 assert.equal(conditionLine('<p>외국 국적의 경우</p><p>3) 해외출장 시 비자 발급에 결격사유가 없으신 분</p>', { quals: [] }), '');
+/* 넷째 점검(새 말 356개): 지역 묶음·연차·외국어·자격증·산업 이름 + 회사·영문에 붙여 쓴 말 */
+const at4 = (q, title, { co = '회사', place = '서울', car = '경력', roles = [], tags = [], quals = [], duties = [], inds = [], y = 0 } = {}) => matcher(q)([title, co, co, '', place, car, toolWords(title, { quals, duties })].concat(tags), roles, '', inds, y);
+assert.ok(at4('충청도', 'x', { place: '충남 천안' }) && at4('경상도', 'x', { place: '부산' }) && at4('전라도', 'x', { place: '광주' }) && !at4('전라도', 'x', { place: '경기 광주' }) && at4('수도권', 'x', { place: '인천' }) && !at4('수도권', 'x', { place: '부산' }));
+assert.ok(at4('3년차 마케터', '마케터', { roles: ['마케팅'], y: 3 }) && !at4('3년차', 'x', { y: 5 }) && !at4('3년차', 'x', { y: 0 }) && at4('10년 이상', 'x', { y: 12 }) && !at4('10년 이상', 'x', { y: 5 }));
+assert.ok(at4('베트남어', '생산관리', { quals: ['베트남어 가능자'] }) && at4('정보보안기사', '보안', { quals: ['정보보안기사 자격 보유'] }) && at4('컴활', '사무', { quals: ['컴퓨터활용능력 1급'] }) && at4('초대졸', 'x', { quals: ['전문학사 이상'] }));
+assert.ok(at4('제약 회사', 'x', { inds: ['제약바이오'] }) && at4('게임 회사', '회계', { co: '크래프톤' }) && !at4('게임 회사', '회계', { co: '하이브', inds: ['게임·엔터·미디어'] }) && at4('신입사원', 'x', { car: '신입' }) && at4('경력직', 'x'));
+for (const [q, title, o] of [['aws엔지니어', '클라우드 엔지니어', { tags: ['AWS'] }], ['react프론트엔드', '웹 개발', { roles: ['프론트엔드'], quals: ['React 경험'] }], ['용인반도체', '반도체 장비', { place: '경기 용인' }], ['시니어', 'Sr. Engineer', {}], ['팀장', 'Data ML Team Lead', {}], ['조달', 'Procurement Specialist', {}], ['디지탈 마켓터', '디지털 마케터', {}], ['화장품 마케팅', '브랜드 마케터', { co: '에이피알', roles: ['마케팅'] }],
+  ['구매', '자재 담당', { tags: ['구매·SCM'], duties: ['구매 단가 협상'] }], ['공정기술', 'Process Engineer', {}]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
+for (const [q, title, o] of [['구매', '뷰티 MD', { tags: ['구매·SCM'], duties: ['공급망 협력사 관리'] }], ['재무', '회계', { tags: ['재무·자금'], duties: ['자금 관리'] }], ['기자', '전기자전거 정비', {}], ['텔러', 'Storyteller', {}], ['제약 영업', '국내 영업', { co: '덴티움', roles: ['영업'], inds: ['제약바이오'] }], ['데이터', '보안 정책', { tags: ['SQL·데이터 추출'] }]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+assert.ok(!at4('~구매', 'x', { duties: ['구매 관리'] }));
+assert.equal(conditionLine('<p>※ 포트폴리오 제출 必</p>', { quals: [] }), '포트폴리오 제출 필수');
+assert.ok(!tagged('CATIA·3D CAD', '설계\nAutoCAD 활용') && tagged('CATIA·3D CAD', '설계\nSolidWorks 활용'));
 console.log('검색어 맞추기: 모두 통과');

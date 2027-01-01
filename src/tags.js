@@ -102,7 +102,7 @@ export const TAGS = [
   ]],
   ['기구·해석', [
     // Inventor·Creo 는 낱말 경계를 둡니다 — 「inventory」에 붙던 8건 (2026-12-16 점검)
-    ['CATIA·3D CAD', /CATIA|SolidWorks|\bNX\b(?!\s*·?\s*Turborepo)|\bCreo\b|\bInventor\b|AutoCAD/i],
+    ['CATIA·3D CAD', /CATIA|SolidWorks|\bNX\b(?!\s*·?\s*Turborepo)|\bCreo\b|\bInventor\b|3D\s*CAD|Autodesk\s*Fusion/i],
     ['금형·사출', /금형|사출|프레스|다이캐스팅/i],
     ['CAE·구조해석', /(?<!Encoding\()\bCAE\b|구조\s*해석|ANSYS|Abaqus|내구\s*해석|진동\s*해석/i],
     ['열·유동 해석', /열\s*해석|\bCFD\b|유동\s*해석|방열\s*설계|Ansys\s*Fluent|\bStar-?CCM\b|열유동/i],
