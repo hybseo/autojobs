@@ -67,9 +67,6 @@
   var q = document.getElementById('q');
   var top = document.querySelector('header.top');
   if (!q || !q.form || !top) return;
-  /* 시험 중: 주소에 sugg=test 를 붙여 연 창에서만 켜집니다 (화면을 확인한 뒤 이 세 줄을 지웁니다) */
-  try { if (/[?&]sugg=test/.test(location.search)) sessionStorage.setItem('sj_sugg', '1'); } catch (e) { /* 무시 */ }
-  try { if (!sessionStorage.getItem('sj_sugg')) return; } catch (e) { return; }
   var companies = location.pathname.indexOf('/companies') === 0;
   var items = null; var loading = false; var box = null; var shown = []; var on = -1; var timer = null;
 
