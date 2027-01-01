@@ -193,6 +193,29 @@ def save_reviewed(doc):
         "{\n" + head + ',\n"jobs": {\n' + ",\n".join(rows) + "\n}\n}\n", encoding="utf-8")
 
 
+HEADS = ("지원", "우대", "자격", "담당", "전형")
+
+
+def unglue(s, job):
+    """「시스템 기획 지원」 → 「시스템 기획」. 본문 다음 줄의 머리글 「지원자격」의 앞 낱말이 업무 끝에 붙은 것을 뗍니다.
+
+    2027-01-01 에 34건이 그랬습니다. 직접 하는 일이 거드는 일처럼 읽혔습니다.
+    """
+    rows = [(norm(x), x) for x in re.split(r"[\n\r]+", "\n".join(lines(job.get("description")))) if norm(x)]
+    n = 0
+    for f in ("duties", "quals", "prefs"):
+        for k, x in enumerate(s.get(f) or []):
+            head, _, last = x.rpartition(" ")
+            if last not in HEADS or len(norm(head)) < 6:
+                continue
+            tail = norm(head)[-10:]
+            if any(a.endswith(tail) and b.startswith(last) and len(b) < 24 for (a, _), (b, _) in zip(rows, rows[1:])) \
+                    and not any(tail + last in a for a, _ in rows):
+                s[f][k] = head
+                n += 1
+    return n
+
+
 def load(name, default):
     p = DATA / name
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -214,6 +237,8 @@ def main():
     O = old["old"]
     rev = load("reviewed.json", {"jobs": {}})
     R = rev["jobs"]
+
+    glued = sum(unglue(S[j["id"]], j) for j in jobs if j["id"] in S and not S[j["id"]].get("skip"))
 
     common = common_lines(jobs)
     all_ids = {j["id"] for j in raw["jobs"]}
@@ -252,6 +277,8 @@ def main():
           + f" · 새 요약을 기다리는 공고 {len(O)}건")
     for _, i, why, _ in moves[:MAX][:10]:
         print(f"      {why}  {i}")
+    if glued:
+        print(f"  · 다음 머리글이 붙은 요약 {glued}곳을 바로잡습니다")
     if gone:
         print(f"  · 본문이나 제목이 바뀌었거나 내린 공고의 읽고 적은 값 {gone}건을 지웁니다")
     if dry:

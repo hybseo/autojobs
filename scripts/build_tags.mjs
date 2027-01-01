@@ -47,7 +47,7 @@ import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
-const { TAGS, tagHit } = await import(path.join(ROOT, 'src/tags.js'));
+const { TAGS, tagHit, titleTags } = await import(path.join(ROOT, 'src/tags.js'));
 const { reviewTags } = await import(path.join(ROOT, 'src/reviewed.js'));
 const REVIEWED = (() => { try { return read('src/data/reviewed.json').jobs || {}; } catch { return {}; } })();   // 본문과 대조해 확인한 태그
 const SLUG = read('src/data/tag-slug.json').slug;
@@ -88,7 +88,9 @@ for (const j of jobs) {
   const s = summaries[j.id];
   const v = REVIEWED[j.id];
   if (!s || s.skip) {
-    if (v && v.at) { hit.set(j.id, v.at); for (const n of v.at) count.set(n, (count.get(n) || 0) + 1); }
+    /* 본문이 없어 요약도 없는 공고는 제목만 봅니다 (src/tags.js titleTags) */
+    const t = reviewTags(titleTags(j.title), v);
+    if (t.length) { hit.set(j.id, t); for (const n of t) count.set(n, (count.get(n) || 0) + 1); }
     continue;
   }
   withSum++;

@@ -482,6 +482,13 @@ class Audit(unittest.TestCase):
         self.assertEqual(why(old.replace("서버를", "서버 를")), "")     # 띄어쓰기만 고친 것
         self.assertEqual(stale_summaries.verdict(base, {"id": "x", "companySlug": "c", "description": ""}, summary, {}), "")  # 본문을 못 받은 날
 
+    def test_unglue(self):
+        """다음 줄 머리글 「지원자격」의 「지원」이 업무 끝에 붙은 것만 뗍니다."""
+        job = {"description": "<p>담당업무</p><p>- 대화씬 제작 툴 관련 시스템 기획</p><p>지원자격</p><p>- 경력 3년 이상</p><p>- 행사 운영 지원</p>"}
+        s = {"duties": ["대화씬 제작 툴 관련 시스템 기획 지원", "행사 운영 지원"]}
+        self.assertEqual(stale_summaries.unglue(s, job), 1)
+        self.assertEqual(s["duties"], ["대화씬 제작 툴 관련 시스템 기획", "행사 운영 지원"])
+
     def test_reviewed_dropped(self):
         """읽고 적은 값은 그때의 본문·제목에만 맞습니다. 바뀌면 지우고, 회사 이름만 남깁니다."""
         mark = stale_summaries.title_mark

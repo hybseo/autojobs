@@ -4,7 +4,7 @@ import { matcher, searchAlias, slugWords } from '../src/search.js';
 import { placeLabel, placeWords, spotsOf, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
 import { PLACE_FIXED } from '../src/place-fixed.js';
 import { rolesOf } from '../src/roles.js';
-import { TAGS, tagHit } from '../src/tags.js';
+import { TAGS, tagHit, titleTags } from '../src/tags.js';
 import { abroadLabel, abroadOf, abroadWords } from '../src/abroad.js';
 import { isTemp, minYears } from '../src/years.js';
 import { betterOf, dupKeys } from '../src/dup.js';
@@ -219,4 +219,9 @@ for (const [q, title, o] of [['보험회사', '연구원', { co: '코오롱생�
 for (const [q, title, o] of [['서울 근무', 'x', { place: '서울' }], ['서울근무', 'x', { place: '서울' }], ['회계사원', '회계 담당', {}], ['마케팅직', '마케팅 담당자', {}], ['영업대표', '국내 영업', {}], ['에칭', 'Etch Process Engineer', {}], ['웹프론트', '프론트엔드 개발자', {}], ['그라파나', 'x', { quals: ['Grafana 운영'] }], ['앤서블', 'x', { quals: ['Ansible 자동화'] }], ['쇼피', 'x', { duties: ['쇼피 입점 운영'] }], ['오픈스택', 'x', { quals: ['OpenStack 운영 경험'] }],
   ['케뱅', 'x', { co: '케이뱅크' }], ['CLS', '[쿠팡로지스틱스서비스] 운영', { co: '쿠팡' }], ['니케', 'x', { co: '시프트업' }], ['CSE', 'Customer Engineer', {}], ['TPM', 'Technical Program Manager', {}], ['AE', 'Account Executive', {}], ['정규직 전환', '전환형 인턴', {}], ['금형설계', '금형 설계 담당', {}], ['해외사업', '글로벌 사업개발 매니저', {}], ['양산', 'x', { place: '경남 양산' }], ['야간근무', '가격 검수 심야 운영', {}]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
 for (const [q, title, o] of [['니케', '커뮤니케이션 담당', {}], ['자이', 'UX 디자이너', {}], ['카이', 'x', { co: '스카이랩스' }], ['모레', 'x', { co: '아모레퍼시픽' }], ['양산', '양산 품질 엔지니어', {}], ['세븐일레븐', 'x', { co: 'GS리테일' }], ['오픈스택', 'x', { tags: ['가상화·오픈스택'] }], ['임상개발', '허가 담당자 (개발본부)', { tags: ['임상·인허가'] }], ['해외사업', '품질관리', { place: '해외 베트남' }]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+assert.deepEqual(titleTags('[일동제약] 병·의원영업 포지션 채용(수도권)'), ['제약영업·MR']); assert.deepEqual(titleTags('경력사원 수시채용'), []);
+/* 일곱째 점검(새 말 300개) */
+for (const [q, title, o] of [['바텍', 'x', { co: '바텍' }], ['치과', 'x', { co: '덴티움' }], ['대졸', 'x', { quals: ['학사 이상'] }], ['전문대졸', 'x', { quals: ['초대졸 이상'] }], ['컴파일러', 'NPU Compiler', {}], ['재무기획', 'FP&A Manager', {}], ['풀스택 개발자', 'Full-Stack Engineer', {}], ['법인영업', 'B2B 영업 담당', {}], ['채용형 인턴', '채용연계형 인턴', {}], ['파트장', '파트리더', {}], ['accounting', '회계 담당', {}], ['ISO 9001', 'x', { quals: ['ISO 9001 심사 대응'] }], ['패션 마케팅', '브랜드 마케터', { co: '무신사' }], ['구디', 'x', { place: '서울 구로디지털단지' }]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
+for (const [q, title, o] of [['바텍', 'x', { co: '덴티움' }], ['덴티움', 'x', { co: '바텍' }], ['redis', 'x', { co: '플레디스 엔터테인먼트' }], ['환경기사', 'x', { quals: ['정보처리기사'] }], ['대졸', 'x', { quals: ['초대졸 이상'] }], ['테크니컬 아티스트', '서버 TA', {}]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+assert.ok(matcher('캘리포니아')(['x', '회사', '회사', '', '해외', '경력', ''], [], '미국 서니베일 sunnyvale', [], 0));
 console.log('검색어 맞추기: 모두 통과');

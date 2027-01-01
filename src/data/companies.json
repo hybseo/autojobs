@@ -334,6 +334,11 @@
    "industry": [
     "자동차부품"
    ],
+   "affiliateIndustry": {
+    "HMG AI 팩토리": [
+     "IT"
+    ]
+   },
    "enabled": true,
    "note": "그리팅 자체 도메인. 차량SW·IT"
   },
@@ -2111,6 +2116,11 @@
    "industry": [
     "IT"
    ],
+   "affiliateIndustry": {
+    "이스트게임즈": [
+     "게임·엔터·미디어"
+    ]
+   },
    "enabled": true,
    "note": "줌닷컴 등 포털"
   },
@@ -5414,7 +5424,7 @@
    "ats": "greeting",
    "code": "sianalytics",
    "industry": [
-    "중공업·화학·소재"
+    "IT"
    ],
    "enabled": true,
    "note": "위성영상 분석 AI. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 11건."
