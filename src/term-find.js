@@ -13,7 +13,7 @@ export const FIND = {
   uds: /\bUDS\b|차량\s*진단|진단\s*통신/,
   hils: /\bHILS?\b|\bSILS\b|\bSIL\b\s*[\/,]|hardware[-\s]*in[-\s]*the[-\s]*loop/i,
   인포테인먼트: /인포테인먼트|infotainment|\bIVI\b|\bAVNT?\b/i,
-  ecu: /\bECUs?\b|차량용?\s*제어기/,
+  ecu: /\bECUs?\b|(?:차량|자동차|전장)[^\n.]{0,14}제어기|제어기\s*또는\s*차량|통합\s*제어기|제어기[^\n.]{0,4}\((?:ECU|VCU)/,
   qnx: /\bQNX\b/i,
   ota: /\bF?OTA\b(?=[^\n]{0,25}(?:업데이트|update|릴리[즈스]|배포|패키징|프로세스|롤백|체계|기능|검증|신뢰|위협|진단|release|bootloader|설계))|(?:펌웨어|진단|차량|무선|소프트웨어|SDV|클라우드|양산|편의)[^\n]{0,12}\bF?OTA\b|over[-\s]the[-\s]air/i,
   '21434': /21434|UN\s*R\.?\s*155|차량\s*사이버\s*보안/i,
@@ -36,7 +36,7 @@ export const FIND = {
   iatf16949: /IATF|16949/,
   spc: /\bSPC\b|통계적\s*(?:공정|품질)|statistical\s*process\s*control|공정\s*능력\s*(?:분석|\()|\bCpk\b/i,
   '8d': /\b8D\b/,
-  협력사품질: /\bSQ[EM]\b|협력\s*(?:사|업체)[^.\n]{0,6}품질|부품\s*품질|구매품\s*품질|외주\s*품질|supplier\s*(?:\w+\s*)?quality|공급\s*(?:사|업체)(?:\s*선정[·,]\s*감사[·,])?\s*품질|협력\s*(?:사|업체)[^.\n]{0,14}(?:(?:기술|지도)[·,]\s*품질|Audit)/i,
+  협력사품질: /\bSQ[EM]\b|협력\s*(?:사|업체)[^.\n]{0,6}품질|부품\s*품질|구매품\s*품질|외주\s*품질|(?<!\S)(?:부)?자재\s*(?:입고\s*)?품질|(?:외주\s*(?:생산|도금|제작)\s*업체|제강사|제조사)(?:의)?\s*(?:[가-힣]+[·\s]+){0,3}품질\s*(?:관리|보증|이슈)|supplier\s*(?:\w+\s*)?quality|공급\s*(?:사|업체)(?:\s*선정[·,]\s*감사[·,])?\s*품질|협력\s*(?:사|업체)[^.\n]{0,14}(?:(?:기술|지도)[·,]\s*품질|Audit)/i,
   fpcb: /\bFPCB?\b(?=[^\n]{0,40}(?:PCB|설계|기판|회로|제조|공정))|FPCB|연성\s*회로|rigid[-\s]*flex/i,
   pcb설계: /(?:pcb|기판|fpc|(?<!대시)보드)[^.\n]{0,14}(?:아트\s*웍|아트워크|art\s*work|레이아웃|layout)|PCB\s*(?:설계|design)|(?:allegro|orcad|altium|kicad)\b|\bPADS\b/i,
   디바이스드라이버: /(?:디바이스|커널|장치|주변장치|카메라|저수준|리눅스)\s*드라이버|(?<!모터\s?)드라이버\s*(?:개발|구현|작성|포팅)|(?:device|kernel|linux)\s*drivers?/i,
@@ -63,7 +63,7 @@ export const FIND = {
   접착제: /접착제|점착제|\badhesives?\b/i,
   배양공정: /배양|cell\s*culture|bioreactor|바이오\s*리액터/i,
   제제연구: /(?<!전)제형\s*(?:연구|개발|설계|화|,|·|및|\/)|(?<!억|규|결)제제\s*(?:연구|개발|설계|,|·|및|\/)|(?:drug|cosmetic|pharmaceutical)\s*formulation|원액\s*조제/i,
-  밸리데이션: /밸리데이션|(?:process|cleaning|method|computer\s*system)\s*validation|(?:공정|세척|시험법|컴퓨터\s*시스템)\s*(?:밸리|validation)|(?<!공급사\s*선정·|공급업체\s*|도구의\s*|업무\s*|협력업체\s*)적격성\s*평가|\bIQ\s*[\/,]\s*OQ/i,
+  밸리데이션: /(?<!검증\s?[\/·(]\s?)밸리데이션|(?:process|cleaning|method|computer\s*system)\s*validation|(?:공정|세척|시험법|컴퓨터\s*시스템)\s*(?:밸리|validation)|(?<!공급사\s*선정·|공급업체\s*|도구의\s*|업무\s*|협력업체\s*)적격성\s*평가|\bIQ\s*[\/,]\s*OQ/i,
   haccp: /HACCP|해썹/i,
   ctd: /\be?CTD\b|품목\s*허가/,
   glp: /\bGLP\b(?!-?1)|비임상|전임상(?!\s*단계의\s*신약\s*후보물질\s*발굴)/,
@@ -72,9 +72,9 @@ export const FIND = {
   사이버보안: /사이버\s*(?:보안|위협|공격|침해)|cyber\s*(?:security|threat)/i,
   isms: /(?<![a-z])ISMS|(?<!\d)27001|정보보호\s*관리\s*체계/i,
   모의해킹: /모의\s*해킹|침투\s*테스트|penetration\s*test|pen-?test/i,
-  취약점진단: /취약점\s*(?:진단|점검|분석|연구|헌팅|발굴|관리|대응|평가)|vulnerability\s*(?:assess|research|manage|scan)/i,
+  취약점진단: /취약점\s*(?:진단|점검|분석|연구|헌팅|발굴|관리|대응|평가|조치|개선\s*과제|스캔|부터)|(?<![가-힣])보안\s*취약점|미조치\s*취약점|취약점\s*\((?:XSS|CVE)|취약점에\s*대한\s*조치|vulnerability\s*(?:assess|research|manage|scan|response)|(?:emerging|cloud)\s*vulnerabilities\s*(?:and\s*CVE|,\s*and\s*control)/i,
   ifrs: /IFRS(?!\w*[A-Za-z]{2})|연결\s*(?:회계|결산|재무제표)/,
-  비즈니스영어: /비[즈지]니스[^.\n]{0,12}영어|영어[^.\n]{0,12}비[즈지]니스\s*(?:레벨|수준|회화|커뮤니케이션)|business[-\s]*(?:level\s*)?(?:in\s*|of\s*)?english|english[^.\n]{0,20}business\s*level/i,
+  비즈니스영어: /비[즈지]니스[^.\n]{0,12}영어|비[즈지]니스\s*(?:커뮤니케이션이?|이메일|협상|환경에서)[^.\n]{0,26}영어|영어[^.\n]{0,12}비[즈지]니스\s*(?:레벨|수준|회화|커뮤니케이션)|영어로\s*(?:[가-힣·, ]{0,14})비[즈지]니스|영어[^.\n]{0,22}비[즈지]니스\s*(?:커뮤니케이션|메일|미팅|의사소통|소통|구사)|영어\s*\(?\s*비[즈지]니스|business[-\s]*(?:level\s*)?(?:in\s*|of\s*)?english(?!\s*class)|english[^.\n]{0,24}business\s*(?:level|email|writing|purpose)|english\s*for\s*business/i,
   사대보험: /(?:4대\s*(?:사회\s*)?|사회\s*)보험[^\n]{0,18}(?:신고|업무|취득|처리|실무|정산|납부|관리|payroll|연말|퇴직)|급여[^\n]{0,8}4대\s*보험(?!은)/i,
   원천세: /원천세|원천\s*징수(?!\s*(?:영수|증명|부\b|\)))|연말\s*정산/,
   원가관리: /원가\s*(?:관리|분석|회계|계산|산정|결산)|제조\s*원가|cost\s*accounting/i,
@@ -85,7 +85,7 @@ export const FIND = {
   차량이더넷: /automotive\s*ethernet|차량[^\n]{0,25}(?:이더넷|ethernet)|SOME\/?IP|\bDoIP\b|(?:CAN|LIN|FlexRay|UDS)(?:\s?FD)?\s*[,\/·]\s*(?:이더넷|ethernet)/i,
   감속기: /감속기|harmonic\s*(?:drive|reducer)|하모닉/i,
   구동계: /구동계|파워\s*트레인|powertrain/i,
-  액추에이터: /[액엑][추츄]에이터|\bactuators?\b|구동\s*모듈/i,
+  액추에이터: /[액엑][추츄]에이터|\bactuators?\b|구동\s*모듈|(?:모터[·\/]|위치제어\s*|메커니즘\s*및\s*|위한\s*)구동기|구동기\s*(?:\(모터|설계|개발|사양|제어)/i,
   서보모터: /(?<![가-힣])서보(?!이|다)|\bservo\b/i,
   센서퓨전: /센서\s*(?:퓨전|융합)|sensor[-\s]*fusion|멀티\s*센서|multi[-\s]*sensor/i,
   gnss: /\bGNSS\b|\bRTK\b|\bIMU\b[^\n]{0,20}GPS|GPS[^\n]{0,12}(?:IMU|INS|항법|수신|측위)|관성\s*항법|항법\s*(?:유도|시스템|알고리즘|필터)/,
@@ -93,23 +93,28 @@ export const FIND = {
   휴머노이드용어: /휴머노이드|humanoid/i,
   파운드리: /파운드리|\bfoundr(?:y|ies)\b/i,
   유압: /유압|공압|hydraulic|pneumatic/i,
-  로봇팔: /매니퓰레이(?:터|션)|머니퓰레이터|로봇\s*(?:팔|암)(?![가-힣])|\bmanipulat(?:ors?|ion)\b|robot(?:ic)?\s*arms?\b/i,
-  반도체장비: /반도체\s*(?:및\s*|[·\/,]\s*|제조\s*|공정\s*|전공정\s*|후공정\s*|디스플레이\s*){0,3}(?:장비|설비)|semiconductor\s*(?:\w+\s+){0,2}equipment|(?:식각|증착|에칭|CVD|ALD|PVD|CMP|이온주입|세정|노광)\s*(?:공정\s*)?(?:장비|설비)/i,
+  로봇팔: /매니퓰레이(?:터|션)|머니퓰레이터|로봇\s*(?:팔|암)(?![가-힣])|다관절\s*로봇|(?<!data\s)(?<!(?:extraction|analysis)\s*and\s)\bmanipulat(?:ors?|ion)\b|robot(?:ic)?\s*arms?\b/i,
+  반도체장비: /반도체(?:\s*(?:및|또는|와|과|중고|검사|계측|제조|공정|전공정|후공정|디스플레이|진공|부품|박막|치수|식각|증착|세정|에피택시|FEP|PE|CVD|ALD|ETCH|키트|양산|신규|이설|\([A-Za-z]+\)|eBeam\(SEM\)|[·\/,&])){0,5}\s*(?:장비|설비)|semiconductor\s*(?:\w+\s+){0,2}equipment|(?:식각|증착|에칭|etch|CVD|ALD|PVD|CMP|이온주입|세정|노광)\)?\s*(?:공정\s*(?:및|\/)?\s*)?(?:장비|설비)/i,
   이차전지: /(?:이|2)차\s*전지|리튬\s*(?:이온|메탈|폴리머)?\s*(?:전지|배터리|이온)|배터리\s*(?:셀|팩|모듈|공장|소재|공정|제조|개발|설계|시스템)|[양음]극\s*(?:재|활물질)|li-?ion|lithium|battery\s*(?:cell|pack|module|manufact|material|system)/i,
-  전고체: /전고체|고체\s*전해질|solid[-\s]*state\s*(?:batter|electrolyte)/i,
+  전고체: /전고체|고체\s*전해질|solid[-\s]*state\s*(?:batter(?!y\s*company|ies\s*to\s*major)|electrolyte)|(?<!lithium[-\s]*metal\s)solid[-\s]*state\s*cells?/i,
   cnc용어: /\bCNC\b|\bMCT\b|머시닝\s*센터|machining\s*center/,
   고객품질: /고객사?\s*품질|customer\s*quality|필드\s*품질|시장\s*품질/i,
   메카트로닉스: /메카트로닉스|mechatronics?/i,
-  전장: /(?<![가-힣])전장(?:품|부)?(?=\s*(?:부품|시스템|설계|개발|회로|품|부|SW|S\/W|HW|H\/W|제어|제품|사업|장치|배선|조립|판넬|엔지니어|모듈|기구|영업|구매|품질|시험|검증|[·,\/()\]]|및|$))|차량용?\s*전자\s*(?:부품|장치|제어)|automotive\s*electronic/im,
-  전장설계: /(?<![가-힣])전장\s*(?:부품|시스템|품|부)?\s*(?:[·,\/()]\s*\S{1,6}\s*)?(?:설계|개발|회로|H\/?W|하드웨어|배선)|차량용?\s*전자\s*(?:부품|장치|제어)[^\n]{0,10}(?:설계|개발)/i,
+  전장: /(?<![가-힣])전장(?=$|[^가-힣]|품|부|팀|기구|설계|제어|용|회로|조립|배선)|차량용?\s*전자\s*(?:부품|장치|제어)|automotive\s*electronic/im,
+  전장설계: /(?<![가-힣])전장\s*(?:부품|시스템|품|부|보드)?\s*(?:[·,\/()]\s*\S{1,6}\s*)?(?:또는\s*제어기\s*|시스템\s*|아키텍처\s*|제어기\s*|기구\s*)?(?:설계|개발|회로|H\/?W|하드웨어|배선)|(?<![가-힣])전장부\s*엔지니어|차량용?\s*전자\s*(?:부품|장치|제어)[^\n]{0,10}(?:설계|개발)/i,
   pmic: /\bPMIC\b|\bLDO\b|전원\s*(?:관리)?\s*(?:IC|칩)|power\s*management\s*(?:IC|integrated)/i,
-  열관리: /열\s*관리|열\s*제어|냉매|냉각수|(?:전동\s*)?(?:컴프레서|압축기)|thermal\s*(?:management|control|system)|히트\s*펌프|냉각\s*(?:시스템|회로)|\beWP\b|\bCompressor\s*부품/i,
+  열관리: /열\s*관리|열\s*제어|냉각수\s*(?:모듈|밸브|펌프)|(?:전동\s*)?컴프레서|thermal\s*(?:management|control|system)|히트\s*펌프|(?:배터리|모터|차량|구동팩|수냉|로봇)\s*[\/·]?\s*냉각\s*(?:시스템|회로)|\beWP\b|\bCompressor\s*부품/i,
   포워딩: /포워딩|포워더|freight\s*forward|국제\s*물류\s*주선/i,
   전산회계: /전산\s*(?:회계|세무)|재경\s*관리사|회계\s*관리\s*[12]급/,
-  외국인: /외국인(?:의\s*경우|도?\s*(?:지원|채용|근로|환영))|비자\s*(?:지원|스폰|발급\s*지원)|visa\s*(?:support|sponsor)|\bforeigners?\b|E-7\s*비자/i,
+  외국인: /외국인(?:의\s*경우|\s*지원자|도?\s*(?:지원|채용|근로|환영))|\bforeigners?\b|E-7\s*비자/i,
   데이터입력: /(?:데이터|자료|전산|정보)\s*입력|data\s*entry/i,
   배차: /(?<![가-힣])배차|\bdispatch(?:er|ing)\s*(?:of|team|operat|truck|vehicle)?/i,
-  야간: /야간\s*(?:근무(?!\s*시)|조(?![가-힣])|교대|전담|작업|운영|\()|주[\/·,\s]*야간|주야\s*(?:교대|2교대|3교대)|night\s*shift/i,
+  야간: /야간\s*(?:근무(?!\s*(?:시|없))|조(?![가-힣])|교대|전담|작업|운영|당직|\(|1일|포함|및\s*교대|(?:[,·\/&]|&middot;)\s*(?:새벽|주말|휴일|공휴일)(?!\s*\)?\s*(?:근무\s*시|근로수당)))|\(야간\)|야간\s*:\s*\d|주[\/·,\s]*야간|주간\s*[·,\/]\s*야간|주주야|주야비|주야\s*(?:교대|2교대|3교대)|night\s*shift/i,
+  csv: /\bCSV\b(?![^\n]{0,8}(?:파일|file|형식|추출))|[Cc]omputer(?:i[sz]ed)?\s*[Ss]ystems?\s*[Vv]alidation|컴퓨터\s*시스템\s*밸리/,
+  경량화: /모델\s*(?:경량화|최적화|압축)|경량화\s*(?:모델|기법|기술|및)|양자화|quantiz|\bpruning\b|model\s*(?:optimi|compress)|knowledge\s*distill/i,
+  현미경: /현미경|microscop|\bSEM\b(?=[^\n]{0,20}(?:TEM|분석|측정|장비|EDS|XRD))/i,
+  전기안전: /전기\s*안전\s*(?:관리|담당)|전기\s*안전관리자/,
+  비자지원: /비자\s*(?:지원|스폰서?십?)\s*(?:이|을|도)?\s*(?:가능|제공|해|합니다|드)|visa\s*(?:sponsorship|support)\s*(?:can\s*be|is\s*(?:available|provided)|available|provided)|E-7\s*비자\s*(?:취득|전환)?\s*지원/i,
 };
 const plain = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<(?:br|\/p|\/li|\/div|\/h\d|\/tr)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ');
 const HEAD = /^[^\n]{0,24}(?:담당\s*업무|주요\s*업무|업무\s*(?:내용|소개)|수행\s*업무|하게\s*(?:될|되)|이런\s*(?:일|업무)|담당할|합류하(?:면|시면)|모집\s*(?:부문|분야|직무)|직무\s*(?:내용|소개|상세)|자격\s*(?:요건|조건)|지원\s*자격|필요\s*(?:역량|경험)|responsibilit|requirement|qualification|what\s*you|key\s*(?:role|dut)|your\s*(?:role|impact)|job\s*(?:desc|dut)|the\s*role|role\s*(?:desc|over))/im;
@@ -121,7 +126,7 @@ export const coreText = (html) => {
   return e && e.index > 120 ? rest.slice(0, e.index) : rest;
 };
 /* 지원 조건·자격증처럼 어느 자리에 적혀도 되는 말은 본문 전체에서 */
-const ANYWHERE = new Set(['외국인', '야간', '전산회계', '포워딩']);
+const ANYWHERE = new Set(['외국인', '비자지원', '야간', '전산회계', '포워딩']);
 export const termWords = (title, s, html) => {
   const x = s || {};
   const text = [title, x.gist, ...(x.duties || []), ...(x.quals || []), ...(x.prefs || []), coreText(html)].filter(Boolean).join('\n');

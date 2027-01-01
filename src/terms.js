@@ -70,7 +70,7 @@ export const TERMS = {
   접착제: '접착제|점착제|adhesive',
   배양공정: '배양|배양 공정|바이오 배양|바이오 배양 공정|세포 배양 공정|세포배양 공정|cell culture|bioreactor|바이오리액터',
   제제연구: '제제 연구|제제 개발|제제|제형|제형 연구|제형 개발|제제연구원|제제 연구원|formulation',
-  밸리데이션: '밸리데이션|공정 밸리데이션|밸리데이션 담당자|process validation|csv|적격성 평가',
+  밸리데이션: '밸리데이션|공정 밸리데이션|밸리데이션 담당자|process validation|적격성 평가',
   haccp: 'haccp|해썹',
   ctd: 'ctd|ectd|품목허가|품목 허가',
   glp: 'glp|비임상|비임상 시험',
@@ -114,16 +114,21 @@ export const TERMS = {
   열관리: '열관리|열 관리|thermal management|열제어|열 제어',
   포워딩: '포워딩|포워더|freight forwarding|forwarder|국제물류주선',
   전산회계: '전산회계|전산세무|전산 회계|전산 세무|재경관리사|회계관리 1급|전산회계 1급|전산세무 2급',
-  외국인: '외국인|외국인 채용|외국인 지원 가능|외국인 가능|비자 지원|비자지원|visa sponsorship|visa support',
+  외국인: '외국인|외국인 채용|외국인 지원 가능|외국인 가능',
   데이터입력: '데이터 입력|데이터입력|자료 입력|data entry|문서 입력',
   배차: '배차|배차 관리|배차관리|배차 담당자|dispatcher',
   야간: '야간|야간 근무|야간근무|야간조|야간직|night shift',
+  비자지원: '비자 지원|비자지원|visa sponsorship|visa support|취업비자|비자 스폰서',
+  csv: 'csv|csv 담당자|computer system validation|컴퓨터 시스템 밸리데이션',
+  경량화: '경량화|모델 경량화|양자화|모델 최적화|quantization|model compression|ai 경량화|모델 압축|pruning',
+  현미경: '현미경|microscope|전자현미경|sem',
+  전기안전: '전기안전|전기 안전|전기안전관리자|전기 안전관리자|전기안전관리|전기안전 관리',
 };
 /* 용어 → 글자 하나. 공고 자료와 이 파일은 늘 함께 올라가므로 차례가 바뀌어도 됩니다 */
 export const CODE = Object.fromEntries(Object.keys(TERMS).map((n, i) => [n, String.fromCharCode(0xE000 + i)]));
 export const CODES = /[\uE000-\uF8FF]/g;
 /* 묶음 태그(「회로설계·PCB」·「수율·불량분석」)나 넓은 직무로는 찾지 않고 본문에 그 말이 있는 공고만 보여 줄 용어 */
-export const STRICT = new Set(['수율', 'pcb설계', '인버터', '전력변환', '디바이스드라이버', 'ota', '변속기', '차량이더넷', '이차전지', '전고체', '전장', '전장설계', 'pmic', '열관리', '포워딩', '전산회계', '로봇팔', '고객품질', '데이터입력', '배차', '외국인', '광학']);
+export const STRICT = new Set(['비자지원', 'csv', '경량화', '현미경', '전기안전', '수율', 'pcb설계', '인버터', '전력변환', '디바이스드라이버', 'ota', '변속기', '차량이더넷', '이차전지', '전고체', '전장', '전장설계', 'pmic', '열관리', '포워딩', '전산회계', '로봇팔', '고객품질', '데이터입력', '배차', '외국인', '광학']);
 const words = Object.entries(TERMS).map(([n, ws]) => [n, ws.split('|')]);
 const key = (w) => String(w).toLowerCase().replace(/[\s\-/]/g, '');
 /* 검색어 → 용어 이름. 「dc-dc 컨버터」처럼 여러 낱말로 된 말은 한 낱말로 붙입니다 */
