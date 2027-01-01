@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2027-01-01 · 진행중 9511건 중 요약 있는 8826건을 훑어",
-  "9131건에 태그가 붙었습니다 (103.5%)."
+  "만든 날 2027-01-01 · 진행중 9511건 중 요약 있는 8827건을 훑어",
+  "9132건에 태그가 붙었습니다 (103.5%)."
  ],
  "tags": {
   "mobis-138451": [
@@ -1566,8 +1566,8 @@
   ],
   "ashby-42dot-07599ed1-3b56-40d1-9379-743e293ce36a": [
    "ASPICE",
-   "제조품질·QC",
    "기능안전 ISO 26262",
+   "제조품질·QC",
    "SDV·차량 SW 플랫폼"
   ],
   "ashby-42dot-3bcb37a6-25fc-42a7-940d-b0571c2fadd3": [
@@ -3201,6 +3201,15 @@
    "기사 자격",
    "안전·보건 관리",
    "물류·창고 운영"
+  ],
+  "greeting-deepx-250421": [
+   "DFT·테스트",
+   "패키징·기판",
+   "제조품질·QC",
+   "수율·불량분석",
+   "NPU·AI 반도체",
+   "중국어",
+   "영어 업무 가능"
   ],
   "greeting-deepx-248590": [
    "IR·공시",
@@ -9110,16 +9119,13 @@
    "언리얼 엔진"
   ],
   "neowiz-b9ef2aa0-1f63-4f06-a38e-27aeb1d450cc": [
-   "테크니컬 아티스트",
    "언리얼 엔진"
   ],
   "neowiz-7995486e-3cee-4cf5-9c9b-652ba22450c8": [
    "테크니컬 아티스트",
-   "게임 시나리오·내러티브",
    "게임 이펙트·애니메이션",
    "3D 그래픽 툴",
-   "유니티",
-   "영상·모션"
+   "유니티"
   ],
   "neowiz-7de35c5d-137c-4c03-9453-5f93228899f7": [
    "3D 그래픽 툴",
@@ -53833,7 +53839,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 2217,
+   "count": 2218,
    "link": true
   },
   "Python": {
@@ -53941,7 +53947,7 @@
   "중국어": {
    "slug": "chinese",
    "cat": "어학",
-   "count": 333,
+   "count": 334,
    "link": true
   },
   "Azure·GCP": {
@@ -54217,7 +54223,7 @@
   "영상·모션": {
    "slug": "video-motion",
    "cat": "디자인·툴",
-   "count": 163,
+   "count": 162,
    "link": true
   },
   "정산·수수료": {
@@ -54235,7 +54241,7 @@
   "NPU·AI 반도체": {
    "slug": "npu",
    "cat": "반도체 설계",
-   "count": 156,
+   "count": 157,
    "link": true
   },
   "React·Next.js": {
@@ -54649,7 +54655,7 @@
   "수율·불량분석": {
    "slug": "yield-analysis",
    "cat": "반도체 공정·장비",
-   "count": 78,
+   "count": 79,
    "link": true
   },
   "조직문화·사내소통": {
@@ -54712,6 +54718,12 @@
    "count": 69,
    "link": true
   },
+  "제조품질·QC": {
+   "slug": "manufacturing-quality",
+   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
+   "count": 68,
+   "link": true
+  },
   "기능안전 ISO 26262": {
    "slug": "iso-26262",
    "cat": "자동차·전장",
@@ -54734,12 +54746,6 @@
    "slug": "graphql-grpc",
    "cat": "웹·API",
    "count": 68,
-   "link": true
-  },
-  "제조품질·QC": {
-   "slug": "manufacturing-quality",
-   "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
-   "count": 67,
    "link": true
   },
   "심사·리스크 운영": {
@@ -55087,7 +55093,7 @@
   "게임 시나리오·내러티브": {
    "slug": "game-narrative",
    "cat": "업무 영역 — 게임 제작",
-   "count": 32,
+   "count": 31,
    "link": true
   },
   "모터 설계·제어": {
@@ -55099,12 +55105,6 @@
   "임베디드 리눅스": {
    "slug": "embedded-linux",
    "cat": "임베디드 세부",
-   "count": 30,
-   "link": true
-  },
-  "테크니컬 아티스트": {
-   "slug": "technical-artist",
-   "cat": "게임",
    "count": 30,
    "link": true
   },
@@ -55129,6 +55129,12 @@
   "자산운용·트레이딩": {
    "slug": "asset-management",
    "cat": "금융·핀테크",
+   "count": 29,
+   "link": true
+  },
+  "테크니컬 아티스트": {
+   "slug": "technical-artist",
+   "cat": "게임",
    "count": 29,
    "link": true
   },
@@ -55198,6 +55204,12 @@
    "count": 24,
    "link": true
   },
+  "패키징·기판": {
+   "slug": "packaging-substrate",
+   "cat": "반도체 공정·장비",
+   "count": 23,
+   "link": true
+  },
   "전기공사·전계장": {
    "slug": "electrical-construction",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
@@ -55234,12 +55246,6 @@
    "count": 23,
    "link": true
   },
-  "패키징·기판": {
-   "slug": "packaging-substrate",
-   "cat": "반도체 공정·장비",
-   "count": 22,
-   "link": true
-  },
   "신호처리·DSP": {
    "slug": "dsp",
    "cat": "임베디드 세부",
@@ -55258,6 +55264,12 @@
    "count": 21,
    "link": true
   },
+  "DFT·테스트": {
+   "slug": "dft",
+   "cat": "반도체 설계",
+   "count": 21,
+   "link": true
+  },
   "공차·GD&T": {
    "slug": "gdt",
    "cat": "기구·해석",
@@ -55268,12 +55280,6 @@
    "slug": "game-server",
    "cat": "게임",
    "count": 21,
-   "link": true
-  },
-  "DFT·테스트": {
-   "slug": "dft",
-   "cat": "반도체 설계",
-   "count": 20,
    "link": true
   },
   "환자 케어·치료 지원": {
