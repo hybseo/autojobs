@@ -37,6 +37,7 @@ import html
 import urllib.parse
 import urllib.request
 
+import abroad
 import net
 
 API = "https://api.ashbyhq.com/posting-api/job-board/{}"
@@ -123,6 +124,12 @@ def fetch(company):
         image_only = len(text) < 50 and "<img" in body.lower()
 
         emp = EMPLOYMENT.get(x.get("employmentType"))
+        loc = _location(x)
+        if not _is_korea(x):
+            # 주소 칸은 근무지와 어긋나는 일이 있습니다(42dot 서니베일 공고의 주소가
+            # San Francisco). 화면에 보이는 근무지 칸을 씁니다 (2027-01-01).
+            raw = x.get("location") or loc
+            body, loc = abroad.body(raw, body), abroad.place(raw)
         title = x.get("title") or ""
         if emp and emp not in title and emp != "정규직":
             title = f"{title} ({emp})"
@@ -132,7 +139,7 @@ def fetch(company):
             "unit": "공고",
             "company": name, "companySlug": slug,
             "title": title,
-            "location": _location(x),
+            "location": loc,
             # Ashby 는 신입/경력을 구분해 주지 않습니다. 지어내지 않습니다.
             "career": "무관",
             "postedAt": (x.get("publishedAt") or "")[:10],

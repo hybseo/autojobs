@@ -65,6 +65,7 @@ const isOpen = (j) => !isGone(j) && (!j.closesAt || parseDate(j.closesAt) >= TOD
 const daysLeft = (j) => (j.closesAt ? Math.ceil((parseDate(j.closesAt) - TODAY) / DAY) : Infinity);
 const coName = Object.fromEntries((registry.companies || []).map((c) => [c.slug, c.name]));
 
+const ABROAD_CO = new Set((registry.companies || []).filter((c) => c.overseas).map((c) => c.slug));
 const since = new Date(TODAY.getTime() - 2 * DAY).toISOString().slice(0, 10);
 // 같은 회사·제목·원문 주소의 공고가 먼저 들어와 있으면 새 공고가 아닙니다 (src/lib.js dupKey 참고).
 const dupKey = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
@@ -76,6 +77,9 @@ for (const j of jobs) {
 let fresh = jobs
   .filter((j) => firstByKey.get(dupKey(j)) === j)
   .filter((j) => isOpen(j) && j.firstSeenAt && j.firstSeenAt >= since)
+  // 2027-01-01 에 해외 공고를 담기 시작하면서 이미 올라와 있던 약 400건이 한꺼번에 들어왔습니다.
+  // 새로 나온 공고가 아니므로 이날 처음 담긴 것은 알리지 않습니다. 다음 날부터 새로 뜨는 것은 알립니다.
+  .filter((j) => !(j.firstSeenAt === '2027-01-01' && (j.location === '해외' || !j.location) && ABROAD_CO.has(j.companySlug)))
   .map((j) => ({
     id: String(j.id), title: j.title, co: coName[j.companySlug] || j.company || '',
     slug: j.companySlug, ind: industriesOf(j),

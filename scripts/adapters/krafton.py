@@ -121,14 +121,14 @@ def fetch(company):
     boards, by_title, lost = {}, {}, []
 
     def read(board):
-        """보드 하나를 greenhouse 어댑터로 읽습니다. 한국 공고만 옵니다."""
+        """보드 하나를 greenhouse 어댑터로 읽습니다. 해외 공고도 함께 옵니다."""
         jobs = greenhouse.fetch({**company, "code": board, "overseas": True})
         boards[board] = {j["id"]: j for j in jobs}
         for j in jobs:
             by_title.setdefault(_key(j["title"]), []).append((board, j))
         time.sleep(0.5)
 
-    picked, opened, out_kr, sep, apart = {}, 0, 0, 0, []
+    picked, opened, out_kr, in_abroad, sep, apart = {}, 0, 0, 0, 0, []
     for no, title in rows:
         hit = [x for x in by_title.get(_key(title), []) if x[1]["id"] not in picked]
         if hit:
@@ -151,13 +151,17 @@ def fetch(company):
             if j is None:
                 lost.append(f"{title} ({board}/{m.group(2)})")
                 continue
-        if not greenhouse.KOREA.search(j["location"] or ""):
+        # 2027-01-01 대표님 지시로 해외 스튜디오 공고도 담습니다 (companies.json 의 overseas).
+        # 게시판에 실제로 있는 공고만 담는 규칙은 그대로입니다 (위의 lost).
+        abroad_job = not greenhouse.KOREA.search(j["location"] or "")
+        if abroad_job and not company.get("overseas"):
             out_kr += 1
             continue
+        in_abroad += abroad_job
         picked[j["id"]] = j
 
     print(f"      · 크래프톤: 홈페이지 {len(rows)}건 · 보드 {({b: len(v) for b, v in boards.items()})} · 상세 {opened}번 열음 "
-          f"→ 한국 공고 {len(picked)}건 (해외 {out_kr}건·따로 담는 보드 {sep}건 제외)")
+          f"→ 담은 공고 {len(picked)}건, 그중 해외 {in_abroad}건 (해외 {out_kr}건·따로 담는 보드 {sep}건 제외)")
     if lost:
         print(f"      · 크래프톤: 원문을 찾지 못한 공고 {len(lost)}건: {lost[:10]}")
     if apart:

@@ -47,6 +47,7 @@ import re
 import time
 import urllib.request
 
+import abroad
 import net
 
 API = "https://jobs.gem.com/api/public/graphql/batch"
@@ -121,13 +122,17 @@ def fetch(company):
         jid = (f"greenhouse-{code}-{ext}" if ext.isdigit()
                else f"gem-{code}-{re.sub(r'[^A-Za-z0-9_-]', '', ext)}")
         locs = ko or [l for l in (p.get("locations") or []) if isinstance(l, dict)]
+        loc = _loc_text(locs)
+        if not ko:
+            raw = "; ".join(str(l.get("name") or l.get("city") or "").strip() for l in locs)
+            desc, loc = abroad.body(raw, desc), abroad.place(raw)
         jobs.append({
             "id": jid,
             "unit": "공고",
             "company": company["name"],
             "companySlug": company["slug"],
             "title": str(p.get("title") or "").strip(),
-            "location": _loc_text(locs),
+            "location": loc,
             "career": "무관",
             "postedAt": "",
             "closesAt": "",

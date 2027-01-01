@@ -72,6 +72,7 @@ import time
 import urllib.error
 import urllib.request
 
+import abroad
 import net
 
 BASE = "https://careers.nhn.com"
@@ -253,7 +254,10 @@ def fetch(company):
             # 근무지는 칸으로 주지 않습니다. 본문 글 안에 "근무지는 충북
             # 청주시 ... 입니다" 처럼 섞여 있을 뿐이라, 글에서 뽑아내면
             # 틀릴 때가 생깁니다. 비워 둡니다(화면에서 「기재되지 않음」).
-            "location": "",
+            #
+            # 일본 법인 공고만 「해외」로 적습니다. 공고에 「일본 현지 채용」이라고
+            # 적혀 있는 것을 2027-01-01 에 두 건 모두 확인했습니다.
+            "location": "" if _is_korea(x) else abroad.place((x.get("corporation") or {}).get("name")),
             "career": CAREER.get(career, "무관"),
             # employeeType.name 이 고용형태입니다. 2026-11-02 확인 기준
             # 69건 전부 값이 있었고 종류는 정규·계약·인턴 셋이었습니다.

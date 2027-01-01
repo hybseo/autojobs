@@ -34,6 +34,7 @@ import html
 import urllib.parse
 import urllib.request
 
+import abroad
 import net
 
 API = "https://{}.breezy.hr/json?verbose=true"
@@ -137,6 +138,9 @@ def fetch(company):
         body = str(_pick(x, "body") or "")
         text = strip_html(body)
         image_only = len(text) < 50 and "<img" in body.lower()
+        loc = _location(x)
+        if not KOREA.search(loc):
+            body, loc = abroad.body(loc, body), abroad.place(loc)
         url = str(_pick(x, "url") or "")
         if not url:
             url = f"https://{code}.breezy.hr/p/{jid}"
@@ -146,7 +150,7 @@ def fetch(company):
             "unit": "공고",
             "company": name, "companySlug": slug,
             "title": str(_pick(x, "title") or ""),
-            "location": _location(x),
+            "location": loc,
             # Breezy 는 신입/경력을 구분해 주지 않습니다. 지어내지 않습니다.
             "career": "무관",
             "postedAt": _date(_pick(x, "date")),

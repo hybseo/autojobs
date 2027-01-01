@@ -38,6 +38,7 @@ import time
 import urllib.parse
 import urllib.request
 
+import abroad
 import net
 
 API = "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true"
@@ -246,6 +247,11 @@ def _location(job):
     return ((job.get("location") or {}).get("name") or "").strip()
 
 
+# 쿠팡 보드에는 회사가 시험용으로 만든 공고가 섞여 있습니다. 근무지 칸이
+# 「z-Test & Templates Only」 입니다 (2027-01-01 확인, 13건). 진짜 공고가 아닙니다.
+TEST_ONLY = re.compile(r"^z-?test\b|templates? only", re.I)
+
+
 def _is_korea(job):
     return bool(KOREA.search(_location(job)))
 
@@ -363,7 +369,7 @@ def list_open(code, overseas=False):
     else:
         rows = _rows(_get(API.format(urllib.parse.quote(code))))
     if overseas:
-        return rows
+        return [x for x in rows if not TEST_ONLY.search(_location(x))]
     kept = [x for x in rows if _is_korea(x)]
     # 받아온 건 있는데 전부 걸러졌다면 지명 목록이 부족한 것입니다.
     # 무엇이 왔는지 남겨야 다음에 고칠 수 있습니다.
@@ -420,13 +426,16 @@ def fetch(company):
         body = html.unescape(x.get("content") or "")
         text = strip_html(body)
         image_only = len(text) < 50 and "<img" in body.lower()
+        loc = _location(x)
+        if not _is_korea(x):
+            body, loc = abroad.body(loc, body), abroad.place(loc)
 
         jobs.append({
             "id": f"greenhouse-{tag}-{jid}",
             "unit": "공고",
             "company": _company(x), "companySlug": slug,
             "title": x.get("title") or "",
-            "location": _location(x),
+            "location": loc,
             # Greenhouse 는 신입/경력을 구분해 주지 않습니다.
             "career": "무관",
             "postedAt": (x.get("updated_at") or "")[:10],
