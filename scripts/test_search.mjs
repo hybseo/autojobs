@@ -240,6 +240,10 @@ for (const [q, title, o] of [['인허가 담당자', 'AI 연구원', { tags: ['�
 assert.equal(conditionLine('<p>해외 출장 및 근무에 결격 사유가 없는 자</p>', { quals: [] }), '해외 출장·근무에 결격 사유가 없는 분');
 assert.equal(conditionLine('<p>남성은 병역필, 면제자 또는 병역특례 희망자</p>', { quals: [] }), '남성은 병역필·면제자 또는 병역특례 희망자');
 assert.equal(conditionLine('<p>필수 제출서류</p><p>이력서</p><p>포트폴리오 (형식 자유)</p>', { quals: [] }), '포트폴리오 제출 필수');
+/* 열째 점검(흔한 검색어 300개) */
+for (const [q, title, o] of [['설비 엔지니어', '설비보전 담당', {}], ['엔비디아', 'NVIDIA Inside Sales', {}], ['경리', '회계 담당자', {}], ['회계 팀', '회계 담당자', {}], ['HR 매니저', '인사담당자', {}], ['QA 엔지니어', 'QA Specialist', {}], ['UI UX 디자이너', 'Product Designer', {}], ['AI 엔지니어', 'ML Engineer', {}], ['임상시험 모니터요원', 'Clinical Research Associate (CRA)', {}], ['CFO', 'Finance Director', {}], ['내부회계관리제도', '내부회계 담당자', {}],
+  ['개발자', 'Software Engineer, Machine Learning', {}], ['연구원', 'LLM Research Engineer', {}], ['대학생 인턴', '마케팅 인턴', {}], ['팀장급', '제조 QA 팀장', {}]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
+for (const [q, title, o] of [['보건관리자', '하우스매니저', { tags: ['안전·보건 관리'] }], ['매장 직원', 'Product Manager (SCM)', { tags: ['리테일·매장운영'] }], ['자동차 정비', '설비기술팀 정비', {}], ['IR 담당자', '기업법무 변호사', { tags: ['IR·공시'] }], ['배송기사', 'System Engineer (Firmware/Driver)', {}], ['CS 매니저', '플래그십스토어 시승매니저', {}], ['영상 디자이너', '커머스 PM (프로모션)', {}], ['원화', '부산물자원화 연구원', {}], ['UI 디자이너', 'UI/UX 개발', {}]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
 /* 공고를 모두 읽고 더한 것 */
 /* 제목은 「신입 채용」인데 요건은 「신입~3년 이하 경력」. 갱신할 때마다 뒤집히면 안 됩니다 */
 for (const c of ['신입', '신입/경력']) assert.equal(correctCareer(c, '[ENF] 기술 신입사원 채용', { gist: '', quals: ['신입~3년 이하 경력'] }), '신입/경력');
