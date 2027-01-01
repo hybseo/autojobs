@@ -34,6 +34,10 @@ const JOB = {
   프론트: ['프론트엔드'], frontend: ['프론트엔드'], backend: ['백엔드'], 서버개발자: ['백엔드'], 서버개발: ['백엔드'],
   게임개발자: ['게임개발'], 디자이너: ['디자인'], designer: ['디자인'], 마케터: ['마케팅'], marketer: ['마케팅'], marketing: ['마케팅'],
   기획자: ['기획·PM'], 기획팀: ['기획·PM'], 영업사원: ['영업'], sales: ['영업'], 세일즈: ['영업'], 연구원: ['연구개발'],
+  fe: ['프론트엔드'], be: ['백엔드'], 프론트엔드: ['프론트엔드'], 백엔드: ['백엔드'], 'front-end': ['프론트엔드'], 'back-end': ['백엔드'],
+  콜센터: ['고객상담·CS'], 상담원: ['고객상담·CS'], 상담사: ['고객상담·CS'], 고객지원: ['고객상담·CS'], 고객센터: ['고객상담·CS'],
+  환경안전: ['안전·환경'], 안전환경: ['안전·환경'], 안전보건: ['안전·환경'], 산업안전: ['안전·환경'], 안전관리: ['안전·환경'], ehs: ['안전·환경'], hse: ['안전·환경'], esh: ['안전·환경'],
+  경영지원: ['경영지원'], 기구설계: ['기구설계'], 기계설계: ['기구설계'],
   javascript: ['프론트엔드'], 자바스크립트: ['프론트엔드'],
 };
 /* 낱말 → 산업 이름(companies.json). 공고에 잘 안 적히는 산업 이름만 둡니다. */
@@ -43,16 +47,18 @@ const PART = ['아르바이트', '알바', '파트타임', '파트 타임', '파
 const SAME = {
   데이터분석가: ['data analyst', '데이터 분석가', '데이터 애널리스트'], dataanalyst: ['data analyst', '데이터 분석가'],
   프로덕트매니저: ['product manager', '프로덕트 매니저'], productmanager: ['product manager', '프로덕트 매니저'],
-  프로덕트오너: ['product owner', '프로덕트 오너', '=po'], productowner: ['product owner', '프로덕트 오너', '=po'], po: ['product owner', '프로덕트 오너'],
+  프로덕트오너: ['product owner', '프로덕트 오너', 'po'], productowner: ['product owner', '프로덕트 오너', 'po'], po: ['product owner', '프로덕트 오너'],
   프로젝트매니저: ['project manager', '프로젝트 매니저'], projectmanager: ['project manager', '프로젝트 매니저'],
   안드로이드: ['android'], android: ['안드로이드'], 데브옵스: ['devops'], devops: ['데브옵스'], k8s: ['kubernetes', '쿠버네티스'], kubernetes: ['쿠버네티스', 'k8s'],
   인턴: ['intern'], 인턴십: ['intern', '인턴'], intern: ['인턴'], internship: ['intern', '인턴'],
   알바: PART, 아르바이트: PART, 파트타임: PART, 디스플레이: ['display', '=oled', '=lcd'], display: ['디스플레이'],
+  'part-time': PART, parttime: PART, '3dsmax': ['3ds max'], powerbi: ['power bi'], skshieldus: ['sk쉴더스'], im뱅크: ['im 뱅크'],
   ra: ['regulatory affairs'], go: ['go·rust', 'golang'], nc소프트: ['=nc'],
   자바: ['java'], 파이썬: ['python'], 스프링: ['spring'], 리액트: ['react'], 코틀린: ['kotlin'], 스위프트: ['swift'], 플러터: ['flutter'],
   도커: ['docker'], 쿠버네티스: ['kubernetes', 'k8s'], javascript: ['node.js'], 자바스크립트: ['javascript', 'node.js'], 타입스크립트: ['typescript'],
   unity: ['유니티'], unreal: ['언리얼'], 오토사: ['autosar'], 인공지능: ['ai'], ml: ['머신러닝'], 엑셀: ['excel'], excel: ['엑셀'],
   소프트웨어: ['sw', 's/w'], sw: ['소프트웨어', 's/w'], 하드웨어: ['hw', 'h/w'], hw: ['하드웨어', 'h/w'],
+   품질관리: ['제조품질', '=qc', 'quality control'], 회계: ['결산·세무', 'accounting'], 해외근무: ['주재원', '해외'], 해외취업: ['주재원', '해외'],
   인사: ['hr'], hr: ['인사'], 피엠: ['pm'], 엠디: ['md'], 큐에이: ['qa'], 세일즈: ['sales'],
   현대차: ['현대자동차'], 기아차: ['기아'], 당근마켓: ['당근'], 네이버: ['naver'], kakao: ['카카오'], toss: ['토스'], samsung: ['삼성'], hyundai: ['현대'],
   엔씨소프트: ['=nc'], ncsoft: ['=nc'],   // = 는 그 낱말과 똑같을 때만
@@ -63,6 +69,31 @@ const SAME = {
   카티아: ['catia'], 크레오: ['creo'], 매트랩: ['matlab'], 태블로: ['tableau'], 지라: ['jira'], 블렌더: ['blender'], 스케치업: ['sketchup'],
   nodejs: ['node.js'], 노드js: ['node.js'], golang: ['go·rust'], 카프카: ['kafka'], 레디스: ['redis'], 오라클: ['oracle'], 테라폼: ['terraform'], 토익: ['toeic'], 오픽: ['opic'],
 };
+/*
+ * 서로 바꿔 쓰는 말 (2027-01-01 검색어 2,148개 점검)
+ * 한 줄에 적은 말은 어느 것으로 쳐도 모두 찾습니다. 위 SAME 은 한쪽 방향만 찾습니다.
+ * 「linux」 4건·「리눅스」 325건처럼 표기에 따라 건수가 크게 달랐습니다.
+ */
+const EQ = [
+  ['리눅스', 'linux'], ['아키텍트', 'architect'], ['스페셜리스트', 'specialist'], ['애널리스트', 'analyst'], ['디렉터', 'director'], ['헤드', 'head of', 'head,'],
+  ['코디네이터', 'coordinator'], ['컨설턴트', 'consultant'], ['매니저', 'manager'], ['어시스턴트', 'assistant'], ['리서처', 'researcher'], ['프로듀서', 'producer'], ['피디', '=pd'],
+  ['솔루션아키텍트', '솔루션 아키텍트', 'solution architect', 'solutions architect'], ['데이터사이언티스트', '데이터 사이언티스트', 'data scientist', '데이터 과학자'],
+  ['데이터엔지니어', '데이터 엔지니어', 'data engineer'], ['비즈니스애널리스트', '비즈니스 애널리스트', 'business analyst'], ['메디컬라이터', '메디컬 라이터', 'medical writer'],
+  ['리크루터', 'recruiter', 'recruiting', 'talent acquisition', '채용·hr 운영'], ['조종사', '파일럿', 'pilot'], ['지게차', 'forklift'],
+  ['컴퓨터비전', '컴퓨터 비전', 'computer vision', 'vision ai', '비전모델'], ['자연어처리', '자연어 처리', 'nlp', 'natural language'],
+  ['무역', '수출입', '포워딩'], ['cpa', '회계사', '공인회계사'], ['일본어', '일어', 'japanese'], ['중국어', 'chinese'], ['영어', 'english'],
+  ['법무', 'legal', '변호사', 'counsel', 'lawyer'], ['프론트엔드', 'frontend', 'front-end', 'front end', 'fe', '프론트 엔드'], ['백엔드', 'backend', 'back-end', 'back end', 'be', '백 엔드'],
+  ['채용담당자', '채용담당', '리크루팅', '채용 담당', '채용담당자', 'recruiter', 'recruiting', 'talent acquisition', '채용·hr 운영'], ['감사', 'audit'], ['검증', 'verification', 'validation'], ['아날로그', 'analog'], ['반도체', 'semiconductor'], ['로보틱스', 'robotics', '로봇공학'],
+  ['재택근무', '재택', '원격근무', '리모트', 'remote', '원격 근무'], ['경력무관', '무관', '경력 무관'], ['콘텐츠', '컨텐츠', 'content'], ['보안', 'security'],
+  ['풀스택', '풀 스택', 'fullstack', 'full stack', 'full-stack'], ['스프링부트', 'springboot', 'spring boot', 'spring'], ['vue.js', 'vuejs', '뷰js', 'vue'], ['nextjs', 'next.js', '넥스트js'],
+  ['리액트네이티브', 'reactnative', 'react native', 'flutter·rn'], ['닷넷', '.net', 'dotnet'], ['씨샵', 'c#'], ['세일즈포스', 'salesforce'], ['캐드', 'cad'], ['애저', 'azure'], ['ts', 'typescript'],
+  ['ros2', 'ros'], ['systemverilog', 'verilog'], ['러스트', 'rust'], ['스파크', 'spark'], ['병특', '병역특례'], ['데이타', '데이터'], ['알고리즘', 'algorithm'], ['레이저', 'laser'],
+  ['유튜브', 'youtube'], ['더존', 'douzone'], ['몽고db', 'mongodb'], ['파워bi', 'powerbi'], ['3교대', '교대근무', '2교대'], ['마야', 'maya'], ['ga4', '구글애널리틱스', 'googleanalytics'],
+  ['드라이버', 'driver'], ['인턴십', '인턴'], ['물류센터', '풀필먼트센터', 'fulfillment center'], ['판매직', '판매사원', '판매'], ['기계설계', '기구설계', 'mechanical design'],
+  ['기아', '기아자동차', '기아차'], ['그래픽', 'graphic'], ['네트워크', 'network'], ['브랜드', 'brand'], ['프로덕트', 'product'], ['글로벌', 'global'],
+];
+const EQ_OF = {};
+EQ.forEach((g) => g.forEach((w) => { const k = w.replace(/[\s=,]/g, ''); EQ_OF[k] = (EQ_OF[k] || []).concat(g); }));
 /* 시·도 정식 이름 → 화면에 적는 짧은 이름 */
 const SIDO = { 서울: '서울', 부산: '부산', 대구: '대구', 인천: '인천', 광주: '광주', 대전: '대전', 울산: '울산', 세종: '세종',
   경기: '경기', 강원: '강원', 제주: '제주', 충청북: '충북', 충청남: '충남', 전라북: '전북', 전라남: '전남', 경상북: '경북', 경상남: '경남', 전북: '전북' };
@@ -77,17 +108,49 @@ const INSIDE = {
   테스: '테스(?![트터])', 토스: '(?<!판)토스', 노션: '(?<!이)노션', 약사: '(?<!계)약사',
   라인: '(?<!온|프|드|임|스|이|파이프|헤드|데드|아웃|핫)라인(?!드)', 엑셀: '(?<!하이퍼)엑셀(?!러)', excel: '(?<![a-z])excel(?!l)',
   intern: '(?<![a-z])intern(?:s|ship)?(?![a-z])', 생산관리: '(?<!mes·)생산\\s?관리', po: '(?<![a-z]|기획·)po(?![a-z])',
+  /* 태그 이름이나 다른 낱말 속의 글자 (2027-01-01): 일본어·무신사·위버스·소비자·사무환경·기능안전·일러스트·퍼스트스파크 */
+  일본: '일본(?!어)', 중국: '중국(?!어)', 환경: '(?<!사무|협업 |개발 )환경', 안전: '(?<!기능\\s?)안전', 모델: '(?<!비전|데이터 )모델', 진단: '(?<!취약점\\s?)진단', 회계: '회계(?!사)',
+  해외: '해외(?!영업(?: \\||$))', 개발: '(?<!사업\\s?)개발', sales: 'sales(?!force)', 세일즈: '세일즈(?!포스)', soc: '(?<![a-z]|보안관제·)soc(?![a-z])',
+  신사: '(?<!무)신사(?!업|옥|규)', 버스: '(?<!위|메타|유니|셔틀)버스', 비자: '(?<!소|준)비자', 러스트: '(?<!일|트)러스트', golang: 'golang|(?<![a-z])go언어', 스파크: '(?<!퍼스트)스파크', rust: '(?<![a-z]|go·)rust', line: '(?<![a-z])line(?![a-z])',
+  can: '(?<![a-z])can(?![a-z])', 전기: '(?<!일진)전기', 교육: '(?<!메가스터디|임상 )교육', 리더: '리더(?!십)', 데이타: '(?<!kb)데이타', ros: '(?<![a-z])ros(?![a-z])', cad: '(?<![a-z])(?:auto)?cad(?![a-z])',
+  교대: '교대(?!근무)', unity: '(?<![a-z])unity', 유니티: '(?<!커뮤)유니티', maya: '(?<![a-z])maya', 마야: '(?<![가-힣])마야',
+  산업기능요원: '산업기능요원(?!·)', 병역특례: '병역특례', 판매: '판매(?!량|가)', product: '(?<![a-z])product(?!ion|iv)', legal: '(?<![a-z])legal', brand: '(?<![a-z])brand(?!ing partner)', vue: '(?<![a-z])vue(?![a-z])',
   r: "(?<![a-z&/'’])r(?![a-z]|\\s*&|/)", go: '(?<![a-z-])go(?=\\s*(?:언어|개발|백엔드|서버|backend|server|developer|engineer|[/,)]))',
 };
 /* 두 글자 영문 뒤에 붙어도 같은 뜻인 꼬리 */
 const TWO = {
   ai: 'x|ops|ot|dd', hr: 'bp|d|m|is|er', sk: 't|c|iet|bp|on|ons', ml: 'ops|e', it: 'sm|o', ui: 'ux', ux: 'ui|r|w', pm: 'o|p', qa: 'e|c', db: 'a|ms|as',
-  rf: 'ic', nc: 'soft|ai', kt: 'ng|ds|h', lg: 'e|es|u|cns|d', cs: 'o|m|v', bi: 'm', ev: 's', pr: '', ip: 's', va: '', md: 's', gs: 'k|eps', ls: 'i',
+  rf: 'ic', nc: 'soft|ai', kt: 'ng|ds|h', lg: 'e|es|u|cns|d', cs: 'o|m|v', bi: 'm', ev: 's', pr: '', ip: 's', va: '', md: 's', gs: 'eps', ls: 'i',
 };
 /* 회사 이름 앞머리의 한글 표기 → 영문 */
 const HEAD = [['엘지', 'lg'], ['에스케이', 'sk'], ['씨제이', 'cj'], ['케이티', 'kt'], ['엘에스', 'ls'], ['지에스', 'gs'], ['에이치디', 'hd'], ['케이비', 'kb'], ['엔에이치', 'nh']];
 /* 다른 낱말과 함께 쓰면 뜻이 없는 말 */
 const EMPTY = new Set(['채용', '공고', '채용공고', '모집', '구인', '일자리', '취업']);
+/* 다른 낱말과 함께 쓰면 뜻이 없는 꼬리: 「인사 담당자」 = 「인사담당자」 */
+const ROLE_END = new Set(['담당자', '담당', '직원', '사원', '업무', '직무', '분야', '부문', '관련', '직군', '포지션']);
+/* 「데이터엔지니어」 = 「데이터 엔지니어」, 「생산관리」 = 「생산 관리」 (2027-01-01)
+   앞말과 뒷말이 제목 또는 태그 하나에 함께 있으면 맞습니다. 앞뒤 어느 쪽도 아래에 없으면 글자 그대로 찾습니다. */
+const FRONT = ['생산', '물류', '품질', '설비', '안전', '사업', '전략', '영업', '재무', '재고', '데이터', '서버', '서비스', '로봇', '게임', '네트워크', '브랜드', '보안', '콘텐츠', '공정', '그래픽', '소프트웨어', '프로덕트', '제품', '글로벌', '해외',
+  '반도체', '모션', '웹', '앱', '인사', '회계', '구매', '마케팅', '상품', '경영', '시설', '기구', '회로', '기계', '전기', '자재', '임상', '연구', '시스템', '인프라', '클라우드', 'ai', '머신러닝', '백엔드', '프론트엔드', '매장', '광고', '퍼포먼스',
+  '그로스', '사무', '교육', '투자', '법무', '환경', '산업', '배터리', '자율주행', '임베디드', '펌웨어', '하드웨어', '기술', '건설', '건축', 'it', 'ui', 'ux', 'qa', '플랫폼', '솔루션', '프로젝트', '공간', '패션', '영상', '편집', '출판', '원가', '수율', '장비', '필드', '세일즈', '국내', '제약', '병원', '의료기기', '모바일', '풀스택'];
+const BACK = { 엔지니어: ['엔지니어', 'engineer'], 디자이너: ['디자이너', '디자인', 'designer'], 디자인: ['디자인', '디자이너', 'design'], 마케터: ['마케터', '마케팅', 'marketer', 'marketing'], 마케팅: ['마케팅', '마케터', 'marketing'],
+  기획자: ['기획'], 기획: ['기획'], 개발자: ['개발', 'developer', '프로그래머', 'engineer', '엔지니어'], 개발: ['개발', 'develop'], 프로그래머: ['프로그래머', '개발', 'programmer', 'developer', '프로그래밍'], 관리자: ['관리', '운영', 'manager'], 관리: ['관리', 'management', '운영'], 매니저: ['매니저', 'manager', '관리자'],
+  운영: ['운영', 'operation', '관리'], 회계: ['회계', 'accounting'], 설계: ['설계', 'design'], 제어: ['제어', 'control'], 장비: ['장비', '설비', 'equipment'], 지원: ['지원', 'support'], 근무: ['근무'], 분석: ['분석', 'analy'], 분석가: ['분석', 'analyst'], 영업: ['영업', 'sales'], 전략: ['전략', 'strategy'],
+  기술: ['기술'], 그래픽: ['그래픽', 'graphic'], 연구원: ['연구', 'research'], 팀장: ['팀장', '리더', 'lead'], 인턴: ['인턴', 'intern'], 센터: ['센터'] };
+/* 꼬리가 직무를 가리키면, 앞말이 제목에 있고 본업이 그 직무인 것도 맞습니다 (브랜드 디자이너) */
+const BACK_JOB = { 디자이너: '디자인', 디자인: '디자인', 마케터: '마케팅', 마케팅: '마케팅', 기획자: '기획·PM', 영업: '영업' };
+const FRONT_EN = { 데이터: 'data', 로봇: 'robot', 로보틱스: 'robotics', 소프트웨어: 'software', 네트워크: 'network', 보안: 'security', 공정: 'process', 서비스: 'service', 브랜드: 'brand', 콘텐츠: '컨텐츠', 그래픽: 'graphic', 프로덕트: 'product', 제품: 'product', 글로벌: 'global',
+  해외: '글로벌', 게임: 'game', 서버: 'server', 반도체: 'semiconductor', 웹: 'web', 클라우드: 'cloud', 시스템: 'system', 인프라: 'infra', 하드웨어: 'hardware', 펌웨어: 'firmware', 임베디드: 'embedded', 기구: 'mechanical', 사업: 'business', 머신러닝: 'machine learning', 모션: 'motion', 백엔드: 'backend', 프론트엔드: 'frontend', 생산: 'production', 품질: 'quality', 영업: 'sales', 플랫폼: 'platform', 솔루션: 'solution', 필드: 'field' };
+const FRONT_IND = { 제약: ['제약바이오'], 의료기기: ['의료기기'], it: ['IT'], 반도체: ['반도체'], 로봇: ['로봇'], 게임: ['게임'] };
+const FRONT_SET = new Set(FRONT);
+/* 낱말 하나를 [앞말, 뒷말] 로. 나눌 수 없으면 null */
+const cut = (w) => {
+  for (const b of Object.keys(BACK).sort((x, y) => y.length - x.length)) if (w.length > b.length && w.endsWith(b) && FRONT_SET.has(w.slice(0, -b.length))) return [w.slice(0, -b.length), b];
+  return null;
+};
+const TYPO = [[/^데이타/g, '데이터'], [/프런트/g, '프론트'], [/(프론트|백)앤드/g, '$1엔드'], [/매니져|메니저|메니져/g, '매니저'], [/마켓팅/g, '마케팅'], [/프로그레머|프로그래머스?$/g, '프로그래머'], [/앤지니어|엔지너어/g, '엔지니어'], [/컨설턴드/g, '컨설턴트'], [/디쟈이너|디자니어/g, '디자이너'], [/어플리케이션/g, '애플리케이션'],
+  [/^(가산|구로)디지털단지역?$/g, '$1'], [/^dmc(역)?$/g, '상암'], [/^front[\s-]?end$/g, 'frontend'], [/^back[\s-]?end$/g, 'backend'], [/^(기아)자동차$/g, '$1']];
+const fixTypo = (w) => TYPO.reduce((x, [re, to]) => x.replace(re, to), w);
 const own = (o, k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : []);
 const tight = (s) => s.replace(/\s+/g, '');
 /* 쉼표는 늘, 빗금과 가운뎃점은 양쪽이 두 글자 이상일 때만 띄어쓰기로 봅니다 (S/W·C/S 는 그대로). */
@@ -98,23 +161,75 @@ const trim = (w) => { const m = /^(.{2,}?)(채용공고|채용정보|채용|공�
 /* 동네 이름: 근무지에 적힌 말과 똑같을 때만 맞습니다. 「강남역」·「역삼동」은 강남·역삼으로도 찾습니다. */
 const spots = (w) => { const m = /^([가-힣]{2,})(역|동|구)$/.exec(w); return m ? [w, m[1]] : [w]; };
 
-function expand(w) {
+const jobOf = (w) => own(JOB, w);
+/* 앞말·뒷말을 찾는 함수 */
+const headOf = (h) => { const fs = [h].concat(own(FRONT_EN, h)).concat(own(SAME, h)).map(finder); return (c) => fs.some((f) => f(c, tight(c))); };
+const tailOf = (b) => { const fs = BACK[b]; return (c) => fs.some((x) => c.indexOf(x) >= 0); };
+function expand(w, deep = true) {
   const text = new Set([w]);
-  const jobs = new Set(own(JOB, w));
-  own(SAME, w).forEach((x) => text.add(x));
+  const jobs = new Set(jobOf(w));
+  own(SAME, w).concat(own(EQ_OF, w)).forEach((x) => text.add(x));
+  own(EQ_OF, w).forEach((x) => jobOf(tight(x)).forEach((r) => jobs.add(r)));   // 「data engineer」도 「데이터엔지니어」와 같게
   HEAD.forEach(([k, e]) => { if (w.indexOf(k) === 0) text.add(e + w.slice(k.length)); });
   const sd = SIDO_LONG.exec(w);
   if (sd && own(SIDO, sd[1]).length) text.add(SIDO[sd[1]]);
   const ct = /^(.{2,})[시군]$/.exec(w);
   if (ct && CITY.has(ct[1])) text.add(ct[1]);
   /* 「인사팀」·「회계담당자」 → 인사 · 회계,  「백엔드개발자」 → 백엔드 */
-  const m = (!jobs.size && /^(.{2,})(팀|담당자|담당)$/.exec(w)) || (!jobs.size && /^(.{2,})개발자$/.exec(w));
-  if (m) {
+  const two = cut(w);
+  const list = [];
+  own(EQ_OF, w).forEach((x) => { const c = cut(tight(x)); if (c) list.push(pairOf(c)); });
+  const m = (!jobs.size && !own(EQ_OF, w).length && /^(.{2,})(팀|담당자|담당)$/.exec(w)) || (!jobs.size && (!two || jobOf(two[0]).length) && /^(.{2,})개발자$/.exec(w));
+  const dev = /개발자$/.test(w) && m && !jobOf(m[1]).length;
+  if (dev) { const x = expand(m[1], false); const d = jobOf('개발자'); list.push((hay, sq, roles, its) => d.indexOf(roles[0]) >= 0 && x.text.some((f) => f(hay, sq, roles, its))); }   // 「카카오개발자」 = 「카카오 개발자」
+  if (m && !dev && !EMPTY.has(m[1])) {
     text.add(m[1]);
-    own(SAME, m[1]).forEach((x) => text.add(x));
-    own(JOB, m[1]).forEach((x) => jobs.add(x));
+    own(SAME, m[1]).concat(own(EQ_OF, m[1])).forEach((x) => text.add(x));
+    jobOf(m[1]).forEach((x) => jobs.add(x));
+    const inner = cut(m[1]);   // 「생산관리담당자」
+    if (inner) list.push(pairOf(inner));
   }
-  return { text: [...text].map(finder), jobs: [...jobs], inds: own(IND, w), spots: spots(w).map((x) => ` ${x} `) };
+  if (two) list.push(pairOf(two));
+  /* 「품질관리자」 → 품질관리 */
+  if (/관리자$/.test(w) && w.length > 4) { const b = w.slice(0, -1); text.add(b); jobOf(b).forEach((x) => jobs.add(x)); const t2 = cut(b); if (t2) list.push(pairOf(t2)); }
+  /* 「쿠팡물류센터」 → 쿠팡 + 물류센터. 회사 이름이 앞말로 시작하고 나머지 말이 맞아야 합니다. */
+  if (deep && w.length >= 4) {
+    for (let i = 2; i <= w.length - 2; i += 1) {
+      const rest = w.slice(i);
+      if (own(EQ_OF, rest).length || jobOf(rest).length || own(SAME, rest).length || FRONT_SET.has(rest) || cut(rest)) { list.push(companyAnd(w.slice(0, i), rest)); break; }
+    }
+  }
+  return { text: [...text].map(finder).concat(list), jobs: [...jobs], inds: own(IND, w), spots: spots(w).map((x) => ` ${x} `) };
+}
+function companyAnd(co, rest) {
+  const x = expand(rest, false);
+  return (hay, sq, roles, its) => {
+    const cells = sq.split('|');
+    if (!cells.slice(1, 4).some((c) => c.indexOf(co) === 0)) return false;
+    return x.jobs.indexOf(roles[0]) >= 0 || x.text.some((f) => f(hay, sq, roles, its));
+  };
+}
+/*
+ * 앞말과 뒷말 맞추기. 붙여 쓰든 띄어 쓰든 같은 규칙입니다.
+ *   1) 칸 하나(제목 또는 태그 하나)에 함께 있거나
+ *   2) 뒷말은 제목이나 본업이 말해 주고, 앞말은 태그·회사 이름에 있거나 (「자율주행 개발자」 = 자율주행 태그가 있는 개발 공고)
+ *   3) 앞말이 산업이면 그 산업 회사의 뒷말 공고 (「제약 영업」·「IT 영업」)
+ * 「데이터」·「AI」·「서비스」처럼 아무 공고에나 붙는 앞말은 2)를 쓰지 않습니다.
+ */
+const WIDE_HEAD = new Set(['ai', 'it', 'ui', 'ux', 'qa', '데이터', '서비스', '제품', '시스템', '기술', '사업', '글로벌', '해외', '소프트웨어', '플랫폼', '솔루션', '프로젝트', '상품', '산업', '연구', '생산', '품질', '운영', '설비', '고객', '기획']);
+const INDUSTRY_BACK = new Set(['영업', '기획', '기획자', '마케팅', '마케터', '디자인', '디자이너']);
+function pairOf([h, b]) {
+  const head = headOf(h); const tail = tailOf(b);
+  const inds = b in BACK && (h === '제약' || h === '의료기기' || INDUSTRY_BACK.has(b)) ? own(FRONT_IND, h) : [];
+  const jobs = [...new Set(jobOf(b).concat(BACK_JOB[b] || []))];
+  return (hay, sq, roles, its) => {
+    const cells = hay.split(' | ').filter((c) => c.indexOf('mes·') !== 0);   // 태그 「MES·생산관리 시스템」은 도구
+    if (cells.some((c) => tail(c) && head(c))) return true;
+    const role = jobs.indexOf(roles[0]) >= 0;
+    if (role && head(cells[0])) return true;
+    if (!role && !tail(cells[0])) return false;
+    return (!WIDE_HEAD.has(h) && cells.some(head)) || inds.some((x) => its.indexOf(x) >= 0);
+  };
 }
 function finder(v) {
   if (own(INSIDE, v).length) { const re = new RegExp(INSIDE[v]); return (hay) => re.test(hay); }
@@ -135,19 +250,25 @@ function finder(v) {
  *   동네 이름들  근무지에 적힌 지명을 띄어쓰기로 이은 글자 (src/place.js placeWords). 없어도 됩니다.
  */
 export function matcher(q) {
-  const all = split(q).map(trim).map((w) => w.replace(/프런트/g, '프론트'));
+  const all = split(q).map(trim).map(fixTypo);
   /* 「웹 개발자」처럼 띄어 써도 「웹개발자」와 같게. 두 낱말이 따로 떨어져 있는 공고도 그대로 나옵니다. */
   const pair = new Map();
   for (let i = 0; i + 1 < all.length; i += 1) {
     const one = all[i] + all[i + 1];
-    if (own(JOB, one).length || own(SAME, one).length || own(IND, one).length) { pair.set(one, [all[i], all[i + 1]].map(finder)); all.splice(i, 2, one); }
+    const known = own(EQ_OF, one).length || cut(one);
+    if (known || own(JOB, one).length || own(SAME, one).length || own(IND, one).length) { if (!known) pair.set(one, [all[i], all[i + 1]].map(finder)); all.splice(i, 2, one); }
   }
-  const real = all.filter((w) => !EMPTY.has(w));
+  const named = all.filter((w) => !EMPTY.has(w));
+  const core = named.filter((w) => !ROLE_END.has(w));   // 「인사 담당자」 → 인사
+  const real = core.length ? core : named;
   const words = (real.length ? real : all).map((w) => {
     const x = expand(w);
     if (pair.has(w)) x.text.push((hay, sq) => pair.get(w).every((f) => f(hay, sq)));
     return x;
   });
+  /* 「bear robotics」 → 회사 주소 이름 bearrobotics */
+  const real2 = real.length ? real : all;
+  for (let i = 0; i + 1 < real2.length; i += 1) if (/^[a-z]+$/.test(real2[i] + real2[i + 1])) [i, i + 1].forEach((k) => words[k].spots.push(` ${real2[i] + real2[i + 1]} `));
   return (cells, roles, places = '', inds = []) => {
     if (!words.length) return true;
     const at = places ? ` ${places} ` : '';
@@ -156,14 +277,17 @@ export function matcher(q) {
     return words.every((w) => w.jobs.indexOf(roles[0]) >= 0
       || w.inds.some((x) => inds.indexOf(x) >= 0)
       || (at && w.spots.some((x) => at.indexOf(x) >= 0))
-      || w.text.some((f) => f(hay, sq === null ? (sq = hay.split(' | ').map(tight).join('|')) : sq)));
+      || w.text.some((f) => f(hay, sq === null ? (sq = hay.split(' | ').map(tight).join('|')) : sq, roles, inds)));
   };
 }
 
 /* 영문으로 적는 회사의 한글 이름. 회사 이름(공고에 적힌 그대로) → 함께 찾을 말. src/lib.js 에서 옮겨 왔습니다. */
 const NAME_ALIAS = {
   /* 옛 이름·줄임말로 찾으면 0건이던 회사 (2027-01-01) */
-  '컬리': '마켓컬리',
+  '컬리': '마켓컬리', '트리니티항공': '티웨이 티웨이항공 tway', 'iM뱅크': '대구은행 DGB대구은행 아이엠뱅크', '네오플': 'neople', 'SK쉴더스': 'shieldus',
+  'CJ올리브영': '올영 oliveyoung olive young', 'KLA 코리아': '케이엘에이', 'NHN': '엔에이치엔', '3M 코리아': '쓰리엠', 'F&F': '에프앤에프',
+  '에스엠': 'SM엔터 SM엔터테인먼트 에스엠엔터테인먼트', '와이지엔터테인먼트': 'YG엔터 YG엔터테인먼트', 'JYP Ent.': 'JYP엔터 JYP엔터테인먼트 제이와이피', '한컴': '한글과컴퓨터', '보령': '보령제약',
+  '현대엔지니어링': '현대ENG 현엔', '빅히트 뮤직': '빅히트뮤직 bighit music', '당근': '당근마켓', '기아': '기아자동차 기아차',
   '토스': '비바리퍼블리카',
   '삼성전자 DX부문': '삼전',
   'LG에너지솔루션': 'LG엔솔 엘지엔솔 엔솔',
@@ -209,3 +333,20 @@ const NAME_ALIAS = {
 };
 const ALIAS_BY_LOWER = Object.fromEntries(Object.entries(NAME_ALIAS).map(([k, v]) => [k.toLowerCase(), v]));
 export const searchAlias = (name) => ALIAS_BY_LOWER[String(name || '').toLowerCase()] || '';
+
+/*
+ * 회사 주소 이름(slug)으로 찾기: 「nexon」·「musinsa」·「bear robotics」 (2027-01-01)
+ * 회사 이름이 한글로만 적힌 곳은 영문으로 치면 0건이었습니다. 동네 이름처럼 낱말이 똑같을 때만 맞습니다.
+ */
+const NOT_NAME = new Set(['hr', 'career', 'careers', 'recruit', 'recruiter', 'recruiting', 'korea', 'group', 'holdings', 'infra', 'app', 'dev', 'tech', 'engine', 'solution', 'new', 'old', 'the', 'ai', 'it', 'pharma', 'bio', 'motor', 'motors', 'electric', 'chemical', 'food', 'games', 'game', 'energy', 'securities', 'bank', 'auto', 'all', 'works', 'planet', 'dot', 'ware', 'enc', 'deck', 'robotics', 'lab', 'labs', 'seoul', 'data']);
+const SLUG_EXTRA = { bucketplace: 'ohouse', daangn: 'karrot', pfct: 'pfct', hanwha: 'hanwha' };
+const slugMemo = {};
+export const slugWords = (slug) => {
+  if (!slug) return '';
+  if (slugMemo[slug] !== undefined) return slugMemo[slug];
+  const parts = String(slug).toLowerCase().split(/[-_]/);
+  const keep = parts.filter((x) => !['hr', 'career', 'careers', 'recruit', 'recruiter', 'korea', 'group', 'holdings'].includes(x));
+  const out = new Set([keep.join(''), ...keep.filter((x) => x.length >= 3 && !NOT_NAME.has(x))]);
+  if (SLUG_EXTRA[slug]) out.add(SLUG_EXTRA[slug]);
+  return (slugMemo[slug] = [...out].filter((x) => /^[a-z0-9]{2,}$/.test(x)).join(' '));
+};

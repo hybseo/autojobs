@@ -9,6 +9,8 @@
 const MIL = /병역[^.]{0,24}(?:필(?!수)|면제|마친|마쳤|마치|완료)|군필/;
 const MIL_NOT = /필수\s*(?:기재|제출)|기재|증명서|우대|병역\s*특례\s*(?:희망|가능)|확인서/;
 const SPECIAL = /(?:전문\s*연구\s*요원|산업\s*기능\s*요원|병역\s*특례|보충역)[^.\n]{0,24}(?:가능|채용|모집|대상|희망)(?!\s*하지)/;
+/* 「정규직 전환을 위한 평가기간 3개월 계약직」. 정규직 공고인데 처음 몇 달은 계약직입니다 */
+const TRIAL = /(?:정규직\s*전환[^.\n]{0,20}평가\s*기간|평가\s*기간)[^.\n]{0,14}?(\d+)\s*개월[^.\n]{0,14}계약|(?:입사\s*후|최초)\s*(\d+)\s*개월[^.\n]{0,10}계약직[^.\n]{0,30}(?:정규직|전환)/;
 const TRAVEL = /해외\s*(?:여행|출장)[^.]{0,40}결격/;
 
 const linesOf = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -16,7 +18,15 @@ const linesOf = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').repl
 
 /* 자격 요건에 붙일 한 줄. 없으면 '' */
 export const conditionLine = (html, s) => {
-  if (!/병역|군필|결격/.test(html || '')) return '';
+  if (!/병역|군필|결격|계약/.test(html || '')) return '';
+  return [who(html, s), trial(html, s)].filter(Boolean).join(', ');
+};
+const trial = (html, s) => {
+  if (/계약|평가\s*기간/.test([(s || {}).gist, ...((s || {}).quals || [])].join(' '))) return '';
+  for (const x of linesOf(html)) { const m = TRIAL.exec(x); if (m) return `정규직 전환 평가기간 ${m[1] || m[2]}개월은 계약직`; }
+  return '';
+};
+const who = (html, s) => {
   const has = [(s || {}).gist, ...((s || {}).quals || []), ...((s || {}).prefs || [])].join(' ');
   const rows = linesOf(html);
   const mil = !/병역|군필|군\s*복무|전문\s*연구\s*요원|산업\s*기능\s*요원|보충역/.test(has) && !rows.some((x) => SPECIAL.test(x) && !/불가/.test(x))

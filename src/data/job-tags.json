@@ -14,7 +14,7 @@
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
   "만든 날 2027-01-01 · 진행중 9520건 중 요약 있는 8827건을 훑어",
-  "8902건에 태그가 붙었습니다 (100.8%)."
+  "8901건에 태그가 붙었습니다 (100.8%)."
  ],
  "tags": {
   "mobis-138451": [
@@ -76,6 +76,7 @@
    "공조·열관리",
    "금형·사출",
    "생산·공정관리",
+   "구매·SCM",
    "영어 업무 가능"
   ],
   "hanonsystems-138116": [
@@ -1313,7 +1314,6 @@
    "Python"
   ],
   "ashby-42dot-44a90406-9eef-495b-b994-c28a64e2be83": [
-   "객체 스토리지",
    "개발 리더십·테크리드",
    "ADAS·자율주행",
    "NoSQL·캐시",
@@ -2278,7 +2278,6 @@
   ],
   "sk-R262634": [
    "실시간 처리",
-   "객체 스토리지",
    "데이터 모델링",
    "메시징·스트리밍",
    "Go·Rust",
@@ -4905,7 +4904,6 @@
    "영업기획·영업관리"
   ],
   "taekwang-137438": [
-   "채용·HR 운영",
    "영업기획·영업관리"
   ],
   "taekwang-138175": [
@@ -7946,8 +7944,7 @@
    "PMO·프로젝트관리"
   ],
   "nc-101590": [
-   "프로덕트 디자인",
-   "브랜드 마케팅"
+   "프로덕트 디자인"
   ],
   "nc-101589": [
    "게임 QA"
@@ -7994,8 +7991,8 @@
   ],
   "nc-101562": [
    "iOS·Swift",
-   "게임 운영·라이브서비스",
    "Android·Kotlin",
+   "게임 운영·라이브서비스",
    "언리얼 엔진",
    "C·C++"
   ],
@@ -8871,8 +8868,8 @@
   "nexon-10021": [
    "iOS·Swift",
    "C#·.NET",
-   "게임 운영·라이브서비스",
    "Android·Kotlin",
+   "게임 운영·라이브서비스",
    "유니티",
    "CI/CD·IaC"
   ],
@@ -11371,8 +11368,6 @@
    "B2B 영업"
   ],
   "angel-68page2": [
-   "의학부·학술 MSL",
-   "브랜드 마케팅",
    "영어 업무 가능"
   ],
   "angel-67page2": [
@@ -11405,10 +11400,8 @@
   ],
   "angel-39page2": [
    "Wi-Fi·BLE",
-   "iOS·Swift",
    "품질경영 ISO",
    "서비스 QA·검수",
-   "Android·Kotlin",
    "Jira·협업툴",
    "Git·형상관리",
    "영어 업무 가능"
@@ -14291,7 +14284,6 @@
    "재무·자금"
   ],
   "glink-bucketplace-225844": [
-   "결제·PG",
    "결산·세무",
    "데이터 파이프라인",
    "BI·대시보드",
@@ -20266,7 +20258,6 @@
   ],
   "greeting-zigbang-245781": [
    "부동산·임대차",
-   "GA·퍼포먼스 마케팅",
    "그로스·A/B 테스트",
    "제휴·사업개발",
    "경영기획·전략"
@@ -21971,8 +21962,6 @@
    "SQL·데이터 추출"
   ],
   "greeting-kakaopay-245823": [
-   "CRM 마케팅",
-   "엑셀 고급",
    "그로스·A/B 테스트",
    "서비스 기획·PO",
    "SQL·데이터 추출"
@@ -23011,8 +23000,8 @@
    "영어 업무 가능"
   ],
   "greeting-realworld-240936": [
-   "메모리·스토리지",
    "객체 스토리지",
+   "메모리·스토리지",
    "GPU·CUDA",
    "Go·Rust",
    "데이터 파이프라인",
@@ -24677,7 +24666,6 @@
    "경영기획·전략"
   ],
   "workday-iljini-_R-125": [
-   "CMP·세정",
    "영어 점수",
    "해외영업",
    "기술영업",
@@ -24952,9 +24940,6 @@
    "BI·대시보드",
    "SAP·ERP",
    "영어 업무 가능"
-  ],
-  "workday-amat-IMS-Integrated-Materials-Solution--Engineer_R2634710-1": [
-   "생산·공정관리"
   ],
   "workday-amat-MDP-Process-Support-Engineer_R2634562": [
    "증착(CVD·PVD·ALD)",
@@ -27088,7 +27073,6 @@
    "iOS·Swift",
    "Android·Kotlin",
    "Git·형상관리",
-   "Java·Spring",
    "CI/CD·IaC"
   ],
   "nhqv-113339": [
@@ -30522,7 +30506,6 @@
   "greeting-oliveyoung-211285": [
    "디자인 시스템",
    "Figma·UI 툴",
-   "콘텐츠·SNS 운영",
    "LLM·생성형 AI"
   ],
   "greeting-oliveyoung-211284": [
@@ -53512,7 +53495,7 @@
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 476,
+   "count": 475,
    "link": true
   },
   "CI/CD·IaC": {
@@ -53542,7 +53525,7 @@
   "Java·Spring": {
    "slug": "java-spring",
    "cat": "백엔드·언어",
-   "count": 414,
+   "count": 413,
    "link": true
   },
   "계약·컴플라이언스": {
@@ -53596,7 +53579,7 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 324,
+   "count": 325,
    "link": true
   },
   "고객상담·CS": {
@@ -53662,7 +53645,7 @@
   "브랜드 마케팅": {
    "slug": "brand-marketing",
    "cat": "마케팅·커머스",
-   "count": 263,
+   "count": 261,
    "link": true
   },
   "영업기획·영업관리": {
@@ -53710,7 +53693,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 236,
+   "count": 235,
    "link": true
   },
   "이커머스 운영": {
@@ -53731,15 +53714,15 @@
    "count": 228,
    "link": true
   },
-  "GA·퍼포먼스 마케팅": {
-   "slug": "performance-marketing",
-   "cat": "업무 시스템",
-   "count": 217,
-   "link": true
-  },
   "NoSQL·캐시": {
    "slug": "nosql",
    "cat": "백엔드·언어",
+   "count": 216,
+   "link": true
+  },
+  "GA·퍼포먼스 마케팅": {
+   "slug": "performance-marketing",
+   "cat": "업무 시스템",
    "count": 216,
    "link": true
   },
@@ -53770,7 +53753,7 @@
   "채용·HR 운영": {
    "slug": "recruiting-hr",
    "cat": "인사·구매·운영",
-   "count": 189,
+   "count": 188,
    "link": true
   },
   "ISMS·인증": {
@@ -53890,7 +53873,7 @@
   "결제·PG": {
    "slug": "payments",
    "cat": "금융·핀테크",
-   "count": 149,
+   "count": 148,
    "link": true
   },
   "애드테크·광고 플랫폼": {
@@ -54031,15 +54014,15 @@
    "count": 116,
    "link": true
   },
-  "엑셀 고급": {
-   "slug": "advanced-excel",
-   "cat": "업무 시스템",
-   "count": 114,
-   "link": true
-  },
   "시설관리·FM": {
    "slug": "facility-management",
    "cat": "업무 영역 — 운영·지원",
+   "count": 113,
+   "link": true
+  },
+  "엑셀 고급": {
+   "slug": "advanced-excel",
+   "cat": "업무 시스템",
    "count": 113,
    "link": true
   },
@@ -54085,12 +54068,6 @@
    "count": 106,
    "link": true
   },
-  "Android·Kotlin": {
-   "slug": "android-kotlin",
-   "cat": "프론트·모바일",
-   "count": 106,
-   "link": true
-  },
   "생산직·제조 현장": {
    "slug": "production-operator",
    "cat": "업무 영역 — 생산·품질·설비",
@@ -54100,6 +54077,12 @@
   "급여·노무": {
    "slug": "payroll-labor",
    "cat": "인사·구매·운영",
+   "count": 105,
+   "link": true
+  },
+  "Android·Kotlin": {
+   "slug": "android-kotlin",
+   "cat": "프론트·모바일",
    "count": 105,
    "link": true
   },
@@ -54169,12 +54152,6 @@
    "count": 97,
    "link": true
   },
-  "CRM 마케팅": {
-   "slug": "crm",
-   "cat": "마케팅·커머스",
-   "count": 97,
-   "link": true
-  },
   "클라우드 보안": {
    "slug": "cloud-security",
    "cat": "보안",
@@ -54190,6 +54167,12 @@
   "IT 헬프데스크·자산": {
    "slug": "it-helpdesk",
    "cat": "업무 영역 — 운영·지원",
+   "count": 96,
+   "link": true
+  },
+  "CRM 마케팅": {
+   "slug": "crm",
+   "cat": "마케팅·커머스",
    "count": 96,
    "link": true
   },
@@ -54385,12 +54368,6 @@
    "count": 63,
    "link": true
   },
-  "iOS·Swift": {
-   "slug": "ios-swift",
-   "cat": "프론트·모바일",
-   "count": 63,
-   "link": true
-  },
   "정밀가공·용접": {
    "slug": "machining-welding",
    "cat": "기구·해석",
@@ -54406,6 +54383,12 @@
   "가상화·오픈스택": {
    "slug": "virtualization",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
+   "count": 62,
+   "link": true
+  },
+  "iOS·Swift": {
+   "slug": "ios-swift",
+   "cat": "프론트·모바일",
    "count": 62,
    "link": true
   },
@@ -54478,7 +54461,7 @@
   "의학부·학술 MSL": {
    "slug": "msl",
    "cat": "업무 영역 — 의료·바이오",
-   "count": 57,
+   "count": 56,
    "link": true
   },
   "금형·사출": {
@@ -54541,12 +54524,6 @@
    "count": 49,
    "link": true
   },
-  "객체 스토리지": {
-   "slug": "object-storage",
-   "cat": "데이터 엔지니어링 세부",
-   "count": 49,
-   "link": true
-  },
   "디지털 헬스케어": {
    "slug": "digital-health",
    "cat": "의료기기·헬스케어",
@@ -54556,6 +54533,12 @@
   "메모리·스토리지": {
    "slug": "memory-storage",
    "cat": "운영체제·하드웨어",
+   "count": 47,
+   "link": true
+  },
+  "객체 스토리지": {
+   "slug": "object-storage",
+   "cat": "데이터 엔지니어링 세부",
    "count": 47,
    "link": true
   },
@@ -54853,15 +54836,15 @@
    "count": 24,
    "link": true
   },
-  "CMP·세정": {
-   "slug": "cmp-clean",
-   "cat": "반도체 공정·장비",
-   "count": 24,
-   "link": true
-  },
   "신재생·ESS": {
    "slug": "renewable-ess",
    "cat": "전력·배터리",
+   "count": 23,
+   "link": true
+  },
+  "CMP·세정": {
+   "slug": "cmp-clean",
+   "cat": "반도체 공정·장비",
    "count": 23,
    "link": true
   },

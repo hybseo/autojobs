@@ -227,6 +227,7 @@ const severalOf = (own, j, sum) => {
 const CITY_MORE = { 옥천: '충북 옥천', 홍성: '충남 홍성', 창녕: '경남 창녕', 속초: '강원 속초', 화순: '전남 화순', 부천: '경기 부천', 고양: '경기 고양', 남양주: '경기 남양주', 마산: '경남 창원' };
 const DO_ONLY = /^(경기|강원|충북|충남|전북|전남|경북|경남)$/;
 const CITY_ALL = { ...TITLE_CITY, ...CITY_MORE };
+const CITY_ANY = new RegExp(`(?<![가-힣])(${Object.keys(CITY_ALL).filter((x) => CITY_ALL[x].includes(' ')).sort((a, b) => b.length - a.length).join('|')})`, 'g');
 const CITY_RE = new RegExp(`(?<![가-힣])(?:${Object.keys(CITY_ALL).sort((a, b) => b.length - a.length).join('|')})(?=시(?![가-힣])|군(?![가-힣])|\\s|\\d|공장|사업장|캠퍼스|연구소|서비스센터|하이테크센터|물류|제\\d|[^가-힣]|$)`, 'g');
 const withCity = (v, j, sum) => {
   if (!DO_ONLY.test(v) || /마산\s*\/\s*김해/.test(j.title || '')) return v;
@@ -344,12 +345,14 @@ const ROADS = [[/^(대왕)?판교(역)?로/, '판교'], [/^가산디지털/, '�
   [/^성수[이일]로/, '성수'], [/^을지로/, '을지로'], [/^여의(대로|도|나루)/, '여의도'], [/^동탄(대로|첨단|기흥|순환|산단)/, '동탄'], [/^광교(로|중앙|산)/, '광교']];
 const NOT_AREA = new Set(['삼성', '현대', '신한', '대한', '한국', '오피스', '사무', '타워', '연구', '부', '이', '상세', '근무', '거리', '서울', '아이', '활']);
 
+/* 지명처럼 끝나지만 지명이 아닌 말: 변동 · 대면 · 거리 · 회의가 · 안전관리 · 평택으로 */
+const NOT_PLACE = /(?:지역|관리|으로|지사로|사무실로|위치로|별로|권역|거리|팩토리|사옥으로|출구|연구|아이밸리)$|^(?:변동|대면|추가|추가로|회의가?|불가|차이가?|활동|이동|헝가리|지브리|근무로|전기로|상세근무지가?|근무지가?|주로|실제로|별도로|서로|바로|새로|오피스로|본사로|현장으로|자동|수동|공동|노동|유동|연동|운동|행동|측면|전면|양면|화면|서면|국면|장면|경리|대리|수리|처리|정리|우리|유리|원리|물리|논리|분리|승리|머리|시리|빌리|컬리|평가|국가|전가|참가|인가|허가|단가|증가|불가|휴가|요구|기구|도구|친구|항구)$/;
 export const placeWords = (loc) => {
   const raw = stated(loc);
   if (!raw) return '';
   const out = new Set();
   for (const t of raw.split(/[^가-힣A-Za-z0-9]+/)) {
-    if (!/^[가-힣]{2}/.test(t)) continue;
+    if (!/^[가-힣]{2}/.test(t) || NOT_PLACE.test(t)) continue;
     const m = /^([가-힣]+?)(\d*가|역|동|구|읍|면|리)$/.exec(t);
     if (m && m[1].length >= 1 && t.length >= 2 && t.length <= 6 && !NOT_AREA.has(m[1])) {
       out.add(t);
@@ -364,14 +367,58 @@ export const placeWords = (loc) => {
   return [...out].join(' ');
 };
 
+/*
+ * 본문의 「근무지」·「근무 장소」 줄과 「○○역 도보 7분」 (2027-01-01 검색어 2,148개 점검)
+ * 요약의 근무지 칸이 「서울」뿐이어도 본문에는 「서울 용산구 한강대로 366」이 적힌 공고가 많았습니다.
+ * 시·도가 그 공고의 근무지와 다르면 쓰지 않습니다(회사 소개의 다른 사무실 주소).
+ */
+const WORK_LINE = /^[^가-힣A-Za-z]*(?:근무\s*(?:지역|지|장소|위치)|work\s*location|location)\s*(?:및[^:：]{0,8})?[\s\]】)>:：-]*(.*)$/i;
+const STATION = /(?<![가-힣])([가-힣]{2,7}역)(?=\s*(?:\(?\d+\s*호선\)?\s*)?(?:\d+\s*번?\s*출구|도보|에서\s*도보|인근|부근|근처|역세권|바로|오피스|사무실|과\s*연결))/g;
+const plain = (html) => String(html || '').replace(/<(?:br|\/p|\/li|\/div|\/h\d|\/tr|\/td)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&[lg]t;/g, ' ');
+const workLines = (html) => {
+  const list = plain(html).split('\n').map((x) => x.trim()).filter(Boolean);
+  const out = [];
+  list.forEach((l, i) => {
+    const m = l.length < 200 && WORK_LINE.exec(l);
+    if (m) out.push((m[1] || list[i + 1] || '').slice(0, 110));
+    for (const t of l.matchAll(STATION)) out.push(t[1]);
+  });
+  return out.slice(0, 12);
+};
+/* 그 동네가 든 구·시. 「강남」으로 찾으면 신논현역·역삼역 사무실도 나와야 합니다 */
+const WIDER = { 강남: ['신논현', '논현', '역삼', '선릉', '선정릉', '삼성동', '삼성역', '압구정', '청담', '학동', '언주', '대치', '도곡', '개포', '신사동', '신사역', '봉은사', '삼성중앙', '강남구청'], 서초: ['양재', '교대', '방배', '반포', '남부터미널', '매헌'],
+  송파: ['문정', '가락', '잠실', '방이', '석촌', '장지', '잠실나루', '몽촌토성'], 금천: ['가산', '독산'], 영등포: ['여의도', '당산', '문래', '선유도', '국회의사당', '샛강'], 성동: ['성수', '뚝섬', '왕십리', '서울숲'], 마포: ['상암', '공덕', '홍대', '합정', '연남', '홍대입구', '망원', '디지털미디어시티'],
+  강서: ['마곡', '발산', '마곡나루', '양천향교'], 분당: ['판교', '정자', '야탑', '서현', '수내', '미금', '오리', '삼평', '백현'], 용산: ['이태원', '한남', '한강진', '신용산', '삼각지'], 강동: ['천호', '고덕', '강일', '상일동'], 구로: ['신도림'] };
+const WIDE_OF = {};
+Object.entries(WIDER).forEach(([g, l]) => l.forEach((x) => { WIDE_OF[x] = g; }));
+const EN_CITY = { hwaseong: '화성', icheon: '이천', pyeongtaek: '평택', cheongju: '청주', yongin: '용인', suwon: '수원', seongnam: '성남', cheonan: '천안', asan: '아산', giheung: '기흥', dongtan: '동탄', pangyo: '판교', incheon: '인천', gumi: '구미', songdo: '송도' };
+const EN_RE = new RegExp(`\\b(${Object.keys(EN_CITY).join('|')})`, 'gi');
+const spotMemo = new Map();
 /* 공고 하나를 찾을 때 함께 볼 동네 이름 */
 export const spotsOf = (j, sum) => {
   if (PLACE_FIXED[j.id]) return PLACE_FIXED[j.id].words;
+  const key = j.description ? j : null;
+  if (key && spotMemo.has(j.id) && spotMemo.get(j.id)[0] === j) return spotMemo.get(j.id)[1];
   const own = (sum || {}).loc;
-  if (!j.rv?.l) return placeWords(own);
-  /* 확인한 근무지가 요약의 근무지와 다른 시·도면 요약의 동네 이름은 쓰지 않습니다 */
-  const ok = regionsOf(j.rv.l);
-  return [placeWords(j.rv.lt), sidosIn(own).every((x) => ok.includes(x)) ? placeWords(own) : ''].filter(Boolean).join(' ');
+  const place = placeOf(j, sum);
+  const ok = regionsOf(place);
+  /* 확인한 근무지가 글에 적힌 시·도와 다르면 그 글의 동네 이름은 쓰지 않습니다 */
+  const same = (t) => sidosIn(t).every((x) => ok.includes(x));
+  const texts = [];
+  if (j.rv?.l) texts.push(j.rv.lt);
+  if (!j.rv?.l || same(own)) texts.push(own);
+  const body = !ok.length || ok.join() === '해외' ? [] : workLines(j.description).filter((t) => !/본사(?:는|의)|고객사/.test(t) && same(t));
+  const out = new Set(texts.concat(body).map(placeWords).join(' ').split(' ').filter(Boolean));
+  for (const t of texts.concat(body, [j.location])) {
+    for (const m of String(t || '').matchAll(EN_RE)) if (ok.length && ok.join() !== '해외') out.add(EN_CITY[m[1].toLowerCase()]);
+  }
+  /* 「경기·충북 복수 지역」에는 시 이름이 없어 「청주」로 찾을 수 없었습니다 */
+  if (place.endsWith(MANY)) for (const t of texts.concat(body, [j.title])) for (const m of String(t || '').matchAll(CITY_ANY)) if (ok.includes(CITY_ALL[m[1]].split(' ')[0])) out.add(m[1]);
+  for (const w of [...out]) { const g = WIDE_OF[w] || WIDE_OF[w.replace(/[역동]$/, '')]; if (g && ok.join() === (g === '분당' ? '경기' : '서울')) out.add(g); }
+  const v = [...out].join(' ');
+  if (key) spotMemo.set(j.id, [j, v]);
+  return v;
 };
 /* 근무지를 적은 글. 해외 나라를 읽고 상세 화면에 보여 줄 때 씁니다. */
 export const locText = (j, sum) => j.rv?.lt || stated((sum || {}).loc);

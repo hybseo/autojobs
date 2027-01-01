@@ -1,13 +1,14 @@
 /* 검색어 맞추기(src/search.js) 확인. node scripts/test_search.mjs */
 import assert from 'node:assert/strict';
-import { matcher, searchAlias } from '../src/search.js';
-import { placeLabel, placeWords, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
+import { matcher, searchAlias, slugWords } from '../src/search.js';
+import { placeLabel, placeWords, spotsOf, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
 import { PLACE_FIXED } from '../src/place-fixed.js';
 import { rolesOf } from '../src/roles.js';
 import { TAGS, tagHit } from '../src/tags.js';
 import { abroadLabel, abroadOf, abroadWords } from '../src/abroad.js';
 import { isTemp, minYears } from '../src/years.js';
 import { betterOf, dupKeys } from '../src/dup.js';
+import { toolWords } from '../src/tools.js';
 import { conditionLine } from '../src/conditions.js';
 import { withReview, reviewTags } from '../src/reviewed.js';
 import { affiliateOf } from '../src/affiliates.js';
@@ -153,4 +154,22 @@ assert.equal(placeOf({ id: 'a', location: '경기', title: '상시' }, { loc: '�
 assert.ok(!tagged('리눅스·서버 운영', 'Linux 환경에서의 개발·디버깅 경험') && tagged('리눅스·서버 운영', 'Linux 서버 구축·운영 경험'));
 assert.ok(tagged('영어 업무 가능', '영어 또는 중국어 커뮤니케이션 가능자') && !tagged('React·Next.js', '에이전트 실행 패턴(ReAct 등)') && tagged('React·Next.js', 'React 개발'));
 assert.ok(isTemp('[건축] P/J전문직 채용', null));
+/* 2027-01-01 검색어 2,148개 점검: 붙여쓰기·띄어쓰기·영한·회사 영문 이름·섞이던 말 */
+const seek = (q, title, { co = '', slug = '', roles = [], tags = [], inds = [], lo = '', kw = '' } = {}) => matcher(q)([title, co, co, searchAlias(co), '', '', kw].concat(tags), roles, `${lo} ${slugWords(slug)}`, inds);
+for (const q of ['생산관리', '생산 관리', '생산관리자', '생산관리 담당자']) { assert.ok(seek(q, '공장 생산 및 관리'), q); assert.ok(!seek(q, '웹 개발', { tags: ['MES·생산관리 시스템'] }), q); }
+for (const q of ['데이터엔지니어', '데이터 엔지니어', 'data engineer', '데이타 엔지니어', '데이터 앤지니어']) assert.ok(seek(q, 'Senior Data Engineer') && seek(q, '데이터 플랫폼 엔지니어') && !seek(q, '영업 담당'), q);
+for (const [a, b] of [['리눅스', 'Linux Admin'], ['linux', '리눅스 운영'], ['일어', '일본어 통역'], ['japanese', '일본어 통역'], ['법무', 'Legal Counsel'], ['변호사', 'Legal Counsel'], ['리크루터', 'Recruiter'], ['채용 담당자', 'Talent Acquisition'], ['무역', '수출입 통관'], ['front-end', '프론트엔드 개발'], ['캐드', 'CAD 설계'], ['컨텐츠', '콘텐츠 제작'], ['마켓팅', '마케팅'], ['매니져', '매니저'], ['솔루션 아키텍트', 'Solutions Architect'], ['프로덕트 오너', 'Product Owner']]) assert.ok(seek(a, b), `${a} → ${b}`);
+assert.ok(seek('nexon', '서버', { slug: 'nexon' }) && seek('bear robotics', '서버', { slug: 'bear-robotics' }) && seek('ohouse', '서버', { slug: 'bucketplace' }) && !seek('career', '서버', { slug: 'lg-careers' }) && !seek('hr', '서버', { slug: 'hr-suprema' }));
+assert.ok(seek('쿠팡물류센터', '물류센터 운영', { co: '쿠팡' }) && !seek('쿠팡물류센터', '물류센터 운영', { co: '컬리' }) && seek('카카오개발자', '서버', { co: '카카오', roles: ['백엔드'] }) && !seek('카카오개발자', '회계', { co: '카카오', roles: ['경영지원'] }));
+assert.ok(seek('게임 디자이너', '던전 디자이너', { roles: ['디자인'], tags: ['게임 원화·컨셉아트'] }) && seek('제약 영업', '병원 영업', { roles: ['영업'], inds: ['제약바이오'] }));
+for (const [q, title, tag] of [['신사', '신사업 기획', ''], ['버스', '담당자', '위버스'], ['비자', '소비자 상담', ''], ['일본', '담당자', '일본어'], ['중국', '담당자', '중국어'], ['환경', '총무', '총무·사무환경'], ['안전', '설계', '기능안전 ISO 26262'], ['러스트', '일러스트레이터', ''], ['sales', 'Admin', 'salesforce'], ['세일즈', 'Admin', '세일즈포스'], ['리더', '리더십 교육', '']]) assert.ok(!seek(q, title, { tags: [tag] }), q);
+/* 본문의 근무지 줄과 역 이름 */
+const far = (title, location, description, loc = '') => ` ${spotsOf({ id: `s${title}`, title, location, description }, { loc })} `;
+assert.match(far('a', '서울', '<p>근무지 : 서울 용산구 한강대로 366</p>', '서울'), / 용산 /);
+assert.match(far('b', '서울', '<li>신논현역 오피스에서 주 5일 대면 근무</li>'), / 강남 /); assert.doesNotMatch(far('c', '서울', '<li>신논현역 오피스에서 주 5일 대면 근무</li>'), / 대면 /);
+assert.doesNotMatch(far('d', '서울', '<p>근무지: 부산 해운대구 센텀로 1</p>'), /해운대/);      // 다른 시·도의 주소
+assert.match(far('e', '경기·충북 복수 지역', '<p>근무지: 동탄지사 / 청주캠퍼스</p>'), / 청주 /);
+assert.ok(/postgresql/.test(toolWords('x', { quals: ['PostgreSQL 경험'] })) && /rust/.test(toolWords('x', { quals: ['Rust 경험'] })) && !/rust/.test(toolWords('일러스트레이터', {})) && /golang/.test(toolWords('x', { quals: ['Java, Go 중 하나'] })) && !/golang/.test(toolWords('Go-to-Market 매니저', {})));
+assert.equal(conditionLine('<p>정규직 (정규직 전환을 위한 평가기간 3개월 계약직 운영)</p>', { quals: [] }), '정규직 전환 평가기간 3개월은 계약직');
+assert.ok(isTemp('Customer Service Manager', { gist: '고객 서비스 매니저 (독립 계약자 형태)' }));
 console.log('검색어 맞추기: 모두 통과');

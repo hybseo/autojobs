@@ -15,7 +15,7 @@
  */
 
 import { MANY, REGIONS, UNSET, regionOf, regionsOf, withAbroad } from '../place.js';
-import { matcher } from '../search.js';
+import { matcher, slugWords } from '../search.js';
 export { UNSET, regionOf };
 
 export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) =>
@@ -483,7 +483,7 @@ export function filtered(D, S, skip = '') {
     if (!TESTS.every((k) => k === skip || TEST[k](j, f, D))) return false;
     if (hit) {
       const co = X.co[j.c];
-      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), j.lo, j.i)) return false;
+      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), `${j.lo || ''} ${slugWords(j.c)}`, j.i)) return false;
     }
     return true;
   });
@@ -857,7 +857,7 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   if (S.ind) cs = cs.filter((c) => (c.i || []).indexOf(S.ind) >= 0);
   if (S.q && S.q.trim()) {
     const hit = matcher(S.q);
-    cs = cs.filter((c) => hit([c.n, c.a, c.b].concat(c.af || []), [], '', c.i || []));
+    cs = cs.filter((c) => hit([c.n, c.a, c.b].concat(c.af || []), [], slugWords(c.s), c.i || []));
   }
   if (S.sort === 'new') cs.sort((a, b) => b.w - a.w || b.o - a.o);
   else if (S.sort === 'ko') cs.sort((a, b) => a.n.localeCompare(b.n, 'ko'));
@@ -866,7 +866,7 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   const cInd = {};
   D.companies.forEach((c) => { (c.i || []).forEach((i) => { cInd[i] = (cInd[i] || 0) + 1; }); });
 
-  const rows = cs.map((c) => `<a class="row" href="${coHref(c.s)}" data-o="${c.o}" data-w="${c.w}" data-ind="${esc((c.i || []).join('|'))}" data-n="${esc(`${c.n} ${c.a || ''} ${c.b || ''}`.toLowerCase())}"${(c.af || []).length ? ` data-af="${esc(c.af.join('|'))}"` : ''}>`
+  const rows = cs.map((c) => `<a class="row" href="${coHref(c.s)}" data-o="${c.o}" data-w="${c.w}" data-ind="${esc((c.i || []).join('|'))}" data-n="${esc(`${c.n} ${c.a || ''} ${c.b || ''} ${slugWords(c.s)}`.toLowerCase())}"${(c.af || []).length ? ` data-af="${esc(c.af.join('|'))}"` : ''}>`
     + `<span class="av">${esc(initial(c.n))}</span>`
     + `<span class="nm">${esc(c.n)} <span class="in">${esc(indLabel((c.i || [])[0] || ''))}</span>`
     + `${c.b ? `<span class="bio">${esc(c.b)}</span>` : ''}</span>`

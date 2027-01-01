@@ -20,7 +20,16 @@ const TOOLS = [
   ['c언어', /C\s*언어|\bC\/C\+\+|\bC,\s*C\+\+/i],
   ['kafka', /kafka|카프카/i], ['redis', /\bredis\b|레디스/i], ['mysql', /mysql/i], ['oracle', /\boracle\b|오라클/i], ['terraform', /terraform|테라폼/i],
   ['tableau', /tableau|태블로/i], ['jira', /\bjira\b|지라(?=[\s,·/])/i], ['notion', /\bnotion\b|(?<!이)노션/i],
-  ['gpt', /gpt/i], ['toeic', /toeic|토익/i], ['opic', /\bopic\b|오픽/i],
+  /* 2027-01-01 검색어 2,148개 점검: 자격요건에는 있는데 검색으로는 안 나오던 말 */
+  ['rust', /\brust\b|(?<!일|트)러스트/i], ['golang', /\bgolang\b|\bgo\s*(?:lang|언어)|(?<![A-Za-z-])Go\s*[,·/]\s*(?:Java|Python|Rust|Kotlin|Node|C\+\+)|(?:Java|Python|Rust|Kotlin|C\+\+)\s*[,·/]\s*Go(?![A-Za-z-])/],
+  ['postgresql', /postgre/i], ['mongodb', /mongo\s*db|몽고\s*DB/i], ['elasticsearch', /elastic\s*search|엘라스틱\s*서치|opensearch/i], ['spark', /\b(?:apache\s*|py)?spark\b(?!\s*ar)|스파크(?=[\s,·/])/i], ['airflow', /air\s?flow|에어플로우/i],
+  ['powerbi', /power\s*bi\b|파워\s*BI/i], ['ga4', /\bGA4?\b(?!\s*(?:직무|팀|부문))|google\s*analytics|구글\s*애널리틱스/], ['looker', /looker|루커/i], ['snowflake', /snowflake|스노우플레이크/i], ['bigquery', /big\s*query|빅쿼리/i],
+  ['더존', /더존|douzone/i], ['maya', /\bmaya\b|(?<![가-힣])마야(?![가-힣])/i], ['3dsmax', /3ds?\s*max/i], ['unreal', /unreal|언리얼/i], ['unity', /\bunity\b|유니티/i], ['uvm', /\bUVM\b/],
+  ['운전면허', /운전\s*면허|운전\s*가능|driver'?s?\s*licen[sc]e/i], ['전기기사', /전기\s*(?:산업)?기사|전기공사\s*(?:산업)?기사/], ['산업안전기사', /산업안전\s*(?:산업)?기사|건설안전\s*(?:산업)?기사/], ['정보처리기사', /정보처리\s*(?:산업)?기사/], ['지게차', /지게차|forklift/i],
+  ['cissp', /\bCISSP\b/i], ['cisa', /\bCISA\b/], ['pmp', /\bPMP\b/], ['jlpt', /\bJLPT\b/i], ['hsk', /\bHSK\b/i], ['cpa', /\bK?A?I?CPA\b|공인\s*회계사/], ['변호사자격', /변호사\s*자격/],
+  ['교대근무', /교대\s*근무|[2-4]\s*교대|\d조\s*\d교대/], ['재택근무', /재택|원격\s*근무|\bremote(?:ly)?\s*work|work(?:ing)?\s*(?:remotely|from home)|리모트\s*근무/i], ['유튜브', /유튜브|youtube/i], ['레이저', /레이저(?!\s*프린)|\blaser\b/i],
+  ['전문연구요원', /전문연구요원/], ['산업기능요원', /산업기능요원/], ['병역특례', /병역\s*특례|병특|전문연구요원|산업기능요원/], ['무역영어', /무역영어|국제무역사|관세사/],
+  ['nlp', /\bNLP\b|자연어\s*처리|자연어\s*이해/i], ['gpt', /gpt/i], ['toeic', /toeic|토익/i], ['opic', /\bopic\b|오픽/i],
 ];
 export const toolWords = (title, s) => {
   const x = s || {};
