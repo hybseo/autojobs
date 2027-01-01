@@ -1,4 +1,4 @@
-import { MANY, addressRegion, placeLabel, placeOf, regionsOf, placeWords, stated } from './place.js';
+import { MANY, addressRegion, placeLabel, placeOf, regionsOf, spotsOf, stated } from './place.js';
 import { searchAlias } from './search.js';
 export { addressRegion, placeLabel, stated };
 import raw from './data/jobs.json';
@@ -805,8 +805,8 @@ export const hasDetail = (j) => !!summaryOf(j);
  * 전국·해외만 알아보고, 그 밖에는 짧은 지명(「음성공장」)만 그대로 씁니다.
  */
 export const jobPlace = (j) => placeOf(j, SUMMARIES[j.id]);
-/* 검색용 동네 이름 — 요약의 근무지 칸에 적힌 지명만 (src/place.js placeWords). */
-export const jobSpots = (j) => placeWords((SUMMARIES[j.id] || {}).loc);
+/* 검색용 동네 이름 — 요약의 근무지 칸에 적힌 지명만 (src/place.js spotsOf). */
+export const jobSpots = (j) => spotsOf(j, SUMMARIES[j.id]);
 
 /*
  * 보관만 하는 페이지 (2026-11-02 대표님 지시: 「기존대로 남기고 외부에서는
@@ -1307,6 +1307,7 @@ const DOMESTIC = /서울|부산|대구|인천|광주(?!우)|대전|울산|세종
 /** 국내면 'KR', 해외인데 나라가 하나로 정해지면 그 나라, 아니면 null. */
 export const jobCountry = (j) => {
   const place = jobPlace(j);
+  if (place.endsWith(MANY) && place.includes('해외')) return null;   // 국내와 해외를 함께 뽑는 공고
   if (!/^해외/.test(place)) return 'KR';
   const raw = stated((SUMMARIES[j.id] || {}).loc);
   // 근무지에 나라가 적혀 있으면 그것만 봅니다. 없을 때만 제목을 봅니다.

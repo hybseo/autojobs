@@ -96,7 +96,7 @@ import urllib.request
 import net
 
 import relay_client
-from loc_normalize import place_region
+from loc_normalize import MANY, normalize_location, place_region
 
 API = "/_backend/identity-access/homepage/recruitments"
 
@@ -320,7 +320,11 @@ def _career(v):
 
 
 def _location(v, company="", title=""):
-    """jobLocations 는 배열입니다. 여러 곳이면 대표 한 곳만 적습니다.
+    """jobLocations 는 배열입니다. 여러 곳이면 모두 적습니다.
+
+    2027-01-01 대표님 「둘 다 고치고 반영해」: 메가존클라우드처럼 서울·과천 두 곳을 걸어 둔 공고가
+    첫 곳만 나와, 과천을 고른 분에게는 보이지 않았습니다. 「서울·경기 과천 복수 지역」으로 적으면
+    지역 필터·검색·회원 알림이 곳마다 알아봅니다 (src/place.js regionsOf).
 
     2026-12-26: 칸 이름이 placeName(이름표)·addressName(주소)입니다. 전에는 없는
     칸(title·name·address)을 보고 있어서 이 시스템의 근무지가 전부 비어 있었습니다.
@@ -330,11 +334,20 @@ def _location(v, company="", title=""):
         if not isinstance(x, dict):
             continue
         n = place_region(x.get("placeName"), x.get("addressName"), company, title)
-        if n and n not in names:
-            names.append(n)
-    if not names:
-        return ""
-    return names[0] if len(names) == 1 else f"{names[0]} 외 {len(names) - 1}곳"
+        for p in (n[:-len(MANY)].split("·") if n.endswith(MANY) else [n]):
+            p = normalize_location(p) or p      # 「경기 성남시」→「경기 성남」, 「서울 강남구」→「서울」
+            if p and p not in names:
+                names.append(p)
+    if "전국" in names:
+        return "전국"
+    # 국내와 해외를 함께 걸어 둔 것도 둘 다 적습니다 (에이피알 「중국 현지 품질관리」: 항저우·서울).
+    # 「경기」와 「경기 과천」이 같이 있으면 좁은 쪽만. 같은 시·도끼리 붙여 적습니다.
+    names = [n for n in names if not any(o.startswith(f"{n} ") for o in names)]
+    heads = list(dict.fromkeys(n.split(" ")[0] for n in names))
+    names.sort(key=lambda n: heads.index(n.split(" ")[0]))
+    if len(names) < 2:
+        return names[0] if names else ""
+    return "·".join(names) + MANY
 
 
 def _title_of(v):

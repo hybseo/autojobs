@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { matcher, searchAlias } from '../src/search.js';
 import { placeLabel, placeWords, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
+import { PLACE_FIXED } from '../src/place-fixed.js';
 import { rolesOf } from '../src/roles.js';
 import { TAGS, tagHit } from '../src/tags.js';
 
@@ -57,6 +58,13 @@ assert.equal(spot('안전관리', '전남광주 광양시'), '전남'); assert.e
 assert.equal(spot('PM 인턴', '서울 (고객사: 서울/경기)', '서울'), '서울');
 assert.equal(spot('시승매니저', '기아 시흥 플래그십스토어 (서울 금천구 시흥동 992-80)'), '서울');
 assert.equal(placeLabel('대구·부산·경남·울산 복수 지역'), '대구·부산·경남 외 1곳'); assert.equal(placeLabel('경기 성남'), '경기 성남');
+
+/* 사람이 보고 정한 근무지가 먼저이고, 모두 지역 필터가 알아보는 모양이어야 합니다 */
+assert.equal(placeOf({ id: 'greeting-auton-238615', title: '[충주/정규직]', location: '경기 안양' }, { loc: '안양' }), '충북 충주');
+assert.equal(regionsOf(PLACE_FIXED['greenhouse-toss-7342236003'].place).join(), '경기,서울');
+for (const [id, x] of Object.entries(PLACE_FIXED)) assert.ok(regionsOf(x.place).length && regionsOf(x.place).length < 17 && x.words, id);
+assert.equal(regionsOf('해외·서울 복수 지역').join(), '해외,서울');
+assert.equal(placeLabel('경기 평촌·경기 김포·서울 논현 복수 지역'), '경기 평촌·김포·서울 논현'); assert.equal(placeLabel('서울·경기 과천 복수 지역'), '서울·경기 과천');
 
 /* 직무·기술 태그가 엉뚱하게 붙던 것 */
 const role = (title, inds = [], gist = '') => rolesOf({ title, company: '' }, { inds, sum: gist ? { gist, duties: [] } : null });

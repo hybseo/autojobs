@@ -20,7 +20,8 @@
  */
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
-import { placeOf, placeWords } from '../src/place.js';
+import { PLACE_FIXED } from '../src/place-fixed.js';
+import { placeOf, spotsOf } from '../src/place.js';
 import { searchAlias } from '../src/search.js';
 import { toolWords } from '../src/tools.js';
 
@@ -90,9 +91,9 @@ let fresh = jobs
     // 「내 키워드」 알림용: 직무 이름과 기술·역량 태그 (사이트의 직무·태그와 같은 규칙)
     role: rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) }).map(roleName), tag: TAG_BY_JOB[j.id] || [],
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
-    loc: (j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
+    loc: ((PLACE_FIXED[j.id] || {}).place || j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
     // 사이트 검색이 함께 보는 동네 이름과 도구 이름 (2027-01-01)
-    lo: placeWords((SUMMARY[j.id] || {}).loc).slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
+    lo: spotsOf(j, SUMMARY[j.id]).slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
     // 「내 키워드」 알림의 지역·경력 조건용. 근무지는 사이트의 지역 필터와 같은 규칙(src/place.js).
     place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
   }));

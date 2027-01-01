@@ -6,6 +6,7 @@
   python scripts/try_adapters.py                       후보 파일 전체
   python scripts/try_adapters.py --only hana-bank,kb-sec
   python scripts/try_adapters.py --dump "GET https://..." --dump "POST https://... {json}"
+  python scripts/try_adapters.py --dump "PLACES robotis,boryung"   나인하이어 근무지 칸만 확인
   python scripts/try_adapters.py --dump "..." --relay   위 dump 를 중계로 보냄 (브라우저 머리글 없이, 최소 머리글만)
 
 --relay 는 2026-12-15 추가: "머리글 없이 국내 서버만 거쳐도 되는지" 를
@@ -138,12 +139,48 @@ def dump(spec, via_relay=False):
         _why(url, e)
 
 
+def places(slugs):
+    """「PLACES robotis,boryung」 — 나인하이어 회사의 공고 목록만 받아 근무지 칸을 봅니다 (2027-01-01).
+
+    공고 화면은 열지 않아 회사당 요청이 한두 번뿐입니다. 한 곳씩 차례로, 막히면 거기서 멈춥니다.
+    """
+    want = [s.strip() for s in slugs.split(",") if s.strip()]
+    if len(want) > SAME_ATS_MAX:
+        sys.exit(f"시험하지 않습니다: 한 번에 {SAME_ATS_MAX}곳까지입니다.")
+    reg = Path(__file__).resolve().parent.parent / "src" / "data" / "companies.json"
+    cos = {c["slug"]: c for c in json.loads(reg.read_text(encoding="utf-8"))["companies"]}
+    nh = adapters.load("ninehire")
+    for s in want:
+        c = cos.get(s)
+        if not c or c["ats"] != "ninehire":
+            print(f"=== 건너뜀 {s} — 나인하이어 회사가 아닙니다")
+            continue
+        try:
+            rows = nh.list_open(c, include_pool=bool(c.get("includePool")))
+        except Exception as e:
+            print(f"=== 멈춤 {s} — {type(e).__name__}: {str(e)[:300]}")
+            return
+        many = 0
+        for x in rows:
+            title = str(x.get("externalTitle") or x.get("title") or "").strip()
+            raw = [[v.get("placeName"), v.get("addressName")] for v in x.get("jobLocations") or [] if isinstance(v, dict)]
+            if len(raw) < 2:
+                continue
+            many += 1
+            print("PLACEJSON " + json.dumps({"id": f"ninehire-{str(x.get('recruitmentId'))[:16]}", "title": title, "raw": raw,
+                                             "location": nh._location(x.get("jobLocations"), c["name"], title)}, ensure_ascii=False))
+        print(f"=== {s} 진행중 {len(rows)}건 · 근무지 두 곳 이상 {many}건")
+
+
 def main():
     args = sys.argv[1:]
     dumps = [args[i + 1] for i, a in enumerate(args) if a == "--dump"]
     via_relay = "--relay" in args
     for d in dumps:
-        dump(d, via_relay=via_relay)
+        if d.startswith("PLACES "):
+            places(d[7:])
+        else:
+            dump(d, via_relay=via_relay)
     if dumps and "--cands" not in args and "--only" not in args:
         return
     only = None

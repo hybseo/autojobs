@@ -292,6 +292,21 @@ class Place(unittest.TestCase):
             self.assertEqual(final(*args), want, args)
         self.assertEqual(normalize_location("경기 광주"), "경기 광주")
 
+    def test_ninehire_many_places(self):
+        """나인하이어: 근무지를 여러 곳 걸어 둔 공고는 모두 적습니다 (2027-01-01)."""
+        from adapters.ninehire import _location
+        from loc_normalize import normalize_location
+        at = lambda *a: _location([{"placeName": n, "addressName": d} for n, d in a], "메가존클라우드", "영업")
+        seoul, gwa = ("메가존빌딩", "서울특별시 강남구 논현로85길 46"), ("과천 본사", "경기도 과천시 과천대로12길 12")
+        self.assertEqual(at(seoul, gwa), "서울·경기 과천 복수 지역")
+        self.assertEqual(normalize_location(at(seoul, gwa)), "서울·경기 과천 복수 지역")
+        self.assertEqual(at(seoul, ("서울 오피스", "")), "서울")
+        self.assertEqual(at(gwa), normalize_location("경기도 과천시"))
+        self.assertEqual(at(seoul, ("전국 현장", "")), "전국")
+        self.assertEqual(at(("항저우 오피스", "중국 저장 성 항저우 시"), seoul), "해외·서울 복수 지역")
+        self.assertEqual(at(("판교", "경기도 성남시 분당구 1"), seoul, ("평촌", "경기도 안양시 동안구 2")),
+                         "경기 성남·경기 안양·서울 복수 지역")
+
     def test_abroad(self):
         """해외 근무 공고의 근무지 (2027-01-01)."""
         import abroad

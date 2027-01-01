@@ -5,6 +5,7 @@
  * 써야 「지역 필터에서는 경기인데 알림에서는 지역 미표기」 같은 어긋남이 없습니다.
  * Node 와 브라우저 양쪽에서 불러 쓰므로 파일을 읽는 기능은 넣지 않습니다.
  */
+import { PLACE_FIXED } from './place-fixed.js';
 
 /*
  * 근무지 문자열에서 시도(addressRegion)를 뽑습니다.
@@ -216,6 +217,7 @@ const severalOf = (own, j, sum) => {
 /* 공고 하나의 근무지. 수집한 값이 먼저고, 없으면 요약의 근무지 칸에서 시·도만 뽑습니다.
    둘 다 없으면 제목을 봅니다. 까닭은 lib.js jobPlace 위 설명을 보세요. */
 export const placeOf = (j, sum) => {
+  if (PLACE_FIXED[j.id]) return PLACE_FIXED[j.id].place;   // 사람이 보고 정한 것이 먼저
   const own = stated(j.location);
   // 「Field Service Engineer III - N. Phoenix, AZ.」처럼 제목이 미국 한 곳을 못 박은 것은 해외입니다.
   // 회사가 근무지 칸에 88곳을 함께 걸어 두어 국내로 읽힙니다 (2027-01-01).
@@ -271,7 +273,7 @@ export const regionsOf = (loc) => {
   const one = regionOf(v);
   if (one === UNSET || one === '지명 정리 대기') return [];
   if (v.endsWith(MANY)) {
-    const list = [...new Set(v.slice(0, -MANY.length).split('·').flatMap((x) => WIDE_SIDO[x] || [x.split(' ')[0]]))].filter((x) => REGIONS.includes(x));
+    const list = [...new Set(v.slice(0, -MANY.length).split('·').flatMap((x) => WIDE_SIDO[x] || [x.split(' ')[0]]))].filter((x) => REGIONS.includes(x) || x === '해외');
     if (list.length) return list;
   }
   return one === '전국·복수' ? [...REGIONS] : [one];
@@ -280,7 +282,11 @@ export const regionsOf = (loc) => {
 export const placeLabel = (loc) => {
   const v = (loc || '').trim();
   if (!v.endsWith(MANY)) return v;
-  const list = v.slice(0, -MANY.length).split('·');
+  /* 「경기 성남·경기 안양」은 「경기 성남·안양」으로 줄여 적습니다 */
+  const list = v.slice(0, -MANY.length).split('·').map((x, i, all) => {
+    const [sido, city] = x.split(' ');
+    return city && i && all[i - 1].split(' ')[0] === sido ? city : x;
+  });
   return list.length > 3 ? `${list.slice(0, 3).join('·')} 외 ${list.length - 3}곳` : list.join('·');
 };
 
@@ -323,3 +329,6 @@ export const placeWords = (loc) => {
   }
   return [...out].join(' ');
 };
+
+/* 공고 하나를 찾을 때 함께 볼 동네 이름 */
+export const spotsOf = (j, sum) => (PLACE_FIXED[j.id] ? PLACE_FIXED[j.id].words : placeWords((sum || {}).loc));
