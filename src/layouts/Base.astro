@@ -329,6 +329,8 @@ const url = canonical ?? (site + Astro.url.pathname);
       window.addEventListener('focus', check);
     })();
   </script>
+  {/* 검색창 추천어 (2027-01-01). 내용은 public/suggest.js, 목록은 src/suggest.js 주석 참고. */}
+  <script is:inline defer src="/suggest.js"></script>
   <script is:inline defer src="/inapp.js"></script>
   <script is:inline defer src="/member.js"></script>
   {/* 오류 신고 버튼 + 화면 오류 자동 기록 (2026-11-20). 내용은 public/report.js 주석 참고. */}

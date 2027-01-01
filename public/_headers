@@ -87,6 +87,10 @@
   Cache-Control: public, max-age=300
 /keywords.json
   Cache-Control: public, max-age=300
+/suggest.json
+  Cache-Control: public, max-age=300
+/suggest.js
+  Cache-Control: public, max-age=300
 /report.js
   Cache-Control: public, max-age=300
 /inapp.js

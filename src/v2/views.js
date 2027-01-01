@@ -473,20 +473,23 @@ const noYr = (j, f) => f.car === '경력' && f.yr.length > 0 && !j.y;
 const blanks = (j, f) => (noReg(j, f) ? 1 : 0) + (noYr(j, f) ? 1 : 0);
 
 /* skip: 그 칸만 빼고 거릅니다 — 목록의 항목마다 몇 건인지 셀 때 씁니다. */
-export function filtered(D, S, skip = '') {
+export const filtered = (D, S, skip = '') => D.jobs.filter(keeper(D, S, skip));
+/* 하나라도 나오는가. 찾는 대로 멈춥니다 (검색창 추천어용, 2027-01-01) */
+export const anyHit = (D, S) => D.jobs.some(keeper(D, S));
+function keeper(D, S, skip = '') {
   const f = S.f;
   // 검색어는 띄어쓰기로 나눠 모든 낱말이 들어 있는 공고만 남깁니다(「삼성 엔지니어」 → 삼성 그리고 엔지니어).
   // 띄어쓰기·다른 표기·직무 이름까지 살피는 규칙은 src/search.js 에 있습니다(2026-12-27).
   const hit = S.q.trim() ? matcher(S.q) : null;
   const X = idx(D);
-  return D.jobs.filter((j) => {
+  return (j) => {
     if (!TESTS.every((k) => k === skip || TEST[k](j, f, D))) return false;
     if (hit) {
       const co = X.co[j.c];
       if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), `${j.lo || ''} ${slugWords(j.c)}`, j.i, j.y || 0)) return false;
     }
     return true;
-  });
+  };
 }
 
 function tabs(tab, dn, an) {

@@ -28,7 +28,7 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 직
 </Base>
 
 <script>
-  import { viewJobs, newState, CLEAR, MULTI, SINGLE, anyFilter } from '../../v2/views.js';
+  import { anyHit, viewJobs, newState, CLEAR, MULTI, SINGLE, anyFilter } from '../../v2/views.js';
   import { REGIONS } from '../../place.js';
 
   const app = document.getElementById('app');
@@ -213,6 +213,9 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 직
   });
   app.addEventListener('input', (e) => { if (e.target.hasAttribute('data-find')) findIn(e.target); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+
+  /* 검색창 추천어(public/suggest.js)가 묻는 곳: '' 조건을 골랐는가 · 'ready' 공고를 다 받았는가 · 그 밖의 말은 지금 조건에서 나오는가 */
+  window.sjHits = (w) => (w === '' ? Boolean(D) && anyFilter(S.f) : w === 'ready' ? Boolean(D) : anyHit(D, { ...S, q: w }));
 
   /* 이 쪽에서는 검색창이 치는 대로 거릅니다. Enter 로 다시 불러오지 않습니다. */
   if (qbox) {
