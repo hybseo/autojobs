@@ -14,7 +14,7 @@
  * 함수는 모두 D(데이터 묶음, src/v2/data.js)를 첫 인자로 받습니다.
  */
 
-import { REGIONS, UNSET, regionOf } from '../place.js';
+import { MANY, REGIONS, UNSET, placeLabel, regionOf, regionsOf } from '../place.js';
 import { matcher } from '../search.js';
 export { UNSET, regionOf };
 
@@ -101,7 +101,7 @@ export function card(D, j, hidden = false, note = '') {
   const ch = [];
   if (j.r[0]) ch.push(`<span>${esc(roleName(D, j.r[0]))}</span>`);
   if (j.k) ch.push(`<span class="k">${esc(j.k)}</span>`);
-  ch.push(`<span>${esc(j.l ? j.l : UNSET)}</span>`);
+  ch.push(`<span>${esc(placeLabel(j.l) || UNSET)}</span>`);
   if (note) ch.push(`<span class="nq">${esc(note)}</span>`);   // 조건 검색: 「연차 미표기」
   /* 카드 다이어트 (2026-11-02 대표님 승인) — 목록에는 한 줄 요약만 둡니다. */
   let sum = '';
@@ -229,7 +229,7 @@ function overview(D, arr, o) {
   const parts = ['경력', '신입', '신입/경력', '무관'].filter((k) => car[k])
     .map((k) => `${k === '무관' ? '경력 무관' : k} ${num(car[k])}건`);
   if (parts.length) p.push(`경력 요건은 ${parts.join(', ')}이며, 경력 공고 비중은 ${pct(car['경력'] || 0, n)}%입니다.`);
-  const rg = counts(arr, (j) => regionOf(j.l));
+  const rg = counts(arr, (j) => spots(j.l));
   const known = topKeys(rg, 99).filter((k) => k !== UNSET && k !== '지명 정리 대기').slice(0, 4);
   if (known.length > 1) p.push(`근무지는 ${listN(rg, known)} 순으로 많습니다.`);
   else if (known.length) p.push(`근무지는 ${listN(rg, known)}입니다.`);
@@ -246,6 +246,9 @@ function overview(D, arr, o) {
   return `<section class="sect"><div class="sect-h"><h2>한눈에 보기</h2></div>`
     + `<div class="paper overview">${p.map((s) => `<p>${s}</p>`).join('')}</div></section>`;
 }
+
+/* 글에 적을 때와 비슷한 공고를 고를 때 쓰는 시·도. 「전국」은 펼치지 않고 하나로 둡니다. */
+const spots = (l) => (String(l || '').endsWith(MANY) ? regionsOf(l) : [regionOf(l)]);
 
 /* 한 회사가 연달아 maxRun 건을 넘기지 않게 흩뜨립니다 (미리보기 주석 그대로). */
 export const isNew = (D, j) => j.f >= D.meta.ago7 && !j.od;
@@ -415,8 +418,19 @@ const yearBin = (y) => (y <= 3 ? '0' : y <= 6 ? '1' : y <= 9 ? '2' : '3');
 const WHEN = { soon: '3일 안에 마감', next: '내일부터 3일 안에 마감', new: '최근 7일 새 공고' };
 const EX = { temp: '계약직·인턴 공고 빼기', blank: '지역·연차를 안 적은 공고 빼기' };
 const REG_ORDER = [...REGIONS, '해외'];
-/* 지명으로 묶을 수 없는 값은 모르는 것으로 봅니다. */
-const regOf = (j) => { const r = regionOf(j.l); return r === UNSET || r === '지명 정리 대기' ? '' : r; };
+/* 이 공고가 드는 시·도 전부. 비어 있으면 모르는 것입니다(지명으로 묶을 수 없는 값 포함).
+   여러 곳에서 뽑는 공고는 적힌 곳마다, 「전국」은 국내 모든 시·도에 듭니다. 항목 옆 숫자·거르기·
+   버튼 숫자가 모두 이것 하나를 봅니다 (2027-01-01). 「전국·복수」는 예전 주소(?reg=전국·복수)용입니다. */
+const regCache = new Map();
+const regsOf = (j) => {
+  let r = regCache.get(j.l);
+  if (!r) {
+    r = regionsOf(j.l);
+    if (regionOf(j.l) === '전국·복수') r = r.concat('전국·복수');
+    regCache.set(j.l, r);
+  }
+  return r;
+};
 const NOT_NEW = new Set(['경력', '기간제(경력)']);
 const NOT_EXP = new Set(['신입', '인턴', '산학장학생']);
 
@@ -430,9 +444,9 @@ const TEST = {
   role: (j, f) => !f.role.length || some(j.r, f.role),
   reg: (j, f) => {
     if (!f.reg.length) return true;
-    const r = regOf(j);
-    if (onlyAbroad(f)) return r === '해외';
-    return r ? r === '전국·복수' || f.reg.indexOf(r) >= 0 : f.ex.indexOf('blank') < 0;
+    const r = regsOf(j);
+    if (!r.length) return !onlyAbroad(f) && f.ex.indexOf('blank') < 0;
+    return some(r, f.reg);
   },
   car: (j, f) => !f.car || !(f.car === '신입' ? NOT_NEW : NOT_EXP).has(j.k),
   yr: (j, f) => f.car !== '경력' || !f.yr.length || (j.y ? f.yr.indexOf(yearBin(j.y)) >= 0 : f.ex.indexOf('blank') < 0),
@@ -447,7 +461,7 @@ const TEST = {
 };
 const TESTS = Object.keys(TEST);
 /* 고른 조건에 대해 회사가 안 적은 것이 몇 가지인가 (0 이면 확실히 맞음) */
-const noReg = (j, f) => f.reg.length > 0 && !regOf(j);
+const noReg = (j, f) => f.reg.length > 0 && !regsOf(j).length;
 const noYr = (j, f) => f.car === '경력' && f.yr.length > 0 && !j.y;
 const blanks = (j, f) => (noReg(j, f) ? 1 : 0) + (noYr(j, f) ? 1 : 0);
 
@@ -521,7 +535,7 @@ function filterBar(D, S, arr) {
         const h = many('role', codes, m, label.role);
         if (h) rows += `<div class="fgp"><h3>${g}</h3>${h}</div>`;
       });
-    } else if (k === 'reg') rows = many('reg', REG_ORDER.concat(f.reg.filter((r) => REG_ORDER.indexOf(r) < 0)), tally('reg', regOf));
+    } else if (k === 'reg') rows = many('reg', REG_ORDER.concat(f.reg.filter((r) => REG_ORDER.indexOf(r) < 0)), tally('reg', regsOf));
     else if (k === 'ind') rows = many('ind', D.industries.map((i) => i.n), tally('ind', (j) => j.i), indLabel);
     else if (k === 'when') {
       const near = (j, from) => !j.al && j.d >= from && j.d <= 3;
@@ -653,8 +667,7 @@ const POOL_WORD = /인재\s*(풀|pool|db)|talent\s*pool|커피챗|상시\s*(모�
 const sameKey = (x) => `${x.n}|${x.t.replace(/\s+/g, ' ').trim()}`;
 export function similar(D, j, n = 5) {
   const ix = simIdx(D);
-  const reg = regionOf(j.l);
-  const known = reg !== UNSET && reg !== '지명 정리 대기';
+  const reg = spots(j.l).filter((r) => r !== UNSET && r !== '지명 정리 대기');
   const score = new Map();
   const add = (x, p) => { if (x.id !== j.id) score.set(x, (score.get(x) || 0) + p); };
   j.r.forEach((k) => (ix.r[k] || []).forEach((x) => add(x, k === j.r[0] && x.r[0] === k ? 4 : 2)));
@@ -665,7 +678,7 @@ export function similar(D, j, n = 5) {
   });
   const rows = [...score.entries()].map(([x, p]) => [x, p
     + (x.i.some((i) => j.i.indexOf(i) >= 0) ? 1.5 : 0)
-    + (known && regionOf(x.l) === reg ? 1 : 0)
+    + (reg.length && some(spots(x.l), reg) ? 1 : 0)
     + (careerFit(j.k, x.k) ? 1 : 0)
     + (x.h ? 0.5 : -1.5)            // 요약이 없는 공고(그림·안내문)는 비슷한지 확신이 약합니다
     - (POOL_WORD.test(x.t) ? 2 : 0)]);
@@ -697,7 +710,7 @@ export function viewJob(D, j, opt = {}) {
   const ch = [];
   if (j.r[0]) ch.push(`<span>${esc(roleName(D, j.r[0]))}</span>`);
   if (j.k) ch.push(`<span class="k">${esc(j.k)}</span>`);
-  ch.push(`<span>${esc(j.l || UNSET)}</span>`);
+  ch.push(`<span>${esc(placeLabel(j.l) || UNSET)}</span>`);
   const live = !opt.closed && !opt.gone;
   /* 마감일이 지났어도 회사가 공고를 안 내렸으면 링크를 남깁니다 (연장일 수 있음).
      회사가 실제로 내린 공고는 링크를 걸지 않습니다. */
@@ -726,10 +739,10 @@ export function viewJob(D, j, opt = {}) {
     const n2 = (D.tagIndex[t] || {}).n || 0;
     if (n2) doors.push([tagHref(D, t), `${t}${particle(t)} 쓰는 공고`, n2]);
   });
-  const reg = regionOf(j.l);
+  const reg = spots(j.l)[0];
   if (reg !== UNSET && reg !== '지명 정리 대기') {
     /* 숫자와 눌렀을 때 건수가 같게: 「전국」 공고를 함께 세고(「해외」는 해외만), 근무지를 안 적은 공고는 뺀 목록으로 보냅니다 (2026-12-27). */
-    const n3 = D.jobs.filter((x) => { const r = regionOf(x.l); return r === reg || (r === '전국·복수' && reg !== '해외'); }).length;
+    const n3 = D.jobs.filter((x) => regsOf(x).indexOf(reg) >= 0).length;
     if (n3) doors.push([jobsHref({ reg, ex: 'blank' }), `${reg} 공고`, n3]);
   }
   doors.sort((a, b) => a[2] - b[2]);
@@ -787,7 +800,7 @@ export function viewJob(D, j, opt = {}) {
     + `<div><dt>마감</dt><dd class="${live && hot(j) ? 'hot' : ''}">${dLabel}`
     + `${opt.gone ? '<small>내려감</small>' : j.cl ? `<small>${md(j.cl)}까지</small>` : ''}</dd></div>`
     + `<div><dt>경력</dt><dd>${esc(j.k || UNSET)}</dd></div>`
-    + `<div><dt>근무지</dt><dd>${esc(j.l || UNSET)}</dd></div>`
+    + `<div><dt>근무지</dt><dd>${esc(placeLabel(j.l) || UNSET)}</dd></div>`
     + `<div><dt>직무</dt><dd>${esc(j.r[0] ? roleName(D, j.r[0]) : '-')}</dd></div>`
     + '</dl>'
     + '</div>';
@@ -806,7 +819,7 @@ export function viewJob(D, j, opt = {}) {
   body += block('우대 사항', s.p);
   if (!opt.archived) {
     body += '<div class="paper block"><h2>근무 조건</h2><dl class="cond">'
-      + `<dt>근무지</dt><dd>${esc(j.l || UNSET)}</dd>`
+      + `<dt>근무지</dt><dd>${esc(placeLabel(j.l) || UNSET)}</dd>`
       + `<dt>경력</dt><dd>${esc(j.k || UNSET)}</dd>`
       /* 내려간 상시 공고에 「상시 채용 · 마감일 없음」이 보이면 아직 뽑는 것처럼 읽힙니다 (2026-12-16 점검). */
       + `<dt>마감</dt><dd>${j.cl ? `${esc(j.cl)}${live ? ` (${ddText(j)})` : ' (마감)'}`

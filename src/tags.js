@@ -90,7 +90,7 @@ export const TAGS = [
     ['패키징·기판', /패키지\s*설계|Package\s*Design|\bOSAT\b|\bFC-?BGA\b|\bTSV\b|\bTGV\b|본딩\s*공정|기판\s*설계|(반도체|후공정|어드밴스드|칩|웨이퍼)\s*패키징|패키징\s*(공정|기술|소재|개발|라인)/i],
     ['수율·불량분석', /수율|\bYield\b|불량\s*분석|\bFA\b\s*분석/i],
     ['계측·검사장비', /계측\s*장비|검사\s*장비|(?<!(SEO|검색광고)\s*[·,\/(]\s*)\bSEM\b(?!\s*[·,\/)]\s*(SEO|SA|DA))|\bTEM\b|오버레이\s*계측|웨이퍼\s*검사/i],
-    ['클린룸·설비', /클린\s*룸|\bFAB\b\s*(설비|운영)|설비\s*엔지니어|장비\s*유지\s*보수/i],
+    ['클린룸·설비', /클린\s*룸|\bFAB\b\s*(설비|운영)|설비\s*엔지니어/i],
   ]],
   ['로봇·비전', [
     ['ROS·로봇 SW', /\bROS2?\b|로봇\s*(소프트웨어|SW)|로봇\s*미들웨어/i],
@@ -119,7 +119,9 @@ export const TAGS = [
     // 주기(PLC) 관리」. 앞에 「브랜드」가 붙거나 뒤에 「단계」가 오거나
     // 「제품 수명 주기(PLC)」로 적힌 경우를 뺍니다.
     ['PLC·산업제어',
-     /(?<!브랜드\s)(?<!수명\s주기\()\bPLC\b(?!\s*단계)|\bSCADA\b|\bHMI\b|산업\s*자동화|LabVIEW|\bMES\b/i],
+     /(?<!브랜드\s)(?<!수명\s주기\()\bPLC\b(?!\s*단계)|\bSCADA\b|\bHMI\b|산업\s*자동화|LabVIEW/i],
+    // 2027-01-01: MES 를 써 본 생산관리·회계 공고까지 「PLC·산업제어」가 되던 것을 나눴습니다
+    ['MES·생산관리 시스템', /\bMES\b|제조\s*실행\s*시스템|생산\s*관리\s*시스템/i],
     ['회로설계·PCB', /\bPCB\b|회로\s*설계|아날로그\s*설계|Altium|OrCAD/i],
     ['RF·안테나', /R\s*\/?\s*F\s*(회로|설계|엔지니어)|고주파\s*회로|마이크로파|안테나\s*설계|\bHFSS\b|\bCST\b|임피던스\s*매칭|\bVNA\b/i],
     ['EMC·EMI', /\bEMC\b|\bEMI\b|전자파\s*적합/i],
@@ -183,7 +185,7 @@ export const TAGS = [
     ['게임 서버', /게임\s*서버|실시간\s*동기화|매치\s*메이킹/i],
   ]],
   ['보안', [
-    ['모의해킹·취약점진단', /모의\s*해킹|침투\s*테스트|취약점\s*(진단|분석|도출)|\bPenetration\b|\bCTF\b|Wargame|퍼징|소스\s*코드\s*오디팅|\bSAST\b/i],
+    ['모의해킹·취약점진단', /모의\s*해킹|침투\s*테스트|취약점\s*(진단|분석|도출)|\bPenetration\s*Test|\bCTF\b|Wargame|퍼징|소스\s*코드\s*오디팅|\bSAST\b/i],
     ['보안관제·SOC', /보안\s*관제|보안\s*(관리체계|시스템)\s*(구현|설계|운영|구축)|보안\s*엔지니어|\bSOC\b\s*(분석|운영)|\bSIEM\b|침해\s*대응/i],
     ['ISMS·인증', /\bISMS\b|ISMS-P|\bISO\s*27001\b|개인정보\s*보호\s*인증/i],
     ['클라우드 보안', /클라우드\s*보안|\bCSPM\b|\bIAM\b\s*정책|제로\s*트러스트/i],
@@ -195,7 +197,7 @@ export const TAGS = [
     ['신뢰성 평가', /신뢰성\s*(평가|시험|해석)|가속\s*수명|\bHALT\b|환경\s*시험/i],
   ]],
   ['디자인·툴', [
-    ['Figma·UI 툴', /피그마|Figma|Sketch|Adobe\s*XD/i],
+    ['Figma·UI 툴', /피그마|Figma|Sketch(?!\s*-?up)|Adobe\s*XD/i],
     ['Adobe 그래픽', /포토샵|Photoshop|일러스트레이터|Illustrator|After\s*Effects|프리미어|InDesign/i],
     ['UX 리서치', /\bUX\b\s*(리서치|조사|리서처)|사용자\s*(조사|인터뷰|테스트)|\bFGI\b|심층\s*인터뷰|유저빌리티/i],
     ['디자인 시스템', /디자인\s*시스템|컴포넌트\s*라이브러리/i],
@@ -259,7 +261,7 @@ export const TAGS = [
   ['인사·구매·운영', [
     ['채용·HR 운영', /채용\s*(업무|기획|전략|제도|운영|프로세스)|\bHRM\b|\bHRD\b|인사\s*(운영|총무)|리크루팅|리크루터|영입\s*(전\s*과정|프로세스)|인재\s*풀\s*(구축|관리|등록)|인터뷰\s*일정/i],
     ['급여·노무', /급여\s*(정산|계산)|4대\s*보험|노무\s*관리|근태\s*관리/i],
-    ['구매·SCM', /구매\s*(업무|담당|실무|관리)|단가\s*협상|협력사\s*(관리|발굴|평가)|소싱|\bSCM\b|자재\s*관리|벤더\s*관리|발주\s*관리/i],
+    ['구매·SCM', /구매\s*(업무|담당|실무|관리)|단가\s*협상|협력사\s*(관리|발굴|평가)|(?<!아웃)소싱|\bSCM\b|자재\s*관리|벤더\s*관리|발주\s*관리/i],
     ['수출입·통관', /수출입|통관|인코텀즈|\bL\/C\b|포워더|포워딩\s*(업무|사|업체)|관세/i],
     ['생산·공정관리', /생산\s*(관리|계획|기술)|공정\s*(관리|개발|엔지니어)|\bSOP\b\s*준수|납기\s*관리|\bCAPA\b|양산\s*(준비|일정|관리)/i],
     ['PMO·프로젝트관리', /\bPMO\b|\bPMP\b|\bPM\/PL\b|프로젝트\s*관리\s*(방법론|체계)|프로젝트\s*(일정|범위|리스크)\s*관리|\bWBS\b/i],
@@ -324,7 +326,7 @@ export const TAGS = [
     ['프롬프트 엔지니어링', /프롬프트\s*(엔지니어|설계|최적화)|Prompt\s*Engineering/i],
     ['AI 에이전트', /\bAI\s*(에이전트|Agent)\b|에이전틱|\bMCP\b|Tool\s*Use|멀티\s*에이전트/i],
     ['추론 서빙·최적화', /\bvLLM\b|모델\s*서빙|추론\s*(최적화|가속)|양자화|\bTensorRT\b|\bONNX\b/i],
-    ['멀티모달·VLM', /\bVLM\b|멀티\s*모달|비전\s*언어\s*모델|\bText-to-/i],
+    ['멀티모달·VLM', /\bVLM\b|멀티\s*모달|비전\s*언어\s*모델|\bText-to-(?!SQL)/i],
   ]],
   ['배터리 세부', [
     ['모듈·팩 설계', /모듈\s*설계|팩\s*설계|\bCTP\b|배터리\s*팩\s*구조/i],
@@ -355,7 +357,7 @@ export const TAGS = [
   ['마케팅·커머스', [
     ['브랜드 마케팅', /브랜드\s*(마케팅|전략|관리|캠페인|인지도)|통합\s*캠페인|마케팅\s*PM|제품\s*마케팅|브랜딩|\bBX\b/i],
     ['콘텐츠·SNS 운영', /콘텐츠\s*(제작|기획)|\bSNS\b\s*운영|인플루언서|바이럴\s*마케팅|인스타그램\s*운영|숏폼/i],
-    ['MD·상품기획', /(온라인|패션|커머스|글로벌|뷰티|식품|리빙|가전|주류)\s*A?MD\b|\bA?MD\b\s*(업무|담당|경력|조직|기획전)|상품\s*(기획|운영|발굴|소싱)|채널\s*영업|올리브영|면세점|바잉|시즌\s*기획|기획전|프로모션\s*(운영|기획|실행)/i],
+    ['MD·상품기획', /(온라인|패션|커머스|글로벌|뷰티|식품|리빙|가전|주류)\s*A?MD\b|\bA?MD\s*(\(|\)|(?=\n|$))|\bA?MD\b\s*(업무|담당|경력|조직|기획전|채용|모집)|상품\s*(기획|운영|발굴|소싱)|채널\s*영업|올리브영\s*(채널|입점|\(|,|MD)|면세점|바잉|시즌\s*기획|기획전|프로모션\s*(운영|기획|실행)/i],
     ['CRM 마케팅', /\bCRM\b\s*마케팅|리텐션|고객\s*세그먼트|푸시\s*캠페인/i],
     ['그로스·A/B 테스트', /그로스\s*(해킹|마케팅)|\bA\/B\s*테스트\b|퍼널\s*분석/i],
     ['PR·홍보', /\bPR\b\s*(업무|담당|전략)|보도\s*자료|언론\s*대응|미디어\s*대응/i],
@@ -401,7 +403,7 @@ export const TAGS = [
     ['내장·시트', /내장\s*(부품|설계)|시트\s*(설계|개발)|콕핏|크래시\s*패드/i],
     ['타이어·휠', /타이어\s*(설계|개발|시험)|휠\s*설계|트레드\s*(설계|배합)/i],
     ['차량 음향·NVH', /\bNVH\b|소음\s*진동|차량\s*음향|사운드\s*(튜닝|설계)/i],
-    ['상용차·특장', /상용차|트럭\s*(설계|개발)|버스\s*(설계|개발)|특장차|건설\s*기계\s*(설계|개발)/i],
+    ['상용차·특장', /상용차|트럭\s*(설계|개발)|(?<!캔)버스\s*(설계|개발)|특장차|건설\s*기계\s*(설계|개발)/i],
     ['배기·후처리', /배기\s*(시스템|계)|\bDPF\b|\bSCR\b\s*촉매|후처리\s*장치/i],
   ]],
   ['반도체 후공정', [
@@ -627,3 +629,106 @@ export const TAGS = [
 export const TAG_TOP = Object.fromEntries(
   TAGS.flatMap(([top, subs]) => subs.map(([name]) => [name, top])),
 );
+
+/*
+ * 낱말은 같은데 뜻이 다른 줄 (2027-01-01 대표님 「이어서 고쳐 줘」)
+ * ------------------------------------------------------------------
+ * 공고 전체에서 태그마다 어떤 낱말로 붙었는지 훑어 보니, 낱말은 맞는데 뜻이 다른 것이 많았습니다.
+ * 내부회계의 PLC(업무 프로세스 통제), AI 에이전트의 하네스, 광고·음원의 DSP, 의약품 ADC,
+ * 단체 이름 속 낱말(CJ올리브영) 같은 것들입니다. 사전의 낱말을 통째로 빼면 맞는 공고도 떨어지므로,
+ * 낱말마다 「이런 줄에서는 세지 않는다」를 여기에 적습니다. 공고의 한 줄씩 봅니다.
+ *
+ *   w     이 낱말로 걸렸을 때만 봅니다
+ *   not   그 줄에 이 말이 있으면 세지 않습니다
+ *   need  그 줄에 이 말이 있어야 셉니다
+ *   about 공고 어딘가에 이 말이 있어야 셉니다
+ */
+const MED = /의료|의약|제약|식약|MFDS|바이오|임상|화장품|코스메틱|뷰티|건강기능|식품|임플란트|치과|수술|의사|\bFDA\b|\bG?RA\b|\bGMP\b|필러|스킨/i;
+export const TAG_GUARD = {
+  '와이어링 하네스': [{ w: /하네스/, not: /\bAI\b|에이전트|Agent|LLM|루프|바이브|성능 측정|인체|런타임|해킹|프롬프트|es-toolkit|Codex/i }],
+  'PLC·산업제어': [
+    { w: /plc/i, not: /\bELC\b|ITGC|내부\s*(회계|통제)|업무 프로세스|리뉴얼|제품 수명/i },
+    { w: /hmi/i, not: /IVI|차량|ADAS|주행|OEM|\bUX\b|Automotive|\bGCS\b|항공|Cockpit/i },
+  ],
+  '아날로그·PMIC': [
+    { w: /adc|dac/i, not: /\bSAC\b|의약품|항체|DAC 활동|영업|마케팅|GPIO/i },
+  ],
+  '물리설계·PnR': [{ w: /p&r/i, not: /CoC|프로모션|약가/i }, { w: /sta/i, not: /Wi-?Fi|SoftAP/i }],
+  'DFT·테스트': [
+    { w: /dft/i, not: /시뮬레이션|ALE|High-k/i },
+    { w: /eds/i, not: /\bSEM\b|XRD|LPC|Raman/i },
+  ],
+  '신호처리·DSP': [{ w: /^dsp$/i, not: /\bSSP\b|광고|매체|애드|프로그래매틱|Bidder|\bDMP\b|\bAds?\b|음원|음악|스트리밍|팬덤|리테일|유통|발매|contractor|외주|Service Provider|DSP & Logic/i }],
+  '딥러닝·비전모델': [{ w: /segmentation/i, not: /고객|네트워크|Micro|마케팅/i }],
+  '파인튜닝·정렬': [{ w: /dpo/i, not: /자격증|CIPT|개인정보/i }],
+  '웹소켓·실시간': [{ w: /sse/i, not: /\bAVX\b|NEON/i }],
+  '디지털 헬스케어': [
+    { w: /emr/i, not: /Glue|Redshift|Spark|Iceberg|Athena|AWS EMR/i },
+    { w: /ehr/i, not: /\bHR\b/ },
+  ],
+  'TMS·배송': [{ w: /tms/i, not: /\bIPS\b|DDoS|\bESM\b|거래\s*모니터링|자금|Test Management|Translation|로컬라이/i }],
+  '임상·인허가': [
+    { w: /인허가/, not: /소방|건축|부지|시설|개원|환경\s*(안전|위험|관리)|대기·|\bKGS\b|고압가스|물류|공연|노선|배출|금융|VASP|도면|플랜트|시공|CAPEX|스마트팩토리|정보보호/i, about: MED },
+    { w: /^ind$/i, not: /Ind-AS/i },
+    { w: /cra/i, not: /GDPR|27001|EU CRA|Cyber/i },
+    { w: /kc/i, not: /ISO 10218/i, about: /의료기기|의료 기기|60601/ },
+  ],
+  'BMS·배터리': [{ w: /^bms$/i, not: /DCIM|빌딩|건물|기계\/전기|소방/i }],
+  '전력반도체': [
+    { w: /sic/i, not: /Quartz|Ceramic|세정|폴리싱|Ingot|Si3N4|챔버/i },
+    { w: /gan/i, not: /Diffusion|LLM|생성/i },
+  ],
+  '드론·UAV': [{ w: /드론|무인기|uav/i, not: /컨시어지|시설관리/ }],
+  'EMC·EMI': [{ w: /emc/i, not: /\bDell\b|NetApp|Hitachi|스토리지/i }],
+  '회계사': [{ w: /cpa/i, not: /ROAS|\bCPC\b|\bCPM\b|\bCPL\b|\bCVR\b|\bCAC\b|\bCTR\b/i }],
+  'RF·안테나': [{ w: /cst/i, not: /F['’]?\s*cst/i }],
+  '모듈·팩 설계': [{ w: /설계/, need: /배터리|이차전지|2차전지|\bESS\b/i }],
+  '전극·조립 공정': [{ w: /스태킹/, not: /\bHBM\b|본딩/i }],
+  '화성·검사 공정': [{ w: /포메이션/, not: /(트랜스|인)포메이션/ }],
+  '포토마스크': [{ w: /opc/i, not: /\bPLC\b|SECS|OPC-?\s*UA/i }],
+  '장비 셋업·필드': [
+    { w: /tps/i, need: /Technical|Product Support|eTPS/i },
+    { w: /현장\s*검증/, not: /SOP|매출|피드백|매장/ },
+    { w: /application/i, not: /Desktop/i },
+  ],
+  '측정·검교정': [{ w: /cmm/i, not: /\bCXL\b|메모리/i }],
+  '여행·숙박 서비스': [{ w: /gds/i, not: /\bRTL\b|P&R|workflow/i }],
+  '설비보전·정비': [
+    { w: /reliability/i, not: /Site Reliability/i },
+    { w: /mro/i, not: /이커머스/ },
+  ],
+  '의학부·학술 MSL': [{ w: /kol/i, not: /인플루언서|KOC|왕홍|시딩|콘텐츠|Content|SNS|숏폼|캠페인|라이브/i }],
+  'MD·상품기획': [{ w: /md/i, not: /의료기기|동역학|\bDFT\b|공수|FPGA|Xilinx|\bGPU\b|\bCPU\b|NVIDIA|Intel/i }],
+  '결제·PG': [
+    { w: /가맹점/, not: /직영점|대리점|프랜차이즈 매장|점포/, about: /결제|\bPG\b|페이먼츠|페이(?!지|스|퍼)|토스플레이스/ },
+  ],
+  '고객상담·CS': [{ w: /아웃바운드/, need: /상담|문의|콜센터|고객센터|연체/ }],
+  '비서·임원지원': [{ w: /의전/, not: /아티스트|엔터테인먼트/ }],
+  '정부과제·국책과제': [{ w: /과제\s*관리/, not: /(개선|실행|전략|개발|핵심|Action)\s*과제/, about: /정부|국책|RCMS|이지바로|Ezbaro|IRIS|사업비|연구비|지원\s*사업/i }],
+  '투자·M&A': [{ w: /pmi/i, not: /설치|수리/ }],
+  'CRM 마케팅': [{ w: /리텐션/, not: /인재|\bHR\b/ }],
+  '콘텐츠 검수·모니터링': [{ w: /큐레이션/, need: /방송|편성|리소스 검수|게시물|콘텐츠/ }],
+  '생산·공정관리': [{ w: /capa/i, not: /시정|일탈|\b8D\b|\bOOS\b|변경\s*관리|부적합|\bRCA\b|Root|Anomaly|감사|FMEA|이행|CMC|물류|배송|출고|입출고|센터|Planning|수출|Complaint|공급자 관리|품질 경영|품질 시스템|Quality|MSA|협력업체/i }],
+  '시공·현장관리': [
+    { w: /감리/, not: /인쇄|디자인|색교정|샘플|패키지|상품|제작물|품질 감리|공공 SI|집기|\bAI\b|안전 감리|조명 디테일/i },
+    { w: /현장/, about: /시공|건설|건축|설비\s*공사|플랜트|토목/, not: /아티스트|배송|매장|물류센터|방송|콘서트|BA 인력|PoC|로봇/ },
+    { w: /준공/, not: /표준공/ },
+    { w: /공정표/, not: /공정표준/ },
+  ],
+  '구매·SCM': [{ w: /소싱/, not: /채용|인재|후보자|Talent|링크드인|LinkedIn|리멤버|지원자|아웃소싱|이벤트\s*소싱|딜|투자|파트너 소싱|파트너십 소싱|파트너 인에이블|인플루언서|크리에이터|교육 콘텐츠|포지션/i }],
+  '제동·ABS': [{ w: /abs/i, not: /Presales/i }, { w: /esc/i, not: /배터리|모터·?\s*ESC|모터,\s*ESC/i }],
+  '물류·창고 운영': [{ w: /출하\s*검사/, about: /물류|창고/ }],
+  '통신 현장·선로': [{ w: /품질\s*측정/, need: /통신|기지국|무선|전파/ }, { w: /신호수/, need: /통신|선로|전주/ }],
+  '차량 시험·평가': [{ w: /내구\s*시험/, about: /차량|자동차/ }],
+  '3D 그래픽 툴': [{ w: /메쉬/, not: /서비스/ }],
+  '의료기기 영업': [{ w: /치과|유니트|성형|병|기기/, about: /영업|세일즈|Sales|판매/i }],
+};
+
+/** 공고의 줄들에서 이 태그가 걸리는지 봅니다. lines 는 제목·한 줄 요약·업무·자격·우대의 줄 배열입니다. */
+export const tagHit = (name, re, lines, company = '') => {
+  const guards = TAG_GUARD[name];
+  if (!guards) return re.test(lines.join('\n'));
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
+  return lines.some((line) => [...line.matchAll(g)].some(([m]) => guards.every((x) => !x.w.test(m)
+    || ((!x.not || !x.not.test(line)) && (!x.need || x.need.test(line)) && (!x.about || x.about.test(company) || lines.some((l) => x.about.test(l)))))));
+};

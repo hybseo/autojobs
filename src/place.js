@@ -127,6 +127,92 @@ export const placeFromTitle = (title, company) => {
   return heads.length === 1 ? heads[0] : `${heads.join('·')}${MANY}`;
 };
 
+/*
+ * 여러 시·도에서 뽑는 공고 (2027-01-01 대표님 「이어서 고쳐 줘」)
+ * ------------------------------------------------------------
+ * 「VIPS 홀/주방 매니저(대구/부산/창원/울산/천안/대전/서울)」처럼 여러 곳에서 뽑는데 첫 곳만 근무지로
+ * 나와서, 부산을 고른 분에게는 보이지 않았습니다. 요약의 근무지 칸에 적힌 시·도를 모두 모읍니다.
+ *
+ * 글에 적힌 곳만 모읍니다. 「세종대로」·「세종그랑시아」·「인천타워대로」 같은 길·건물 이름과
+ * 고객사·담당지역으로 적힌 곳은 근무지가 아니므로 세지 않습니다.
+ */
+const WIDE_SIDO = { 수도권: ['서울', '경기', '인천'], 충청: ['충북', '충남'], 전라: ['전북', '전남'], 경상: ['경북', '경남'],
+  충청권: ['대전', '세종', '충북', '충남'], 호남: ['광주', '전북', '전남'], 영남: ['부산', '대구', '울산', '경북', '경남'] };
+/* 다른 시의 구 이름과 겹치는 곳(강서·강동)과 흔한 낱말(예산·공주·음성)은 뺍니다. */
+const M_CITY = Object.keys(TITLE_CITY).filter((c) => !/^(강서|강동|예산|공주|음성|가산|성수|구로)$/.test(c));
+const M_NAME = new RegExp(`전남광주|${SIDO.join('|')}|${M_CITY.join('|')}|대산|보령(?=[시(])|충청권|충청[남북]도|전라[남북]도|경상[남북]도|수도권|충청|전라|경상|호남|영남`, 'g');
+const M_TAIL = /^(?:$|[^가-힣]|특별자치[시도]|특별시|광역시|도(?![가-힣])|시(?![가-힣])|지역|지[사점]|권역?(?![가-힣])|본사|사옥|공장|사[무업][소장]|센터|물류|캠퍼스|연구소|오피스|현장|와(?![가-힣])|과(?![가-힣])|[동서남북]부)/;
+const LONG = { 대산: '충남', 보령: '충남', 충청남도: '충남', 충청북도: '충북', 전라남도: '전남', 전라북도: '전북', 경상남도: '경남', 경상북도: '경북' };
+export const sidosIn = (text) => {
+  const t = String(text || '').replace(/[(（][^()（）]*(?:고객사|담당|자격요건|본사 포함|출장|기숙사|있을 수|이전\s*예정|최초 \d|칸에는[^()（）]*본사)[^()（）]*[)）]/g, ' ')
+    .replace(/비수도권/g, ' ')
+    .replace(/시흥(?=[^]*시흥동)/g, ' ');   // 「시흥 플래그십스토어 (서울 금천구 시흥동)」
+  const out = [];
+  let end = -1; let last = '';
+  for (const m of t.matchAll(M_NAME)) {
+    const w = m[0]; const at = m.index; const after = t.slice(at + w.length);
+    const glued = at === end;
+    const isGlue = glued && last;
+    end = at + w.length;
+    if (!isGlue && /[가-힣A-Za-z]/.test(t[at - 1] || '')) { last = ''; continue; }
+    if (!M_TAIL.test(after) && !new RegExp(`^(?:${SIDO.join('|')}|충청|전라)`).test(after)) { last = ''; continue; }
+    /* 「인천권」은 물류센터가 맡는 범위라 세지 않습니다. */
+    if (/^권/.test(after) && SIDO.includes(w)) { last = ''; continue; }
+    const before = t.slice(Math.max(0, at - 6), at);
+    let v;
+    if (w === '전남광주') v = /^\s*[가-힣]+[시군](?![가-힣])/.test(after) ? ['전남'] : /^\s*(?:[동서남북]|광산)구/.test(after) ? ['광주'] : ['광주', '전남'];
+    else if (w === '광주' && (/경기(?:도)?\s*$/.test(before) || (/^시/.test(after) && !/^시\s*(?:[동서남북]|광산)구/.test(after) && /경기/.test(t)))) v = ['경기'];
+    else if (/^(충청|호남|영남)$/.test(w) && /^권/.test(after)) v = WIDE_SIDO[`${w}권`] || WIDE_SIDO[w];
+    else v = WIDE_SIDO[w] || [LONG[w] || (TITLE_CITY[w] || w).split(' ')[0]];
+    for (const x of v) if (!out.includes(x)) out.push(x);
+    last = w;
+  }
+  return out;
+};
+const join = (list) => (list.length > 1 ? `${list.join('·')}${MANY}` : list[0] || '');
+/* 제목에 「(대구/부산/창원…)」·「[울산/대구]」처럼 늘어놓은 곳 */
+const sidosInTitle = (title) => {
+  const out = [];
+  for (const m of String(title || '').matchAll(/[([]([^()[\]]*)[)\]]/g)) {
+    if (!/[/,·]/.test(m[1])) continue;
+    const parts = m[1].split(/[/,·]/).map((x) => x.trim());
+    const got = parts.map((x) => sidosIn(x));
+    if (got.filter((g) => g.length).length >= 2 && got.every((g) => g.length)) got.flat().forEach((x) => { if (!out.includes(x)) out.push(x); });
+  }
+  return out;
+};
+const severalOf = (own, j, sum) => {
+  const raw = stated((sum || {}).loc);
+  if (own === '전국') {
+    /* 회사가 모든 공고에 「전국」을 걸어 두고 제목에 권역을 적은 것 (일동제약 「약국영업(영남권)」) */
+    const t = /[([](수도권|충청권|영남권|호남권|강원)[)\]]/.exec(j.title || '');
+    if (t) return join(WIDE_SIDO[t[1]] || WIDE_SIDO[t[1].slice(0, 2)] || [t[1]]);
+    return raw && !/전국|비수도권/.test(raw) ? join(sidosIn(raw)) : '';
+  }
+  if (!raw) return '';
+  const first = own ? addressRegion(own) : '';
+  const list = sidosIn(raw);
+  if (own && !list.includes(first) && /본사 및/.test(raw)) list.unshift(first);   // 「본사 및 수요기업 현장(부산·울산·경남)」
+  /* 대전 지점의 「충청지역」, 광주 지점의 「전라지역」 */
+  if (/^(대전|세종)$/.test(first) && list.length && list.every((x) => /^충/.test(x))) list.unshift(first);
+  if (first === '광주' && list.length && list.every((x) => /^전/.test(x))) list.unshift(first);
+  /* 회사 근무지 칸은 「서울」인데 제목과 본문이 함께 다른 곳을 적은 것(「Surgical Sales (부산)」)은 그곳을 씁니다. */
+  const inTitle = (x) => sidosIn(String(j.title || '').replace(/[[\]/]/g, ' ')).includes(x);
+  if (own && list.length && !list.includes(first) && !inTitle(first) && list.some(inTitle)) return join(list);
+  if (list.length < 2) {
+    if (own || !list.length || addressRegion(placeOfSummary(sum)) === list[0]) return '';
+    const t = placeFromTitle(j.title, j.company);
+    return !t ? list[0] : addressRegion(t) === list[0] ? t : '';
+  }
+  /* 제목이 한 공장만 못 박은 것(「예산 품질관리약사」)은 그곳만 */
+  const spot = own.split(' ')[1];
+  const more = sidosInTitle(j.title);
+  if (spot && !more.length && String(j.title || '').includes(spot)) return '';
+  if (own && !list.includes(first)) return '';
+  if (more.some((x) => list.includes(x))) more.forEach((x) => { if (!list.includes(x)) list.push(x); });
+  return join(first ? [first, ...list.filter((x) => x !== first)] : list);
+};
+
 /* 공고 하나의 근무지. 수집한 값이 먼저고, 없으면 요약의 근무지 칸에서 시·도만 뽑습니다.
    둘 다 없으면 제목을 봅니다. 까닭은 lib.js jobPlace 위 설명을 보세요. */
 export const placeOf = (j, sum) => {
@@ -134,7 +220,11 @@ export const placeOf = (j, sum) => {
   // 「Field Service Engineer III - N. Phoenix, AZ.」처럼 제목이 미국 한 곳을 못 박은 것은 해외입니다.
   // 회사가 근무지 칸에 88곳을 함께 걸어 두어 국내로 읽힙니다 (2027-01-01).
   if (/[a-z],\s?(?:AZ|TX|CA|OR|NY|WA|ID|MA|MI)\b/.test(j.title || '')) return '해외';
-  if (own === '해외') return homeOfSummary(sum, j.title) || own;
+  if (own === '해외') {
+    const home = homeOfSummary(sum, j.title);
+    return home ? severalOf(home, j, sum) || home : own;
+  }
+  if (!own.endsWith(MANY)) { const many = severalOf(own, j, sum); if (many) return many; }
   return own || placeOfSummary(sum) || placeFromTitle(j.title, j.company);
 };
 /* 근무지 칸에는 「해외」인데 본문에 국내 근무지가 적힌 공고 (2027-01-01 전체 검수)
@@ -172,6 +262,26 @@ export const regionOf = (loc) => {
   if (/해외|Overseas/i.test(v)) return '해외';
   if (/전국|복수|각지/.test(v)) return '전국·복수';
   return '지명 정리 대기';
+};
+
+/* 지역 필터가 보는 시·도 목록. 여러 곳에서 뽑는 공고는 적힌 곳마다, 「전국」은 국내 모든 시·도에 듭니다.
+   항목 옆 숫자와 거른 목록이 이것 하나를 함께 써서 서로 어긋나지 않습니다 (2027-01-01). */
+export const regionsOf = (loc) => {
+  const v = (loc || '').trim();
+  const one = regionOf(v);
+  if (one === UNSET || one === '지명 정리 대기') return [];
+  if (v.endsWith(MANY)) {
+    const list = [...new Set(v.slice(0, -MANY.length).split('·').flatMap((x) => WIDE_SIDO[x] || [x.split(' ')[0]]))].filter((x) => REGIONS.includes(x));
+    if (list.length) return list;
+  }
+  return one === '전국·복수' ? [...REGIONS] : [one];
+};
+/* 화면에 적는 근무지. 여러 곳이면 「대구·부산·경남 외 4곳」 */
+export const placeLabel = (loc) => {
+  const v = (loc || '').trim();
+  if (!v.endsWith(MANY)) return v;
+  const list = v.slice(0, -MANY.length).split('·');
+  return list.length > 3 ? `${list.slice(0, 3).join('·')} 외 ${list.length - 3}곳` : list.join('·');
 };
 
 /*

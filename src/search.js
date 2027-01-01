@@ -142,7 +142,11 @@ const NAME_ALIAS = {
   'NAVER WEBTOON': '네이버 네이버웹툰 웹툰',
   'SNOW': '스노우 네이버',
   'SK on': '에스케이온 SK온',
-  'SK ons': '에스케이온 SK온',
+  'SK ons': '에스케이오앤에스 SK오앤에스',
+  'SK ecoplant': '에스케이에코플랜트 SK에코플랜트 에코플랜트',
+  'SK oceanplant': '에스케이오션플랜트 SK오션플랜트 오션플랜트',
+  'SK D&D': '에스케이디앤디 SK디앤디',
+  'SK gas': '에스케이가스 SK가스',
   'SK siltron': '에스케이실트론 SK실트론',
   /*
    * 2026-11-26 대표님이 「SK텔레콤」으로 검색했는데 안 나온다고 하셔서 추가.

@@ -1,6 +1,6 @@
-import { MANY, addressRegion, placeOf, placeWords, stated } from './place.js';
+import { MANY, addressRegion, placeLabel, placeOf, regionsOf, placeWords, stated } from './place.js';
 import { searchAlias } from './search.js';
-export { addressRegion, stated };
+export { addressRegion, placeLabel, stated };
 import raw from './data/jobs.json';
 import registry from './data/companies.json';
 import summaryDoc from './data/summaries.json';
@@ -1394,14 +1394,17 @@ export const jobPostingSchema = (j, pageUrl) => {
       '@type': 'Organization',
       name: j.company,
     },
-    jobLocation: {
+    /* 여러 시·도에서 뽑는 공고는 곳마다 하나씩 적습니다 (2027-01-01). */
+    jobLocation: jobPlace(j).endsWith(MANY) ? regionsOf(jobPlace(j)).map((r) => ({
+      '@type': 'Place', address: { '@type': 'PostalAddress', addressRegion: r, addressCountry: 'KR' },
+    })) : {
       '@type': 'Place',
       address: {
         '@type': 'PostalAddress',
         // stated() 로 걸러 「미표기」 같은 말이 주소로 나가지 않게 합니다.
         // 구글 구조화 데이터에 「미표기」가 근무지로 들어가면 안 됩니다.
         // 「해외」는 지명이 아니라 나라 칸이 대신하므로 뺍니다.
-        addressLocality: (country === 'KR' && !jobPlace(j).endsWith(MANY) && jobPlace(j)) || undefined,
+        addressLocality: (country === 'KR' && jobPlace(j)) || undefined,
         // 알아낼 수 있을 때만 넣습니다. 원본에 없는 주소를 지어내지 않습니다.
         addressRegion: country === 'KR' ? addressRegion(jobPlace(j)) : undefined,
         addressCountry: country,

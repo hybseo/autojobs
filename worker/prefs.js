@@ -3,7 +3,7 @@
  * =====================================================================
  * 회원 한 명에 한 줄. 고르지 않은 조건은 빈칸이고, 빈칸은 「모두 받기」입니다.
  *
- *   지역  고른 시·도의 공고와 「전국」 공고를 보냅니다.
+ *   지역  고른 시·도의 공고와 「전국」 공고를 보냅니다. 여러 시·도에서 뽑는 공고는 그중 한 곳만 맞아도 보냅니다.
  *         지역을 알 수 없는 공고는 기본으로 함께 보내고 「지역 미표기」라고 적습니다.
  *         빼면 진행 중 공고의 상당수가 회원 모르게 사라지기 때문입니다. 원하는 회원만 뺍니다.
  *   경력  「신입」이면 경력만 뽑는 공고를, 「경력」이면 신입만 뽑는 공고를 뺍니다.
@@ -11,7 +11,7 @@
  *
  * 팔로우한 기업과 저장 검색 알림에는 쓰지 않습니다. 직접 고른 회사·검색어이기 때문입니다.
  */
-import { REGIONS, UNSET, regionOf } from '../src/place.js';
+import { REGIONS, regionsOf } from '../src/place.js';
 
 export const PREF_REGIONS = [...REGIONS, '해외'];
 const CAREERS = ['', '신입', '경력'];
@@ -36,7 +36,7 @@ export function passes(p, job) {
   if (p.career === '신입' && ONLY_EXP.has(job.car)) return { ok: false };
   if (p.career === '경력' && ONLY_NEW.has(job.car)) return { ok: false };
   if (!p.regions.length) return { ok: true, unset: false };
-  const reg = regionOf(job.place);
-  if (reg === UNSET || reg === '지명 정리 대기') return { ok: !p.skipUnset, unset: true };
-  return { ok: reg === '전국·복수' || p.regions.includes(reg), unset: false };
+  const regs = regionsOf(job.place);
+  if (!regs.length) return { ok: !p.skipUnset, unset: true };
+  return { ok: regs.some((r) => p.regions.includes(r)), unset: false };
 }

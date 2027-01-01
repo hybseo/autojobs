@@ -1,7 +1,9 @@
 /* 검색어 맞추기(src/search.js) 확인. node scripts/test_search.mjs */
 import assert from 'node:assert/strict';
 import { matcher, searchAlias } from '../src/search.js';
-import { placeWords, placeFromTitle, placeOf, regionOf } from '../src/place.js';
+import { placeLabel, placeWords, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
+import { rolesOf } from '../src/roles.js';
+import { TAGS, tagHit } from '../src/tags.js';
 
 const J = {
   be: [['커머스 서버 엔지니어', '무신사', '서울', '경력', 'Java·Spring'], ['백엔드']],
@@ -41,4 +43,29 @@ assert.equal(placeOf({ title: '부산센터 계약직', location: '해외' }, { 
 assert.equal(placeOf({ title: '해외법인관리', location: '해외' }, { loc: '경기도 수원시 (본사 교육 후 해외법인 파견)' }), '해외');
 for (const q of ['', '  ', '(', '[', '.*', '\\', '__proto__', 'constructor', '<b>', '%', 'c++']) assert.equal(typeof hit(q, 'be'), 'boolean');
 assert.ok(hit('', 'be')); assert.equal(searchAlias('SK telecom').includes('SK텔레콤'), true);
+
+// 2027-01-01 「이어서 고쳐 줘」: 여러 시·도에서 뽑는 공고
+const spot = (title, loc, location = '') => regionsOf(placeOf({ title, location }, { loc })).join();
+assert.equal(spot('VIPS 홀/주방 매니저(대구/부산/창원/울산/천안/대전/서울)', '대구, 부산, 창원, 울산, 천안, 대전'), '대구,부산,경남,울산,충남,대전,서울');
+assert.equal(spot('공사품질관리 (인천/거제)', '인천/거제'), '인천,경남');
+assert.equal(spot('전문직', '대전,경기,전남광주'), '대전,경기,광주,전남');
+assert.equal(spot('약국영업 포지션 채용(영남권)', '', '전국'), '부산,대구,울산,경북,경남');
+assert.equal(regionsOf('전국').length, 17);
+/* 길·건물·고객사·담당지역은 근무지가 아닙니다 */
+assert.equal(spot('정보보호', '서울시 중구 세종대로 50 흥국생명빌딩'), '서울');
+assert.equal(spot('안전관리', '전남광주 광양시'), '전남'); assert.equal(spot('물류', '경기 광주', '경기 광주'), '경기');
+assert.equal(spot('PM 인턴', '서울 (고객사: 서울/경기)', '서울'), '서울');
+assert.equal(spot('시승매니저', '기아 시흥 플래그십스토어 (서울 금천구 시흥동 992-80)'), '서울');
+assert.equal(placeLabel('대구·부산·경남·울산 복수 지역'), '대구·부산·경남 외 1곳'); assert.equal(placeLabel('경기 성남'), '경기 성남');
+
+/* 직무·기술 태그가 엉뚱하게 붙던 것 */
+const role = (title, inds = [], gist = '') => rolesOf({ title, company: '' }, { inds, sum: gist ? { gist, duties: [] } : null });
+const RE = Object.fromEntries(TAGS.flatMap(([, list]) => list));
+const tagged = (name, text, co = '') => tagHit(name, RE[name], text.split('\n'), co);
+assert.ok(!role('플랜트 전기설계 경력').includes('clinical'));
+assert.deepEqual(role('Full-Stack Engineer').slice(0, 2).sort(), ['backend', 'frontend']);
+assert.ok(!tagged('와이어링 하네스', 'CTF 대회 수상자\nAI 에이전트 하네스 엔지니어링')); assert.ok(tagged('와이어링 하네스', '와이어링 하네스 설계'));
+assert.ok(!tagged('MD·상품기획', 'DBA 담당자 채용', 'CJ올리브영')); assert.ok(tagged('MD·상품기획', '뷰티 카테고리 MD 채용'));
+assert.ok(!tagged('MD·상품기획', 'FPGA design (AMD Vivado, Intel Quartus)'));
+assert.ok(tagged('MES·생산관리 시스템', 'MES 운영') && !tagged('PLC·산업제어', 'MES 운영'));
 console.log('검색어 맞추기: 모두 통과');

@@ -331,7 +331,7 @@ def normalize_location(loc):
             return "해외"
         heads = list(dict.fromkeys(g.split()[0] for g in home))
         if len(heads) > 1:
-            return "·".join(heads[:3]) + MANY
+            return "·".join(heads) + MANY
         return home[0] if len(home) == 1 else heads[0]
     if OVERSEAS_MORE.search(v) and not _hits(v) and not NOT_STATED.match(v) \
             and not re.search(r"한국|국내|korea", v, re.I):

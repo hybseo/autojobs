@@ -47,7 +47,7 @@ import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
-const { TAGS } = await import(path.join(ROOT, 'src/tags.js'));
+const { TAGS, tagHit } = await import(path.join(ROOT, 'src/tags.js'));
 const SLUG = read('src/data/tag-slug.json').slug;
 
 /* 사전을 평평하게 폅니다. 분류는 그대로 들고 갑니다. */
@@ -85,9 +85,8 @@ for (const j of jobs) {
   const s = summaries[j.id];
   if (!s || s.skip) continue;
   withSum++;
-  const hay = [j.title, s.gist, ...(s.duties || []), ...(s.quals || []), ...(s.prefs || [])]
-    .filter(Boolean).join('\n');
-  const names = [...new Set(dict.filter((d) => d.re.test(hay)).map((d) => d.name))];
+  const lines = [j.title, s.gist, ...(s.duties || []), ...(s.quals || []), ...(s.prefs || [])].filter(Boolean);
+  const names = [...new Set(dict.filter((d) => tagHit(d.name, d.re, lines, j.company)).map((d) => d.name))];
   hit.set(j.id, names);
   for (const n of names) count.set(n, (count.get(n) || 0) + 1);
 }
