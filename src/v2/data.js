@@ -26,6 +26,7 @@ import introDoc from '../data/company-intro.json';
 import tagDoc from '../data/job-tags.json';
 import { isTemp, minYears } from '../years.js';
 import { toolWords } from '../tools.js';
+import { termWords } from '../term-find.js';
 
 const INTRO = introDoc.intro || {};
 /* 그룹 통합 채용(삼성·한화 등)은 공고마다 계열사가 달라 그룹 전체 소개 한
@@ -77,7 +78,7 @@ export const toRow = (j, full = true) => {
   if (w) row.w = w;
   const lo = jobSpots(j);
   if (lo) row.lo = lo;
-  const kw = toolWords(j.title, s);
+  const kw = [termWords(j.title, s, j.description), toolWords(j.title, s)].filter(Boolean).join(' ');
   if (kw) row.kw = kw;
   // 조건 검색용 (2026-12-27): y 요구 연차 · tp 계약직·인턴. 없으면 넣지 않아 용량을 아낍니다.
   /* 신입도 뽑는 공고의 「3년 이상」은 경력 지원자에게만 해당하는 연차입니다 (2027-01-01 공고 6,395건을 읽고) */

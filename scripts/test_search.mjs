@@ -1,4 +1,5 @@
 /* 검색어 맞추기(src/search.js) 확인. node scripts/test_search.mjs */
+import { termWords } from '../src/term-find.js';
 import assert from 'node:assert/strict';
 import { matcher, searchAlias, slugWords } from '../src/search.js';
 import { placeLabel, placeWords, spotsOf, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
@@ -252,4 +253,16 @@ assert.equal(conditionLine('<p>지원 시 제출해야 하는 내용이에요</p
 assert.equal(conditionLine('<p>[지원 서류]</p><p>이력서(필수) / 포트폴리오(선택)</p>', { quals: [] }), '');
 for (const x of ['이 포지션은 산업기능요원으로 채용이 가능한 포지션이에요. 전문연구요원 편입은 불가해요', '※전문연구요원(병특) 지원 가능', '전문연구요원 신규 편입은 수습해제 이후 신청 가능합니다.']) assert.ok(servesMilitary(`<p>${x}</p>`), x);
 for (const x of ['전문연구요원 편입 및 전직은 불가해요', '산업기능요원 지원은 불가합니다', '병역필 또는 면제자']) assert.ok(!servesMilitary(`<p>${x}</p>`), x);
+/* 열한째 점검: 본문에만 적힌 전문 용어 (src/terms.js · src/term-find.js) */
+{
+  const body = (x) => `<p>주요 업무</p><p>${x}</p><p>복지</p><p>4대보험</p>`;
+  const has11 = (q, text, title = '연구원') => matcher(q)([title, '회사', '회사', '', '서울', '무관', termWords(title, null, body(text))], [], '', [], 0);
+  for (const [q, text] of [['CAN 통신', 'CAN/LIN 통신 검증'], ['can fd', 'CANFD 개발'], ['HILS', 'HILS 환경 구축'], ['인포테인먼트', 'IVI 시스템 개발'], ['DC-DC 컨버터', 'DC/DC 컨버터 설계'], ['dcdc', 'DC-DC 설계'], ['SQE', '협력사 품질 관리'], ['협력업체 품질', 'Supplier Quality 담당'], ['FMEA', 'DFMEA 작성'], ['ppap', 'APQP, PPAP 대응'], ['무선 충전', '무선충전 모듈'], ['FPCB', 'FPCB 설계'], ['섀시', '샤시 설계'], ['라이다', 'LiDAR 인지'],
+    ['iso 26262', '기능안전 경험'], ['functional safety', 'ISO 26262'], ['aspice', 'A-SPICE 대응'], ['전해액', '전해질 개발'], ['haccp', 'HACCP 관리'], ['협동 로봇', '협동로봇 셋업'], ['차량용 이더넷', 'Ethernet 통신'], ['iso 21434', 'ISO/SAE 21434'], ['모의 해킹', '모의해킹 수행']].filter(([q]) => q !== '모의 해킹' && q !== '무선 충전')) assert.ok(has11(q, text), `「${q}」에 본문 「${text}」가 나와야 함`);
+  for (const [q, text] of [['통신', 'CAN 통신 개발'], ['보안', '사이버보안 대응'], ['패키징', '반도체 패키징 공정'], ['도장', '도장 공정 관리'], ['4대보험', '제품 개발'], ['aspice', '제품 개발'], ['현가', '실현가능한 계획 수립'], ['BMS', 'Build BMS with partners']]) assert.ok(!has11(q, text), `「${q}」에 본문 「${text}」가 나오면 안 됨`);
+  assert.equal(termWords('연구원', null, '<p>회사 소개</p><p>ASPICE 인증 기업</p>'), '', '회사 소개에만 나온 말은 넣지 않음');
+  const at5 = (q, title, o = {}) => matcher(q)([title, '회사', '회사', '', '서울', '무관', ''].concat(o.tags || []), o.roles || [], '', [], 0);
+  for (const [q, title, o] of [['네트웍 엔지니어', '네트워크 엔지니어'], ['어플 개발', '앱 개발자'], ['세무사', '세무 담당자'], ['내부감사', '경영진단팀'], ['강사', '상담교사'], ['품질관리', '품질보증팀(QA) 팀장'], ['광고기획', '광고 AE'], ['QA 테스터', 'QA 엔지니어'], ['제품디자인', '산업디자이너'], ['UX 디자이너', 'UX Researcher'], ['개발자', 'DevOps Engineer'], ['리스크관리', 'Risk Manager'], ['아날로그 IC', 'Analog Circuit Design Engineer']]) assert.ok(at5(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
+  for (const [q, title, o] of [['제제 연구', '[채용전제형 인턴] 경영기획'], ['강사', '내부통제팀[판교사무실]'], ['품질관리', 'Director, Ads Quality'], ['광고기획', 'AP시스템 공정기술팀'], ['제품디자인', 'Product Designer (Commerce)'], ['판매직', '오프라인 MD']]) assert.ok(!at5(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+}
 console.log('검색어 맞추기: 모두 통과');

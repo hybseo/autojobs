@@ -25,6 +25,7 @@ import { locText, placeOf, spotsOf } from '../src/place.js';
 import { abroadOf, abroadWords } from '../src/abroad.js';
 import { searchAlias } from '../src/search.js';
 import { toolWords } from '../src/tools.js';
+import { termWords } from '../src/term-find.js';
 import { minYears } from '../src/years.js';
 import { dupKeys } from '../src/dup.js';
 import { withReview } from '../src/reviewed.js';
@@ -101,7 +102,7 @@ let fresh = jobs
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
     loc: ((PLACE_FIXED[j.id] || {}).place || j.rv?.l || j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
     // 사이트 검색이 함께 보는 동네 이름과 도구 이름 (2027-01-01)
-    lo: [spotsOf(j, SUMMARY[j.id]), abroadWords(abroadOf(placeOf(j, SUMMARY[j.id]), locText(j, SUMMARY[j.id]), j.title))].filter(Boolean).join(' ').slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 600),
+    lo: [spotsOf(j, SUMMARY[j.id]), abroadWords(abroadOf(placeOf(j, SUMMARY[j.id]), locText(j, SUMMARY[j.id]), j.title))].filter(Boolean).join(' ').slice(0, 200), kw: [termWords(j.title, sumOf(j), j.description), toolWords(j.title, sumOf(j))].filter(Boolean).join(' ').slice(0, 600),
     y: j.rv?.y ?? (/신입|무관/.test(j.career || '') ? 0 : minYears(j.title, sumOf(j), j.description)),   // 「3년차」 저장 검색용
     // 「내 키워드」 알림의 지역·경력 조건용. 근무지는 사이트의 지역 필터와 같은 규칙(src/place.js).
     place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
