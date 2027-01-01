@@ -8,6 +8,7 @@ import { TAGS, tagHit } from '../src/tags.js';
 import { abroadLabel, abroadOf, abroadWords } from '../src/abroad.js';
 import { isTemp, minYears } from '../src/years.js';
 import { betterOf, dupKeys } from '../src/dup.js';
+import { conditionLine } from '../src/conditions.js';
 import { withReview, reviewTags } from '../src/reviewed.js';
 import { affiliateOf } from '../src/affiliates.js';
 import { careerFromSummary, correctCareer } from './career_from_summary.mjs';
@@ -140,4 +141,16 @@ assert.ok(!isTemp('PM', { gist: 'PM', quals: ['정규직 (정규직 전환 평�
 assert.equal(correctCareer('경력', '시승매니저', { gist: '시승매니저', quals: ['운전경력 2년 이상'] }), '무관');
 assert.equal(correctCareer('신입', 'Engineer', { gist: 'x', quals: ['학사 신입 ~ 2년 경력'] }), '신입/경력');
 assert.equal(correctCareer('경력', 'Engineer', { gist: '엔지니어 (경력 0~4년)', quals: [] }), '신입/경력');
+assert.equal(minYears('의전', { gist: '의전 담당', quals: ['운전면허 1종·실제 운전경력 3년 이상'] }), 0);
+/* 병역·해외여행 조건은 본문에 있고 요약에 없을 때만 한 줄 */
+assert.equal(conditionLine('<p>남성의 경우 병역필 또는 면제자</p><p>해외여행에 결격 사유가 없는 분</p>', { quals: ['학사 이상'] }), '남성은 병역필 또는 면제자, 해외여행에 결격 사유가 없는 분');
+assert.equal(conditionLine('<p>해외여행에 결격 사유가 없는 분</p>', { quals: ['해외여행 결격 사유 없는 분'] }), '');
+assert.equal(conditionLine('<p>전문연구요원(병역특례) 지원 가능</p><p>병역 사항 기재</p>', {}), '');
+/* 도까지만 적힌 근무지에 시·군 */
+assert.equal(placeOf({ id: 'a', location: '경북', title: '통번역' }, { loc: '구미' }), '경북 구미');
+assert.equal(placeOf({ id: 'a', location: '경기', title: '공사' }, { loc: '경기 평택시, 용인시' }), '경기');
+assert.equal(placeOf({ id: 'a', location: '경기', title: '상시' }, { loc: '본사 / 연구센터 / 향남공장' }), '경기');
+assert.ok(!tagged('리눅스·서버 운영', 'Linux 환경에서의 개발·디버깅 경험') && tagged('리눅스·서버 운영', 'Linux 서버 구축·운영 경험'));
+assert.ok(tagged('영어 업무 가능', '영어 또는 중국어 커뮤니케이션 가능자') && !tagged('React·Next.js', '에이전트 실행 패턴(ReAct 등)') && tagged('React·Next.js', 'React 개발'));
+assert.ok(isTemp('[건축] P/J전문직 채용', null));
 console.log('검색어 맞추기: 모두 통과');

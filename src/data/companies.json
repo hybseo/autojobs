@@ -1899,7 +1899,7 @@
    "ats": "greeting",
    "code": "devsisters",
    "industry": [
-    "IT"
+    "게임·엔터·미디어"
    ],
    "enabled": true,
    "note": "모바일 게임"
@@ -2277,7 +2277,7 @@
    "ats": "breezy",
    "code": "pearl-abyss-america",
    "industry": [
-    "IT"
+    "게임·엔터·미디어"
    ],
    "enabled": false,
    "note": "게임(검은사막). 코스닥. 탐지된 pearl-abyss-america 는 미국법인 채용 페이지로, 공고가 Community Specialist·Live Service Coordinator 등 현지 자리뿐입니다. 국내 채용은 별도 경로를 쓰는 것으로 보여 비활성. 국내 페이지를 찾으면 code 를 바꾸고 살리세요"
@@ -3760,7 +3760,7 @@
      "중공업·화학·소재"
     ],
     "인터지스": [
-     "중공업·화학·소재"
+     "건설·운송·에너지"
     ]
    }
   },
@@ -5909,7 +5909,7 @@
    "ats": "greeting",
    "code": "cncityenergy",
    "industry": [
-    "중공업·화학·소재"
+    "건설·운송·에너지"
    ],
    "enabled": true,
    "note": "도시가스·에너지. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 1건."
@@ -5920,7 +5920,7 @@
    "ats": "greeting",
    "code": "sangjiship",
    "industry": [
-    "중공업·화학·소재"
+    "건설·운송·에너지"
    ],
    "enabled": true,
    "note": "해상운송. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 1건."

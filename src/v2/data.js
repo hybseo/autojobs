@@ -13,6 +13,7 @@
  * 빌드 한 번에 한 번만 만듭니다 (아래 memo). 공고 상세가 7천 쪽이라
  * 쪽마다 새로 만들면 빌드가 몇 배로 길어집니다.
  */
+import { qualsOf } from '../conditions.js';
 import { PLACE_FIXED } from '../place-fixed.js';
 import {
   COLLECTED_AT, STALE_DAYS, JOBS, openJobs, closedJobs, isRecentlyClosed, isAlways, daysLeft,
@@ -92,7 +93,7 @@ export const toRow = (j, full = true) => {
   if (abio) row.ab = abio;
   if (s) {
     row.s = full
-      ? { g: s.gist || '', d: s.duties || [], q: s.quals || [], p: s.prefs || [], l: (PLACE_FIXED[j.id] || {}).place || j.rv?.lt || s.loc || '' }
+      ? { g: s.gist || '', d: s.duties || [], q: qualsOf(j, s), p: s.prefs || [], l: (PLACE_FIXED[j.id] || {}).place || j.rv?.lt || s.loc || '' }
       : { g: s.gist || (s.duties || [])[0] || '' };
   } else if (noticeReason(j)) {
     row.sk = 1;

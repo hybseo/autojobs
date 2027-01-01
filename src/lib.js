@@ -6,6 +6,7 @@ import { withReview } from './reviewed.js';
 export { addressRegion, placeLabel, stated };
 import raw from './data/jobs.json';
 import registry from './data/companies.json';
+import { qualsOf } from './conditions.js';
 import summaryNow from './data/summaries.json';
 import summaryOld from './data/summaries-old.json';
 import tagDoc from './data/job-tags.json';
@@ -1364,7 +1365,8 @@ export const jobPostingSchema = (j, pageUrl) => {
    */
   const sum = summaryOf(j);
   if (!sum) return null;
-  const plain = [sum.gist, ...(sum.duties || []), ...(sum.quals || []), ...(sum.prefs || [])]
+  const quals = qualsOf(j, sum);   // 병역·해외여행 조건까지 (src/conditions.js)
+  const plain = [sum.gist, ...(sum.duties || []), ...quals, ...(sum.prefs || [])]
     .filter(Boolean).join(' ');
   if (plain.length < SCHEMA_MIN) return null;
   const country = jobCountry(j);
@@ -1378,7 +1380,7 @@ export const jobPostingSchema = (j, pageUrl) => {
   const body = [
     sum.gist ? `<p>${esc(sum.gist)}</p>` : '',
     block('주요 업무', sum.duties),
-    block('자격 요건', sum.quals),
+    block('자격 요건', quals),
     block('우대 사항', sum.prefs),
   ].filter(Boolean).join('');
 

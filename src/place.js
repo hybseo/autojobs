@@ -221,7 +221,24 @@ const severalOf = (own, j, sum) => {
 
 /* 공고 하나의 근무지. 수집한 값이 먼저고, 없으면 요약의 근무지 칸에서 시·도만 뽑습니다.
    둘 다 없으면 제목을 봅니다. 까닭은 lib.js jobPlace 위 설명을 보세요. */
-export const placeOf = (j, sum) => {
+/* 「경북」처럼 도까지만 적힌 값은 요약의 근무지 칸(「구미」·「전북 익산시 석암로」)이나 제목의 「(구미)」에서
+   시·군 하나를 찾아 붙입니다. 다른 공고는 「경북 포항」까지 나오는데 111건이 도까지만 나왔습니다 (2027-01-01).
+   같은 도의 시·군이 두 곳 이상이면 그대로 둡니다. */
+const CITY_MORE = { 옥천: '충북 옥천', 홍성: '충남 홍성', 창녕: '경남 창녕', 속초: '강원 속초', 화순: '전남 화순', 부천: '경기 부천', 고양: '경기 고양', 남양주: '경기 남양주', 마산: '경남 창원' };
+const DO_ONLY = /^(경기|강원|충북|충남|전북|전남|경북|경남)$/;
+const CITY_ALL = { ...TITLE_CITY, ...CITY_MORE };
+const CITY_RE = new RegExp(`(?<![가-힣])(?:${Object.keys(CITY_ALL).sort((a, b) => b.length - a.length).join('|')})(?=시(?![가-힣])|군(?![가-힣])|\\s|\\d|공장|사업장|캠퍼스|연구소|서비스센터|하이테크센터|물류|제\\d|[^가-힣]|$)`, 'g');
+const withCity = (v, j, sum) => {
+  if (!DO_ONLY.test(v) || /마산\s*\/\s*김해/.test(j.title || '')) return v;
+  const raw = stated((sum || {}).loc).replace(/^본사\s*\/.*$/, ' ').replace(/담당\s*지역[^()]*/g, ' ');
+  const list = [...new Set([...raw.matchAll(CITY_RE)].map((m) => CITY_ALL[m[0]]).filter((x) => x.startsWith(`${v} `)))];
+  if (list.length === 1) return list[0];
+  if (list.length) return v;
+  const t = placeFromTitle(j.title, j.company);
+  return t.startsWith(`${v} `) && !t.endsWith(MANY) ? t : v;
+};
+export const placeOf = (j, sum) => (PLACE_FIXED[j.id] ? PLACE_FIXED[j.id].place : withCity(placeRaw(j, sum), j, sum));
+const placeRaw = (j, sum) => {
   if (PLACE_FIXED[j.id]) return PLACE_FIXED[j.id].place;   // 사람이 보고 정한 것이 먼저
   if (j.rv?.l) return j.rv.l;   // 본문과 대조해 확인한 것 (src/reviewed.js)
   const own = stated(j.location);
