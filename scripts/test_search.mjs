@@ -172,4 +172,14 @@ assert.match(far('e', '경기·충북 복수 지역', '<p>근무지: 동탄지�
 assert.ok(/postgresql/.test(toolWords('x', { quals: ['PostgreSQL 경험'] })) && /rust/.test(toolWords('x', { quals: ['Rust 경험'] })) && !/rust/.test(toolWords('일러스트레이터', {})) && /golang/.test(toolWords('x', { quals: ['Java, Go 중 하나'] })) && !/golang/.test(toolWords('Go-to-Market 매니저', {})));
 assert.equal(conditionLine('<p>정규직 (정규직 전환을 위한 평가기간 3개월 계약직 운영)</p>', { quals: [] }), '정규직 전환 평가기간 3개월은 계약직');
 assert.ok(isTemp('Customer Service Manager', { gist: '고객 서비스 매니저 (독립 계약자 형태)' }));
+/* 둘째 점검(검색어 3,886개): 지역·회사·기술에 직무를 붙여 쓴 말, 영문 줄임말, 다른 낱말 속 글자 */
+assert.ok(seek('판교개발자', '서버', { roles: ['백엔드'], lo: '판교' }) && !seek('판교개발자', '서버', { roles: ['백엔드'], lo: '강남' }) && !seek('판교개발자', '회계', { roles: ['경영지원'], lo: '판교' }));
+assert.ok(seek('백엔드신입', '신입 서버 개발자', { roles: ['백엔드'] }) && seek('자바백엔드', '서버', { roles: ['백엔드'], tags: ['Java·Spring'] }) && seek('올리브영md', '뷰티 MD', { co: 'CJ올리브영', roles: ['상품기획·MD'] }));
+assert.ok(!seek('서울로보틱스', '로봇 제어', { lo: '서울' }) && seek('서울로보틱스', '로봇 제어', { co: '서울로보틱스' }));
+for (const [a, b] of [['sw개발', '소프트웨어 개발'], ['s/w 개발', '소프트웨어 개발'], ['ml엔지니어', 'Machine Learning Engineer'], ['ui/ux', 'UX/UI 기획'], ['uiux디자이너', 'UI/UX 디자이너'], ['애플리케이션 엔지니어', 'Application Engineer'], ['프로그램 매니저', 'Program Manager'], ['설비 엔지니어', 'Equipment Engineer'], ['데이터베이스', 'DBA'], ['인턴쉽', '인턴 채용'], ['rnd', 'R&D 기획'], ['통역사', '통·번역 담당'], ['호텔 프런트', '호텔 프런트팀'], ['영어 가능자', '영어 통역'], ['벡엔드', '백엔드'], ['파이선', 'Python']]) assert.ok(seek(a, b), `${a} → ${b}`);
+for (const [q, title, co] of [['기계', '[단기계약직] 디자이너', ''], ['seo', '(Seoul) Medical Director', ''], ['sta', 'Staff Engineer', ''], ['pos', 'x', 'postgresql'], ['lunit', 'Unreal Unity 엔지니어', ''], ['가스', '강사', '메가스터디'], ['리서치', '영업', '파마리서치'], ['셀 개발', '개발자', '하이퍼엑셀'], ['공사', '공공사업 제안', '']]) assert.ok(!seek(q, title, { co }), q);
+assert.ok(seek('경기 광주', '물류', { tags: ['경기 광주'] }) && !seek('경기 광주', '교육', { tags: ['서울·경기·광주 복수 지역'] }));
+assert.ok(!seek('sk on', '담당자', { co: 'SK telecom', slug: 'sk-on' }) && seek('sk on', '담당자', { co: 'SK on', slug: 'sk-on' }));
+assert.equal(conditionLine('<p>※ 지원 시 포트폴리오 필수 제출</p>', { quals: [] }), '포트폴리오 제출 필수'); assert.equal(conditionLine('<p>자유양식의 이력서(필수), 포트폴리오를 첨부</p><p>일부 포지션에서는 포트폴리오 제출이 필수입니다.</p>', { quals: [] }), '');
+assert.ok(!role('임상병리사 채용').includes('clinical') && role('임상시험 모니터링').includes('clinical'));
 console.log('검색어 맞추기: 모두 통과');

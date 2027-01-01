@@ -27,7 +27,7 @@ export const ROLE_RULES = [
   ['control',   '제어·로보틱스',   /제어\s*(개발|알고리즘|엔지니어)|로봇\s*측위|로봇\s*제어|모션\s*제어|\bSLAM\b|로보틱스|Control\s*Algorithm|Path\s*Planning|경로\s*계획|\bRobot\s*(Engineer|Behavior|Planning|Perception)|\bRobotics\s*(Software\s*|S\/W\s*|Systems\s*)?(Engineer|Architect)/i],
   ['chem',      '화학·소재',      /(폴리우레탄|연질폼|엘라스토머)[^\n]{0,10}개발|소재\s*(개발|연구)|화학\s*합성|고분자|촉매|전해질|Formulation/i],
   ['bio',       '바이오·신약',     /신약|후보물질|비임상|전임상|세포\s*배양|항체|\bCMC\b|(?<!전)제형|제제\s*(공정|연구)/i],
-  ['clinical',  '임상·인허가',     /임상(?!\s*(진단\s*사업|기반))|Real-?World\s*Evidence|\bRWE\b|Epidemiolog|역학\s*연구|\bCRA\b|인허가|허가\s*담당|\bMSL\b|약물감시/i],
+  ['clinical',  '임상·인허가',     /임상(?!\s*(진단\s*사업|기반|병리))|Real-?World\s*Evidence|\bRWE\b|Epidemiolog|역학\s*연구|\bCRA\b|인허가|허가\s*담당|\bMSL\b|약물감시/i],
   ['qa',        '품질·QA',       /Test\s*Automation|(?<!침투)테스트\s*자동화|성적서|시험\s*(엔지니어|담당)|\bTest\s*Engineer|\bV&V\b|SW\s*(검증|테스트)|테스트\s*(엔지니어|담당)|\bCQC\b|\bQA\b|\bQC\b|품질\s*(관리|보증)|신뢰성|\bGMP\b|밸리데이션|품질팀|품질\s*(경영|기획|혁신|담당|엔지니어)|\bLQA\b|테스터|\bTester\b|Vehicle\s*Validation|품질\s*(고문|체계)|Quality\s*(Assurance|Engineer|Control|Manager)/i],
   ['prod',      '생산·제조',      /생산\s*\d+\s*(실|팀|파트)|생산\s*(신입|경력|직원|인력|담당)|제조할|생산원|제조원|가공\s*(기술|담당|직|경력)|설비\s*운영|통합\s*보전|예방\s*보전|자동화\s*설계|공무팀|생산\s*설비|주조|자재\s*(관리|부문|담당)|생산\s*(관리|기술|직|기능|계획|운영|팀)|제조\s*(기술|관리|직|공정|자동화)|공정\s*관리|기술직|기능직|설비\s*(엔지니어|관리|보전|유지|기술)|오퍼레이터|현장직|기계\s*보전|테크니션|\bTechnician\b|조립|스마트\s*팩토리|Smart\s*Factory|Manufacturing|Equipment\s*Engineer|\b(CNC|MCT)\b|생산\s*(기획|인턴|\()|(?<!Animation\s)Production\s*(Manager|Operator|Planner)/i],
   ['safety',    '안전·환경',      /보건\s*관리|소방|안전\s*(관리|보건)|\bEHS\b|환경\s*안전|산업\s*안전/i],
@@ -114,7 +114,7 @@ const GAME_WORD = /게임|\bM{0,2}O?RPG\b|던전|슈터|언리얼|\bUnity\b|몬�
  * 플랜트 전기설계와 부동산 개발이 이 직무였습니다.
  * 「시스템 엔지니어」는 로봇·차량·위성 이야기가 있으면 서버를 돌보는 일이 아닙니다.
  */
-const CLINICAL_SURE = /임상(?!\s*(진단\s*사업|기반))|Real-?World\s*Evidence|\bRWE\b|Epidemiolog|역학\s*연구|\bCRA\b|\bMSL\b|약물감시/i;
+const CLINICAL_SURE = /임상(?!\s*(진단\s*사업|기반|병리))|Real-?World\s*Evidence|\bRWE\b|Epidemiolog|역학\s*연구|\bCRA\b|\bMSL\b|약물감시/i;
 const MEDICAL = /의료|의약|제약|식약|바이오|임상|화장품|건강기능|식품|임플란트|신약|허가\s*담당|\bRA\b|\bG?RA\b|\bFDA\b|\bMFDS\b|해외\s*허가/i;
 const MED_IND = /제약|바이오|의료|화장품|뷰티|헬스/;
 const MACHINE = /자율\s*주행|로봇|로보틱스|무인기|드론|차량|위성|발사체/;

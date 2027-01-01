@@ -14,7 +14,7 @@
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
   "만든 날 2027-01-01 · 진행중 9520건 중 요약 있는 8827건을 훑어",
-  "8901건에 태그가 붙었습니다 (100.8%)."
+  "8902건에 태그가 붙었습니다 (100.8%)."
  ],
  "tags": {
   "mobis-138451": [
@@ -660,8 +660,8 @@
   "lg-1002372": [
    "객체 스토리지",
    "데이터 모델링",
-   "데이터 파이프라인",
    "PMO·프로젝트관리",
+   "데이터 파이프라인",
    "Azure·GCP",
    "AWS",
    "SQL·데이터 추출",
@@ -772,8 +772,8 @@
    "RAG·검색증강",
    "Git·형상관리",
    "AI 에이전트",
-   "데이터 파이프라인",
    "PMO·프로젝트관리",
+   "데이터 파이프라인",
    "Java·Spring",
    "리눅스·서버 운영",
    "CI/CD·IaC",
@@ -864,8 +864,8 @@
    "영어 업무 가능"
   ],
   "greeting-stradvision-112968": [
-   "임베디드 리눅스",
    "신호처리·DSP",
+   "임베디드 리눅스",
    "ASPICE",
    "기능안전 ISO 26262",
    "산업기능요원·병역특례",
@@ -880,8 +880,8 @@
    "MLOps",
    "Jira·협업툴",
    "ADAS·자율주행",
-   "데이터 파이프라인",
    "PMO·프로젝트관리",
+   "데이터 파이프라인",
    "영어 업무 가능"
   ],
   "greeting-stradvision-247676": [
@@ -993,7 +993,6 @@
    "PMO·프로젝트관리"
   ],
   "greeting-stradvision-232655": [
-   "신호처리·DSP",
    "ASPICE",
    "기능안전 ISO 26262",
    "NPU·AI 반도체",
@@ -1611,8 +1610,8 @@
   ],
   "ashby-42dot-6e9418ea-6dfa-4ca2-b419-e564e1479a1b": [
    "부트로더·BSP",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "기능안전 ISO 26262",
    "SDV·차량 SW 플랫폼",
    "RTOS·MCU",
@@ -2383,7 +2382,6 @@
    "특허·IP",
    "정부과제·국책과제",
    "공공사업·제안",
-   "투자·M&A",
    "ADAS·자율주행",
    "경영기획·전략",
    "영어 업무 가능"
@@ -2427,7 +2425,8 @@
    "C·C++",
    "리눅스·서버 운영",
    "CI/CD·IaC",
-   "Python"
+   "Python",
+   "영어 업무 가능"
   ],
   "greenhouse-seoulrobotics-5522078008": [
    "부트로더·BSP",
@@ -2719,7 +2718,6 @@
   ],
   "breezy-bear-robotics-5d59d1cd221e": [
    "ROS·로봇 SW",
-   "ADAS·자율주행",
    "Go·Rust",
    "Azure·GCP",
    "리눅스·서버 운영",
@@ -3314,7 +3312,6 @@
   ],
   "greeting-deepx-216021": [
    "기타 외국어",
-   "SoC·IP 설계",
    "NPU·AI 반도체",
    "해외영업",
    "일본어",
@@ -6340,8 +6337,8 @@
    "공공사업·제안",
    "기사 자격",
    "MLOps",
-   "데이터 파이프라인",
-   "PMO·프로젝트관리"
+   "PMO·프로젝트관리",
+   "데이터 파이프라인"
   ],
   "greeting-ex-em-232306": [
    "모니터링·관측",
@@ -7548,8 +7545,8 @@
   ],
   "greeting-nearthlab-201674": [
    "카메라·이미지 센서",
-   "임베디드 리눅스",
    "신호처리·DSP",
+   "임베디드 리눅스",
    "머신비전",
    "드론·UAV",
    "FPGA",
@@ -8142,7 +8139,6 @@
   ],
   "nc-100734": [
    "게임 원화·컨셉아트",
-   "Adobe 그래픽",
    "LLM·생성형 AI"
   ],
   "nc-100549": [
@@ -8151,7 +8147,6 @@
   ],
   "nc-100547": [
    "게임 원화·컨셉아트",
-   "Adobe 그래픽",
    "LLM·생성형 AI"
   ],
   "nc-100546": [
@@ -10846,7 +10841,6 @@
    "구매·SCM"
   ],
   "workday-iljini-XMLNAME------_R-408": [
-   "PMO·프로젝트관리",
    "계약·컴플라이언스",
    "영어 업무 가능"
   ],
@@ -11077,7 +11071,6 @@
   ],
   "ninehire-9f825460-39f7-11": [
    "변속기·구동계",
-   "모터 설계·제어",
    "CAE·구조해석",
    "CATIA·3D CAD",
    "생산·공정관리",
@@ -12169,8 +12162,8 @@
   "greeting-solum-175259": [
    "전력변환·인버터",
    "신호처리·DSP",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "계측·검사장비",
    "RTOS·MCU",
    "임베디드·펌웨어",
@@ -15300,8 +15293,6 @@
    "Salesforce·CRM",
    "네트워크 보안·접근통제",
    "B2B 영업",
-   "Azure·GCP",
-   "AWS",
    "영어 업무 가능"
   ],
   "ninehire-fe520d80-f2c7-11": [
@@ -15616,8 +15607,8 @@
    "제휴·사업개발"
   ],
   "ninehire-3d1e7970-aa7c-11": [
-   "데이터 파이프라인",
    "PMO·프로젝트관리",
+   "데이터 파이프라인",
    "LLM·생성형 AI",
    "영어 업무 가능"
   ],
@@ -17712,7 +17703,6 @@
    "SQL·데이터 추출"
   ],
   "greeting-arobot4all-168422": [
-   "디바이스 드라이버",
    "회로설계·PCB",
    "RTOS·MCU",
    "임베디드·펌웨어"
@@ -18314,7 +18304,6 @@
    "LLM·생성형 AI"
   ],
   "greeting-weavers-241120": [
-   "콘텐츠·SNS 운영",
    "영어 업무 가능"
   ],
   "greeting-weavers-240118": [
@@ -18577,7 +18566,6 @@
   ],
   "greeting-proteina-238285": [
    "EMC·EMI",
-   "디바이스 드라이버",
    "회로설계·PCB",
    "산업기능요원·병역특례",
    "RTOS·MCU",
@@ -23049,9 +23037,7 @@
   "greeting-realworld-231006": [
    "HTML·CSS",
    "산업기능요원·병역특례",
-   "RDBMS",
-   "리눅스·서버 운영",
-   "Python"
+   "RDBMS"
   ],
   "greeting-realworld-228253": [
    "산업기능요원·병역특례",
@@ -23137,7 +23123,6 @@
    "와이어링 하네스",
    "PLC·산업제어",
    "회로설계·PCB",
-   "CATIA·3D CAD",
    "임베디드·펌웨어",
    "영어 업무 가능"
   ],
@@ -23895,8 +23880,8 @@
   "greeting-gintlab-153683": [
    "AUTOSAR",
    "ASPICE",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "기능안전 ISO 26262",
    "RTOS·MCU",
    "임베디드·펌웨어"
@@ -23937,9 +23922,7 @@
   ],
   "greeting-vatechnetworks-246011": [
    "교육과정 개발",
-   "조직문화·사내소통",
-   "인사기획·보상",
-   "채용·HR 운영"
+   "조직문화·사내소통"
   ],
   "greeting-vatechnetworks-245843": [
    "UX 리서치",
@@ -25023,6 +25006,10 @@
    "설비보전·정비",
    "장비 셋업·필드"
   ],
+  "workday-amat-Testing-Evergreen_R2631644": [
+   "설비보전·정비",
+   "장비 셋업·필드"
+  ],
   "workday-amat-ETCH-Customer-Support-Technician_R2631181": [
    "클린룸·설비",
    "식각(Etch)",
@@ -25782,7 +25769,6 @@
    "제조품질·QC"
   ],
   "workday-valeo-Supply-Chain-Scheduler_REQ2024032710": [
-   "생산·공정관리",
    "구매·SCM"
   ],
   "workday-valeo-Site-Quality-Manager_REQ2024035320-1": [
@@ -26907,8 +26893,8 @@
   ],
   "hmc-2026N2403": [
    "부트로더·BSP",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "기능안전 ISO 26262",
    "SDV·차량 SW 플랫폼",
    "RTOS·MCU",
@@ -27503,7 +27489,6 @@
   ],
   "greeting-hybe-249700": [
    "스타일링·의상",
-   "시설관리·FM",
    "영어 업무 가능"
   ],
   "greeting-hybe-249698": [
@@ -28381,8 +28366,7 @@
   ],
   "cj-J20261231040727": [
    "물리보안·출입통제",
-   "IT 헬프데스크·자산",
-   "정산·수수료"
+   "IT 헬프데스크·자산"
   ],
   "cj-J20261231040726": [
    "사내 복지 서비스",
@@ -29166,8 +29150,7 @@
   ],
   "ninehire-0d1ae810-d0f8-11": [
    "리테일·매장운영",
-   "정산·수수료",
-   "채용·HR 운영"
+   "정산·수수료"
   ],
   "ninehire-de864510-7aa5-11": [
    "리테일·매장운영",
@@ -32654,8 +32637,8 @@
   "greenhouse-coupang-8118791": [
    "Slack·사내 협업",
    "Jira·협업툴",
-   "데이터 파이프라인",
    "PMO·프로젝트관리",
+   "데이터 파이프라인",
    "MD·상품기획",
    "SQL·데이터 추출",
    "영어 업무 가능"
@@ -35555,6 +35538,9 @@
    "데이터 모델링",
    "RDBMS",
    "데이터 파이프라인",
+   "Azure·GCP",
+   "SQL·데이터 추출",
+   "Python",
    "영어 업무 가능"
   ],
   "greeting-lina-insurance-242123": [
@@ -36337,8 +36323,8 @@
    "MLOps",
    "모니터링·관측",
    "REST API 설계",
-   "장비 셋업·필드",
    "RDBMS",
+   "장비 셋업·필드",
    "BI·대시보드",
    "SQL·데이터 추출",
    "Python"
@@ -39311,8 +39297,8 @@
   "greeting-riibotics-220275": [
    "EMC·EMI",
    "FPGA",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "AMR·AGV",
    "회로설계·PCB",
    "RTOS·MCU",
@@ -40490,8 +40476,8 @@
    "부트로더·BSP",
    "CPU·아키텍처",
    "FPGA",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "기능안전 ISO 26262",
    "RTL·Verilog",
    "PLC·산업제어",
@@ -43912,16 +43898,16 @@
    "게임 원화·컨셉아트"
   ],
   "sk-R262490": [
-   "해외영업",
    "정산·수수료",
+   "해외영업",
    "결산·세무",
    "영업기획·영업관리",
    "SAP·ERP"
   ],
   "sk-R262493": [
    "보훈·장애인 채용",
-   "해외영업",
    "정산·수수료",
+   "해외영업",
    "결산·세무",
    "영업기획·영업관리",
    "SAP·ERP"
@@ -47935,8 +47921,8 @@
    "EMC·EMI",
    "신뢰성 평가",
    "FPGA",
-   "차량통신 CAN·LIN",
    "디바이스 드라이버",
+   "차량통신 CAN·LIN",
    "회로설계·PCB",
    "계측·검사장비",
    "RTOS·MCU",
@@ -50390,8 +50376,8 @@
   ],
   "greenhouse-coupang-8175796": [
    "생산·공정관리",
-   "데이터 파이프라인",
    "PMO·프로젝트관리",
+   "데이터 파이프라인",
    "일본어",
    "BI·대시보드",
    "SQL·데이터 추출",
@@ -53453,7 +53439,7 @@
   "영어 업무 가능": {
    "slug": "english",
    "cat": "어학",
-   "count": 2152,
+   "count": 2153,
    "link": true
   },
   "Python": {
@@ -53471,13 +53457,13 @@
   "SQL·데이터 추출": {
    "slug": "sql",
    "cat": "데이터·AI",
-   "count": 775,
+   "count": 776,
    "link": true
   },
   "AWS": {
    "slug": "aws",
    "cat": "클라우드·인프라",
-   "count": 610,
+   "count": 609,
    "link": true
   },
   "SAP·ERP": {
@@ -53495,7 +53481,7 @@
   "콘텐츠·SNS 운영": {
    "slug": "content-sns",
    "cat": "마케팅·커머스",
-   "count": 475,
+   "count": 474,
    "link": true
   },
   "CI/CD·IaC": {
@@ -53513,7 +53499,7 @@
   "리눅스·서버 운영": {
    "slug": "linux-server",
    "cat": "클라우드·인프라",
-   "count": 443,
+   "count": 442,
    "link": true
   },
   "C·C++": {
@@ -53591,7 +53577,7 @@
   "PMO·프로젝트관리": {
    "slug": "pmo",
    "cat": "인사·구매·운영",
-   "count": 314,
+   "count": 313,
    "link": true
   },
   "데이터 파이프라인": {
@@ -53615,7 +53601,7 @@
   "Adobe 그래픽": {
    "slug": "adobe-graphics",
    "cat": "디자인·툴",
-   "count": 294,
+   "count": 292,
    "link": true
   },
   "B2B 영업": {
@@ -53669,7 +53655,7 @@
   "장비 셋업·필드": {
    "slug": "equipment-field-service",
    "cat": "반도체 세부",
-   "count": 249,
+   "count": 250,
    "link": true
   },
   "임베디드·펌웨어": {
@@ -53693,7 +53679,7 @@
   "생산·공정관리": {
    "slug": "production-management",
    "cat": "인사·구매·운영",
-   "count": 235,
+   "count": 234,
    "link": true
   },
   "이커머스 운영": {
@@ -53750,22 +53736,22 @@
    "count": 199,
    "link": true
   },
-  "채용·HR 운영": {
-   "slug": "recruiting-hr",
-   "cat": "인사·구매·운영",
-   "count": 188,
-   "link": true
-  },
   "ISMS·인증": {
    "slug": "isms",
    "cat": "보안",
    "count": 187,
    "link": true
   },
+  "채용·HR 운영": {
+   "slug": "recruiting-hr",
+   "cat": "인사·구매·운영",
+   "count": 186,
+   "link": true
+  },
   "ADAS·자율주행": {
    "slug": "adas",
    "cat": "자동차·전장",
-   "count": 185,
+   "count": 184,
    "link": true
   },
   "메시징·스트리밍": {
@@ -53825,19 +53811,19 @@
   "정산·수수료": {
    "slug": "settlement",
    "cat": "업무 영역 — 인사·경영",
-   "count": 164,
-   "link": true
-  },
-  "해외영업": {
-   "slug": "overseas-sales",
-   "cat": "영업·사업개발",
    "count": 163,
    "link": true
   },
   "설비보전·정비": {
    "slug": "equipment-maintenance",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 162,
+   "count": 163,
+   "link": true
+  },
+  "해외영업": {
+   "slug": "overseas-sales",
+   "cat": "영업·사업개발",
+   "count": 163,
    "link": true
   },
   "보안 자격증": {
@@ -53894,12 +53880,6 @@
    "count": 133,
    "link": true
   },
-  "SoC·IP 설계": {
-   "slug": "soc-design",
-   "cat": "반도체 설계",
-   "count": 133,
-   "link": true
-  },
   "안전·보건 관리": {
    "slug": "safety-health",
    "cat": "품질·안전·인증",
@@ -53912,10 +53892,16 @@
    "count": 132,
    "link": true
   },
+  "SoC·IP 설계": {
+   "slug": "soc-design",
+   "cat": "반도체 설계",
+   "count": 132,
+   "link": true
+  },
   "CATIA·3D CAD": {
    "slug": "catia-3d-cad",
    "cat": "기구·해석",
-   "count": 131,
+   "count": 130,
    "link": true
   },
   "네트워크": {
@@ -53942,12 +53928,6 @@
    "count": 126,
    "link": true
   },
-  "투자·M&A": {
-   "slug": "m-a",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 125,
-   "link": true
-  },
   "모의해킹·취약점진단": {
    "slug": "penetration-testing",
    "cat": "보안",
@@ -53963,6 +53943,12 @@
   "사무보조·어시스턴트": {
    "slug": "office-assistant",
    "cat": "업무 영역 — 운영·지원",
+   "count": 124,
+   "link": true
+  },
+  "투자·M&A": {
+   "slug": "m-a",
+   "cat": "업무 영역 — 인사·경영",
    "count": 124,
    "link": true
   },
@@ -54014,22 +54000,22 @@
    "count": 116,
    "link": true
   },
-  "시설관리·FM": {
-   "slug": "facility-management",
-   "cat": "업무 영역 — 운영·지원",
-   "count": 113,
-   "link": true
-  },
   "엑셀 고급": {
    "slug": "advanced-excel",
    "cat": "업무 시스템",
    "count": 113,
    "link": true
   },
+  "시설관리·FM": {
+   "slug": "facility-management",
+   "cat": "업무 영역 — 운영·지원",
+   "count": 112,
+   "link": true
+  },
   "인사기획·보상": {
    "slug": "hr-compensation",
    "cat": "업무 영역 — 인사·경영",
-   "count": 112,
+   "count": 111,
    "link": true
   },
   "수출입·통관": {
@@ -54410,12 +54396,6 @@
    "count": 60,
    "link": true
   },
-  "디바이스 드라이버": {
-   "slug": "device-driver",
-   "cat": "임베디드 세부",
-   "count": 60,
-   "link": true
-  },
   "블록체인·가상자산": {
    "slug": "blockchain",
    "cat": "금융·핀테크",
@@ -54438,6 +54418,12 @@
    "slug": "html-css",
    "cat": "웹·API",
    "count": 59,
+   "link": true
+  },
+  "디바이스 드라이버": {
+   "slug": "device-driver",
+   "cat": "임베디드 세부",
+   "count": 58,
    "link": true
   },
   "프롬프트 엔지니어링": {
@@ -54680,16 +54666,16 @@
    "count": 35,
    "link": true
   },
-  "모터 설계·제어": {
-   "slug": "motor-control",
-   "cat": "전력·배터리",
-   "count": 34,
-   "link": true
-  },
   "실시간 처리": {
    "slug": "stream-processing",
    "cat": "데이터 엔지니어링 세부",
    "count": 34,
+   "link": true
+  },
+  "모터 설계·제어": {
+   "slug": "motor-control",
+   "cat": "전력·배터리",
+   "count": 33,
    "link": true
   },
   "Vue·Nuxt": {
@@ -54728,12 +54714,6 @@
    "count": 31,
    "link": true
   },
-  "신호처리·DSP": {
-   "slug": "dsp",
-   "cat": "임베디드 세부",
-   "count": 30,
-   "link": true
-  },
   "자산운용·트레이딩": {
    "slug": "asset-management",
    "cat": "금융·핀테크",
@@ -54750,6 +54730,12 @@
    "slug": "travel-hospitality",
    "cat": "업무 영역 — 서비스·운영 (2026-11-02 추가)",
    "count": 30,
+   "link": true
+  },
+  "신호처리·DSP": {
+   "slug": "dsp",
+   "cat": "임베디드 세부",
+   "count": 29,
    "link": true
   },
   "임베디드 리눅스": {

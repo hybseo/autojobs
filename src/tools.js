@@ -29,6 +29,7 @@ const TOOLS = [
   ['cissp', /\bCISSP\b/i], ['cisa', /\bCISA\b/], ['pmp', /\bPMP\b/], ['jlpt', /\bJLPT\b/i], ['hsk', /\bHSK\b/i], ['cpa', /\bK?A?I?CPA\b|공인\s*회계사/], ['변호사자격', /변호사\s*자격/],
   ['교대근무', /교대\s*근무|[2-4]\s*교대|\d조\s*\d교대/], ['재택근무', /재택|원격\s*근무|\bremote(?:ly)?\s*work|work(?:ing)?\s*(?:remotely|from home)|리모트\s*근무/i], ['유튜브', /유튜브|youtube/i], ['레이저', /레이저(?!\s*프린)|\blaser\b/i],
   ['전문연구요원', /전문연구요원/], ['산업기능요원', /산업기능요원/], ['병역특례', /병역\s*특례|병특|전문연구요원|산업기능요원/], ['무역영어', /무역영어|국제무역사|관세사/],
+  ['iot', /\bIoT\b|사물\s*인터넷/i], ['adc', /\bADCs?\b(?=[^\n]{0,40}(?:항체|약물|antibody|신약|바이오))|항체[-\s·]*약물/i], ['cad', /\bCAD\b|캐드/i], ['fda', /\bFDA\b/], ['gmp', /\bc?GMP\b/],
   ['nlp', /\bNLP\b|자연어\s*처리|자연어\s*이해/i], ['gpt', /gpt/i], ['toeic', /toeic|토익/i], ['opic', /\bopic\b|오픽/i],
 ];
 export const toolWords = (title, s) => {

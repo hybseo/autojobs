@@ -18,13 +18,19 @@ const linesOf = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').repl
 
 /* 자격 요건에 붙일 한 줄. 없으면 '' */
 export const conditionLine = (html, s) => {
-  if (!/병역|군필|결격|계약/.test(html || '')) return '';
-  return [who(html, s), trial(html, s)].filter(Boolean).join(', ');
+  if (!/병역|군필|결격|계약|포트폴리오/.test(html || '')) return '';
+  return [who(html, s), trial(html, s), folio(html, s)].filter(Boolean).join(', ');
 };
 const trial = (html, s) => {
   if (/계약|평가\s*기간/.test([(s || {}).gist, ...((s || {}).quals || [])].join(' '))) return '';
   for (const x of linesOf(html)) { const m = TRIAL.exec(x); if (m) return `정규직 전환 평가기간 ${m[1] || m[2]}개월은 계약직`; }
   return '';
+};
+/* 「포트폴리오 필수 제출」. 이력서만 필수인 줄(「이력서(필수), 포트폴리오」)과 「일부 포지션」은 아닙니다 */
+const FOLIO = /포트폴리오(?:는|를|\s*파일)?\s*[([]?\s*(?:제출\s*)?(?:필수|반드시)(?!\s*(?:는|가)?\s*아)|(?:필수\s*(?:제출|첨부)|반드시)\s*[:：]?\s*포트폴리오/;
+const folio = (html, s) => {
+  if (/포트폴리오/.test([(s || {}).gist, ...((s || {}).quals || []), ...((s || {}).prefs || [])].join(' '))) return '';
+  return linesOf(html).some((x) => FOLIO.test(x) && !/일부\s*포지션|일부\s*직무|선택|또는|혹은|해당\s*(?:직무|시|자)|디자인\s*직|디자이너의?\s*경우|직군|[가-힣]+\s*직무/.test(x)) ? '포트폴리오 제출 필수' : '';
 };
 const who = (html, s) => {
   const has = [(s || {}).gist, ...((s || {}).quals || []), ...((s || {}).prefs || [])].join(' ');
