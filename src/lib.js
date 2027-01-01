@@ -480,6 +480,8 @@ export const rolesOf = (job) => {
   let got = roleMemo.get(job);
   if (!got) {
     got = job.rv?.r || rolesByRule(job, { sum: summaryOf(job), inds: industriesOf(job) });
+    /* 「소프트웨어개발」은 분야를 정하기 어려울 때 쓰는 이름이라, 백엔드·프론트엔드·모바일로 정해졌으면 뺍니다 (2027-01-01) */
+    if (got.some((x) => x === '백엔드' || x === '프론트엔드' || x === '모바일')) got = got.filter((x) => x !== '소프트웨어개발');
     roleMemo.set(job, got);
   }
   return got;
