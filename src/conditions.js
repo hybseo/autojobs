@@ -45,6 +45,10 @@ const folio = (html, s) => {
   if (h >= 0) { const end = rows.findIndex((x, i) => i > h && (/선택|해당|전형|절차|우대|유의/.test(x) || i > h + 6)); const doc = rows.slice(h + 1, end < 0 ? h + 7 : end);
     if (doc.some((x) => /^[\s•·-]*(?:\d[.)]\s*)?포트폴리오/.test(x) && !/또는|혹은|선택/.test(x.replace(/\([^)]*\)/g, '')))) return '포트폴리오 제출 필수';
     if (doc.some((x) => /직접\s*작성한\s*문서\s*\d+\s*건/.test(x))) return '직접 작성한 문서 1건 이상 제출 필수'; }
+  /* 「제출서류 : 이력서, 포트폴리오」·「지원 시 제출해야 하는 내용이에요 / 이력서 / 포트폴리오」. 필수라는 말이 없어 적힌 그대로 알립니다 */
+  const SOFT = /선택|또는|혹은|있는|있으|해당|권장|등|추가|\(\s*필수|일부|경우|직군|직무/;
+  if (rows.some((x) => /(?:제출\s*서류|지원서|지원\s*서류)\s*[:：]/.test(x) && /포트폴리오/.test(x) && !SOFT.test(x))
+    || rows.some((x, i) => /제출\s*서류|제출해야|지원\s*서류/.test(x) && x.length < 30 && rows.slice(i + 1, i + 5).some((y) => /^[\s•·-]*(?:이력서[^()]{0,24})?포트폴리오\s*$/.test(y)) && !rows.slice(i + 1, i + 5).some((y) => /필수/.test(y)))) return '제출 서류에 포트폴리오 포함';
   return linesOf(html).some((x) => FOLIO.test(x) && !/일부\s*포지션|일부\s*직무|선택|또는|혹은|해당\s*(?:직무|시|자)|디자인\s*직|디자이너의?\s*경우|직군|[가-힣]+\s*직무/.test(x)) ? '포트폴리오 제출 필수' : '';
 };
 /* 「CJ계열사(자회사 포함)에 재직 중인 경우 지원이 제한됩니다」 (2027-01-01, 190건) */
@@ -75,3 +79,8 @@ export const qualsOf = (job, s) => {
   const line = conditionLine(job.description, s);
   return line ? [...((s || {}).quals || []), line] : (s || {}).quals || [];
 };
+
+/* 「이 포지션은 산업기능요원으로 채용이 가능한 포지션이에요」·「전문연구요원(병특) 지원 가능」 (2027-01-01).
+   요약에는 잘 실리지 않는 안내라 본문에서 찾아 병역특례 태그를 붙입니다. */
+const SERVE = /(?:산업\s*기능\s*요원|전문\s*연구\s*요원)(?:\s*\([^)]*\))?[^.\n]{0,34}?(?:채용이?\s*가능|지원\s*(?:이\s*)?가능|희망자\s*지원|(?:편입|전직)[^.\n]{0,24}가능)|(?:산업\s*기능\s*요원|전문\s*연구\s*요원)\s*가능/;
+export const servesMilitary = (html) => linesOf(html).some((x) => { const m = SERVE.exec(x); return !!m && !/불가|않|어렵/.test(x.slice(0, m.index + m[0].length + 8)); });

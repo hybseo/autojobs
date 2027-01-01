@@ -48,6 +48,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 const { TAGS, tagHit, titleTags } = await import(path.join(ROOT, 'src/tags.js'));
+const { servesMilitary } = await import(path.join(ROOT, 'src/conditions.js'));
 const { reviewTags } = await import(path.join(ROOT, 'src/reviewed.js'));
 const REVIEWED = (() => { try { return read('src/data/reviewed.json').jobs || {}; } catch { return {}; } })();   // 본문과 대조해 확인한 태그
 const SLUG = read('src/data/tag-slug.json').slug;
@@ -95,7 +96,9 @@ for (const j of jobs) {
   }
   withSum++;
   const lines = [j.title, s.gist, ...(s.duties || []), ...(s.quals || []), ...(s.prefs || [])].filter(Boolean);
-  const names = reviewTags([...new Set(dict.filter((d) => tagHit(d.name, d.re, lines, j.company)).map((d) => d.name))], v);
+  const found = new Set(dict.filter((d) => tagHit(d.name, d.re, lines, j.company)).map((d) => d.name));
+  if (servesMilitary(j.description)) found.add('산업기능요원·병역특례');
+  const names = reviewTags([...found], v);
   hit.set(j.id, names);
   for (const n of names) count.set(n, (count.get(n) || 0) + 1);
 }

@@ -9,7 +9,7 @@ import { abroadLabel, abroadOf, abroadWords } from '../src/abroad.js';
 import { isTemp, minYears } from '../src/years.js';
 import { betterOf, dupKeys } from '../src/dup.js';
 import { toolWords } from '../src/tools.js';
-import { conditionLine } from '../src/conditions.js';
+import { conditionLine, servesMilitary } from '../src/conditions.js';
 import { withReview, reviewTags } from '../src/reviewed.js';
 import { affiliateOf } from '../src/affiliates.js';
 import { careerFromSummary, correctCareer } from './career_from_summary.mjs';
@@ -240,4 +240,12 @@ for (const [q, title, o] of [['인허가 담당자', 'AI 연구원', { tags: ['�
 assert.equal(conditionLine('<p>해외 출장 및 근무에 결격 사유가 없는 자</p>', { quals: [] }), '해외 출장·근무에 결격 사유가 없는 분');
 assert.equal(conditionLine('<p>남성은 병역필, 면제자 또는 병역특례 희망자</p>', { quals: [] }), '남성은 병역필·면제자 또는 병역특례 희망자');
 assert.equal(conditionLine('<p>필수 제출서류</p><p>이력서</p><p>포트폴리오 (형식 자유)</p>', { quals: [] }), '포트폴리오 제출 필수');
+/* 공고를 모두 읽고 더한 것 */
+/* 제목은 「신입 채용」인데 요건은 「신입~3년 이하 경력」. 갱신할 때마다 뒤집히면 안 됩니다 */
+for (const c of ['신입', '신입/경력']) assert.equal(correctCareer(c, '[ENF] 기술 신입사원 채용', { gist: '', quals: ['신입~3년 이하 경력'] }), '신입/경력');
+assert.equal(conditionLine('<p>제출서류 : 이력서, 포트폴리오 제출</p>', { quals: [] }), '제출 서류에 포트폴리오 포함');
+assert.equal(conditionLine('<p>지원 시 제출해야 하는 내용이에요</p><p>이력서</p><p>포트폴리오</p>', { quals: [] }), '제출 서류에 포트폴리오 포함');
+assert.equal(conditionLine('<p>[지원 서류]</p><p>이력서(필수) / 포트폴리오(선택)</p>', { quals: [] }), '');
+for (const x of ['이 포지션은 산업기능요원으로 채용이 가능한 포지션이에요. 전문연구요원 편입은 불가해요', '※전문연구요원(병특) 지원 가능', '전문연구요원 신규 편입은 수습해제 이후 신청 가능합니다.']) assert.ok(servesMilitary(`<p>${x}</p>`), x);
+for (const x of ['전문연구요원 편입 및 전직은 불가해요', '산업기능요원 지원은 불가합니다', '병역필 또는 면제자']) assert.ok(!servesMilitary(`<p>${x}</p>`), x);
 console.log('검색어 맞추기: 모두 통과');

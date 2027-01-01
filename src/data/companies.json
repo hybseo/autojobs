@@ -1090,6 +1090,7 @@
    "ats": "greeting",
    "code": "oci",
    "industry": [
+    "중공업·화학·소재",
     "반도체"
    ],
    "enabled": true,
@@ -1995,6 +1996,7 @@
    "ats": "greeting",
    "code": "syntekabio",
    "industry": [
+    "제약바이오",
     "IT"
    ],
    "enabled": true,
@@ -2301,6 +2303,7 @@
    "ats": "greeting",
    "code": "nearthlab",
    "industry": [
+    "로봇",
     "IT"
    ],
    "enabled": true,
@@ -5046,6 +5049,11 @@
    "industry": [
     "게임·엔터·미디어"
    ],
+   "affiliateIndustry": {
+    "포스트레전드": [
+     "소비재·식품"
+    ]
+   },
    "enabled": true,
    "note": "모바일 게임 개발. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 19건."
   },
@@ -5198,6 +5206,7 @@
    "ats": "greeting",
    "code": "cenacle",
    "industry": [
+    "IT",
     "제약바이오"
    ],
    "enabled": true,
@@ -5253,6 +5262,7 @@
    "ats": "greeting",
    "code": "echomarketing",
    "industry": [
+    "게임·엔터·미디어",
     "IT"
    ],
    "enabled": true,
@@ -5319,6 +5329,7 @@
    "ats": "greeting",
    "code": "spaceadd",
    "industry": [
+    "게임·엔터·미디어",
     "IT"
    ],
    "enabled": true,
@@ -6095,7 +6106,7 @@
    "note": "결제·금융 솔루션. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 5건."
   },
   {
-   "name": "시오닉AI",
+   "name": "사이오닉에이아이",
    "slug": "sionicai",
    "ats": "greeting",
    "code": "sionicai",
