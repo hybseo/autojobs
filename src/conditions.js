@@ -18,12 +18,13 @@ const linesOf = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').repl
 
 /* 자격 요건에 붙일 한 줄. 없으면 '' */
 export const conditionLine = (html, s) => {
-  if (!/병역|군필|결격|계약|포트폴리오/.test(html || '')) return '';
-  return [who(html, s), trial(html, s), folio(html, s)].filter(Boolean).join(', ');
+  if (!/병역|군필|결격|계약|포트폴리오|재직/.test(html || '')) return '';
+  return [who(html, s), trial(html, s), folio(html, s), inGroup(html, s)].filter(Boolean).join(', ');
 };
 const trial = (html, s) => {
-  if (/계약|평가\s*기간/.test([(s || {}).gist, ...((s || {}).quals || [])].join(' '))) return '';
-  for (const x of linesOf(html)) { const m = TRIAL.exec(x); if (m) return `정규직 전환 평가기간 ${m[1] || m[2]}개월은 계약직`; }
+  /* 「거래처 계약 관리 경험」의 「계약」은 고용 계약이 아닙니다 (2027-01-01) */
+  if (/계약직|(?:수습|근로|고용|정규직|전환|개월|\d+\s*년)[^.]{0,12}계약|평가\s*기간/.test([(s || {}).gist, ...((s || {}).quals || [])].join(' '))) return '';
+  for (const x of linesOf(html)) { const m = TRIAL.exec(x) || /정규직\s*전환[^.\n]{0,10}?(\d+)\s*개월\s*평가\s*기간[^.\n]{0,6}계약/.exec(x); if (m) return `정규직 전환 평가기간 ${m[1] || m[2]}개월은 계약직`; }
   /* 「채용 확정 후 3개월의 수습 계약직」·「최대 3개월 계약직으로 근무할 수 있어요」 (2027-01-01) */
   for (const x of linesOf(html)) {
     let m = /(\d+)\s*개월(?:간)?의?\s*수습\s*계약|수습\s*계약\s*(\d+)\s*개월|최초\s*(\d+)\s*개월간?\s*계약직\s*형태로\s*수습/.exec(x);
@@ -40,6 +41,15 @@ const folio = (html, s) => {
   /* 「포트폴리오 혹은 경력기술서 제출 필수」·「필수제출: 포트폴리오 또는 상세 프로젝트 기술서」 */
   if (linesOf(html).some((x) => /필수/.test(x) && /포트폴리오\s*(?:혹은|또는)\s*(?:경력\s*기술서|상세\s*프로젝트\s*기술서)/.test(x) && !/일부|선택/.test(x))) return linesOf(html).some((x) => /포트폴리오\s*(?:혹은|또는)\s*경력/.test(x)) ? '포트폴리오 또는 경력기술서 제출 필수' : '포트폴리오 또는 상세 프로젝트 기술서 제출 필수';
   return linesOf(html).some((x) => FOLIO.test(x) && !/일부\s*포지션|일부\s*직무|선택|또는|혹은|해당\s*(?:직무|시|자)|디자인\s*직|디자이너의?\s*경우|직군|[가-힣]+\s*직무/.test(x)) ? '포트폴리오 제출 필수' : '';
+};
+/* 「CJ계열사(자회사 포함)에 재직 중인 경우 지원이 제한됩니다」 (2027-01-01, 190건) */
+const inGroup = (html, s) => {
+  if (/재직[^.]{0,12}(?:제한|불가)/.test(((s || {}).quals || []).join(' '))) return '';
+  for (const x of linesOf(html)) {
+    const m = /^[-•·*※\s]*(\S[^.]{1,30}?)에\s*재직\s*중인\s*경우\s*지원이\s*제한/.exec(x);
+    if (m) return `${m[1]} 재직자는 지원 제한`;
+  }
+  return '';
 };
 const who = (html, s) => {
   const has = [(s || {}).gist, ...((s || {}).quals || []), ...((s || {}).prefs || [])].join(' ');

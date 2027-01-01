@@ -209,6 +209,8 @@ for (const [q, title, o] of [['aws엔지니어', '클라우드 엔지니어', { 
 for (const [q, title, o] of [['구매', '뷰티 MD', { tags: ['구매·SCM'], duties: ['공급망 협력사 관리'] }], ['재무', '회계', { tags: ['재무·자금'], duties: ['자금 관리'] }], ['기자', '전기자전거 정비', {}], ['텔러', 'Storyteller', {}], ['제약 영업', '국내 영업', { co: '덴티움', roles: ['영업'], inds: ['제약바이오'] }], ['데이터', '보안 정책', { tags: ['SQL·데이터 추출'] }]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
 assert.ok(!at4('~구매', 'x', { duties: ['구매 관리'] }));
 assert.equal(conditionLine('<p>※ 포트폴리오 제출 必</p>', { quals: [] }), '포트폴리오 제출 필수');
+assert.equal(conditionLine('<p>- CJ계열사(자회사 포함)에 재직 중인 경우 지원이 제한됩니다.</p>', { quals: [] }), 'CJ계열사(자회사 포함) 재직자는 지원 제한');
+assert.equal(conditionLine('<p>정규직 (정규직 전환을 위한 평가기간 3개월 계약직 운영)</p>', { quals: ['파트너 계약 관리 경험'] }), '정규직 전환 평가기간 3개월은 계약직');
 assert.ok(!tagged('CATIA·3D CAD', '설계\nAutoCAD 활용') && tagged('CATIA·3D CAD', '설계\nSolidWorks 활용'));
 /* 다섯째 점검(새 말 269개): 업종 말 → 회사 이름, 산업 이름 + 지역, 오타, 전공 */
 for (const [q, title, o] of [['항공사', '객실승무원', { co: '대한항공' }], ['보험회사', '회계', { co: '흥국생명' }], ['증권사', '개발자', { co: '토스증권' }], ['편의점', '총무', { co: 'GS리테일' }], ['화성 반도체', 'QA', { inds: ['반도체'], place: '경기 화성' }], ['젠킨스', 'x', { quals: ['Jenkins 운영'] }], ['슬랙', 'x', { tags: ['Slack·사내 협업'] }], ['안드로이트', '안드로이드 개발자', {}], ['반두체', '설비', { inds: ['반도체'] }],
@@ -224,4 +226,10 @@ assert.deepEqual(titleTags('[일동제약] 병·의원영업 포지션 채용(�
 for (const [q, title, o] of [['바텍', 'x', { co: '바텍' }], ['치과', 'x', { co: '덴티움' }], ['대졸', 'x', { quals: ['학사 이상'] }], ['전문대졸', 'x', { quals: ['초대졸 이상'] }], ['컴파일러', 'NPU Compiler', {}], ['재무기획', 'FP&A Manager', {}], ['풀스택 개발자', 'Full-Stack Engineer', {}], ['법인영업', 'B2B 영업 담당', {}], ['채용형 인턴', '채용연계형 인턴', {}], ['파트장', '파트리더', {}], ['accounting', '회계 담당', {}], ['ISO 9001', 'x', { quals: ['ISO 9001 심사 대응'] }], ['패션 마케팅', '브랜드 마케터', { co: '무신사' }], ['구디', 'x', { place: '서울 구로디지털단지' }]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
 for (const [q, title, o] of [['바텍', 'x', { co: '덴티움' }], ['덴티움', 'x', { co: '바텍' }], ['redis', 'x', { co: '플레디스 엔터테인먼트' }], ['환경기사', 'x', { quals: ['정보처리기사'] }], ['대졸', 'x', { quals: ['초대졸 이상'] }], ['테크니컬 아티스트', '서버 TA', {}]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
 assert.ok(matcher('캘리포니아')(['x', '회사', '회사', '', '해외', '경력', ''], [], '미국 서니베일 sunnyvale', [], 0));
+/* 여덟째 점검(새 말 300개) */
+for (const [q, title, o] of [['채용 매니저', 'Recruiter', {}], ['의약품 품질관리', '품질관리 담당', { inds: ['제약바이오'] }], ['언론홍보', 'PR 담당자', {}], ['검수', '상품 검수 담당자', {}], ['기능사', 'x', { quals: ['전기기능사 보유'] }], ['데이터 기획', 'Data Product Owner', {}],
+  ['아티스트 매니저', '아티스트 매니지먼트 담당', {}], ['리스크', 'Risk Manager', {}], ['regulatory affairs', 'RA 담당자', {}], ['PMM', 'Product Marketing Manager', {}], ['firmware', '펌웨어 엔지니어', {}], ['vfx', '이펙트 디자이너', {}], ['spice', '회로 설계', { quals: ['HSPICE 사용'] }], ['학력무관', 'x', { quals: ['학력 무관'] }],
+  ['청라국제도시', 'x', { place: '인천 청라' }], ['ArgoCD', 'x', { quals: ['Argo CD 운영'] }], ['마캐팅', '마케팅 담당', {}], ['UG', '기구설계', { quals: ['NX 활용'] }], ['인재영입', 'Talent Acquisition Partner', {}], ['QM', 'Quality Management', {}]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
+for (const [q, title, o] of [['채용 매니저', '프로덕트 매니저', {}], ['검수', 'QA 엔지니어', { tags: ['서비스 QA·검수'] }], ['건축사', '전기 공사', { co: '건축사업본부' }], ['기능사', '생산기능사원', {}], ['구매기획', '상품 기획', { tags: ['구매·SCM'] }], ['부점장', '플래그십스토어 시승매니저', {}], ['firmware', 'AI 기획자', { tags: ['임베디드·펌웨어'] }],
+  ['spice', 'PM', { tags: ['ASPICE'] }], ['인재영입', '현장소장 인재영입', {}], ['LLM 연구원', 'LLM 개발자 (전문연구요원 가능)', {}]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
 console.log('검색어 맞추기: 모두 통과');

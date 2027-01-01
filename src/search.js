@@ -42,11 +42,11 @@ const JOB = {
   javascript: ['프론트엔드'], 자바스크립트: ['프론트엔드'],
 };
 /* 낱말 → 산업 이름(companies.json). 공고에 잘 안 적히는 산업 이름만 둡니다. */
-const IND = { 반도체: ['반도체'], 바이오: ['제약바이오'], 제약: ['제약바이오'], 금융: ['금융'], 로봇: ['로봇'], robot: ['로봇'], 자동차: ['자동차부품'], 바이오업계: ['제약바이오'], 제약회사: ['제약바이오'], 제약업계: ['제약바이오'], 바이오회사: ['제약바이오'], 반도체회사: ['반도체'], 반도체기업: ['반도체'], 로봇회사: ['로봇'], 금융회사: ['금융'], 금융권: ['금융'], it회사: ['IT'], it기업: ['IT'], 자동차부품회사: ['자동차부품'], 건설회사: ['건설·운송·에너지'], 건설사: ['건설·운송·에너지'], 화학회사: ['중공업·화학·소재'], 전자회사: ['전기전자'], 자동차부품: ['자동차부품'], 자동차부품사: ['자동차부품'], 제약바이오: ['제약바이오'], 전기전자: ['전기전자'] };
+const IND = { 의약품: ['제약바이오'], 반도체: ['반도체'], 바이오: ['제약바이오'], 제약: ['제약바이오'], 금융: ['금융'], 로봇: ['로봇'], robot: ['로봇'], 자동차: ['자동차부품'], 바이오업계: ['제약바이오'], 제약회사: ['제약바이오'], 제약업계: ['제약바이오'], 바이오회사: ['제약바이오'], 반도체회사: ['반도체'], 반도체기업: ['반도체'], 로봇회사: ['로봇'], 금융회사: ['금융'], 금융권: ['금융'], it회사: ['IT'], it기업: ['IT'], 자동차부품회사: ['자동차부품'], 건설회사: ['건설·운송·에너지'], 건설사: ['건설·운송·에너지'], 화학회사: ['중공업·화학·소재'], 전자회사: ['전기전자'], 자동차부품: ['자동차부품'], 자동차부품사: ['자동차부품'], 제약바이오: ['제약바이오'], 전기전자: ['전기전자'] };
 /* 낱말 → 같은 뜻으로 함께 찾을 표기 */
 const PART = ['아르바이트', '알바', '파트타임', '파트 타임', '파트타이머', '단시간', 'part-time', 'part time', 'parttime'];
 const SAME = {
-  개발자: ['프로그래머', 'programmer'], 디자이너: ['designer'], 운전: ['forklift driver'], db: ['데이터베이스', 'database'],
+  개발자: ['프로그래머', 'programmer'], 디자이너: ['designer', 'デザイナー'], buyer: ['구매 담당', '구매담당'], 바이어: ['구매 담당', '구매담당'], 운전: ['forklift driver'], db: ['데이터베이스', 'database'],
   데이터분석가: ['data analyst', 'data analysis', '데이터 분석가', '데이터 애널리스트'], dataanalyst: ['data analyst', '데이터 분석가'],
   프로덕트매니저: ['product manager', '프로덕트 매니저'], productmanager: ['product manager', '프로덕트 매니저'],
   프로덕트오너: ['product owner', '프로덕트 오너', 'po'], productowner: ['product owner', '프로덕트 오너', 'po'], po: ['product owner', '프로덕트 오너'],
@@ -118,6 +118,12 @@ const EQ = [
   ['손해사정사', '손해사정', '손해 사정', 'claims adjuster'], ['수석', 'principal'], ['책임', '책임연구원', '책임급'], ['그로스', 'growth'], ['퍼포먼스', 'performance'], ['전기차', 'electric vehicle', '=ev', '전동화'], ['사이버보안', '사이버 보안', 'cybersecurity', 'cyber security'], ['공급망', 'supply chain'], ['번역가', '통번역', 'linguist', 'localization', '로컬라이제이션'],
   ['고객성공', '고객 성공', 'customer success', '=csm'], ['세무', 'tax'], ['급여', 'payroll'], ['가격', 'pricing', '프라이싱'], ['자율주행', 'autonomous driving', 'autonomous', 'autonomy', 'self-driving'], ['커뮤니케이션', 'communications'], ['정책', 'policy'], ['자동화', 'automation'], ['통합', 'integration'], ['펌웨어', 'firmware'], ['임베디드', 'embedded'],
   ['인프라', 'infrastructure', 'infra'], ['컴플라이언스', 'compliance', '준법감시'], ['머천다이저', 'merchandiser', '=md'], ['플래너', 'planner'], ['휴머노이드', 'humanoid'], ['파트너십', 'partnership', '제휴'], ['공공', 'public sector'], ['의료', 'medical'], ['디지털', 'digital'], ['전략', 'strategy', 'strategic'], ['운영', 'operations'], ['연구', 'research'], ['관리', 'management'],
+  /* 여덟째 점검(처음 보는 말 300개) */
+  ['채용매니저', '채용 매니저', '채용담당자', '채용 담당', 'recruiter', 'recruiting', 'talent acquisition', '채용·hr 운영'], ['언론홍보', '언론 홍보', '홍보', '=pr', 'public relations'], ['데이터기획', '데이터기획자', '데이터기획제목'],
+  ['아티스트매니저', '아티스트 매니저', '아티스트 매니지먼트', '아티스트매니지먼트', 'artist management', 'artist manager', '아티스트 운영'], ['리스크', 'risk'], ['regulatoryaffairs', 'regulatory affairs', 'ra', '허가제목'], ['pmm', 'productmarketingmanager', 'product marketing manager', 'product marketing'],
+  ['uidesigner', 'ui designer', 'ui디자이너', 'ui 디자이너'], ['uxdesigner', 'ux designer', 'ux디자이너', 'ux 디자이너'], ['신용분석', '신용 분석', '여신심사', '여신 심사', '여신·심사'], ['사내커뮤니케이션', '사내 커뮤니케이션', '사내소통', '조직문화', '조직문화·사내소통'],
+  ['블록체인개발자', '블록체인 개발자', '블록체인엔지니어', '블록체인 엔지니어', 'blockchain engineer', 'blockchain developer'], ['음향', '사운드', '오디오', 'sound', 'audio'], ['진동', 'nvh'], ['약무', '약사', 'pharmacist'], ['채권관리', '채권 관리', '채권제목'],
+  ['warehouse', '물류센터', 'fulfillment center'], ['nurse', '간호사'], ['qm', 'quality management', '품질경영제목'], ['ug', 'nx', 'ugnx', 'ug nx', 'ug/nx'], ['시간선택제', '시간제', '파트타임', '단시간', 'part-time'], ['학력무관', '학력 무관', '학력제한없음'], ['연구원', '연구보조원'],
   /* 일곱째 점검(처음 보는 말 300개) */
   ['컴파일러', 'compiler'], ['커널', 'kernel'], ['재무기획', 'fp&a', 'financial planning', 'fp & a'], ['ai리서처', 'research engineer', 'ai researcher', 'ai research', '리서치 엔지니어'], ['풀스택', 'full-stack', 'fullstack', 'full stack', '풀 스택'], ['풀스택개발자', '풀스택', 'full-stack', 'fullstack', 'full stack', '풀 스택'], ['풀스택엔지니어', '풀스택', 'full-stack', 'fullstack', 'full stack'],
   ['전기엔지니어', '전기 엔지니어', 'electrical engineer', '전기설계', '전기 설계', '전장설계'], ['법인영업', '기업영업', '기업 영업', 'b2b 영업', 'b2b영업', 'b2b sales'], ['채용형인턴', '채용형 인턴', '채용연계형', '채용 연계형', '채용전제형', '채용전환형', '전환형 인턴', '채용연계'], ['리드', 'lead', '리더제목'], ['파트장', '파트리더', '파트 리더', '파트리드', '파트 리드', 'part lead', '파트 lead'], ['idc', '데이터센터', 'data center', 'datacenter', '데이터 센터'],
@@ -155,6 +161,7 @@ const CITY = new Set(('수원 성남 용인 고양 화성 부천 남양주 안�
   + '창원 김해 진주 양산 거제 통영 사천 밀양 함안 창녕 고성 하동 남해 산청 함양 거창 합천 서귀포 기장 달성 울주').split(' '));
 /* 다른 낱말 안에 들어 있어 엉뚱한 공고가 걸리던 이름. 앞이나 뒤에 이 글자가 붙으면 다른 낱말입니다. */
 const INSIDE = {
+  risk: '(?<![a-z])risk', 품질경영제목: '^[^|]*품질 ?경영', 데이터기획제목: '^[^|]*(?:데이터|(?<![a-z])data) ?(?:기획|pm(?![a-z])|product (?:owner|manager)|planner)', 건축사: '건축사(?!업|무소)', 기능사: '(?<!생산 ?)기능사(?!원|양)', 채권제목: '^[^|]*채권', 진동: '진동(?!벨)', sound: '(?<![a-z])sound', audio: '(?<![a-z])audio', 오디오: '오디오(?!북)',
   테스: '테스(?![트터])', 토스: '(?<!판)토스', 노션: '(?<!이)노션', 약사: '(?<!계)약사',
   라인: '(?<!온|프|드|임|스|이|파이프|헤드|데드|아웃|핫)라인(?!드)', 엑셀: '(?<!하이퍼)엑셀(?!러)', excel: '(?<![a-z])excel(?!l)',
   intern: '(?<![a-z])intern(?:s|ship)?(?![a-z])', 생산관리: '(?<!mes·)생산\\s?관리', po: '(?<![a-z]|기획·)po(?![a-z])',
@@ -169,11 +176,11 @@ const INSIDE = {
   포장: '포장(?!·|재?\\s*디자인)', 통신: '(?<!차량)통신(?!금융| 프로토콜)', 무경력: '(?<![가-힣])무경력', 초보: '초보', 서빙: '^[^|]*(?<!모델 ?)서빙', 서빙제목: '^[^|]*(?<!모델 ?)서빙', 공연: '공연', bts: '(?<![a-z])bts(?![a-z])', asr: '(?<![a-z])asr(?![a-z])', speech: '(?<![a-z])speech', 방호: '방호', 경비: '경비(?!율|\\s*(?:정산|처리|집행|지출))', 출동: '출동', 전산: '전산(?!화)', ppt: '(?<![a-z])ppt(?![a-z])', vr: '(?<![a-z])vr(?![a-z])', 호텔: '호텔', 조선: '조선(?!해양)|조선해양', 허가제목: '^[^|]*허가', 임상제목: '^[^|]*임상(?!병리)', qa제목: '^[^|]*(?<![a-z])qa(?![a-z])', db: '(?<![a-z]|인재\\s?|인력\\s?|talent\\s?)db(?:a|ms)?(?![a-z])', 웹: '웹(?!툰|소설|젠)', system: '(?<![a-z])system', 드라이버: '(?<!디바이스\\s?|서보\\s?|커널\\s?|리눅스\\s?|디스플레이\\s?)드라이버(?!\\s?개발|\\s?ic)', driver: '^[^|]*(?<![a-z]|device |display |kernel |linux |gpu )driver(?!s? dev|\\s?ic|s? 개발|s? eng)', 기간제: '기간제',
   sap: '(?<![a-z])sap(?![a-z])', rtl: '(?<![a-z])rtl(?![a-z])', operator: '(?<![a-z])operator', tester: '(?<![a-z])tester', writer: '(?<![a-z])writer', editor: '(?<![a-z])editor', trainer: '(?<![a-z])trainer', chef: '(?<![a-z])chef(?![a-z])', financial: '^[^|]*(?<![a-z])financial', delivery: '^[^|]*(?<![a-z])delivery(?! manager)',
   텔러: '(?<![가-힣])텔러', teller: '(?<![a-z])teller', 라이터: '(?<!언더)라이터', 기자: '(?<![전가-힣])기자(?!전|재)', 레벨: '레벨(?!업)', merchandise: '(?<![a-z])merchandise(?!r)', 우주: '우주(?!베)', 위성: '위성(?!도시)', 정비: '정비(?!된)', layout: '(?<![a-z])layout', credit: '(?<![a-z])credit', loan: '(?<![a-z])loan', culture: '(?<![a-z])culture', 추천: '추천(?!인|\\)?\\s*전형)',
-  tax: '(?<![a-z])tax(?![a-z])', privacy: '(?<![a-z])privacy', growth: '(?<![a-z])growth', 제제: '(?<!억|규)제제(?!약)', 허가: '허가', 출고: '출고', 데이터: '(?<!sql·)데이터', 의료: '의료', strategy: '(?<![a-z])strategy', operations: '^[^|]*(?<![a-z])operations', management: '^[^|]*(?<![a-z])management', integration: '^[^|]*(?<![a-z])integration', policy: '(?<![a-z])policy', medical: '(?<![a-z])medical', 통합: '통합(?! 채용)', 책임: '책임(?!감|자)', 대출: '대출', 모델러: '모델러',
+  tax: '(?<![a-z])tax(?![a-z])', privacy: '(?<![a-z])privacy', growth: '(?<![a-z])growth', 제제: '(?<!억|규)제제(?!약)', 허가: '허가', 출고: '출고', 데이터: '(?<!sql·)데이터(?!센터)', 의료: '의료', strategy: '(?<![a-z])strategy', operations: '^[^|]*(?<![a-z])operations', management: '^[^|]*(?<![a-z])management', integration: '^[^|]*(?<![a-z])integration', policy: '(?<![a-z])policy', medical: '(?<![a-z])medical', 통합: '통합(?! 채용)', 책임: '책임(?!감|자)', 대출: '대출', 모델러: '모델러',
   조리: '조리(?!개)', 강사: '강사', 작가: '작가', 시나리오: '^[^|]*시나리오|시나리오·', 무역: '무역(?!영어)', 기획: '^[^|]*기획|기획·pm', 오퍼레이터: '오퍼레이터', 트레이너: '트레이너', 아웃바운드: '아웃바운드',
   기계: '기계(?!약|공학)', 공사: '(?<!공)공사(?!업)', 셀: '(?<!엑|픽)셀(?!프|러|링|트)', 리서치: '(?<!파마)리서치', 가스: '(?<!메)가스(?!터디)', 박사: '(?<!여행)박사', 레디스: '(?<!플)레디스', seo: '(?<![a-z])seo(?!ul)',
   app: '(?<![a-z])apps?(?![a-z])', web: '(?<![a-z])web(?!toon)', dev: '(?<![a-z])dev', snow: '(?<![a-z])snow(?!flake)', 타일: '(?<!스)타일', 단기: '(?<!차)단기', 인사: '인사(?!이트)', 송파: '(?<!운)송파', 화학: '(?<!강)화학(?!공학)', 제조: '(?<!국)제조', 원화: '(?<!자|이)원화', 운전: '운전(?!면허)', 투자: '(?<!금융·)투자',
-  product: '(?<![a-z])product(?!ion|iv)', application: '(?<![a-z])application', program: '(?<![a-z])program(?!m)', process: '(?<![a-z])process', account: '(?<![a-z])account(?!ing|ant|ab)', research: '(?<![a-z])research', data: '(?<![a-z])data', design: '(?<![a-z])design', robot: '(?<![a-z])robot', quality: '(?<![a-z])quality', finance: '(?<![a-z])finance', 이츠: '(?<![가-힣])이츠',
+  product: '(?<![a-z])product(?!ion|iv)', application: '(?<![a-z])application', program: '(?<![a-z])program(?!m)', process: '(?<![a-z])process', account: '(?<![a-z])account(?!ing|ant|ab)', research: '(?<![a-z])research', data: '(?<![a-z])data(?! ?cent)', design: '(?<![a-z])design', robot: '(?<![a-z])robot', quality: '(?<![a-z])quality', finance: '(?<![a-z])finance', 이츠: '(?<![가-힣])이츠',
   교대: '교대(?!근무)', unity: '(?<![a-z])unity(?! catalog)', 유니티: '(?<!커뮤)유니티', maya: '(?<![a-z])maya', 마야: '(?<![가-힣])마야',
   산업기능요원: '산업기능요원(?!·)', 병역특례: '병역특례', 판매: '판매(?!량|가)', legal: '(?<![a-z])legal', brand: '(?<![a-z])brand(?!ing partner)', vue: '(?<![a-z])vue(?![a-z])',
   r: "(?<![a-z&/'’])r(?![a-z]|\\s*&|/)", go: '(?<![a-z-])go(?=\\s*(?:언어|개발|백엔드|서버|backend|server|developer|engineer|[/,)]))',
@@ -212,6 +219,7 @@ const cut = (w) => {
 };
 const TYPO = [[/^구디(?=$|역)/, '구로디지털단지'], [/^가디(?=$|역)/, '가산디지털단지'], [/벡앤드|백앤드|벡엔드/g, '백엔드'], [/프로트엔드|프론트엔트|프론트앤드/g, '프론트엔드'], [/기획쟈/g, '기획자'], [/^회개/, '회계'], [/안드로이트/g, '안드로이드'], [/개발쟈/g, '개발자'], [/반두체/g, '반도체'], [/올리브용/g, '올리브영'], [/테이터/g, '데이터'], [/^영엄/g, '영업'], [/에프터이펙트|애프터이팩트|에프터이팩트/g, '애프터이펙트'], [/^에펙$/, '애프터이펙트'], [/마케텅|마케딩/g, '마케팅'], [/엔지니여|엔지리어/g, '엔지니어'], [/디자이어|디자이녀/g, '디자이너'], [/프로그레밍/g, '프로그래밍'], [/메니지|메네저|매니저저/g, '매니저'], [/디지탈/g, '디지털'], [/마켓터/g, '마케터'], [/로보트/g, '로봇'], [/엔지니아/g, '엔지니어'], [/메니지먼트/g, '매니지먼트'], [/컨텐츠/g, '콘텐츠'], [/어시스턴드/g, '어시스턴트'], [/^(?:sw|s\/w)(?=개발|엔지니어|프로그래머|설계|아키텍트|검증)/, '소프트웨어'], [/^(?:hw|h\/w)(?=개발|엔지니어|설계|검증)/, '하드웨어'], [/벡엔드/g, '백엔드'], [/풀스텍/g, '풀스택'], [/임베이드|임베디트/g, '임베디드'], [/디자이나/g, '디자이너'], [/베터리/g, '배터리'], [/파이선|파이쎤/g, '파이썬'], [/인턴쉽/g, '인턴십'], [/^rnd$/, 'r&d'],
   [/^(영어|일본어|중국어|베트남어|독일어)(?:가능자?|우대|능통자?|회화|필수)$/, '$1'], [/^s\/w$/, 'sw'], [/^h\/w$/, 'hw'], [/^(?:ui[\/·]ux|ux[\/·]?ui)/, 'uiux'], [/^디비$/, '데이터베이스'],
+  [/마캐팅/g, '마케팅'], [/싸이언티스트/g, '사이언티스트'], [/그로쓰/g, '그로스'], [/쿠버네티즈|쿠버내티스/g, '쿠버네티스'], [/^([가-힣]{2,4})국제도시$/, '$1'],
   [/^데이타/g, '데이터'], [/프런트/g, '프론트'], [/(프론트|백)앤드/g, '$1엔드'], [/매니져|메니저|메니져/g, '매니저'], [/마켓팅/g, '마케팅'], [/프로그레머|프로그래머스?$/g, '프로그래머'], [/앤지니어|엔지너어/g, '엔지니어'], [/컨설턴드/g, '컨설턴트'], [/디쟈이너|디자니어/g, '디자이너'], [/어플리케이션/g, '애플리케이션'],
   [/^(가산|구로)디지털단지역?$/g, '$1'], [/^dmc(역)?$/g, '상암'], [/^front[\s-]?end$/g, 'frontend'], [/^back[\s-]?end$/g, 'backend'], [/^(기아)자동차$/g, '$1']];
 const fixTypo = (w) => TYPO.reduce((x, [re, to]) => x.replace(re, to), w);
@@ -236,7 +244,8 @@ const spots = (w) => { if (own(LANDS, w).length) return [w].concat(LANDS[w]); co
 const jobOf = (w) => own(JOB, w);
 /* 앞말·뒷말을 찾는 함수 */
 const headOf = (h, b = '') => { const fs = [h].concat(h === '서버' && /개발|엔지니어|프로그래머/.test(b) ? ['백엔드', 'backend', 'back-end'] : []).concat(own(FRONT_EN, h)).concat(own(SAME, h)).map(finder); return (c) => fs.some((f) => f(c, tight(c))); };
-const tailOf = (b) => { const fs = BACK[b]; return (c) => fs.some((x) => c.indexOf(x) >= 0); };
+/* 「LLM 연구원」에 「전문연구요원」(병역)이 걸리지 않게 */
+const tailOf = (b) => { const fs = BACK[b]; return (c0) => { const c = b === '연구원' ? c0.replace(/전문\s*연구\s*요원/g, '') : c0; return fs.some((x) => c.indexOf(x) >= 0); }; };
 function expand(w, deep = true) {
   const text = new Set([w]);
   const jobs = new Set(jobOf(w));
@@ -400,7 +409,7 @@ const yearIs = (w) => {
 };
 const inCal = (c, roles, y, at) => has(/캘리포니아|california|서니베일|마운틴뷰|팔로알토|산타클라라|산호세|샌호세|멘로파크|쿠퍼티노|어바인|샌프란시스코|로스앤젤레스|샌디에이고|프리몬트|샌마테오|sunnyvale|mountain view|palo alto|santa clara|san jose|menlo park|cupertino|irvine|san francisco|los angeles|san diego|fremont|san mateo/i, `${c[PLACE]} ${at || ''}`);
 const inValley = (c, roles, y, at) => has(/서니베일|마운틴뷰|팔로알토|산타클라라|산호세|샌호세|멘로파크|쿠퍼티노|sunnyvale|mountain view|palo alto|santa clara|san jose|menlo park|cupertino/i, `${c[PLACE]} ${at || ''}`);
-const firmMan = (c, roles) => has(/펌웨어|firmware|\bf\/?w\b|임베디드|embedded|\bbsp\b|bootloader|부트로더/i, c[0]) || roles[0] === '임베디드·펌웨어';
+const firmMan = (c, roles) => has(/펌웨어|firmware|(?<![a-z])f\/?w(?![a-z])|임베디드|embedded|\bbsp\b|bootloader|부트로더/i, c[0]) || roles[0] === '임베디드·펌웨어';
 const opsMan = (c) => has(/operations?|운영|오퍼레이션/i, c[0]) && has(/manager|매니저|관리자|담당|리드|lead|팀장|책임/i, c[0]);
 const MKT = /마케팅|마케터|marketing|marketer/i;
 const fashionMkt = (c, roles) => (has(MKT, c[0]) || roles[0] === '마케팅') && has(/무신사|f&f|신원|삼성물산|한섬|이랜드|패션|에이블리|브랜디|지그재그|카카오스타일|29cm/i, `${c[0]} ${c[1]} ${c[2]}`);
@@ -411,7 +420,13 @@ const overseasBiz = (c) => has(/(?:해외|글로벌|global|overseas|internationa
 const fightPlan = (c, roles) => isGame(c, roles) && has(/(?:전투|배틀|combat|battle)[^|]{0,8}(?:기획|디자이너|디자인|designer|design)/i, c[0]);
 const openstackOnly = (c) => c.some((x) => /openstack|오픈\s*스택/i.test(String(x || '')) && !/가상화·/.test(x));
 const serverMan = (c) => has(/서버\s*(?:관리|운영|엔지니어)|시스템\s*(?:관리|운영|엔지니어)|system\s*(?:admin|engineer|operation)|인프라|infra|\bit\s*(?:운영|지원|operations|ops|support|system)|전산|\bsre\b|site\s*reliab|devops|서버실|idc|데이터\s*센터/i, c[0]);
-const storeManOnly = (c) => has(/점장|(?:스토어|store|shop)\s*(?:매니저|manager)|매장.{0,6}매니저|시승매니저|파트장.{0,4}매장/i, c[0]);
+const storeManOnly = (c) => has(/점장|(?:스토어|store|shop)\s*(?:매니저|manager)|매장.{0,6}매니저|파트장.{0,4}매장/i, c[0]) && !has(/시승/, c[0]);
+const inspect = (c) => has(/검수|검사(?!팀장|님|실장)|inspect/i, c[0]);
+const buyPlan = (c, roles) => has(/구매|procurement|purchas|sourcing|소싱/i, c[0]) && (has(/기획|전략|plan|strateg/i, c[0]) || roles[0] === '구매·SCM' || has(/구매/, c[0]));
+const gameFx = (c) => has(/이펙트|이펙터|vfx|(?<![a-z])fx\s*(?:artist|아티스트|디자이너|designer)|effect(?!ive)|エフェクト/i, c[0]);
+const spiceTool = (c) => c.some((x) => /(?:h|lt|p)-?spice|(?<!automotive\s?|a-?)(?<![a-z])spice\s*(?:시뮬|모델|sim|model)/i.test(String(x || '')));
+/* 현대엔지니어링은 제목 끝마다 「인재영입」을 붙입니다 */
+const talentMan = (c) => has(/talent acquisition|recruiter|recruiting|리크루|채용\s*(?:담당|매니저|팀|기획|운영)|인재\s*영입(?!\s*[)\]]?\s*$)/i, c[0]);
 const gameCo = (c, roles) => isGame(c, roles);
 const storeMan = (c) => has(/점장|시승|매장.{0,10}(?:매니저|관리|운영|직원|판매|사원)|(?:스토어|store|shop|리테일|retail)\s*(?:매니저|manager|운영)|매니저.{0,8}매장/i, c[0]);
 /* 업종을 부르는 말 → 회사 이름으로 (2027-01-01 다섯째 점검). 회사 이름과 제목만 봅니다. */
@@ -426,7 +441,7 @@ const KIND = [
 ];
 const kindOf = (w) => { const k = KIND.find(([n]) => n.indexOf(w) >= 0); return k ? (c) => k[1].test(String(c[1] || '')) || k[1].test(String(c[2] || '')) || String(c[0]).toLowerCase().indexOf(w) >= 0 || (w === '호텔' && has(/호텔|hotel/i, c[0])) : null; };
 const gameArt = (c, roles) => isGame(c, roles) && has(/그래픽|아트|아티스트|artist|원화|모델러|모델링|이펙트|애니메이|배경|캐릭터 ?디자|ui ?디자|일러스트|연출/i, c[0]);
-const ONLY = { 서버관리자: serverMan, 서버관리: serverMan, 서버운영: serverMan, 시스템관리자: serverMan, 시스템운영: serverMan, 바텍: (c) => has(/바텍|vatech|이우소프트|레이언스/i, `${c[1]} ${c[2]} ${c[3]} ${c[0]}`), 덴티움: (c) => has(/덴티움|dentium/i, `${c[1]} ${c[2]} ${c[3]} ${c[0]}`), 치과: (c) => has(/치과|덴탈|dental|임플란트/i, c[0]) || has(/덴티움|바텍|오스템임플란트|이우소프트|레이언스/, `${c[1]} ${c[2]}`), 캘리포니아: inCal, 실리콘밸리: inValley, 실리콘벨리: inValley, california: inCal, 펌웨어엔지니어: firmMan, 펌웨어개발자: firmMan, operationsmanager: opsMan, 패션마케팅: fashionMkt, 게임해외마케팅: gameGlobalMkt, 게임글로벌마케팅: gameGlobalMkt, 해외게임마케팅: gameGlobalMkt, 배터리연구원: batteryLab, 이차전지연구원: batteryLab, '2차전지연구원': batteryLab, 반도체장비영업: semiSales, 양산: (c) => has(/양산(?!차|형|성|\s*(?:개발|품질|공정|기술|관리|단계|검증|라인|적용|이관|준비|SW|QA|설계|제품|프로젝트|시스템|테스트|까지|경험|을|를|화|·))/i, c[0]) || has(/양산/, `${c[4]} ${c[5]} ${c[6]} ${c[7]}`), 해외사업: overseasBiz, 해외사업개발: overseasBiz, 글로벌사업: overseasBiz, 임상개발: (c, r) => has(/임상|clinical|\bcra\b|\bcrc\b/i, c[0]), 전투기획자: fightPlan, 전투기획: fightPlan, 오픈스택: openstackOnly, openstack: openstackOnly, 게임그래픽: gameArt, 게임아트: gameArt, 게임아티스트: gameArt, 게임원화: gameArt, 점장: storeManOnly, 부점장: storeManOnly, 게임회사: gameCo, 게임업계: gameCo, 게임사: gameCo, 매장매니저: storeMan, 매장관리자: storeMan, 게임개발자: gameDev, 게임프로그래머: gameDev, 게임개발: gameDev, 게임기획자: gamePlan, 게임기획: gamePlan, devops: devops, 데브옵스: devops, 데브옵스엔지니어: devops, devopsengineer: devops, devops엔지니어: devops, cs: cs };
+const ONLY = { 검수: inspect, 구매기획: buyPlan, 펌웨어: firmMan, firmware: firmMan, vfx: gameFx, 이펙터: gameFx, 이펙트: gameFx, spice: spiceTool, 인재영입: talentMan, talentacquisition: talentMan, 서버관리자: serverMan, 서버관리: serverMan, 서버운영: serverMan, 시스템관리자: serverMan, 시스템운영: serverMan, 바텍: (c) => has(/바텍|vatech|이우소프트|레이언스/i, `${c[1]} ${c[2]} ${c[3]} ${c[0]}`), 덴티움: (c) => has(/덴티움|dentium/i, `${c[1]} ${c[2]} ${c[3]} ${c[0]}`), 치과: (c) => has(/치과|덴탈|dental|임플란트/i, c[0]) || has(/덴티움|바텍|오스템임플란트|이우소프트|레이언스/, `${c[1]} ${c[2]}`), 캘리포니아: inCal, 실리콘밸리: inValley, 실리콘벨리: inValley, california: inCal, 펌웨어엔지니어: firmMan, 펌웨어개발자: firmMan, operationsmanager: opsMan, 패션마케팅: fashionMkt, 게임해외마케팅: gameGlobalMkt, 게임글로벌마케팅: gameGlobalMkt, 해외게임마케팅: gameGlobalMkt, 배터리연구원: batteryLab, 이차전지연구원: batteryLab, '2차전지연구원': batteryLab, 반도체장비영업: semiSales, 양산: (c) => has(/양산(?!차|형|성|\s*(?:개발|품질|공정|기술|관리|단계|검증|라인|적용|이관|준비|SW|QA|설계|제품|프로젝트|시스템|테스트|까지|경험|을|를|화|·))/i, c[0]) || has(/양산/, `${c[4]} ${c[5]} ${c[6]} ${c[7]}`), 해외사업: overseasBiz, 해외사업개발: overseasBiz, 글로벌사업: overseasBiz, 임상개발: (c, r) => has(/임상|clinical|\bcra\b|\bcrc\b/i, c[0]), 전투기획자: fightPlan, 전투기획: fightPlan, 오픈스택: openstackOnly, openstack: openstackOnly, 게임그래픽: gameArt, 게임아트: gameArt, 게임아티스트: gameArt, 게임원화: gameArt, 점장: storeManOnly, 부점장: storeManOnly, 게임회사: gameCo, 게임업계: gameCo, 게임사: gameCo, 매장매니저: storeMan, 매장관리자: storeMan, 게임개발자: gameDev, 게임프로그래머: gameDev, 게임개발: gameDev, 게임기획자: gamePlan, 게임기획: gamePlan, devops: devops, 데브옵스: devops, 데브옵스엔지니어: devops, devopsengineer: devops, devops엔지니어: devops, cs: cs };
 
 /*
  * matcher(검색어) → (칸들, 직무 이름들, 동네 이름들, 산업들) => 맞는가

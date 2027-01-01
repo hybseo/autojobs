@@ -216,6 +216,29 @@ def unglue(s, job):
     return n
 
 
+def plain_gist(gist, company=""):
+    """「…할 디자이너를 찾는 자리.」·「…를 채용한다.」 → 「…할 디자이너」. 한 줄 요약의 끝맺음을 다른 공고와 같게 합니다.
+
+    2027-01-01 에 300여 건이 이런 문장이었습니다. 뜻은 그대로 두고 끝만 뗍니다.
+    """
+    t, tail = gist.strip(), ""
+    p = re.search(r"(니다|는다|한다|자리|공고|역할|업무)\.?\s*(\([^()]*\))\.?$", t)
+    if p:
+        t, tail = t[:p.start(2)].rstrip(), " " + p.group(2)
+    t = t.rstrip(". ")
+    at = r"((?: \S+| \S+ \S*\d\S*센터| \S+ 사업장)에서)?"
+    place = lambda m: f" ({m.group(1).strip()[:-2]})" if m.group(1) else ""
+    cut = re.sub(rf"[을를]{at} (?:대규모로 )?(?:(?:찾는|채용하는) (?:자리|공고)|채용(?:한다|합니다)|뽑는다)$", place, t)
+    if cut != t:
+        # 「쿠팡이 … 담당할 분석가」는 끝을 떼면 앞뒤가 맞지 않아 「쿠팡에서 …」로 바꿉니다
+        m = re.match(r"(.{2,24}?)[이가] (?=\S)", cut)
+        who = norm(m.group(1)) if m else ""
+        if who and company and (who in norm(company) or norm(company) in who):
+            cut = f"{m.group(1)}에서 {cut[m.end():]}"
+    cut = re.sub(r"(?<=[^는할한된될인 ]) (?:업무|역할)입니다$", "", cut)
+    return re.sub(r"(업무|역할)입니다$", r"\1", cut) + tail
+
+
 def load(name, default):
     p = DATA / name
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -239,6 +262,10 @@ def main():
     R = rev["jobs"]
 
     glued = sum(unglue(S[j["id"]], j) for j in jobs if j["id"] in S and not S[j["id"]].get("skip"))
+    for j in jobs:
+        s = S.get(j["id"])
+        if s and s.get("gist"):
+            s["gist"] = plain_gist(s["gist"], j.get("company") or "")
 
     common = common_lines(jobs)
     all_ids = {j["id"] for j in raw["jobs"]}

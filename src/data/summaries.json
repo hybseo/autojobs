@@ -938,12 +938,12 @@
    "skip": "담당 업무가 비어 있어 보여줄 요약이 없습니다 — 원문이 모집부문 이름만 주고 업무 설명을 적지 않았습니다"
   },
   "workday-kla-Customer-support-engineer_2638914": {
-   "gist": "고객사 fab에서 RAPID systems를 유지보수·트러블슈팅하고 예방·사후 정비로 downtime을 줄일 Customer support engineer",
+   "gist": "고객사 반도체 공장(Fab)에서 RAPID 장비를 유지보수·트러블슈팅하고 예방·사후 정비로 가동 중단 시간을 줄일 Customer support engineer",
    "duties": [
     "RAPID systems 유지보수 및 트러블슈팅",
-    "고객 downtime 최소화 및 장비 성능 개선",
-    "preventive 및 corrective maintenance 수행",
-    "escalation 지원 및 Engineering/TSE 팀과 협업",
+    "고객 장비 가동 중단 시간 최소화 및 장비 성능 개선",
+    "예방·사후 정비 수행",
+    "상위 기술 이슈 대응 지원 및 Engineering/TSE 팀과 협업",
     "고객 관계 구축 및 기술 지원 제공"
    ],
    "quals": [
@@ -15175,7 +15175,7 @@
    "loc": "미표기"
   },
   "greeting-kstd-lezhin-190423": {
-   "gist": "웹툰 IP 캐릭터 상품의 해외 유통 전략과 글로벌 라이선싱, 해외 이벤트 스토어를 담당할 파트너십 매니저 (경력 5년 이상)",
+   "gist": "웹툰 IP 캐릭터 상품의 해외 유통 전략과 글로벌 라이선싱, 해외 이벤트 스토어를 담당할 글로벌 유통MD (경력 5년 이상)",
    "duties": [
     "캐릭터 상품 해외 유통 사업 전략/매출 관리 (글로벌 라이선싱, 오프라인 이벤트 등)",
     "자사 해외 이벤트 스토어 기획 운영 PM",
@@ -28309,7 +28309,7 @@
    "loc": "대구사업장"
   },
   "greeting-solum-226777": {
-   "gist": "전사 사업부·프로세스를 구조적으로 진단하고 내부감사를 수행할 경력 10년 이상 (관련 분야 3년 이상)",
+   "gist": "전사 사업부·프로세스를 구조적으로 진단하고 내부감사를 수행할 경영진단 담당자 (경력 10년 이상, 관련 분야 3년 이상)",
    "duties": [
     "경영진단 — 전사 사업부·기능부서·프로세스의 구조적 진단, 데이터 기반 비효율·리스크 요인 분석, 개선 과제 도출 및 실행 방안 제시",
     "내부감사 — 정기/특별/상시 감사 계획 수립 및 운영",
@@ -30024,8 +30024,8 @@
    "quals": [
     "약학 전공",
     "약사면허 소지자 (필수)",
-    "대졸신입 전형 — 공인 영어말하기 시험점수 보유자 (Opic/TOEIC speaking IM1 이상)",
-    "Junior Career 전형 — 지원직무 관련 정규직 근무 경험 1년 이상 3년 미만 (영어성적 없이 지원 가능)",
+    "공인 영어말하기 시험점수 보유자 (Opic/TOEIC speaking IM1 이상)",
+    "지원직무 관련 정규직 근무 경험 1년 이상 3년 미만이면 대졸신입과 별도 초임 적용, 영어성적 없이 지원 가능",
     "전형 완료 후 즉시 입사 가능, 해외여행 결격사유 없음, 남성은 병역필 또는 면제자"
    ],
    "prefs": [
@@ -42351,9 +42351,10 @@
     "SAP BC: SAP BC(Basis Consultant) 경력 4년 이상, SAP 솔루션(S/4HANA, ECC 등) 기반 ERP 시스템 운영 및 기술지원·프로젝트 경험 보유자"
    ],
    "prefs": [
-    "공통 — New Install·Conversion·GSI 경험자, S/4HANA Public Cloud·S/4HANA Cloud Private 경험자, 해외 프로젝트 경험자, Pre-Sales 가능자(제안서 작성·발표)",
-    "모듈/AI컨설턴트 — Clean Core 경험자(CDS View, API, BTP 기반 side-by-side Extension), Fiori 경험자, SAP 기반 AI 경험자(SAP Embedded AI 및 Custom AI, J4C, J4D 등), 모듈 리더 경험자",
-    "SAP BC — SAP PCE 기반 시스템 운영 경험, SAP 업그레이드·마이그레이션·전환 프로젝트 경험, SAP 성능개선 및 Troubleshooting 역량"
+    "PM/IM — New Install·Conversion·GSI 경험자, S/4HANA Public Cloud·Cloud Private 경험자, 다양한 산업의 PI/ISP 프로젝트 경험자, 해외 프로젝트 경험자, Pre-Sales 가능자(제안서 작성·발표)",
+    "모듈/AI컨설턴트 — S/4HANA Public Cloud·Cloud Private 경험자, Clean Core 경험자(CDS View, API, BTP 기반 side-by-side Extension), Fiori 경험자, SAP 기반 AI 경험자(SAP Embedded AI 및 Custom AI, J4C, J4D 등), 모듈 리더 경험자, 해외 프로젝트 경험자, Pre-Sales 가능자",
+    "모듈 운영 — S/4HANA Fresh Install 또는 Conversion 유경험자, SAP PI 경험, ERP 사업 제안 경험",
+    "SAP BC — SAP S/4HANA 구축·운영 경험, SAP PCE 기반 시스템 운영 경험, SAP 업그레이드·마이그레이션·전환 프로젝트 경험, SAP 성능개선 및 Troubleshooting 역량"
    ],
    "loc": "서울(전체) 프로젝트 사이트 — SAP BC 부문은 서울(상암)"
   },
@@ -94626,7 +94627,7 @@
    "loc": "경기 성남시 분당구 황새울로 246"
   },
   "greeting-seojinsystem-223153": {
-   "gist": "PCB 신규 고객 발굴과 RFQ 단가 산출, 납기·품질 조율을 담당할 해외영업 경력자 (4년제 졸업 이상, 비즈니스 영어 필수)",
+   "gist": "PCB 신규 고객 발굴과 RFQ 단가 산출, 납기·품질 조율을 담당할 해외영업 경력자 (4년제 졸업 이상, 비즈니스 수준 이상의 영어 또는 타겟 국가 언어 필수)",
    "duties": [
     "신규 고객사 발굴과 기존 고객 관계 유지, 점유율(Share of Wallet) 확대 및 기술 로드맵 공유",
     "RFQ(견적 요청) 대응 — 고객 설계 도면(Gerber File)과 사양서 이해, 단가 산출 및 제안서 작성",
@@ -98510,6 +98511,8 @@
   "greeting-dno-227362": {
    "gist": "PCIe 가속기 보드와 드라이버·SDK의 검증 체계를 처음부터 세우고 자동화할 QA 리드 (경력 7년 이상)",
    "duties": [
+    "가속·스토리지 시스템용 소프트웨어 스택(드라이버·펌웨어·런타임·HAL) 개발 총괄, 알고리즘 포팅·성능 최적화, 컴파일러·SDK 개발과 칩 초기 구동(Bring-up) 주도",
+    "조직 구성·채용·멘토링·성과 관리, 개발 로드맵·일정·리스크 관리와 타 부서 협업 조율",
     "PCIe 보드 및 소프트웨어 스택 전반의 QA 마스터 플랜·테스트 전략 수립, 테스트 케이스 설계 표준화와 결함 추적 프로세스(Defect Lifecycle) 구축",
     "제품 릴리스 기준(Exit Criteria) 정립 및 최종 출하 승인",
     "PCIe 디바이스 드라이버(Linux 커널 모듈), 호스트 SDK, API 레벨의 기능·비기능 테스트 주도",
@@ -122811,8 +122814,7 @@
     "인력 운영: 본사 및 여러 프로젝트 담당자와 협업하며, 업무의 경계를 두지 않고 스스로 업무를 구조화하고 확장할 수 있는 분"
    ],
    "prefs": [
-    "인력 운영: 운영 효율화나 인력 관리 개선을 주도한 경험",
-    "반복되거나 비효율적인 업무 방식을 개선한 경험"
+    "인력 운영: 운영 효율화나 인력 관리 개선을 주도한 경험"
    ],
    "loc": "신논현·선릉·역삼·신도림 중 배정 예정 (입사 후 파견팀에 따라 변동 가능)"
   },
@@ -132464,7 +132466,7 @@
    "loc": ""
   },
   "kakao-S4775": {
-   "gist": "카카오모빌리티 정보보안팀에서 보안 아키텍처 설계와 보안운영을 담당할 시니어 엔지니어를 채용한다.",
+   "gist": "카카오모빌리티 정보보안팀에서 보안 아키텍처 설계와 보안운영을 담당할 시니어 엔지니어",
    "duties": [
     "보안 아키텍처 및 단계별 도입 로드맵 수립·실행",
     "엔드포인트·네트워크 보안 시스템 구축 및 운영",
@@ -132488,7 +132490,7 @@
    "loc": ""
   },
   "kakao-P14583": {
-   "gist": "카카오 커머스(선물하기/톡딜) 판매자 정산과 회계 처리를 지원하는 정산 운영 어시스턴트를 채용한다.",
+   "gist": "카카오 커머스(선물하기/톡딜) 판매자 정산과 회계 처리를 지원하는 정산 운영 어시스턴트",
    "duties": [
     "커머스 판매자 정산 운영 업무 지원",
     "선물하기/톡딜 월정산 운영",
@@ -132504,7 +132506,7 @@
    "loc": ""
   },
   "greeting-ctrl9-243479": {
-   "gist": "컨트롤나인 이펙트팀에서 UE5 나이아가라 기반 카툰 스타일 이펙트를 제작할 FX 경력직을 채용한다.",
+   "gist": "컨트롤나인 이펙트팀에서 UE5 나이아가라 기반 카툰 스타일 이펙트를 제작할 FX 경력직",
    "duties": [
     "UE5 카툰스타일라이즈드 기법을 활용한 나이아가라 이펙트 제작"
    ],
@@ -132522,7 +132524,7 @@
    "loc": ""
   },
   "greeting-buzzvil-243415": {
-   "gist": "버즈빌 Revenue Product 파트에서 매체 온보딩부터 수익 최적화, 정산까지 담당하는 BuzzMax Operation Manager를 채용한다(경력 무관).",
+   "gist": "버즈빌 Revenue Product 파트에서 매체 온보딩부터 수익 최적화, 정산까지 담당하는 BuzzMax Operation Manager (경력 무관)",
    "duties": [
     "매체 온보딩 및 연동 일정 관리, SDK/API 연동 검증 및 첫 수익 확인",
     "요청-노출-수익 흐름을 앱·OS·국가·지면별로 분석해 수익 최적화",
@@ -132608,7 +132610,7 @@
    "loc": ""
   },
   "greeting-zigbang-243438": {
-   "gist": "직방 Strategy 조직에서 전사 전략 수립과 신규 성장 기회 사업화를 담당할 Sr. Strategy Manager를 채용한다.",
+   "gist": "직방 Strategy 조직에서 전사 전략 수립과 신규 성장 기회 사업화를 담당할 Sr. Strategy Manager",
    "duties": [
     "CSO 및 Leadership과 함께 전사 중장기 전략과 연간 핵심 전략 과제 정의",
     "사업 포트폴리오 우선순위 설정 및 리소스 배분 방향 제안",
@@ -132703,7 +132705,7 @@
    "loc": ""
   },
   "greeting-storelink-243439": {
-   "gist": "스토어링크가 체험단 플랫폼 세일즈 및 브랜드 대상 이커머스 마케팅·SaaS 솔루션 제안을 담당할 세일즈 담당자(경력)를 채용한다.",
+   "gist": "스토어링크에서 체험단 플랫폼 세일즈 및 브랜드 대상 이커머스 마케팅·SaaS 솔루션 제안을 담당할 세일즈 담당자(경력)",
    "duties": [
     "체험단 플랫폼 세일즈를 통한 개인 영업 성과 창출 및 캠페인 관리",
     "고객사 커뮤니케이션 및 관리를 통한 고객 만족도 증대",
@@ -132764,7 +132766,7 @@
    "loc": ""
   },
   "greeting-kakaopay-243571": {
-   "gist": "카카오페이 인프라 조직에서 클러스터 구축/운영 및 CI/CD 파이프라인 개발/운영을 담당할 DevOps 엔지니어(경력)를 채용한다.",
+   "gist": "카카오페에서 인프라 조직에서 클러스터 구축/운영 및 CI/CD 파이프라인 개발/운영을 담당할 DevOps 엔지니어(경력)",
    "duties": [
     "GitHub Enterprise 등 소스코드·아티팩트 관리 시스템 설계·구축·운영",
     "CI/CD 파이프라인 구축 및 애플리케이션 빌드·테스트·배포 자동화 환경 개선",
@@ -132838,7 +132840,7 @@
    "loc": ""
   },
   "greeting-kakaopay-243349": {
-   "gist": "카카오페이 Compliance 조직에서 준법지원과 내부통제 체계를 운영할 컴플라이언스 담당자(경력)를 채용한다.",
+   "gist": "카카오페에서 Compliance 조직에서 준법지원과 내부통제 체계를 운영할 컴플라이언스 담당자(경력)",
    "duties": [
     "Compliance 정책 기획 및 실행",
     "내부통제위원회 운영",
@@ -132877,7 +132879,7 @@
    "loc": "판교 오피스 (경기도 성남시 분당구 판교역로 152, 알파돔타워)"
   },
   "greeting-kakaomobility-243388": {
-   "gist": "카카오모빌리티 정보보안팀에서 보안 아키텍처 설계와 보안운영을 담당할 시니어 엔지니어(경력)를 채용한다.",
+   "gist": "카카오모빌리티 정보보안팀에서 보안 아키텍처 설계와 보안운영을 담당할 시니어 엔지니어(경력)",
    "duties": [
     "보안 아키텍처 및 단계별 도입 로드맵 수립·실행",
     "엔드포인트·네트워크 보안 시스템 구축 및 운영",
@@ -132902,7 +132904,7 @@
    "loc": "판교 오피스 (경기도 성남시 분당구 판교역로 152, 알파돔타워)"
   },
   "greeting-duse-243419": {
-   "gist": "두꺼비세상이 피터팬·아파트너·오피스너 등 전 서비스의 ISMS-P 관리체계 운영과 보안시스템 도입을 담당할 정보보호 담당자(경력)를 채용한다.",
+   "gist": "두꺼비세상에서 피터팬·아파트너·오피스너 등 전 서비스의 ISMS-P 관리체계 운영과 보안시스템 도입을 담당할 정보보호 담당자(경력)",
    "duties": [
     "ISMS-P 관리체계(정책·지침, 정보자산 식별·위험평가) 운영 및 현행화",
     "위험평가 결함 조치계획 수립 및 이행현황 관리, 심사 증적 준비",
@@ -132927,7 +132929,7 @@
    "loc": ""
   },
   "greeting-duse-243418": {
-   "gist": "두꺼비세상이 AWS 멀티 계정 환경의 서비스 인프라 운영과 CI/CD 파이프라인 관리를 담당할 인프라 엔지니어(DevOps, 경력 4~6년)를 채용한다.",
+   "gist": "두꺼비세상에서 AWS 멀티 계정 환경의 서비스 인프라 운영과 CI/CD 파이프라인 관리를 담당할 인프라 엔지니어(DevOps, 경력 4~6년)",
    "duties": [
     "AWS 멀티 계정 환경(EC2, Elastic Beanstalk, EKS, RDS/Aurora 등) 서비스 인프라 운영 및 장애 대응",
     "Terraform 기반 IaC 관리 및 인프라 구성 변경",
@@ -132970,7 +132972,7 @@
    "loc": "판교역 인근 (성남시 분당구 판교역로240, 삼환하이펙스A동 8층)"
   },
   "greeting-skshieldus-243324": {
-   "gist": "SK쉴더스가 SK관계사(종로)에서 OA 기기 관리 등 IT 서비스 운영/관리를 담당할 경력직(1~8년)을 채용한다.",
+   "gist": "SK쉴더스에서 SK관계사(종로)에서 OA 기기 관리 등 IT 서비스 운영/관리를 담당할 경력직(1~8년)",
    "duties": [
     "OA 기기 관리 및 장애 지원",
     "S/W 자산 관리 및 시스템 운영",
@@ -133101,7 +133103,7 @@
    "loc": ""
   },
   "workday-entegris-Director-of-Markets-and-Technology_REQ-15703": {
-   "gist": "인테그리스 코리아가 Molecular & Engineered Solutions 사업부의 시장·기술 전략을 이끌 Director of Markets and Technology(경력 10년 이상)를 안산 사업장에서 채용한다.",
+   "gist": "인테그리스 코리아에서 Molecular & Engineered Solutions 사업부의 시장·기술 전략을 이끌 Director of Markets and Technology(경력 10년 이상) (안산 사업장)",
    "duties": [
     "반도체 증착·식각 시장의 기회 평가, 발굴, 검증 및 사업화 리딩",
     "성장 목표에 맞춘 기회 파이프라인 개발 및 관리",
@@ -163843,7 +163845,7 @@
    "loc": ""
   },
   "workday-amat-AIx-Field-Service-Engineer_R2634294": {
-   "gist": "고객사 현장의 디지털 툴 트러블슈팅과 지속적 개선을 리딩하는 AIx Field Service Engineer (PDC/ETCH)",
+   "gist": "고객사 현장의 디지털 툴 트러블슈팅과 지속적 개선을 리딩하는 AIx Field Service Engineer",
    "duties": [
     "디지털 툴에 대한 지속적 개선 프로젝트를 리딩하고 혁신을 주도하며, 고객 현장 디지털 툴의 메인 담당자 역할 수행",
     "디지털 툴을 활용한 트러블슈팅을 리딩하고, 디지털 패키지 오너에게 콘텐츠·모범 사례에 대한 피드백 제공",
@@ -164670,7 +164672,7 @@
    "loc": ""
   },
   "greeting-hyperaccel-246128": {
-   "gist": "LPU·GPU 멀티노드 쿠버네티스 클러스터 구축·운영과 추론 인프라 개발을 담당할 AI Infra Engineer(경력 6년 이상)",
+   "gist": "LPU·GPU 멀티노드 쿠버네티스 클러스터 구축·운영과 추론 인프라 개발을 담당할 LLMOps Engineer(경력 6년 이상)",
    "duties": [
     "멀티노드 쿠버네티스 클러스터(LPU·GPU) 구축·운영·업그레이드",
     "vLLM·llm-d·쿠버네티스 플랫폼에 LPU 서빙 통합",
@@ -191571,7 +191573,7 @@
     "오픈마켓 등 외부 판매 파트너 연계 클레임·환불·정산 프로세스 설계 경험",
     "외부 물류 협력사 연계 반품·교환 프로세스 설계 경험",
     "비배송형 상품 취소·환불 정책 설계 경험",
-    "Agile 환경 PM·PO 경험, Amplitude 등으로 지표 직접 확인",
+    "애자일 환경에서 PM·PO와 협업했거나 직접 수행한 경험, Amplitude 등으로 지표 직접 확인",
     "프론트 화면 기획·API 연동 이해, PRD·정책서 작성"
    ],
    "prefs": [
@@ -197729,7 +197731,7 @@
     "API·웹훅·미들웨어 플랫폼 등 채용 시스템 전반의 통합 아키텍처 표준 수립 및 거버넌스",
     "Greenhouse, Eightfold, BrightHire 등 플랫폼에 대한 기술 리뷰와 아키텍처 평가 리드",
     "복잡한 크로스 시스템 장애에 대한 기술적 에스컬레이션 지점으로서 다수 벤더·이해관계자와 원인 분석 및 해결 조율",
-    "Corporate IT·Security·Privacy·Compliance 팀과 협업해 거버넌스와 데이터 보호 강화, 장기 기술 로드맵과 AI 기반 데이터 기반 마련"
+    "Corporate IT·Security·Privacy·Compliance 팀과 협업해 거버넌스와 데이터 보호 강화, 장기 기술 로드맵과 AI 활용에 대비한 데이터 토대 마련"
    ],
    "quals": [
     "직속 보고 권한 없이 여러 이해관계자 그룹의 기술 의사결정에 영향을 미친 경험",
@@ -200219,7 +200221,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8413572": {
-   "gist": "전국 FC·Camp·Data Center를 연결하는 엔터프라이즈 네트워크를 구축·운영하는 업무입니다.",
+   "gist": "전국 FC·Camp·Data Center를 연결하는 엔터프라이즈 네트워크를 구축·운영하는 업무",
    "duties": [
     "FC, Camp, Data Center를 지원하는 엔터프라이즈 네트워크 인프라(LAN, WLAN, WAN, 보안)의 구축, 운영, 유지보수",
     "네트워크 장비(Switch, Router, Wireless Controller, Access Point, Firewall 등)의 설치, 구성, 운영",
@@ -200255,7 +200257,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8344981": {
-   "gist": "쿠팡페이 핀테크 환경의 엔드포인트 보안솔루션 운영을 담당하는 시니어 시스템 엔지니어 업무입니다.",
+   "gist": "쿠팡페이 핀테크 환경의 엔드포인트 보안솔루션 운영을 담당하는 시니어 시스템 엔지니어",
    "duties": [
     "AV, SASE, NAC, PMS 등 엔드포인트 보안솔루션 운영",
     "Windows·MacOS 환경의 단말 운영 및 보안 정책 관리",
@@ -200342,7 +200344,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8381980": {
-   "gist": "쿠팡파이낸셜 여신상품의 신용전략을 수립·검증할 Staff Data Scientist를 찾는 자리.",
+   "gist": "쿠팡파이낸셜 여신상품의 신용전략을 수립·검증할 Staff Data Scientist",
    "duties": [
     "개인·사업자 대상 여신상품의 신용전략 및 정책 수립",
     "심사 기준(Cut-off), 한도, 금리, 상환·재대출 전략 설계 및 고객·위험군별 최적화",
@@ -200393,7 +200395,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8078891": {
-   "gist": "Rocket Pay의 핵심 결제 시스템을 구축하는 Engineering 팀을 이끌 Manager, Back-end Engineering을 찾는 자리.",
+   "gist": "Rocket Pay의 핵심 결제 시스템을 구축하는 Engineering 팀을 이끌 Manager, Back-end Engineering",
    "duties": [
     "Rocket Pay Engineering 팀을 이끌며 제품 비전과 기술 전략을 실행 가능한 Engineering Roadmap으로 전환",
     "엔지니어들의 성장과 조직 운영에 대한 책임, 기술 우수성과 비즈니스 성과를 동시에 달성하도록 조직 리드",
@@ -200416,7 +200418,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8156011": {
-   "gist": "로켓배송 운송 파트너사의 배송 운영을 관리할 Quickflex 운송 파트너사 관리 담당자를 찾는 자리.",
+   "gist": "로켓배송 운송 파트너사의 배송 운영을 관리할 Quickflex 운송 파트너사 관리 담당자",
    "duties": [
     "PDD(Promise Delivery Date) 달성을 위한 운송 파트너사 운영 및 관리",
     "일/주/월 단위 배송 관제, 노선별 배송 상황 모니터링 및 긴급 공백 대응",
@@ -200439,7 +200441,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8200379": {
-   "gist": "AI 기반 소싱과 Talent Intelligence를 활용해 핵심 인재를 발굴하는 시니어 소서 업무입니다.",
+   "gist": "AI 기반 소싱과 Talent Intelligence를 활용해 핵심 인재를 발굴하는 시니어 소서",
    "duties": [
     "Recruiter 및 Hiring Manager와 협업하여 우수 인재 확보를 위한 소싱 전략 수립 및 실행",
     "잠재 후보자에게 Coupang의 비전과 가치를 소개하고 적합한 후보자로 전환",
@@ -200469,7 +200471,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8239021": {
-   "gist": "검색 및 추천 경험 최적화를 위해 데이터와 실험을 활용하는 Search and Discovery 조직의 Senior Staff 데이터 사이언티스트 역할입니다.",
+   "gist": "검색 및 추천 경험 최적화를 위해 데이터와 실험을 활용하는 Search and Discovery 조직의 Senior Staff 데이터 사이언티스트",
    "duties": [
     "Search and Discovery 조직 핵심 축의 Data Science 기능 오너십",
     "고객이 검색 결과와 상호작용하는 방식을 분석하여 고객 경험 및 비즈니스 성과 개선 방안 도출",
@@ -200513,7 +200515,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8130040": {
-   "gist": "쿠팡 추천 시스템 전체 수명주기를 설계·개발하는 Sr. Staff 머신러닝 엔지니어(Search & Discovery) 역할입니다.",
+   "gist": "쿠팡 추천 시스템 전체 수명주기를 설계·개발하는 Sr. Staff 머신러닝 엔지니어(Search & Discovery)",
    "duties": [
     "쿠팡의 핵심 서비스인 Recommendation 서비스 오너십",
     "전사 여러 글로벌 팀과 협업하여 세계 최고 수준의 추천 시스템 공동 구축",
@@ -200567,7 +200569,7 @@
    "loc": "쿠팡 서울 구의오피스 (재택병행)"
   },
   "greenhouse-coupang-8416015": {
-   "gist": "쿠팡의 아이덴티티·접근관리·거버넌스 영역 전사 아키텍처를 정의하는 Sr. Staff 보안 엔지니어(IAM) 역할입니다.",
+   "gist": "쿠팡의 아이덴티티·접근관리·거버넌스 영역 전사 아키텍처를 정의하는 Sr. Staff 보안 엔지니어(IAM)",
    "duties": [
     "IGA, 워크포스·고객 접근관리, PAM, Non-Human Identity 수명주기, AI/LLM 워크로드 아이덴티티 보안을 아우르는 다년간 아키텍처 비전 및 기술 로드맵 수립",
     "멀티클라우드·멀티리전 환경의 IAM, IGA, PAM, Continuous Authorization 글로벌 표준 및 청사진 정의",
@@ -200622,7 +200624,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8127212": {
-   "gist": "쿠팡페이 제품의 품질을 평가하고 테스트 자동화를 담당할 Senior Back-end Engineer(SDET, 계약직)를 찾는 자리.",
+   "gist": "쿠팡페에서 제품의 품질을 평가하고 테스트 자동화를 담당할 Senior Back-end Engineer(SDET, 계약직)",
    "duties": [
     "제품 요구사항과 기술적 위험을 기반으로 테스트 범위와 자동화 전략 수립",
     "Selenium, Appium, Playwright 등을 활용한 UI·모바일·API 테스트 자동화 프레임워크 및 테스트 코드 설계·구현",
@@ -200747,7 +200749,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8158581": {
-   "gist": "CFS·CLS·CES·DDnayo 계열사의 정보보안을 총괄 책임지는 Staff Security Engineer(Information Security) 역할입니다.",
+   "gist": "CFS·CLS·CES·DDnayo 계열사의 정보보안을 총괄 책임지는 Staff Security Engineer(Information Security)",
    "duties": [
     "정보보호 정책, 정보보호 위원회 및 정보보호 관리체계 운영 관리",
     "정보보호 과제 및 프로젝트 현행 관리 및 보고",
@@ -200773,7 +200775,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8352092": {
-   "gist": "전사 취약점 관리 프로그램을 리드하고 자동화를 확장하는 Vulnerability Management Lead / Senior Staff Security Engineer 역할입니다.",
+   "gist": "전사 취약점 관리 프로그램을 리드하고 자동화를 확장하는 Vulnerability Management Lead / Senior Staff Security Engineer",
    "duties": [
     "내부·외부 환경 전반의 취약점 생애주기 관리 리드",
     "Product, Platform 팀과 함께 개선(remediation) 작업 추진",
@@ -200819,7 +200821,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8194393": {
-   "gist": "쿠팡페이의 결제 관련 Android 프로덕트 설계를 리드할 Staff Android Engineer를 찾는 자리.",
+   "gist": "쿠팡페이의 결제 관련 Android 프로덕트 설계를 리드할 Staff Android Engineer",
    "duties": [
     "쿠팡페이 Product 앱들의 설계를 리드하고 구현",
     "시니어/주니어 개발자들과 함께 시스템 디자인 논의에 참여하고 리드",
@@ -200842,7 +200844,7 @@
    "loc": "서울"
   },
   "greenhouse-coupang-8344979": {
-   "gist": "쿠팡플레이의 대외 커뮤니케이션 전략과 언론 관계를 총괄하는 Senior Principal급 PR 역할입니다.",
+   "gist": "쿠팡플레이의 대외 커뮤니케이션 전략과 언론 관계를 총괄하는 Senior Principal급 PR",
    "duties": [
     "미디어 관계 및 언론 홍보를 위한 전략적 커뮤니케이션 계획 실행",
     "주요 인쇄/온라인 매체 기자들과의 관계 구축 및 유지",
@@ -200911,7 +200913,7 @@
    "loc": "인천, 경기, 대구, 경남 FC"
   },
   "greenhouse-coupang-6765218": {
-   "gist": "쿠팡로지스틱스서비스(CLS)에서 자료 취합·보완 및 사무 보조(화물 운송 자격증 관리, 근태 관리 등)를 담당할 장애인 또는 국가유공자 상이자(본인)를 대상으로 재택근무 6개월 계약직으로 채용하는 공고.",
+   "gist": "쿠팡로지스틱스서비스(CLS)에서 자료 취합·보완 및 사무 보조(화물 운송 자격증 관리, 근태 관리 등)를 담당할 장애인 또는 국가유공자 상이자(본인) 대상 재택근무 6개월 계약직.",
    "duties": [
     "자료 취합 및 보완, 기타 사무 보조",
     "배송 직원 대상 화물 운송 자격증 관리(협회 등록)",
@@ -200928,7 +200930,7 @@
    "loc": "재택근무(오피스: 서울 강남구 테헤란로 332 HJ타워)"
   },
   "greenhouse-coupang-8203451": {
-   "gist": "쿠팡의 언론 홍보와 미디어 대응 전략을 담당할 PR/Communications Manager(Principal급, 언론홍보)를 찾는 자리.",
+   "gist": "쿠팡의 언론 홍보와 미디어 대응 전략을 담당할 PR/Communications Manager(Principal급, 언론홍보)",
    "duties": [
     "언론 홍보와 미디어 대응의 전략적 커뮤니케이션 계획 실행",
     "지면/온라인 매체 주요 언론사 평기자 관계 구축 및 유지",
@@ -201017,7 +201019,7 @@
    "loc": "대구광역시 달성군 구지면 국가산단대로46길 113"
   },
   "greenhouse-coupang-8311772": {
-   "gist": "차세대 기술 리더를 발굴·채용할 Principal, Tech Executive Recruiter를 찾는 자리.",
+   "gist": "차세대 기술 리더를 발굴·채용할 Principal, Tech Executive Recruiter",
    "duties": [
     "시니어 내부 고객과 협업하여 채용 니즈 파악",
     "타겟화된 글로벌 서치 전략 수립 및 실행",
@@ -201083,7 +201085,7 @@
    "loc": "서울"
   },
   "greenhouse-coupang-8236155": {
-   "gist": "쿠페이를 포함한 쿠팡페이 핵심 결제 서비스의 기술적 방향성을 정의하는 Staff 백엔드 엔지니어(Rocket Pay, 10년 이상) 역할입니다.",
+   "gist": "쿠페이를 포함한 쿠팡페이 핵심 결제 서비스의 기술적 방향성을 정의하는 Staff 백엔드 엔지니어(Rocket Pay, 10년 이상)",
    "duties": [
     "결제 핵심 도메인의 기술적 방향성 정의 및 대규모 트래픽 처리 핀테크 시스템 설계·고도화",
     "쿠페이 등 결제 핵심 서비스의 안정성, 확장성, 보안, 성능 전반에 대한 기술적 오너십",
@@ -201150,7 +201152,7 @@
    "loc": "서울 중구 을지로 170, 을지트윈타워(을지1사옥)"
   },
   "greenhouse-coupang-8358351": {
-   "gist": "쿠팡이츠 배달파트너(EDP) 유입 확대를 위한 퍼포먼스 마케팅을 이끌 Rider 퍼포먼스 마케터를 찾는 자리.",
+   "gist": "쿠팡이츠 배달파트너(EDP) 유입 확대를 위한 퍼포먼스 마케팅을 이끌 Rider 퍼포먼스 마케터",
    "duties": [
     "Rider Acquisition 목표 달성을 위한 퍼포먼스 마케팅 전략 수립 및 실행",
     "Google, Meta 등 주요 광고 채널 운영 및 성과 최적화",
@@ -201173,7 +201175,7 @@
    "loc": ""
   },
   "greenhouse-coupang-7058240": {
-   "gist": "외국인 임원을 서포트하는 Executive Assistant를 찾는 자리.",
+   "gist": "외국인 임원을 서포트하는 Executive Assistant",
    "duties": [
     "임원 어시스턴트 업무 및 스케줄 관리",
     "국내외 출장 업무 지원",
@@ -201190,7 +201192,7 @@
    "loc": ""
   },
   "greenhouse-coupang-7351532": {
-   "gist": "쿠팡의 신규 핀테크 제품을 0에서 1까지 정의하고 구축할 Product Manager(Rocket Pay)를 찾는 자리.",
+   "gist": "쿠팡의 신규 핀테크 제품을 0에서 1까지 정의하고 구축할 Product Manager(Rocket Pay)",
    "duties": [
     "쿠팡의 New Fintech Product에 대한 Product 비전 및 전략 수립",
     "0에서 1까지의 제품 개발 및 성공적인 런칭 주도",
@@ -201262,7 +201264,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8275933": {
-   "gist": "쿠팡 물류 네트워크의 재고 배치 최적화와 E2E 공급망 혁신을 이끌 Director, SCM Process Innovation을 찾는 자리.",
+   "gist": "쿠팡 물류 네트워크의 재고 배치 최적화와 E2E 공급망 혁신을 이끌 Director, SCM Process Innovation",
    "duties": [
     "전진형 중소형 물류센터·보충센터의 재고 보관 최적화 전략 수립 및 실행, Network 재고 총량·회전율·DOC 목표 관리",
     "센터 간 이관(Transfer) 전략 설계 및 재고 건전성 프로그램 총괄",
@@ -201443,7 +201445,7 @@
    "loc": ""
   },
   "greenhouse-coupang-5923444": {
-   "gist": "로켓설치 서비스 협력업체의 A/S 운영을 관리할 담당자를 찾는 자리.",
+   "gist": "로켓설치 서비스 협력업체의 A/S 운영을 관리할 담당자",
    "duties": [
     "AS Operation 전략 수립 및 시행",
     "A/S 표준 운영 매뉴얼(SOP) 수립 및 실행",
@@ -201462,7 +201464,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8345448": {
-   "gist": "국내외 쿠팡 오피스 구축·리뉴얼 프로젝트를 총괄하는 시니어 워크플레이스 프로젝트 매니저 역할입니다.",
+   "gist": "국내외 쿠팡 오피스 구축·리뉴얼 프로젝트를 총괄하는 시니어 워크플레이스 프로젝트 매니저",
    "duties": [
     "국내 및 해외 오피스 구축 및 리뉴얼 프로젝트 실행(PM)",
     "인테리어, 가구, 사이니지 등을 포함한 워크플레이스 디자인 기획 및 관리",
@@ -201506,7 +201508,7 @@
    "loc": "서울 중구 을지로 170, 을지트윈타워(을지1사옥)"
   },
   "greenhouse-coupang-8283901": {
-   "gist": "CFS 물류센터 자동화 유지보수 전략과 운영을 총괄할 Director를 찾는 자리.",
+   "gist": "CFS 물류센터 자동화 유지보수 전략과 운영을 총괄할 Director",
    "duties": [
     "CFS의 장기 자동화 유지보수 전략 및 기술 로드맵 개발",
     "여러 물류센터에 걸친 자동화 유지보수 운영 리드로 장비 신뢰성 및 운영 연속성 확보",
@@ -201530,7 +201532,7 @@
    "loc": "Seoul, South Korea"
   },
   "greenhouse-coupang-8242169": {
-   "gist": "쿠팡페이 신사업의 전략 수립부터 실행까지 제품 경험 전반을 주도하는 Staff UI/UX Designer 역할입니다.",
+   "gist": "쿠팡페이 신사업의 전략 수립부터 실행까지 제품 경험 전반을 주도하는 Staff UI/UX Designer",
    "duties": [
     "고객 경험을 위한 프로덕트 목표 달성 및 디자인 방향성 주도",
     "비즈니스 리더, 프로덕트 매니저, 개발, 운영, 마케팅 등 이해관계자와의 협업을 통한 전략적 방향성 설정",
@@ -201546,7 +201548,8 @@
     "시장에 성공적으로 출시된 제품/디자인 작업을 포함하는 포트폴리오",
     "Figma, Adobe Creative Suite 등 디자인 도구 숙련도",
     "인사이트 추출, 사용자 여정 생성, 와이어프레임부터 UI 디자인까지 엔드 투 엔드 디자인 프로세스 주도 능력",
-    "엔지니어와 직접 협력하여 설계 구현을 확인하고 품질을 관리하는 능력"
+    "엔지니어와 직접 협력하여 설계 구현을 확인하고 품질을 관리하는 능력",
+    "프로덕트 오너와 협력해 제품 전략을 세우고 로드맵 우선순위를 정한 경험"
    ],
    "prefs": [
     "빠르게 성장하는 조직에서의 대규모 서비스 디자인 경험",
@@ -201557,7 +201560,7 @@
    "loc": "서울 광진로 아차산로 412 (이스트폴 타워 구의), 재택근무 가능"
   },
   "greenhouse-coupang-8236111": {
-   "gist": "쿠팡의 Recruiting Technology Ecosystem 아키텍처와 통합 거버넌스를 설계할 Principal, HR Technology Architect를 찾는 자리.",
+   "gist": "쿠팡의 Recruiting Technology Ecosystem 아키텍처와 통합 거버넌스를 설계할 Principal, HR Technology Architect",
    "duties": [
     "HR(Recruiting Technology) Ecosystem 전반의 API, Webhook, Middleware 및 데이터 흐름에 대한 아키텍처 설계와 통합 거버넌스 수립",
     "SaaS 및 내부 시스템 간 연계 구조 검토, 확장성과 유지보수성을 고려한 통합 표준 정의",
@@ -201605,7 +201608,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8194212": {
-   "gist": "로켓럭셔리·로켓프레시·CE·로켓직구 등 카테고리 서비스를 기획하는 시니어 프로덕트 매니저 업무입니다.",
+   "gist": "로켓럭셔리·로켓프레시·CE·로켓직구 등 카테고리 서비스를 기획하는 시니어 프로덕트 매니저",
    "duties": [
     "로켓럭셔리(패션), 로켓프레시(신선식품), CE(전자제품), 로켓직구 등 서비스 기획",
     "정량 및 정성 분석을 통한 고객에 대한 심도 있는 이해",
@@ -201630,7 +201633,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8273424": {
-   "gist": "쿠팡페이 결제 생태계를 사기와 금융 범죄로부터 보호하는 전략을 주도하는 Staff 데이터 사이언티스트(Fraud Strategy) 역할입니다.",
+   "gist": "쿠팡페이 결제 생태계를 사기와 금융 범죄로부터 보호하는 전략을 주도하는 Staff 데이터 사이언티스트(Fraud Strategy)",
    "duties": [
     "신흥 리스크 식별 및 결제 생애주기 전반의 확장 가능한 예방·탐지 솔루션 개발을 통한 쿠팡페이 사기 전략 리드",
     "사기 손실을 줄이면서 결제 승인율과 고객 경험을 극대화하는 사기 통제, 의사결정 전략, 리스크 정책 설계·구현·최적화",
@@ -201659,7 +201662,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8394819": {
-   "gist": "쿠팡이츠 Food Strategy팀의 핵심 전략 과제 발굴과 실행을 이끌 Principal Business Strategy를 찾는 자리.",
+   "gist": "쿠팡이츠 Food Strategy팀의 핵심 전략 과제 발굴과 실행을 이끌 Principal Business Strategy",
    "duties": [
     "비즈니스 성장 가속화와 경쟁력 강화를 위한 신규 전략 과제 및 사업 기회 발굴",
     "사업 기회 규모 분석, 비즈니스 케이스 수립, 과제 우선순위 설정 및 실행 로드맵을 포함한 전략 기획 주도",
@@ -201682,7 +201685,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8415731": {
-   "gist": "쿠팡 공정거래 컴플라이언스팀에서 공정거래법·하도급법 등 관련 컴플라이언스 프로그램을 수립·운영할 변호사 자격 보유, 경력 8년 이상 인력을 찾는 공고.",
+   "gist": "쿠팡 공정거래 컴플라이언스팀에서 공정거래법·하도급법 등 관련 컴플라이언스 프로그램을 수립·운영할 변호사 자격 보유, 경력 8년 이상 인력",
    "duties": [
     "공정거래 관련 법규 준수를 위한 컴플라이언스 정책 및 운영 체계 수립·개선 업무 수행",
     "공정거래법, 하도급법, 대규모유통업법, 전자상거래법 관련 이슈 검토 및 사전 자문 제공",
@@ -201702,7 +201705,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8354786": {
-   "gist": "쿠팡이츠 쇼핑카테고리 상점의 카탈로그 온보딩과 품질을 관리할 카탈로그 운영 관리자(Non Food Catalog Ops)를 찾는 자리.",
+   "gist": "쿠팡이츠 쇼핑카테고리 상점의 카탈로그 온보딩과 품질을 관리할 카탈로그 운영 관리자(Non Food Catalog Ops)",
    "duties": [
     "카탈로그 프로세스 운영 및 검수, 품질 관리 체계 고도화",
     "상품 등록 리드타임 단축을 위한 온보딩 프로세스 개선 및 자동화 과제 발굴",
@@ -201723,7 +201726,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8175882": {
-   "gist": "쿠팡 글로벌 조사팀에서 사기·비위행위·정책위반 관련 민감한 조사를 독립적으로 수행하는 Senior Principal 법률 전문가 역할입니다.",
+   "gist": "쿠팡 글로벌 조사팀에서 사기·비위행위·정책위반 관련 민감한 조사를 독립적으로 수행하는 Senior Principal 법률 전문가",
    "duties": [
     "중앙 제보 채널로 접수된 내부 제보를 독립적으로 검토하고 조사 착수 여부 및 범위 결정",
     "조사 계획 수립, 인터뷰, 증거 수집, 시스템·데이터 검토, 사실관계 분석, 최종 보고서 작성까지 조사 전 과정 주도",
@@ -201777,7 +201780,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8330368": {
-   "gist": "검색 마케팅 포트폴리오의 비즈니스 성과를 총괄할 Director, Search Marketing을 찾는 자리.",
+   "gist": "검색 마케팅 포트폴리오의 비즈니스 성과를 총괄할 Director, Search Marketing",
    "duties": [
     "GMV, 지출, 효율, 예측, 예산 배분 등 검색 마케팅 포트폴리오의 비즈니스 성과를 리드하고 회사 성장 목표를 채널 단위 타겟·투자 계획으로 전환",
     "Naver, Google 등 주요 검색·쇼핑 플랫폼 전반의 전략과 실행을 총괄하고 캠페인, 키워드, 노출 영역, 상품 피드 최적화 우선순위 설정",
@@ -201801,7 +201804,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8146344": {
-   "gist": "쿠팡이츠 검색의 Retrieval 및 Relevance ML 혁신을 리드하는 Senior Staff 머신러닝 엔지니어 역할입니다.",
+   "gist": "쿠팡이츠 검색의 Retrieval 및 Relevance ML 혁신을 리드하는 Senior Staff 머신러닝 엔지니어",
    "duties": [
     "쿠팡이츠 검색 전반의 브랜드·매장·메뉴·상품 검색 성공률 향상 및 전환율 개선을 위한 ML 전략, 지표, 실행 오너십",
     "쿼리 및 메뉴 이해도 개선(의도 파악, 오타 허용, 동의어 확장, 쿼리 재작성)",
@@ -201911,7 +201914,7 @@
    "loc": "화성2 캠프: 경기도 화성시 병점구 안녕남로 181 (안녕동)"
   },
   "greenhouse-coupang-8155846": {
-   "gist": "차세대 결제 플랫폼 Rocket Pay의 핵심 도메인 기술 방향성을 정의하는 Senior Staff 백엔드 엔지니어(12년 이상) 역할입니다.",
+   "gist": "차세대 결제 플랫폼 Rocket Pay의 핵심 도메인 기술 방향성을 정의하는 Senior Staff 백엔드 엔지니어(12년 이상)",
    "duties": [
     "Rocket Pay 핵심 결제 시스템, Wallet, Authorization, Settlement, Reconciliation, Merchant Services, Fintech Platform 설계·개발·운영",
     "결제 플랫폼 전반의 아키텍처와 엔지니어링 전략 주도",
@@ -201937,7 +201940,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8345259": {
-   "gist": "쿠팡페이 핵심 결제 서비스와 플랫폼을 설계·운영하는 Staff 백엔드 엔지니어(Rocket Pay) 역할입니다.",
+   "gist": "쿠팡페이 핵심 결제 서비스와 플랫폼을 설계·운영하는 Staff 백엔드 엔지니어(Rocket Pay)",
    "duties": [
     "쿠팡페이 핵심 결제 서비스 및 플랫폼 설계·개발·운영",
     "쿠페이 포함 결제 시스템의 확장성, 안정성, 보안 및 성능 향상 주도",
@@ -202114,7 +202117,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8413375": {
-   "gist": "Middle mile과 Last mile 물류 프로세스를 데이터 기반으로 설계·개선할 물류 프로세스 개선(OPEX) 담당자를 찾는 자리.",
+   "gist": "Middle mile과 Last mile 물류 프로세스를 데이터 기반으로 설계·개선할 물류 프로세스 개선(OPEX) 담당자",
    "duties": [
     "물류 운영 관리 및 프로세스 최적화를 통한 서비스 수준 향상",
     "운영 개선 과제 발굴 및 물류 비용 절감을 위한 비즈니스 기회 도출",
@@ -202159,7 +202162,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8258098": {
-   "gist": "여러 비즈니스·엔지니어링 팀과 협업해 대규모 플랫폼 프로그램을 리드하는 Senior Staff 테크니컬 프로그램 매니저 역할입니다.",
+   "gist": "여러 비즈니스·엔지니어링 팀과 협업해 대규모 플랫폼 프로그램을 리드하는 Senior Staff 테크니컬 프로그램 매니저",
    "duties": [
     "비즈니스 요구사항 정의를 위한 기능적·기술적 분석 및 설계",
     "플랫폼, 웹 서비스, API 기술을 활용한 새로운 플랫폼 시나리오 발굴로 시스템 문제 단순화 및 생산성 향상",
@@ -202233,7 +202236,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8354858": {
-   "gist": "쿠팡플레이 비즈니스·프로덕트·콘텐츠·마케팅 전반의 데이터 분석을 리드하는 Staff 데이터 애널리스트 역할입니다.",
+   "gist": "쿠팡플레이 비즈니스·프로덕트·콘텐츠·마케팅 전반의 데이터 분석을 리드하는 Staff 데이터 애널리스트",
    "duties": [
     "모호함을 극복하여 지표 변동 및 로깅 에러의 원인을 진단하고 End-to-End 데이터 분석 솔루션 구축 주도",
     "GTM 엔진 정량화 및 부서별 성공 정의에 맞는 데이터 모델·지표·대시보드 검증",
@@ -202261,7 +202264,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8357697": {
-   "gist": "전사 EHS 전략과 데이터 기반 리스크 관리를 지원할 Senior Business Analyst(EHS Planning)를 찾는 자리.",
+   "gist": "전사 EHS 전략과 데이터 기반 리스크 관리를 지원할 Senior Business Analyst(EHS Planning)",
    "duties": [
     "연간 EHS 목표 및 실행 과제 수립을 위한 데이터 정리·분석 지원, 전략 과제 진행 현황 트래킹 및 보고자료 작성",
     "EHS 관련 데이터 수집·정제·가공 및 정합성·품질 관리, Excel·Power BI 활용 KPI 분석 및 대시보드 유지개선",
@@ -202401,7 +202404,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8352094": {
-   "gist": "GenAI 및 에이전트 기반 워크플로우로 취약점 탐지·검증·개선을 이끄는 Staff Security Engineer(AI-Driven Vulnerability Discovery & Remediation) 역할입니다.",
+   "gist": "GenAI 및 에이전트 기반 워크플로우로 취약점 탐지·검증·개선을 이끄는 Staff Security Engineer(AI-Driven Vulnerability Discovery & Remediation)",
    "duties": [
     "GenAI 및 에이전트 기반 워크플로우를 활용한 취약점 탐지, 검증, 개선 작업 리드",
     "Mythos, AWS Continuum 등 AI 보안 플랫폼 평가",
@@ -202419,7 +202422,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8344977": {
-   "gist": "쿠팡페이 Cloud & Infrastructure 팀에서 클라우드 및 온프레미스 인프라를 운영하는 시니어 시스템 엔지니어 업무입니다.",
+   "gist": "쿠팡페이 Cloud & Infrastructure 팀에서 클라우드 및 온프레미스 인프라를 운영하는 시니어 시스템 엔지니어",
    "duties": [
     "Cloud 및 On-Premise 표준 Architecture 설계, 구축, 운영",
     "서버 시스템(Windows, Linux) 운영 관리 및 고도화",
@@ -202516,7 +202519,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8370284": {
-   "gist": "육아휴직 대체 15개월 계약직으로 글로벌 셀러 대금 지급과 온보딩을 담당할 글로벌 결제정산 담당자를 찾는 자리.",
+   "gist": "육아휴직 대체 15개월 계약직으로 글로벌 셀러 대금 지급과 온보딩을 담당할 글로벌 결제정산 담당자",
    "duties": [
     "쿠팡 발 글로벌 셀러 대상 대금 지급의 적시적이고 정확한 처리 및 월별 지급 프로세스 실행",
     "다양한 데이터베이스 취합을 통한 월별 글로벌 셀러 목록 및 필수 정보 생성·유지관리",
@@ -202591,7 +202594,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8323929": {
-   "gist": "차세대 로보틱스 솔루션의 인식 기반 소프트웨어 스택 기술 방향을 정의할 Robotics Systems Architect(Global Operations Technology)를 찾는 자리.",
+   "gist": "차세대 로보틱스 솔루션의 인식 기반 소프트웨어 스택 기술 방향을 정의할 Robotics Systems Architect(Global Operations Technology)",
    "duties": [
     "실시간 인식 기반 로봇 시스템의 펌웨어 및 임베디드 소프트웨어 아키텍처를 정의하고 컨셉부터 대규모 양산까지 주도",
     "NVIDIA Orin 계열 플랫폼에서 TensorRT, CUDA 등을 활용한 인식 네트워크(탐지, 분할, 깊이, 자세 추정) 배포 및 최적화 리드",
@@ -202616,7 +202619,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8312121": {
-   "gist": "쿠팡페이의 IT 및 AI 관련 내부통제 체계를 설계·구축할 IT & AI Compliance 담당자를 찾는 자리.",
+   "gist": "쿠팡페이의 IT 및 AI 관련 내부통제 체계를 설계·구축할 IT & AI Compliance 담당자",
    "duties": [
     "IT 및 AI 내부통제 체계 설계 및 구축, 관련 신규 규제 모니터링·분석 후 이행 지원",
     "IT 및 AI 관련 규제 준수를 위한 내규 점검 및 개선",
@@ -202658,7 +202661,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8260312": {
-   "gist": "쿠팡풀필먼트서비스(CFS) Security & LP팀에서 물류센터의 물리보안 운영 및 Loss Prevention 업무를 담당할 물리보안 경력 3년 이상 인력을 인천 30센터에서 찾는 공고.",
+   "gist": "쿠팡풀필먼트서비스(CFS) Security & LP팀에서 물류센터의 물리보안 운영 및 Loss Prevention 업무를 담당할 물리보안 경력 3년 이상 인력 (인천 30센터)",
    "duties": [
     "Security & Loss Prevention 업무를 주도적으로 운영(Guard, System, Loss Management)",
     "FC Security & Loss Prevention 측면에서의 취약성 점검, 리스크 감경 대책 강구",
@@ -202732,7 +202735,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8333342": {
-   "gist": "쿠팡 Pricing Operations 조직에서 가격 이상 탐지 알람을 실시간 모니터링·대응하는 심야(00~09시) 전일 재택 운영 담당자를 경력 3년 이상 조건으로 찾는 공고.",
+   "gist": "쿠팡 Pricing Operations 조직에서 가격 이상 탐지 알람을 실시간 모니터링·대응하는 심야(00~09시) 전일 재택 운영 담당자 (경력 3년 이상)",
    "duties": [
     "가격 이상감지 Pricing Alert 실시간 모니터링 및 대응 수행",
     "오퍼레이터 근태 관리, 업무 품질 검수 및 에스컬레이션 이슈 대응",
@@ -202753,7 +202756,7 @@
    "loc": "전일 재택근무 (주 5일, 00:00~09:00)"
   },
   "greenhouse-coupang-8364669": {
-   "gist": "복수 관할권에 걸친 분쟁·소송·조사 업무를 총괄할 글로벌 소송 전문 사내 변호사를 찾는 자리.",
+   "gist": "복수 관할권에 걸친 분쟁·소송·조사 업무를 총괄할 글로벌 소송 전문 사내 변호사",
    "duties": [
     "회사에 영향을 미치는 주요 소송, 분쟁, 조사 및 기타 쟁송 사안 리드",
     "복합적이고 리스크가 큰 사안에서 유리한 결과를 위한 법률 전략 수립 및 실행",
@@ -202801,7 +202804,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8078707": {
-   "gist": "쿠팡 핵심 커머스 페이지를 지탱하는 데이터 서빙 플랫폼의 기술 리더 역할입니다.",
+   "gist": "쿠팡 핵심 커머스 페이지를 지탱하는 데이터 서빙 플랫폼의 기술 리더",
    "duties": [
     "데이터 서빙 도메인의 영역 수준 기술 전략 및 로드맵 오너십",
     "여러 그룹에 걸친 프로젝트 리드 및 시니어 엔지니어링·프로덕트 리더 자문",
@@ -202831,7 +202834,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8377643": {
-   "gist": "물류 인프라 개발·구축과 관련된 입지 및 법률 리스크를 관리할 담당자를 찾는 자리.",
+   "gist": "물류 인프라 개발·구축과 관련된 입지 및 법률 리스크를 관리할 담당자",
    "duties": [
     "신규 물류 인프라 개발 및 구축을 위한 입지 검토 및 사업성 분석",
     "물류 인프라 투자 및 운영과 관련된 법률·인허가·운영 요건 검토",
@@ -202937,7 +202940,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8376991": {
-   "gist": "외부 Vendor·서비스·솔루션의 보안 리스크를 식별·평가·관리하는 Staff Security Engineer(Vendor Security Assurance) 역할입니다.",
+   "gist": "외부 Vendor·서비스·솔루션의 보안 리스크를 식별·평가·관리하는 Staff Security Engineer(Vendor Security Assurance)",
    "duties": [
     "SaaS, Generative AI, 아웃소싱, 개인정보 수탁사 등의 보안 정책·절차·통제 기술 등 보안수준 평가",
     "인증/인가, 취약한 구성/설정, Privacy & Compliance, 모니터링(로깅), 내부 시스템 연동 등 보안요구사항 이행 관리",
@@ -202965,7 +202968,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8397958": {
-   "gist": "법인 물류 차량의 정비·검사·점검 운영 프로세스와 위탁업체 SLA 관리를 담당할 Fleet 프로세스 & 운영 관리 매니저를 찾는 자리.",
+   "gist": "법인 물류 차량의 정비·검사·점검 운영 프로세스와 위탁업체 SLA 관리를 담당할 Fleet 프로세스 & 운영 관리 매니저",
    "duties": [
     "법인 물류 차량의 정비·검사·점검 운영 프로세스를 설계·표준화·지속 개선",
     "개선된 프로세스를 차량 관리 위탁업체에 적용하고 SLA 기반 운영 성과 관리",
@@ -203158,7 +203161,7 @@
    "loc": "서울 중구 을지로 170, 을지트윈타워(을지1사옥)"
   },
   "greenhouse-coupang-8413349": {
-   "gist": "Quick Commerce의 1P/3P 머천트 상품 전략을 담당할 Product Manager II(Eats Shopping)를 찾는 자리.",
+   "gist": "Quick Commerce의 1P/3P 머천트 상품 전략을 담당할 Product Manager II(Eats Shopping)",
    "duties": [
     "1P/3P Quick Commerce 전반의 머천트 제품 전략·로드맵을 비즈니스 목표와 머천트 니즈에 맞춰 공동 소유 및 실행",
     "Cross-functional 이해관계자 간 제품 우선순위·트레이드오프·실행 계획 정렬",
@@ -203200,7 +203203,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8245169": {
-   "gist": "People Analytics와 조직 진단을 통해 HR 의사결정을 지원할 Principal, HR Advanced Analytics Analyst를 찾는 자리.",
+   "gist": "People Analytics와 조직 진단을 통해 HR 의사결정을 지원할 Principal, HR Advanced Analytics Analyst",
    "duties": [
     "HR 전략 수립 및 Transformation 과제 주도, 조직 변화에 맞는 HR 운영 모델과 프로세스 설계",
     "People Analytics 및 조직 진단을 통해 조직·인재 관련 주요 이슈 분석 및 인사이트 도출",
@@ -203218,7 +203221,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8419787": {
-   "gist": "쿠팡이츠 고객 경험을 디자인하는 시니어 프로덕트 디자이너 업무입니다.",
+   "gist": "쿠팡이츠 고객 경험을 디자인하는 시니어 프로덕트 디자이너",
    "duties": [
     "비즈니스, 개발, 프로덕트 팀과 협업하여 전략 수립 및 의사결정 조율, 디자인 프로젝트 관리",
     "프로덕트/서비스의 현재 문제점을 파악 및 분석하여 개선 방향 우선순위 설정",
@@ -203371,7 +203374,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8333651": {
-   "gist": "쿠팡이츠 iOS 앱 개발 엔지니어링 팀을 이끌 Manager, iOS Engineer를 찾는 자리.",
+   "gist": "쿠팡이츠 iOS 앱 개발 엔지니어링 팀을 이끌 Manager, iOS Engineer",
    "duties": [
     "쿠팡이츠 iOS 앱을 개발하는 엔지니어링 팀을 이끌고 팀의 생산성과 기술 역량을 지속적으로 발전",
     "비즈니스 목표에 맞춰 팀의 기술 로드맵과 실행 전략을 수립하고 우선순위·리소스를 관리하여 성과 창출",
@@ -203395,7 +203398,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8333328": {
-   "gist": "쿠팡이츠 딜리버리 운영 전반의 혁신과 프로세스 개선을 주도할 PM을 찾는 자리.",
+   "gist": "쿠팡이츠 딜리버리 운영 전반의 혁신과 프로세스 개선을 주도할 PM",
    "duties": [
     "쿠팡이츠 딜리버리 전반의 운영 혁신 주도 및 표준화된 운영 프로세스 구축, 거버넌스 강화",
     "라이더 공급 개선 및 비용 최적화를 위한 새로운 전략 수립 및 실행",
@@ -203416,7 +203419,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8068903": {
-   "gist": "MBA 졸업생을 선발해 쿠팡 파이낸스 내 핵심 조직을 순환근무시키며 재무 전문가로 육성하는 프로그램.",
+   "gist": "MBA 졸업생을 선발해 쿠팡 파이낸스 내 핵심 조직을 순환근무시키며 재무 전문가로 육성하는 프로그램",
    "duties": [
     "Corporate Development, Logistics Finance, Rocket Growth Finance, Corporate FP&A, Play Finance, CFS Finance 등 쿠팡 파이낸스 핵심 조직에서 6개월간 순환근무 후 12개월 시점에 최종 배치",
     "Corporate Development팀: 신규 고객 문제 해결과 기존 과제 해결 가속화를 위한 외부 인재·기술·사업·상품 기회 탐색 및 확보",
@@ -203436,7 +203439,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8404550": {
-   "gist": "대구3 물류센터의 IT Endpoint 자산과 서비스 운영 전반을 총괄하는 Staff IT Operations 엔지니어 역할입니다.",
+   "gist": "대구3 물류센터의 IT Endpoint 자산과 서비스 운영 전반을 총괄하는 Staff IT Operations 엔지니어",
    "duties": [
     "Desktop, Laptop, PDA, Invoice Printer, Scanner 등 현장 단말기 및 소모품의 구매·배포·설치·유지보수를 포함한 IT Endpoint 자산 전 생애주기 관리",
     "정기·수시 자산 감사 이행 및 자산 관리 도구·대시보드 고도화를 통한 자동화 운영 체계 구축",
@@ -203512,7 +203515,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8163725": {
-   "gist": "Proactive Security 조직 산하 GHOST 팀에서 지속적 위협 노출 관리(CTEM) 플랫폼을 구축·운영하는 Staff Security Engineer 역할입니다.",
+   "gist": "Proactive Security 조직 산하 GHOST 팀에서 지속적 위협 노출 관리(CTEM) 플랫폼을 구축·운영하는 Staff Security Engineer",
    "duties": [
     "EDR, CSPM, WAF, SIEM, Identity Protection, SaaS Security, BAS 등을 통합하는 CTEM 플랫폼 구축·운영",
     "Detection Mapping Engine 및 다계층 그래프 시각화 개발",
@@ -203544,7 +203547,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8184200": {
-   "gist": "쿠팡파이낸셜의 개인정보 및 개인신용정보 보호 전략과 거버넌스를 총괄할 Chief Privacy Officer를 찾는 자리.",
+   "gist": "쿠팡파이낸셜의 개인정보 및 개인신용정보 보호 전략과 거버넌스를 총괄할 Chief Privacy Officer",
    "duties": [
     "전사 개인(신용)정보 및 기업신용정보 보호 전략, 중장기 로드맵, 정책, 규정 및 관리체계의 수립·운영·고도화 총괄",
     "개인정보보호법상 개인정보 책임자(CPO) 및 신용정보법상 신용정보관리·보호인(CIAP)의 법정 업무 수행",
@@ -203571,7 +203574,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8381995": {
-   "gist": "그룹의 글로벌 세무 최적화와 크로스보더 거래에 대한 전략적 조세 자문을 담당할 국제조세 전문가(International Tax Manager)를 찾는 자리.",
+   "gist": "그룹의 글로벌 세무 최적화와 크로스보더 거래에 대한 전략적 조세 자문을 담당할 국제조세 전문가(International Tax Manager)",
    "duties": [
     "글로벌 크로스보더 거래 구조 및 계약 검토에 대한 세무 자문",
     "해외 관계사 설립, 합병, 지분 취득·매각, 조직 재편에 수반되는 세무 리스크 분석 및 자문",
@@ -203616,7 +203619,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8370427": {
-   "gist": "마켓플레이스 신규 셀러 입점과 매출 성장을 이끌 Principal, Account Management(3P Strategic Acquisition - Hardline)를 찾는 자리.",
+   "gist": "마켓플레이스 신규 셀러 입점과 매출 성장을 이끌 Principal, Account Management(3P Strategic Acquisition - Hardline)",
    "duties": [
     "Call, F2F, E-mail 등을 통한 셀러와의 커뮤니케이션으로 파트너십 강화",
     "신규 셀러 대상 비즈니스 제안 및 입점 전반 프로세스 End-to-End 관리",
@@ -203661,7 +203664,7 @@
    "loc": "쿠팡 서울 구의오피스 (재택병행)"
   },
   "greenhouse-coupang-8332949": {
-   "gist": "쿠팡플레이의 글로벌 아티스트 내한공연 유치와 제작 전반을 담당할 공연기획 운영 담당자(Live Entertainment)를 찾는 자리.",
+   "gist": "쿠팡플레이의 글로벌 아티스트 내한공연 유치와 제작 전반을 담당할 공연기획 운영 담당자(Live Entertainment)",
    "duties": [
     "글로벌 아티스트 내한공연 유치 및 협상, 해외 아티스트/매니지먼트/에이전시와의 커뮤니케이션 및 조건 협의",
     "공연 제안서 작성 및 유치 전략 수립, 공연장 대관·일정 조율 및 전체 제작 진행",
@@ -203684,7 +203687,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8025503": {
-   "gist": "쿠팡 핀테크 조직에서 신규 금융 상품을 0부터 1까지 기획·출시하는 시니어 프로덕트 매니저 업무입니다.",
+   "gist": "쿠팡 핀테크 조직에서 신규 금융 상품을 0부터 1까지 기획·출시하는 시니어 프로덕트 매니저",
    "duties": [
     "New Fintech Product의 제품 비전 및 전략 정의",
     "제품을 0에서 1로 개발하고 성공적으로 출시",
@@ -203794,7 +203797,7 @@
    "loc": "서울 중구 을지로 170, 을지트윈타워(을지1사옥)"
   },
   "greenhouse-coupang-8394703": {
-   "gist": "라이더 가입 후 첫 배달 전환과 휴면 라이더 재활성화를 담당할 Rider CRM 마케터(쿠팡이츠서비스)를 찾는 자리.",
+   "gist": "라이더 가입 후 첫 배달 전환과 휴면 라이더 재활성화를 담당할 Rider CRM 마케터(쿠팡이츠서비스)",
    "duties": [
     "라이더 대상 CRM 캠페인(푸시, 알림톡, 메시지, 프로모션 등) 기획·집행·운영",
     "Rider Segment별 타겟 정의 및 캠페인 목적 기반 타겟 추출·발송 스케줄 관리",
@@ -203817,7 +203820,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8124210": {
-   "gist": "쿠팡의 엔터프라이즈 디렉토리 서비스 및 아이덴티티 인프라 현대화를 리드하는 Senior Staff 보안 엔지니어 역할입니다.",
+   "gist": "쿠팡의 엔터프라이즈 디렉토리 서비스 및 아이덴티티 인프라 현대화를 리드하는 Senior Staff 보안 엔지니어",
    "duties": [
     "쿠팡 엔터프라이즈 디렉토리 서비스 및 아이덴티티 플랫폼 현대화의 엔지니어링 설계 및 구축 리드",
     "여러 도메인과 지역에 걸친 대규모 Active Directory 환경 설계, 구축, 운영",
@@ -203870,7 +203873,7 @@
    "loc": "서울 중구 을지로 158, 삼풍넥서스(을지2사옥)"
   },
   "greenhouse-coupang-8418436": {
-   "gist": "AI-SOC 플랫폼을 구축하는 Detection Engineering 팀의 시니어 보안 자동화 엔지니어 역할입니다.",
+   "gist": "AI-SOC 플랫폼을 구축하는 Detection Engineering 팀의 시니어 보안 자동화 엔지니어",
    "duties": [
     "대규모 보안 탐지 이벤트의 정규화, 데이터 보강 및 자동화된 트리아지 워크플로우 설계·개발",
     "보안 운영 프로세스를 간소화·자동화하는 SOAR 워크플로우 설계·개발·운영",
@@ -203902,7 +203905,7 @@
    "loc": "쿠팡 서울 구의오피스 (재택병행)"
   },
   "greenhouse-coupang-7182210": {
-   "gist": "외국인 임원을 서포트하는 계약직 Executive Assistant를 찾는 자리.",
+   "gist": "외국인 임원을 서포트하는 계약직 Executive Assistant",
    "duties": [
     "임원 어시스턴트 업무 및 스케줄 관리",
     "국내외 출장 업무 지원",
@@ -204013,7 +204016,7 @@
    "skip": "안내문 — 본문이 실제 채용 내용 없이 표준 양식 가이드/placeholder 텍스트만 포함되어 있음(공고 내용 미기재)"
   },
   "greenhouse-coupang-8344993": {
-   "gist": "글로벌 소싱 상품의 Order Fulfillment와 Logistics 운영을 총괄하는 시니어 공급망 매니저 역할입니다.",
+   "gist": "글로벌 소싱 상품의 Order Fulfillment와 Logistics 운영을 총괄하는 시니어 공급망 매니저",
    "duties": [
     "PO 통관 실행부터 FC Inbound Scheduling 및 입고 완료까지 End-to-End Order Fulfillment 운영 총괄",
     "Fulfillment 정확성, 리드 타임 및 입고 성과 관리와 개선",
@@ -204156,7 +204159,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8358185": {
-   "gist": "쿠팡 사이버보안 거버넌스·리스크·컴플라이언스(GRC) 프로그램 운영을 지원하는 시니어 리스크 전문가 업무입니다.",
+   "gist": "쿠팡 사이버보안 거버넌스·리스크·컴플라이언스(GRC) 프로그램 운영을 지원하는 시니어 리스크 전문가",
    "duties": [
     "정보통신망법, PIPA, ISO/IEC 27001, NIST Cybersecurity Framework 등 컴플라이언스 운영 지원",
     "내부 및 외부 감사 대응 주요 담당자로서 증적 수집, 이해관계자 인터뷰 조율, 컴플라이언스 산출물 검증",
@@ -204180,7 +204183,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8376973": {
-   "gist": "쿠팡 및 글로벌 계열사의 대차대조표 계정조정과 US SOX 통제, 계정조정 자동화 플랫폼을 담당할 내부회계 담당자(Senior Global Accounting Specialist)를 찾는 자리.",
+   "gist": "쿠팡 및 글로벌 계열사의 대차대조표 계정조정과 US SOX 통제, 계정조정 자동화 플랫폼을 담당할 내부회계 담당자(Senior Global Accounting Specialist)",
    "duties": [
     "쿠팡 및 국내외 계열사의 대차대조표 계정조정 관련 핵심 US SOX 통제 운영 및 IFRS/US GAAP·사내 정책 준수 검토",
     "미해결 계정, 장기 미정산 차이, 미조정 내역 모니터링 및 관련 부서와 협업하여 적기 해결 지원",
@@ -204204,7 +204207,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8212896": {
-   "gist": "Rocket 직구의 글로벌 공급망 전략, 벤더 관리, 무역 컴플라이언스를 총괄할 Director, Supply Chain Management(Global SCM)를 찾는 자리.",
+   "gist": "Rocket 직구의 글로벌 공급망 전략, 벤더 관리, 무역 컴플라이언스를 총괄할 Director, Supply Chain Management(Global SCM)",
    "duties": [
     "Coupang의 E2E 크로스보더 물류·풀필먼트 네트워크에 대한 장기 글로벌 네트워크 전략, 용량 모델링, 토폴로지 설계 및 PDD 개선",
     "국제 캐리어, 포워더, 풀필먼트 파트너, 통관 브로커 네트워크에 대한 경영진 레벨 벤더 관계 관리 및 전략적 조달·계약 협상 리드",
@@ -204251,7 +204254,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8382373": {
-   "gist": "쿠팡페이 사내 엔터프라이즈 AI 에이전트 플랫폼 'AgentHub'의 핵심 인프라를 설계·구축하는 Staff Software Engineer(AI Platform) 역할입니다.",
+   "gist": "쿠팡페이 사내 엔터프라이즈 AI 에이전트 플랫폼 'AgentHub'의 핵심 인프라를 설계·구축하는 Staff Software Engineer(AI Platform)",
    "duties": [
     "사내 엔터프라이즈 에이전트 플랫폼 AgentHub의 핵심 서비스 설계 및 개발",
     "AI 에이전트가 사내 시스템·업무 워크플로우와 상호작용하도록 돕는 도구·API·서비스 프레임워크 구축",
@@ -204281,7 +204284,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8354733": {
-   "gist": "쿠팡 로켓그로스에서 백화점·아울렛 등 리테일 파트너와 협업해 패션 비즈니스(셀러플렉스)를 발굴·성장시킬 세일즈 경력 6년 이상 인력을 대규모 채용하는 공고(패션 업계 경험 필수 아님).",
+   "gist": "쿠팡 로켓그로스에서 백화점·아울렛 등 리테일 파트너와 협업해 패션 비즈니스(셀러플렉스)를 발굴·성장시킬 세일즈 경력 6년 이상 인력을 대규모 채용하는 공고 (패션 업계 경험 필수 아님)",
    "duties": [
     "백화점, 아울렛, 브랜드, 셀러 등 다양한 파트너와 관계를 구축하고 새로운 비즈니스 및 성장 기회 발굴",
     "잠재력이 높은 파트너, 브랜드 및 상품을 발굴하고 신규 파트너 제안부터 협상, 계약 및 런칭까지 전 과정 주도",
@@ -204334,7 +204337,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8188040": {
-   "gist": "쿠팡 보안조직 Detection Engineering 팀에서 위협 탐지 로직을 설계·구현하는 시니어 위협 탐지 엔지니어 역할입니다.",
+   "gist": "쿠팡 보안조직 Detection Engineering 팀에서 위협 탐지 로직을 설계·구현하는 시니어 위협 탐지 엔지니어",
    "duties": [
     "내외부 위협 인텔리전스 및 비즈니스 맥락 분석을 통한 탐지 유즈케이스 정의 및 탐지 커버리지 관리",
     "네트워크, OS, 애플리케이션, 클라우드, 인증 시스템 등 다양한 레이어의 로그·이벤트 분석을 통한 SIEM 탐지 로직 구현",
@@ -204392,7 +204395,7 @@
    "skip": "안내문 — 우체국물류지원단 기술직(물류) 경력채용 공고로, 실제 직무 내용 없이 지원자격·결격사유·우대내용 등 응시 안내 위주"
   },
   "greenhouse-coupang-6765223": {
-   "gist": "쿠팡로지스틱스서비스(CLS)에서 물류센터(캠프) 지원자 채용 상담 전화 업무를 담당할 장애인 또는 국가유공자 상이자(본인)를 대상으로 재택근무 6개월 계약직으로 채용하는 공고.",
+   "gist": "쿠팡로지스틱스서비스(CLS)에서 물류센터(캠프) 지원자 채용 상담 전화 업무를 담당할 장애인 또는 국가유공자 상이자(본인) 대상 재택근무 6개월 계약직",
    "duties": [
     "물류센터(캠프) 지원자 채용 상담(통화)",
     "채용 후보자 인터뷰 일정 조율"
@@ -204431,7 +204434,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8413054": {
-   "gist": "전사 보상 정책과 연간 보상 운영을 책임질 Principal, Total Rewards를 찾는 자리.",
+   "gist": "전사 보상 정책과 연간 보상 운영을 책임질 Principal, Total Rewards",
    "duties": [
     "담당 조직에 대한 end-to-end 보상 파트너십을 리드하고 리더들에게 보상 의사결정 및 인재 투자 관련 자문 제공",
     "시장 경쟁력과 내부 형평성을 반영한 급여 범위 설계 및 운영",
@@ -204453,7 +204456,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8118957": {
-   "gist": "Coupang Ads 비즈니스의 재무 전략과 FP&A를 총괄할 Director를 찾는 자리.",
+   "gist": "Coupang Ads 비즈니스의 재무 전략과 FP&A를 총괄할 Director",
    "duties": [
     "Ads Business의 연간 예산수립, 분기별 목표설정 및 전망, 커머셜 플래닝 등 재무 기획 프로세스 총괄 관리",
     "세일즈 Plan vs. Actual 변동 분석을 통해 성과 동인과 리스크를 파악하고 선제적 대응 전략 실행",
@@ -204477,7 +204480,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8299900": {
-   "gist": "쿠팡 전사 구성원의 학습·성장을 설계하고 전달하는 1년 계약직 L&D 비즈니스 파트너 역할입니다.",
+   "gist": "쿠팡 전사 구성원의 학습·성장을 설계하고 전달하는 1년 계약직 L&D 비즈니스 파트너",
    "duties": [
     "전사 역량 개발을 위한 임팩트 있는 학습 프로그램 및 프로젝트 설계·전달",
     "스킬 갭 식별을 위한 니즈 분석 수행 및 확장 가능한 솔루션 제안",
@@ -204502,7 +204505,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8364545": {
-   "gist": "쿠팡플레이의 브랜드 전략과 소셜 마케팅을 총괄할 브랜드 소셜 마케터를 찾는 자리 (경력 8년 이상).",
+   "gist": "쿠팡플레이의 브랜드 전략과 소셜 마케팅을 총괄할 브랜드 소셜 마케터 (경력 8년 이상)",
    "duties": [
     "쿠팡플레이 브랜드 및 소셜 마케팅 전략 수립 및 실행",
     "콘텐츠 포트폴리오 기반 브랜드 캠페인 기획 및 운영",
@@ -204545,7 +204548,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8118772": {
-   "gist": "로켓모바일 휴대폰 구매 고객 대상 상담과 개통 서비스를 제공할 Rocket Mobile 상담 지원(계약직)을 찾는 자리.",
+   "gist": "로켓모바일 휴대폰 구매 고객 대상 상담과 개통 서비스를 제공할 Rocket Mobile 상담 지원(계약직)",
    "duties": [
     "로켓모바일 주문 고객 대상 개통 스케줄 수립, 개통 서식지 작성 및 전산 처리(OB)",
     "로켓모바일 휴대폰 구매 및 개통 관련 고객 문의 상담(IB)",
@@ -204590,7 +204593,7 @@
    "loc": "Seoul, South Korea"
   },
   "greenhouse-coupang-8333296": {
-   "gist": "쿠팡이츠서비스의 운영 최적화 및 고객경험 향상을 담당할 Principal, Program Management를 찾는 자리.",
+   "gist": "쿠팡이츠서비스의 운영 최적화 및 고객경험 향상을 담당할 Principal, Program Management",
    "duties": [
     "쿠팡이츠 딜리버리 전반의 운영 혁신 및 표준화된 운영 프로세스 구축, 계획·거버넌스 강화",
     "라이더 공급 개선 및 비용 최적화를 위한 새로운 전략 개발·실행",
@@ -204662,7 +204665,7 @@
    "loc": "현대카드 본사 (국회의사당역 현대카드 빌딩)"
   },
   "greenhouse-coupang-5981148": {
-   "gist": "로켓설치 서비스를 제공하는 협력업체를 관리·지원할 로켓설치 협력사 운영 관리 담당자(Rocket Install Operation)를 찾는 자리.",
+   "gist": "로켓설치 서비스를 제공하는 협력업체를 관리·지원할 로켓설치 협력사 운영 관리 담당자(Rocket Install Operation)",
    "duties": [
     "로켓 설치 협력업체 관리 및 운영 전반 지원, 제품 입/출고에 따른 시스템 운영 및 Data 관리, 현장 이슈 대응 및 매뉴얼 관리",
     "제품/설치불량/주문 취소 건 등 로켓 설치 서비스 관련 Data 수치화",
@@ -204681,7 +204684,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8376979": {
-   "gist": "쿠팡풀필먼트서비스(CFS)에서 물류센터 담당 공정의 현장 운영과 안전·품질·생산성 목표 달성을 총괄할 Area Manager(경력 3년 이상)를 천안3센터에서 찾는 공고.",
+   "gist": "쿠팡풀필먼트서비스(CFS)에서 물류센터 담당 공정의 현장 운영과 안전·품질·생산성 목표 달성을 총괄할 Area Manager(경력 3년 이상) (천안3센터)",
    "duties": [
     "물류센터 담당 공정의 일일 운영 관리 및 현장 오퍼레이션 관리",
     "물류센터 담당 공정의 현장 인력 지휘·감독 및 운영 관리, 도급사 운영 관리",
@@ -204700,7 +204703,7 @@
    "loc": "천안3센터"
   },
   "greenhouse-coupang-8413602": {
-   "gist": "전국 FC·Camp·Data Center를 연결하는 엔터프라이즈 네트워크의 아키텍처·전략을 이끄는 Staff 네트워크 엔지니어(15년 이상) 역할입니다.",
+   "gist": "전국 FC·Camp·Data Center를 연결하는 엔터프라이즈 네트워크의 아키텍처·전략을 이끄는 Staff 네트워크 엔지니어(15년 이상)",
    "duties": [
     "FC, Camp, Data Center를 지원하는 엔터프라이즈 네트워크 인프라의 기술 로드맵 및 아키텍처 전략 수립",
     "FC 설계 조직 및 비즈니스 조직과 협력한 확장 가능·탄력적·비용 효율적인 차세대 네트워크 아키텍처 설계·구축",
@@ -204738,7 +204741,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8275787": {
-   "gist": "쿠팡풀필먼트서비스(CFS)에서 물류센터 담당 공정의 현장 운영과 안전·품질·생산성 목표 달성을 총괄할 Area Manager(경력 3년 이상)를 양지4센터에서 찾는 공고.",
+   "gist": "쿠팡풀필먼트서비스(CFS)에서 물류센터 담당 공정의 현장 운영과 안전·품질·생산성 목표 달성을 총괄할 Area Manager(경력 3년 이상) (양지4센터)",
    "duties": [
     "물류센터 담당 공정의 일일 운영 관리 및 현장 오퍼레이션 관리",
     "물류센터 담당 공정의 현장 인력 지휘·감독 및 운영 관리, 도급사 운영 관리",
@@ -204784,7 +204787,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8239014": {
-   "gist": "아이덴티티·인증·암호화·데이터 보호 영역의 보안 아키텍처와 거버넌스를 정의하는 Senior Staff 보안 엔지니어 역할입니다.",
+   "gist": "아이덴티티·인증·암호화·데이터 보호 영역의 보안 아키텍처와 거버넌스를 정의하는 Senior Staff 보안 엔지니어",
    "duties": [
     "아이덴티티·접근 관리, 인증, 인가, 암호화 서비스, 데이터 보호 전반의 참조 아키텍처 및 보안 표준 구축",
     "대규모 분산 시스템을 위한 보안 아키텍처 설계 및 구현",
@@ -204841,7 +204844,7 @@
    "loc": "선릉역 인근 쿠팡 로켓 연구소"
   },
   "greenhouse-coupang-8200018": {
-   "gist": "쿠팡 차세대 클라우드 플랫폼(CIC)의 대규모 크로스펑셔널 프로그램을 이끄는 Sr. Staff 테크니컬 프로그램 매니저 역할입니다.",
+   "gist": "쿠팡 차세대 클라우드 플랫폼(CIC)의 대규모 크로스펑셔널 프로그램을 이끄는 Sr. Staff 테크니컬 프로그램 매니저",
    "duties": [
     "클라우드 인프라, 플랫폼 서비스, AI 인프라, 신뢰성, 보안, 운영 우수성을 아우르는 전사 전략 프로그램 리드",
     "프로그램 전략, 성공 지표, 실행 프레임워크, 운영 체계 정의 및 CIC 조직 전반에 확장",
@@ -204878,7 +204881,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8245005": {
-   "gist": "한국 및 대만의 물류·운송 사업을 지원하는 네트워크·플랫폼·애플리케이션·컨테이너 환경 보안을 책임지는 Senior Staff 보안 아키텍트(Director급) 역할입니다.",
+   "gist": "한국 및 대만의 물류·운송 사업을 지원하는 네트워크·플랫폼·애플리케이션·컨테이너 환경 보안을 책임지는 Senior Staff 보안 아키텍트(Director급)",
    "duties": [
     "풀필먼트센터, 물류·운송 시설, 데이터센터의 보안 아키텍처 설계 및 리뷰",
     "네트워크 세그멘테이션, 신뢰 경계, 방화벽 정책, 보안 원격 접속 등 정의",
@@ -204932,7 +204935,7 @@
    "loc": "양지 5 센터"
   },
   "greenhouse-coupang-8245318": {
-   "gist": "쿠팡풀필먼트서비스(CFS) Automation Maintenance팀에서 물류센터 내 컨베이어·오토소터 등 자동화 설비의 유지보수 및 예방보전을 담당할 기계/전기/제어 분야 경력 4년 이상 인력을 천안6,8센터에서 찾는 공고.",
+   "gist": "쿠팡풀필먼트서비스(CFS) Automation Maintenance팀에서 물류센터 내 컨베이어·오토소터 등 자동화 설비의 유지보수 및 예방보전을 담당할 기계/전기/제어 분야 경력 4년 이상 인력 (천안6,8센터)",
    "duties": [
     "물류센터 내 자동화 설비(컨베이어, 자동 분류기(오토소터), 자동 저장 시스템(OSR) 등)의 유지보수 및 예방보전 활동 수행",
     "MTBF(고장 간 평균 시간), MTTR(평균 수리 시간) 등 주요 설비 운영 지표 분석 및 관리",
@@ -204954,7 +204957,7 @@
    "loc": "천안6 FC: 충남 천안시 서북구 입장면 용정리 388 / 천안8 FC: 충청남도 천안시 서북구 입장면 산정리 220번지"
   },
   "greenhouse-coupang-7948448": {
-   "gist": "한국·대만 Global Operations & Transportation 조직의 네트워크·플랫폼·애플리케이션·컨테이너 보안 아키텍처를 담당하는 Staff Security Engineer 역할입니다.",
+   "gist": "한국·대만 Global Operations & Transportation 조직의 네트워크·플랫폼·애플리케이션·컨테이너 보안 아키텍처를 담당하는 Staff Security Engineer",
    "duties": [
     "물류센터(Fulfillment Center), 운송 시설, 데이터센터 환경의 보안 아키텍처 설계 및 검토",
     "네트워크 세분화, 신뢰 경계, 방화벽 정책, 원격 접속 보안 체계 수립",
@@ -205162,7 +205165,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8394940": {
-   "gist": "쿠팡플레이 광고 플랫폼의 기술 비전을 주도하는 Monetization 조직 Staff 백엔드 엔지니어 역할입니다.",
+   "gist": "쿠팡플레이 광고 플랫폼의 기술 비전을 주도하는 Monetization 조직 Staff 백엔드 엔지니어",
    "duties": [
     "동영상 광고, 인터랙티브/쇼핑형 광고, 광고 서빙 및 트래킹을 아우르는 광고 플랫폼의 중장기 기술 전략 및 아키텍처 로드맵 설계",
     "대규모 트래픽 환경에서의 광고 송출, 실시간 노출 트래킹, 수익화 워크플로우를 위한 미션 크리티컬 저지연 백엔드 시스템 아키텍처 설계 및 최적화",
@@ -205189,7 +205192,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8345064": {
-   "gist": "쿠팡페이 Core Payment 서비스의 iOS 애플리케이션을 설계·개발하는 Staff iOS 엔지니어 역할입니다.",
+   "gist": "쿠팡페이 Core Payment 서비스의 iOS 애플리케이션을 설계·개발하는 Staff iOS 엔지니어",
    "duties": [
     "Coupang Pay 서비스 iOS 애플리케이션의 아키텍처 설계 및 개발 주도",
     "시니어 및 주니어 엔지니어들과 함께 시스템 디자인 및 기술 의사결정 리드",
@@ -205220,7 +205223,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8391824": {
-   "gist": "한국·일본 전역의 Instant Commerce 운영 설계와 프로세스 혁신을 이끌 Director를 찾는 자리.",
+   "gist": "한국·일본 전역의 Instant Commerce 운영 설계와 프로세스 혁신을 이끌 Director",
    "duties": [
     "한국과 일본 전역의 Instant Commerce Operations Design 조직 리딩",
     "데이터 기반 분석과 프로세스 평가를 통해 고객경험 및 운영 성과 개선 기회 발굴",
@@ -205312,7 +205315,7 @@
    "loc": ""
   },
   "greenhouse-coupang-7998444": {
-   "gist": "쿠팡 전 세계 법인의 급여 및 주식보상 전략과 운영을 총괄하는 리더 역할입니다.",
+   "gist": "쿠팡 전 세계 법인의 급여 및 주식보상 전략과 운영을 총괄하는 리더",
    "duties": [
     "글로벌 급여 및 주식보상 전략 설계, 구축 및 실행",
     "스톡옵션, RSU, 성과 기반 보상을 포함한 전 세계 법인의 급여 처리 및 주식보상 운영 프레임워크 구축",
@@ -205427,7 +205430,7 @@
    "loc": "서울 중구 을지로 170, 을지트윈타워(을지1사옥)"
   },
   "greenhouse-coupang-8349086": {
-   "gist": "쿠팡이츠 CS 정책 수립과 VOC 분석을 통해 상담 SOP 및 운영 프로세스를 개선하는 업무입니다.",
+   "gist": "쿠팡이츠 CS 정책 수립과 VOC 분석을 통해 상담 SOP 및 운영 프로세스를 개선하는 업무",
    "duties": [
     "상담사가 정확하고 일관된 서비스를 제공할 수 있도록 SOP 제작 및 개선",
     "고객 문의 데이터 분석을 통한 상담 품질 및 가이드 개선",
@@ -205481,7 +205484,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8420257": {
-   "gist": "쿠팡페이 핵심 결제 서비스와 플랫폼을 설계·운영하는 Senior Staff 백엔드 엔지니어(15년 이상) 역할입니다.",
+   "gist": "쿠팡페이 핵심 결제 서비스와 플랫폼을 설계·운영하는 Senior Staff 백엔드 엔지니어(15년 이상)",
    "duties": [
     "쿠팡페이 핵심 결제 서비스 및 플랫폼 설계·개발·운영",
     "쿠페이 포함 결제 시스템의 확장성, 안정성, 보안 및 성능 향상 주도",
@@ -205510,7 +205513,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8048155": {
-   "gist": "쿠팡이츠 마켓플레이스 운영 전반의 대규모 데이터 문제를 모델링·자동화 시스템으로 해결하는 데이터 사이언티스트 업무입니다.",
+   "gist": "쿠팡이츠 마켓플레이스 운영 전반의 대규모 데이터 문제를 모델링·자동화 시스템으로 해결하는 데이터 사이언티스트",
    "duties": [
     "입점 레스토랑 온보딩을 위한 이미지 인식 시스템 개발",
     "마케팅 타겟 세그먼트, 배너, 크리에이티브 생성을 위한 AI 솔루션 개발",
@@ -205536,7 +205539,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8118791": {
-   "gist": "상품 데이터(카탈로그) 운영 조직의 요구사항을 통합·표준화하는 Intake팀 이커머스 상품 데이터 및 운영 PMO(Senior)를 찾는 자리.",
+   "gist": "상품 데이터(카탈로그) 운영 조직의 요구사항을 통합·표준화하는 Intake팀 이커머스 상품 데이터 및 운영 PMO(Senior)",
    "duties": [
     "카탈로그/상품 운영 조직으로 인입되는 비즈니스 요청을 정량적으로 분석하고 시스템화된 가드레일 및 온라인 프로세스 기반 Intake 처리 체계 구축",
     "작업자 수, 소요 타임라인, FTE 모델링 및 비즈니스 Impact를 종합한 정량적 리소스 스케줄링 및 SLA/Throughput 관리",
@@ -205608,7 +205611,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8280308": {
-   "gist": "전사 예측(Forecast) 및 예산 프로세스를 총괄하는 Corporate FP&A팀의 경영 기획 담당자를 찾는 자리.",
+   "gist": "전사 예측(Forecast) 및 예산 프로세스를 총괄하는 Corporate FP&A팀의 경영 기획 담당자",
    "duties": [
     "담당 사업부 FP&A 팀과의 관계를 주도적으로 관리하며 예측 통합 및 검토를 위한 주요 Finance 파트너 역할 수행",
     "사업부 Finance 팀이 제출한 예측 자료를 수집·검토·검증하여 일관성과 정확성 확보",
@@ -205632,7 +205635,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8176315": {
-   "gist": "쿠팡풀필먼트서비스(CFS)에서 Area Manager로 시작해 Site Leader까지 성장하는 약 2~4년 Fast Track 리더십 육성 프로그램 'Rocket Track'에 참여할 물류 경력 5년 이하 인력을 찾는 공고.",
+   "gist": "쿠팡풀필먼트서비스(CFS)에서 Area Manager로 시작해 Site Leader까지 성장하는 약 2~4년 Fast Track 리더십 육성 프로그램 'Rocket Track'에 참여할 물류 경력 5년 이하 인력",
    "duties": [
     "물류센터 오퍼레이션 및 물류센터 입/출고 현장 인력 지휘 및 감독(Area Manager)",
     "도급사 커뮤니케이션 담당",
@@ -205754,7 +205757,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8392164": {
-   "gist": "전국 물류센터에서 현장 인력관리와 운영 개선을 담당할 현장관리자(Team Captain)를 대규모로 채용하는 자리.",
+   "gist": "전국 물류센터에서 현장 인력관리와 운영 개선을 담당할 현장관리자(Team Captain)",
    "duties": [
     "신규 입사자 온보딩 교육 및 현장 인력 배치를 통한 안정적인 운영 환경 구축",
     "작업자 코칭 및 피드백 제공을 통한 팀원의 역량 향상과 성장 지원",
@@ -205776,7 +205779,7 @@
    "loc": "전국(서울, 경기, 인천, 부산, 울산, 대구, 충청, 전라, 경상)"
   },
   "greenhouse-coupang-8222444": {
-   "gist": "엔터프라이즈 환경의 IAM·인증·암호화 플랫폼을 설계하는 Staff Security Engineer(Authentication & Access) 역할입니다.",
+   "gist": "엔터프라이즈 환경의 IAM·인증·암호화 플랫폼을 설계하는 Staff Security Engineer(Authentication & Access)",
    "duties": [
     "IAM, 인증, 인가, 자격증명 관리, 암호화, 데이터 보호를 아우르는 보안 플랫폼 설계 및 확장",
     "OAuth 2.0, OIDC, Federation 기반 인증 체계 구축",
@@ -205801,7 +205804,7 @@
    "loc": ""
   },
   "greenhouse-coupang-7002081": {
-   "gist": "쿠팡 리테일(로켓배송) 사업의 브랜드 관리와 파트너 협상을 이끄는 리더 역할입니다.",
+   "gist": "쿠팡 리테일(로켓배송) 사업의 브랜드 관리와 파트너 협상을 이끄는 리더",
    "duties": [
     "특정 카테고리에 국한되지 않는 리테일 관련 다양한 비즈니스 운영",
     "전략적 비전 제시 및 내/외부 핵심 파트너와의 관계 구축",
@@ -205828,7 +205831,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8171509": {
-   "gist": "FC, Camp, Data Center의 엔터프라이즈 네트워크 인프라를 설계·배포·유지관리하는 Staff 네트워크 엔지니어(10년 이상) 역할입니다.",
+   "gist": "FC, Camp, Data Center의 엔터프라이즈 네트워크 인프라를 설계·배포·유지관리하는 Staff 네트워크 엔지니어(10년 이상)",
    "duties": [
     "FC, Camp, Data Center를 지원하는 엔터프라이즈 네트워크 인프라(LAN, WLAN, WAN, Network Security) 설계, 기획, 구축 및 유지 관리",
     "FC 설계 팀과 협력한 확장 가능하고 탄력적이며 비용 최적화된 네트워크 아키텍처 개발",
@@ -205887,7 +205890,7 @@
    "loc": "쿠팡 동탄1 물류센터 (인근 물류센터 출장필수)"
   },
   "greenhouse-coupang-8152191": {
-   "gist": "쿠페이 간편결제 서비스의 User Interface를 개발하는 쿠팡페이 Staff 프론트엔드 엔지니어(Rocket Pay) 역할입니다.",
+   "gist": "쿠페이 간편결제 서비스의 User Interface를 개발하는 쿠팡페이 Staff 프론트엔드 엔지니어(Rocket Pay)",
    "duties": [
     "Product Owner, UX Designer, SW Engineer와 협업하여 product 개발·운영",
     "시스템 디자인 리뷰 및 코드 리뷰 참여를 통한 팀 표준 준수 및 코드 품질 유지",
@@ -205944,7 +205947,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8410580": {
-   "gist": "쿠팡이츠 Product 프로젝트의 원활한 실행을 지원할 Global Instant Commerce PM팀 이츠 사업 운영 PM을 찾는 자리.",
+   "gist": "쿠팡이츠 Product 프로젝트의 원활한 실행을 지원할 Global Instant Commerce PM팀 이츠 사업 운영 PM",
    "duties": [
     "Coupang Eats의 Customer/Merchant/Delivery 전반에 걸친 Product 프로젝트의 Cross-functional 협업 및 조율",
     "GR, Legal, PR, Accounting 등 유관 조직과의 협업을 통해 프로젝트 추진에 필요한 검토 및 의사결정 지원",
@@ -205967,7 +205970,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8054705": {
-   "gist": "쿠팡페이의 신규 핀테크 프로덕트 UI를 개발할 Staff Front-end Engineer를 찾는 자리.",
+   "gist": "쿠팡페이의 신규 핀테크 프로덕트 UI를 개발할 Staff Front-end Engineer",
    "duties": [
     "Product Owner, UX Designer, SW Engineer와 협업하여 product 개발/운영",
     "시스템 디자인 리뷰 및 코드 리뷰 참여를 통한 팀 표준 및 코드 품질 유지",
@@ -206148,7 +206151,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8413325": {
-   "gist": "대규모 1P 리테일 상품 카탈로그의 품질 전략과 데이터 거버넌스를 총괄할 Director, Program Management(Retail Catalog Quality Excellence)를 찾는 자리.",
+   "gist": "대규모 1P 리테일 상품 카탈로그의 품질 전략과 데이터 거버넌스를 총괄할 Director, Program Management(Retail Catalog Quality Excellence)",
    "duties": [
     "핵심 상품 메타데이터(속성, 브랜드, 이미지, 타이틀, 카테고리 등)에 대한 품질 기준과 정책 수립",
     "Catalog Defect 정의와 품질 KPI/SLA 체계 설계 및 지속 가능한 데이터 거버넌스 프레임워크 구축·운영",
@@ -206217,7 +206220,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8416462": {
-   "gist": "Coupang Ads SMB Sales 조직에서 중소형 광고주를 배정받아 광고 컨설팅 및 비즈니스 성장을 지원할 신입 또는 영업 경력 2년 이하 인력을 찾는 공고.",
+   "gist": "Coupang Ads SMB Sales 조직에서 중소형 광고주를 배정받아 광고 컨설팅 및 비즈니스 성장을 지원할 신입 또는 영업 경력 2년 이하 인력",
    "duties": [
     "쿠팡에 입점한 여러 카테고리의 중소 규모 광고주들과의 지속적인 파트너십 유지 및 광고 투자 확대를 위한 영업 수행",
     "시스템 기반의 우선순위 로직에 따라 배정된 광고주 중 핵심 벤더를 관리하고 월·주·일 단위의 전략적 운영",
@@ -206261,7 +206264,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8175803": {
-   "gist": "쿠팡이츠 장보기·쇼핑(퀵커머스) 고객 경험을 리드하는 Staff 프로덕트 디자이너 역할입니다.",
+   "gist": "쿠팡이츠 장보기·쇼핑(퀵커머스) 고객 경험을 리드하는 Staff 프로덕트 디자이너",
    "duties": [
     "발견, 탐색, 구매, 주문 이후 경험, 성장 루프를 포함한 주요 고객 경험의 End-to-end 디자인 리드",
     "비즈니스 목표, 고객 니즈, 제품 인사이트를 명확한 UX 전략과 디자인 솔루션으로 전환",
@@ -206310,7 +206313,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8012236": {
-   "gist": "쿠팡 Ads Growth 팀에서 차세대 에이전틱 AI 광고 시스템의 아키텍처와 기술 방향성을 주도하는 Senior Staff Machine Learning Engineer 역할입니다.",
+   "gist": "쿠팡 Ads Growth 팀에서 차세대 에이전틱 AI 광고 시스템의 아키텍처와 기술 방향성을 주도하는 Senior Staff Machine Learning Engineer",
    "duties": [
     "LangGraph, ReAct 등을 활용한 멀티 에이전트 오케스트레이션, 도구 사용, 장단기 메모리, 자율 추론 파이프라인 등 대규모 Agentic AI 시스템 설계",
     "포스트 트레이닝 강화학습(RLHF, RLAIF, Reward Modeling)을 통한 광고주 성과 및 사용자 경험 최적화 모델 개발",
@@ -206410,7 +206413,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8260755": {
-   "gist": "쿠팡페이의 결제 데이터를 분석해 비즈니스 인사이트를 도출할 Staff Data Analyst를 찾는 자리.",
+   "gist": "쿠팡페이의 결제 데이터를 분석해 비즈니스 인사이트를 도출할 Staff Data Analyst",
    "duties": [
     "주요 결제 지표, 데이터마트 및 Tableau 대시보드 오너십을 통한 비즈니스·제품 성과 가시성 제공",
     "비즈니스 문제를 진단하는 체계적 심층 분석과 실행 가능한 권고안 도출",
@@ -206435,7 +206438,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8275777": {
-   "gist": "쿠팡풀필먼트서비스(CFS) Automation Maintenance팀에서 물류센터 내 컨베이어·오토소터 등 자동화 설비의 유지보수 및 예방보전을 담당할 기계/전기/제어 분야 경력 4년 이상 인력을 안산3센터에서 찾는 공고.",
+   "gist": "쿠팡풀필먼트서비스(CFS) Automation Maintenance팀에서 물류센터 내 컨베이어·오토소터 등 자동화 설비의 유지보수 및 예방보전을 담당할 기계/전기/제어 분야 경력 4년 이상 인력 (안산3센터)",
    "duties": [
     "물류센터 내 자동화 설비(컨베이어, 자동 분류기(오토소터), 자동 저장 시스템(OSR) 등)의 유지보수 및 예방보전 활동 수행",
     "MTBF(고장 간 평균 시간), MTTR(평균 수리 시간) 등 주요 설비 운영 지표 분석 및 관리",
@@ -206565,7 +206568,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8130045": {
-   "gist": "쿠팡 추천 시스템 전체 수명주기를 설계·개발하는 Staff 머신러닝 엔지니어(Search & Discovery) 역할입니다.",
+   "gist": "쿠팡 추천 시스템 전체 수명주기를 설계·개발하는 Staff 머신러닝 엔지니어(Search & Discovery)",
    "duties": [
     "쿠팡의 핵심 서비스인 Recommendation 서비스 오너십",
     "전사 여러 글로벌 팀과 협업하여 세계 최고 수준의 추천 시스템 공동 구축",
@@ -206677,7 +206680,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8076371": {
-   "gist": "쿠팡 핵심 커머스 페이지를 구동하는 백엔드 플랫폼의 Staff Back-End Engineer II 역할입니다.",
+   "gist": "쿠팡 핵심 커머스 페이지를 구동하는 백엔드 플랫폼의 Staff Back-End Engineer II",
    "duties": [
     "여러 팀에 걸친 프로젝트 리드 및 핵심 데이터 서빙 플랫폼의 기술 로드맵 정의",
     "명확한 경계, 강력한 계약, 포괄적인 테스트를 갖춘 시스템 설계로 깊은 아키텍처 문제 해결",
@@ -210178,7 +210181,7 @@
     "분기 실적 분석 및 컨센서스·증권사 리포트 모니터링, 주주 구성·지분 변동 분석"
    ],
    "quals": [
-    "학사 이상(경영·경제·회계·재무 등 상경계열)",
+    "학사 이상(경영·경제·회계·재무 등 상경계열 또는 이에 준하는 지식)",
     "상장사 IR, 증권사(리서치·IB·법인영업), 자산운용사 등 자본시장 관련 경력 10년 이하",
     "해외 기관투자자 대상 미팅·컨퍼런스콜을 단독 진행할 수 있는 영어 능력",
     "재무제표 이해 및 재무·실적 분석 역량"
@@ -211225,7 +211228,7 @@
    "loc": "서울시 영등포구 여의대로 108 파크원 NH금융타워"
   },
   "ninehire-cf9b63c0-ed2b-11": {
-   "gist": "PR팀에서 이탈리아 인플루언서 마케팅(PR)을 담당할 채용연계형 인턴사원을 뽑는다",
+   "gist": "PR팀에서 이탈리아 인플루언서 마케팅(PR)을 담당할 채용연계형 인턴사원",
    "duties": [
     "이탈리아 인플루언서 섭외 및 협업 진행(Instagram, TikTok, YouTube 등)",
     "인플루언서와의 협업 콘텐츠 가이드라인 기획",
@@ -211250,7 +211253,7 @@
    "loc": "잠실 롯데타워 36층, 에이피알 본사"
   },
   "ninehire-07b68540-ed1e-11": {
-   "gist": "해외영업지원팀에서 해외 B2B 출고 운영과 수출입 서류 보조를 담당할 채용연계형 인턴사원을 뽑는다",
+   "gist": "해외영업지원팀에서 해외 B2B 출고 운영과 수출입 서류 보조를 담당할 채용연계형 인턴사원",
    "duties": [
     "자사 브랜드 해외 B2B 출고 운영 보조(출고 스케줄 현황 정리, 출고 요청 접수 및 전달 등)",
     "해외 바이어 및 글로벌 거래처 커뮤니케이션 지원",
@@ -211272,7 +211275,7 @@
    "loc": "잠실 롯데타워 27층, 에이피알 본사"
   },
   "ninehire-ed3c06b0-ed1b-11": {
-   "gist": "해외영업지원팀에서 해외 B2B 출고 운영과 재고·통관 문서 관리를 담당할 경력사원을 뽑는다",
+   "gist": "해외영업지원팀에서 해외 B2B 출고 운영과 재고·통관 문서 관리를 담당할 경력사원",
    "duties": [
     "자사 브랜드 해외 B2B 출고 운영 지원(출고 스케줄 관리, 출고 요청 대응 등)",
     "해외 바이어 및 글로벌 거래처와의 커뮤니케이션 및 요청사항 대응",
@@ -211463,7 +211466,7 @@
    "loc": ""
   },
   "innocean-136057": {
-   "gist": "AI 솔루션의 개발 요구사항 구체화와 서비스 기획, QA 관리를 리드할 계약직(AI 솔루션 기획 Lead)을 뽑는다",
+   "gist": "AI 솔루션의 개발 요구사항 구체화와 서비스 기획, QA 관리를 리드할 계약직(AI 솔루션 기획 Lead)",
    "duties": [
     "솔루션 기획 리드: 개발 요구사항 구체화 및 우선순위 관리, 서비스 화면 및 워크플로우 설계",
     "유관부문 대응: IT 부서 및 외부 파트너사 커뮤니케이션, 정책 대응",
@@ -211489,7 +211492,7 @@
    "loc": "본사"
   },
   "innocean-136059": {
-   "gist": "글로벌/국내 웹사이트의 구축 기획과 화면/기능 상세 설계를 담당할 계약직(웹 플랫폼 구축 기획)을 뽑는다",
+   "gist": "글로벌/국내 웹사이트의 구축 기획과 화면/기능 상세 설계를 담당할 계약직(웹 플랫폼 구축 기획)",
    "duties": [
     "글로벌/국내 웹 사이트의 비즈니스 환경 분석 및 클라이언트 요구사항 분석·정리",
     "웹사이트 분석 및 방향성, 구축 기획",
@@ -211514,7 +211517,7 @@
    "loc": "본사"
   },
   "innocean-136063": {
-   "gist": "글로벌 웹사이트의 권역·마켓별 기획을 리드하고 화면/기능 기획을 총괄할 정규직(웹 플랫폼 기획 Lead)을 뽑는다",
+   "gist": "글로벌 웹사이트의 권역·마켓별 기획을 리드하고 화면/기능 기획을 총괄할 정규직(웹 플랫폼 기획 Lead)",
    "duties": [
     "글로벌 웹사이트의 HQ·권역·마켓별 비즈니스 환경과 현지 요구사항 분석·정리",
     "웹 서비스 화면/기능 기획: Figma 기반 와이어프레임 제작 및 사용자 플로우 문서화",
@@ -211564,7 +211567,7 @@
    "loc": ""
   },
   "greeting-oliveyoung-246820": {
-   "gist": "리테일미디어 광고주 온보딩과 광고 성과 데이터 리포팅을 담당할 광고 운영지원 계약직을 뽑는다",
+   "gist": "리테일미디어 광고주 온보딩과 광고 성과 데이터 리포팅을 담당할 광고 운영지원 계약직",
    "duties": [
     "리테일 미디어 광고주 온보딩 지원",
     "광고 성과 데이터 추출 및 리포팅",
@@ -211668,7 +211671,7 @@
    "loc": ""
   },
   "greeting-dalba-246804": {
-   "gist": "북미 또는 유럽 권역의 브랜드 마케팅 전략 수립부터 캠페인 실행까지 총괄할 Global Brand Marketing Team Leader 경력직을 뽑는다",
+   "gist": "북미 또는 유럽 권역의 브랜드 마케팅 전략 수립부터 캠페인 실행까지 총괄할 Global Brand Marketing Team Leader 경력직",
    "duties": [
     "북미 또는 유럽 권역의 중장기 브랜드 마케팅 전략 수립 및 핵심 마케팅 과제 도출",
     "시장별 브랜드 포지셔닝 및 핵심 메시지 구체화",
@@ -211693,7 +211696,7 @@
    "loc": ""
   },
   "greeting-dalba-235559": {
-   "gist": "인도네시아 시장에서 B2B 세일즈와 마케팅을 담당할 Indonesia Sales & Marketing Manager를 뽑는다",
+   "gist": "인도네시아 시장에서 B2B 세일즈와 마케팅을 담당할 Indonesia Sales & Marketing Manager",
    "duties": [
     "현지 B2B 파트너사와 협업하여 채널별 세일즈 및 성장 전략 관리",
     "해외 인허가 등록(BPOM) 및 수출 관련 업무 핸들링",
@@ -211714,7 +211717,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8418350": {
-   "gist": "배달 서비스의 주문·비용·라이더 수급 데이터를 분석해 지역·시간별 운영 성과를 개선할 주니어 배달 운영 최적화 담당자를 뽑는다",
+   "gist": "배달 서비스의 주문·비용·라이더 수급 데이터를 분석해 지역·시간별 운영 성과를 개선할 주니어 배달 운영 최적화 담당자",
    "duties": [
     "SQL 등을 활용해 주문·비용·운영 데이터 조회 및 정기 지표·분석 자료 준비",
     "기존 리포트와 대시보드 업데이트, 데이터 누락이나 이상 여부 점검",
@@ -211757,7 +211760,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8431889": {
-   "gist": "쿠팡플레이 내 캠페인 운영과 CRM 발송, 성과 리포팅을 담당할 그로스 마케팅 인턴(1년, 계약직)을 뽑는다",
+   "gist": "쿠팡플레에서 내 캠페인 운영과 CRM 발송, 성과 리포팅을 담당할 그로스 마케팅 인턴(1년, 계약직)",
    "duties": [
     "쿠팡/쿠팡이츠 내 쿠팡플레이 캠페인 운영(배너 타겟 세그먼트 설정, 카피 및 소재 A/B 테스트)",
     "CRM 채널 운영(타겟 대상 설정, 메시지 카피 작성, 발송 세팅 및 성과 확인)",
@@ -211823,7 +211826,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8432580": {
-   "gist": "수백만 SKU 규모의 1P 리테일 상품 카탈로그 품질 전략과 운영을 총괄할 Director, Program Management(Retail Catalog Quality Excellence)를 뽑는다",
+   "gist": "수백만 SKU 규모의 1P 리테일 상품 카탈로그 품질 전략과 운영을 총괄할 Director, Program Management(Retail Catalog Quality Excellence)",
    "duties": [
     "핵심 상품 메타데이터(속성, 브랜드, 이미지, 타이틀, 카테고리)의 품질 기준 및 정책 수립",
     "카탈로그 결함 정의, 품질 KPI/SLA 프레임워크 설계 및 데이터 거버넌스 구조 구축·운영",
@@ -211846,7 +211849,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8420025": {
-   "gist": "Fulfillment Center부터 Hub, Camp에 이르는 물류 네트워크를 설계·최적화할 물류 프로세스 디자인 및 운영 담당자(Logistics Design)를 뽑는다",
+   "gist": "Fulfillment Center부터 Hub, Camp에 이르는 물류 네트워크를 설계·최적화할 물류 프로세스 디자인 및 운영 담당자(Logistics Design)",
    "duties": [
     "물류 네트워크(FC, Hub, Subhub, Camp)를 설계·최적화하여 서비스 품질과 운영 효율 향상",
     "배송 서비스 및 네트워크 변경에 따른 물동량, 비용, 운영 영향도 분석 및 개선안 수립",
@@ -211871,7 +211874,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8433221": {
-   "gist": "Coupang Intelligent Cloud(CIC)의 컴플라이언스 실행을 주도할 Senior Principal, CIC Compliance(개인 전문가, IC)를 뽑는다",
+   "gist": "Coupang Intelligent Cloud(CIC)의 컴플라이언스 실행을 주도할 Senior Principal, CIC Compliance(개인 전문가, IC)",
    "duties": [
     "CIC Cloud 컴플라이언스 프레임워크 및 세부 통제 기준 수립·운영 지원",
     "고위험 영역 대상 컴플라이언스 리스크 평가, Gap Analysis 수행 및 시정조치 추적·검증",
@@ -220336,7 +220339,7 @@
    "loc": "서울 수서"
   },
   "greeting-oliveyoung-240192": {
-   "gist": "CJ올리브영 리테일 미디어 사업의 전략 수립과 P&L을 총괄할 사업관리/전략 리드(분석 기반 상거래 직무 8년 이상 경력)를 채용한다.",
+   "gist": "CJ올리브영 리테일 미디어 사업의 전략 수립과 P&L을 총괄할 사업관리/전략 리드(분석 기반 상거래 직무 8년 이상 경력)",
    "duties": [
     "리테일 미디어 중장기 전략 수립 및 연간·분기 목표 전환",
     "매출/비용/공헌이익 등 P&L 전 구간 관리 및 재무 모델·예측 구축",
@@ -220399,7 +220402,7 @@
    "loc": "본사"
   },
   "greenhouse-coupang-8455787": {
-   "gist": "쿠팡이 카탈로그 운영 데이터를 분석해 결함 원인 규명과 대시보드 구축을 담당할 비즈니스 분석가(경력 3년 이상)를 채용한다.",
+   "gist": "쿠팡에서 카탈로그 운영 데이터를 분석해 결함 원인 규명과 대시보드 구축을 담당할 비즈니스 분석가(경력 3년 이상)",
    "duties": [
     "SOP·시스템·교육·검수 데이터 통합 분석 및 품질/정확도 메트릭 도출",
     "결함(Defect) 근본 원인 분석 및 개선 임팩트 산출",
@@ -220424,7 +220427,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8179221": {
-   "gist": "쿠팡풀필먼트서비스가 양지5 FC에서 물류센터 자동화 설비의 보전·관리를 담당할 설비 보전 관리자(경력 4년 이상)를 채용한다.",
+   "gist": "쿠팡풀필먼트서비스에서 양지5 FC에서 물류센터 자동화 설비의 보전·관리를 담당할 설비 보전 관리자(경력 4년 이상)",
    "duties": [
     "물류센터 내 자동화 설비(컨베이어, 오토소터, OSR 등) 유지보수 및 예방보전",
     "MTBF/MTTR 등 설비 운영 지표 분석 및 관리",
@@ -220447,7 +220450,7 @@
    "loc": "양지5 FC : 경기도 용인시 처인구 양지면 양지리 920"
   },
   "greenhouse-coupang-8432357": {
-   "gist": "쿠팡페이가 임원 비서 업무와 국내외 출장·미팅 지원을 담당할 Executive Assistant(비서/어드민 경력 10년 이상)를 채용한다.",
+   "gist": "쿠팡페이에서 임원 비서 업무와 국내외 출장·미팅 지원을 담당할 Executive Assistant(비서/어드민 경력 10년 이상)",
    "duties": [
     "임원 어시스턴트 업무 및 스케줄 관리",
     "국내외 출장 업무 지원",
@@ -220464,7 +220467,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8107804": {
-   "gist": "쿠팡이 10배 규모 성장과 99.999% 가용성을 지원할 백엔드 서비스 및 클라우드 인프라를 설계할 Senior Back-end Engineer(경력 5년 이상)를 채용한다.",
+   "gist": "쿠팡에서 10배 규모 성장과 99.999% 가용성을 지원할 백엔드 서비스 및 클라우드 인프라를 설계할 Senior Back-end Engineer(경력 5년 이상)",
    "duties": [
     "고성능·고가용성·확장성을 갖춘 백엔드 서비스 설계, 구축 및 운영",
     "서브 밀리초 응답속도의 대용량 분산 시스템 및 API 아키텍처 설계",
@@ -220485,7 +220488,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8146685": {
-   "gist": "쿠팡 개발자 플랫폼 팀에서 내부 마이크로서비스 인프라를 설계할 Senior Back-end Engineer(최근 3년 이내 대규모 분산시스템 경력)를 채용한다.",
+   "gist": "쿠팡 개발자 플랫폼 팀에서 내부 마이크로서비스 인프라를 설계할 Senior Back-end Engineer(최근 3년 이내 대규모 분산시스템 경력)",
    "duties": [
     "워크로드 및 서비스 관리 인프라 설계",
     "핵심 인프라 구성요소 직접 개발(Hands-on)",
@@ -220511,7 +220514,7 @@
    "loc": ""
   },
   "greenhouse-coupang-8418448": {
-   "gist": "쿠팡애즈 Data Insights 팀에서 광고 성과 데이터를 분석해 광고주 인사이트를 제공할 Senior Data Analyst(경력 5년 이상)를 채용한다.",
+   "gist": "쿠팡애즈 Data Insights 팀에서 광고 성과 데이터를 분석해 광고주 인사이트를 제공할 Senior Data Analyst(경력 5년 이상)",
    "duties": [
     "광고·고객·커머스 데이터 분석을 통한 비즈니스 기회 및 성과개선 인사이트 도출",
     "광고 성과·전환 퍼널·고객 행동 분석 기반 문제 정의 및 원인 진단",
@@ -226284,7 +226287,7 @@
    "loc": "SK쉴더스 고객사(전국)"
   },
   "greeting-crscube-203527": {
-   "gist": "임상시험 EDC/IWRS 시스템 구축과 데이터 관리를 맡을 전공·경력 무관 신입 Data Manager(3개월 교육 제공)",
+   "gist": "임상시험 EDC/IWRS 시스템 구축과 데이터 관리를 맡을 전공·경력 무관 Data Manager(3개월 교육 제공)",
    "duties": [
     "EDC/IWRS 시스템 구축(set-up) 및 운영",
     "Data management — 임상시험 data review & cleaning, 관련 문서 작성 등"
@@ -240482,11 +240485,13 @@
    "loc": ""
   },
   "greenhouse-coupang-8461778": {
-   "gist": "Eats 사업의 AI 자동화를 위한 데이터 모델을 개발할 Staff Data Scientist (경력 7년 이상)",
+   "gist": "쿠팡이츠의 운영을 LLM·AI 에이전트·지능형 자동화로 바꿀 기회를 찾고 머신러닝 모델을 만들 Staff Data Scientist (경력 7년 이상)",
    "duties": [
-    "Eats AI & Automation 관련 데이터 모델 설계 및 개발",
-    "데이터 기반 의사결정 지원을 위한 분석 체계 구축",
-    "유관 팀과의 협업을 통한 모델 적용 및 성과 검증"
+    "LLM·AI 에이전트·지능형 자동화로 사업 운영을 바꿀 기회 발굴",
+    "예측·최적화·의사결정을 위한 머신러닝 모델 설계·구축·배포",
+    "AI 코딩 에이전트와 최신 개발 도구를 활용한 빠른 시제품 제작과 제품화",
+    "사업 문제를 기술 해법으로 옮기고 측정 가능한 성과 책임",
+    "기술 리더십 발휘와 다른 데이터 사이언티스트 멘토링"
    ],
    "quals": [
     "데이터사이언스·머신러닝 또는 관련 분야 경력 7년 이상",
@@ -250059,7 +250064,10 @@
     "차량 시스템 아키텍처 및 제어기 연동 구조에 대한 높은 이해도",
     "POWER, 공조, 편의, 진단, OTA 등 차량 시스템 기능에 대한 개발 또는 검증 경험",
     "Python/C++ 등 프로그래밍 언어 기반 SW 아키텍처 설계 및 개발 역량",
-    "CAN, LIN, Ethernet 등 차량 네트워크 이해 및 CANoe, CAPL 등 활용 경험"
+    "CAN, LIN, Ethernet 등 차량 네트워크 이해 및 CANoe, CAPL 등 활용 경험",
+    "Kiosk·Simulator·HIL 등 벤치 평가 환경을 설계·개발한 경험",
+    "하드웨어·소프트웨어 연동과 장비 제어 인터페이스 개발 경험",
+    "Linux 환경과 Git 사용 경험"
    ],
    "prefs": [
     "Test Framework, SDK, API 및 공통 Library 설계·개발 경험",
@@ -252317,7 +252325,7 @@
    "loc": "라이드플럭스 서울 당산 오피스(서울특별시 영등포구 당산로41길 11)"
   },
   "ashby-42dot-f2e7724d-e696-4651-8a27-03bcc5e89cc5": {
-   "gist": "자율주행 Ground Truth 생성을 위한 Auto-labeling 및 Driving Foundation Model을 개발할 컴퓨터비전/로보틱스 석사 이상 연구개발 인재",
+   "gist": "자율주행 Ground Truth 생성을 위한 Auto-labeling 및 Driving Foundation Model을 개발할 연구개발자 (컴퓨터비전·로보틱스 석사 이상 또는 이에 준하는 역량)",
    "duties": [
     "Multi-Camera, LiDAR, Temporal 정보를 활용한 Sensor Fusion 및 Auto-labeling 모델 개발",
     "3D Semantic Occupancy, Depth, 3D Object Detection, Motion Prediction 등 다양한 자율주행 Task의 Ground Truth 생성 기술 개발",
@@ -264195,10 +264203,10 @@
    "duties": [
     "대규모 데이터셋 분석을 통해 R&D 의사결정·전략에 영향을 주는 심층 분석 수행",
     "Moloco의 복잡한 ML·입찰 시스템 개선을 위한 신호 추출과 실행 가능한 인사이트 도출",
-    "제품 성과 개선을 위한 올바른 지표 구축"
+    "광고 캠페인 상태와 제품 성과를 재는 지표 체계 구축"
    ],
    "quals": [
-    "컴퓨터공학·수학 등 관련 고급학위 또는 시장가격 최적화/ML 시스템 산업 경험",
+    "컴퓨터공학·수학 등 관련 분야 석사 이상 학위 또는 시장가격 최적화/ML 시스템 산업 경험",
     "엔지니어링 또는 응용과학 경력 4년 이상",
     "영어 프레젠테이션·보고서 작성 역량과 신기술 빠른 습득 능력"
    ],
@@ -265869,7 +265877,7 @@
     "초급 실무 또는 2~3년 검증 가능한 업무·인턴·프로젝트·운영 경험",
     "SOP·체크리스트·작업흐름·근무일지 등 사용 경험",
     "고객서비스·IT서비스데스크·NOC·시설운영·비상대응 등 절차 기반 환경의 사고분류·에스컬레이션 경험",
-    "SQL/Python 등 데이터분석 도구 경험"
+    "새로운 SOP를 빠르게 이해하고 핵심 정보와 품질 문제를 찾아 정해진 시한 안에 구조화된 업무를 마치는 능력"
    ],
    "loc": "Taoyuan, Taiwan"
   },
@@ -269491,22 +269499,22 @@
    "gist": "생성형 AI와 LLM을 핵심 지능으로 삼는 완전히 새로운 AI-네이티브 애플리케이션을 설계할 Senior Staff II, AI Engineer (Search, L7-2)",
    "duties": [
     "생성형 AI·LLM 중심의 새로운 엔드투엔드 애플리케이션의 전체 수명주기 설계·아키텍처·오너십",
-    "벡터DB·고처리량 추론·실시간 데이터파이프라인을 포함한 프로덕션 AI 인프라 개발·관리",
-    "쿠팡의 상품카탈로그·사용자이력·운영지식베이스에 근거한 강력한 RAG 프레임워크 개발·유지",
+    "벡터 DB, 고처리량 추론, 실시간 데이터 파이프라인을 포함한 프로덕션 AI 인프라 개발·관리",
+    "쿠팡의 상품 카탈로그·사용자 이력·운영 지식 베이스에 근거한 강력한 RAG 프레임워크 개발·유지",
     "고급 프롬프트 엔지니어링·에이전틱 설계·복잡한 LLM 체인 구현으로 안정적인 지능형 서비스 구축",
     "모델 비결정성 관리를 위한 AI 신뢰성·모니터링·안전성 확보, 환각 최소화 및 대규모 비용효율 최적화",
     "새로운 AI 역량을 빠르게 프로토타이핑·프로덕션화해 혁신 추진"
    ],
    "quals": [
     "소프트웨어 엔지니어링 경력 3년 이상, 탄탄한 코딩력과 코드리뷰 능력, LLM·생성형 AI 시스템 및 생산성 툴 심화 전문성",
-    "강한 제품주도 엔지니어링 마인드로 최신 AI 연구와 실용적 사용자 중심 제품기능을 연결하는 능력",
+    "강한 제품 중심의 엔지니어링 마인드로 최신 AI 연구와 실용적 사용자 중심 제품기능을 연결하는 능력",
     "생성형 AI 에이전트·대화형 인터페이스, RAG 파이프라인, 도메인특화 LLM 파인튜닝/최적화, AI기반 자동화/워크플로 시스템 등 엔드투엔드 AI 애플리케이션 오너십 경험",
-    "AI-우선 제품을 콘셉트부터 프로덕션까지 끌어올려 측정 가능한 개선을 이끈 실적",
+    "AI를 중심에 둔 제품을 콘셉트부터 프로덕션까지 끌어올려 측정 가능한 개선을 이끈 실적",
     "프롬프트엔지니어링·LLM 오케스트레이션 프레임워크(LangChain, LlamaIndex 등), 벡터DB·시맨틱검색 아키텍처, 비결정적 AI모델의 확장 가능한 MLOps에 대한 깊은 기술이해"
    ],
    "prefs": [
     "고트래픽 대규모 소비자 AI 환경(LLM 기반 어시스턴트·검색/추천시스템·생성형 콘텐츠 플랫폼) 경험",
-    "크로스펑셔널 AI 연구·제품엔지니어링팀 리드 또는 기여 경험",
+    "여러 부서가 함께하는 AI 연구·제품 엔지니어링 팀 리드 또는 기여 경험",
     "0→1 생성형 AI 제품 구축·런칭 또는 기존 복잡한 제품에 LLM 통합 경험",
     "빠르게 확장하는 테크기업에서 비결정적 시스템 배포의 어려움에 대한 깊은 이해",
     "이커머스 검색 분야 경험"

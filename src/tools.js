@@ -48,6 +48,9 @@ const TOOLS = [
   ['github', /github|깃허브/i], ['gitlab', /gitlab/i], ['jenkins', /jenkins|젠킨스/i], ['grafana', /grafana|그라파나/i], ['prometheus', /prometheus|프로메테우스/i], ['datadog', /datadog|데이터독/i], ['splunk', /splunk|스플렁크/i], ['hadoop', /hadoop|하둡/i], ['hive', /\bhive\b/i], ['databricks', /databricks|데이터브릭스/i], ['dbt', /\bdbt\b/], ['mlflow', /mlflow/i], ['kubeflow', /kubeflow/i],
   ['langchain', /langchain|랭체인/i], ['langgraph', /langgraph/i], ['opencv', /opencv/i], ['tensorrt', /tensorrt/i], ['ros2', /\bROS\s*2\b/i], ['gazebo', /\bgazebo\b/i], ['yocto', /\byocto\b/i], ['rtos', /rtos/i], ['qt', /\bQt\b/], ['mfc', /\bMFC\b/], ['wpf', /\bWPF\b/i], ['jsp', /\bJSP\b/i], ['전자정부', /전자정부\s*(?:표준)?\s*프레임|e-?gov\s*frame/i], ['mybatis', /mybatis/i], ['nestjs', /nest\.?js/i],
   ['svelte', /svelte/i], ['angular', /angular/i], ['jquery', /jquery/i], ['three.js', /three\.?js/i], ['webgl', /webgl/i], ['compose', /jetpack\s*compose/i], ['hmi', /\bHMI\b/], ['scada', /\bSCADA\b/i], ['plc', /\bPLC\b/], ['siem', /\bSIEM\b/], ['edr', /\bEDR\b/], ['방화벽', /방화벽|firewall/i], ['hubspot', /hubspot|허브스팟/i], ['amplitude', /\bamplitude\b|앰플리튜드/i], ['braze', /\bbraze\b|브레이즈/i], ['appsflyer', /apps\s*flyer|앱스플라이어/i],
+  /* 여덟째 점검 */
+  ['argocd', /argo\s*-?cd/i], ['helm', /\bhelm\b/i], ['istio', /\bistio\b/i], ['cisco', /\bcisco\b|시스코/i], ['oauth', /\boauth/i], ['ethercat', /ethercat/i], ['modbus', /modbus/i], ['stm32', /stm32/i], ['hspice', /\b(?:H|LT|P)-?spice\b/i],
+  ['기능사', /(?<!생산\s?)기능사(?!원|양)/], ['건축사', /건축사(?!업|무소|사무소)/], ['학력제한없음', /학력\s*(?:[·,/]?\s*전공\s*)?무관|학력\s*제한\s*없/],
   /* 일곱째 점검 */
   ['대졸', /(?<!초|문)대졸|(?<!전문)학사|4년제|bachelor/i], ['iso9001', /ISO\s*-?9001/i], ['iso13485', /ISO\s*-?13485/i], ['iso14001', /ISO\s*-?14001/i], ['iso45001', /ISO\s*-?45001/i], ['6시그마', /6\s*시그마|식스\s*시그마|six\s*sigma|6\s*sigma/i], ['화학분석기사', /화학분석\s*기사/], ['abap', /\bABAP\b/i], ['컴파일러', /컴파일러|\bcompilers?\b/i], ['fastapi', /fast\s?api/i],
   /* 여섯째 점검 */

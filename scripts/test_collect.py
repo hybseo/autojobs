@@ -489,6 +489,19 @@ class Audit(unittest.TestCase):
         self.assertEqual(stale_summaries.unglue(s, job), 1)
         self.assertEqual(s["duties"], ["대화씬 제작 툴 관련 시스템 기획", "행사 운영 지원"])
 
+    def test_plain_gist(self):
+        """한 줄 요약은 「…할 누구」로 끝납니다. 「찾는 자리」·「채용한다」·「업무입니다」는 뗍니다."""
+        g = stale_summaries.plain_gist
+        self.assertEqual(g("앱을 개발할 iOS 개발자를 찾는 자리."), "앱을 개발할 iOS 개발자")
+        self.assertEqual(g("소셜 마케팅을 총괄할 마케터를 찾는 자리 (경력 8년 이상)."), "소셜 마케팅을 총괄할 마케터 (경력 8년 이상)")
+        self.assertEqual(g("현장 운영을 총괄할 Area Manager(경력 3년 이상)를 천안3센터에서 찾는 공고."), "현장 운영을 총괄할 Area Manager(경력 3년 이상) (천안3센터)")
+        self.assertEqual(g("쿠팡이 데이터를 분석할 분석가(경력 3년 이상)를 채용한다.", "쿠팡"), "쿠팡에서 데이터를 분석할 분석가(경력 3년 이상)")
+        self.assertEqual(g("KLA 코리아가 장비를 맡을 엔지니어를 채용한다.", "KLA 코리아"), "KLA 코리아에서 장비를 맡을 엔지니어")
+        self.assertEqual(g("고객 경험을 디자인하는 디자이너 업무입니다."), "고객 경험을 디자인하는 디자이너")
+        self.assertEqual(g("운영 절차를 개선하는 업무입니다."), "운영 절차를 개선하는 업무")
+        for same in ("서버를 개발할 백엔드 개발자", "설비관리와 설비보전 두 부문을 동시에 뽑습니다", "재무 전문가로 육성하는 프로그램"):
+            self.assertEqual(g(same), same)
+
     def test_reviewed_dropped(self):
         """읽고 적은 값은 그때의 본문·제목에만 맞습니다. 바뀌면 지우고, 회사 이름만 남깁니다."""
         mark = stale_summaries.title_mark
