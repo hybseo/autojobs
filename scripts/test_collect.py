@@ -16,6 +16,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 import urllib.error
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -290,6 +291,37 @@ class Place(unittest.TestCase):
         ):
             self.assertEqual(final(*args), want, args)
         self.assertEqual(normalize_location("경기 광주"), "경기 광주")
+
+    def test_abroad(self):
+        """해외 근무 공고의 근무지 (2027-01-01)."""
+        import abroad
+        from loc_normalize import normalize_location as norm
+        for raw in ("Taipei, Taiwan", "Taichung", "Seattle, Washington, United States", "Warsaw, Poland",
+                    "Xiamen, 중국", "United States", "Singapore; Singapore, Singapore", "싱가포르"):
+            self.assertEqual(norm(raw), "해외", raw)
+            self.assertEqual(norm(abroad.place(raw)), "해외", raw)
+        self.assertEqual(norm(abroad.place("처음 보는 도시")), "해외")
+        for raw in ("", "Remote", "원격"):                      # 나라를 모르면 단정하지 않습니다
+            self.assertEqual(norm(abroad.place(raw)), "", raw)
+        for raw, want in (("분당·대만 신주", "경기 성남"), ("서울 본사", "서울"), ("Seoul, South Korea", "서울"),
+                          ("미표기 (본문에 담당 시장이 대만이라고만 적혀 있습니다)", "")):
+            self.assertEqual(norm(raw), want, raw)
+        self.assertEqual(abroad.body("Tokyo, Japan", "<p>a</p>"), "<p>근무지: Tokyo, Japan</p>\n<p>a</p>")
+        self.assertEqual(abroad.body("Tokyo, Japan", ""), "")
+
+    def test_abroad_greenhouse(self):
+        """켠 회사만 해외 공고가 들어오고, 쿠팡의 시험용 공고는 늘 빠집니다."""
+        from adapters import greenhouse as g
+        row = lambda i, loc: {"id": i, "title": "t", "location": {"name": loc}, "content": "<p>" + "본문" * 40 + "</p>"}
+        rows = [row(1, "Seoul, South Korea"), row(2, "Taipei, Taiwan"), row(3, "z-Test & Templates Only"), row(4, "")]
+        co = {"name": "가", "slug": "a", "code": "a"}
+        with mock.patch.object(g, "_get", lambda url: {"jobs": [dict(r) for r in rows]}):
+            self.assertEqual([j["id"] for j in g.fetch(co)], ["greenhouse-a-1"])
+            got = g.fetch({**co, "overseas": True})
+        self.assertEqual([(j["id"][-1], j["location"]) for j in got],
+                         [("1", "Seoul, South Korea"), ("2", "해외 Taipei, Taiwan"), ("4", "")])
+        self.assertNotIn("근무지:", got[0]["description"])
+        self.assertTrue(got[1]["description"].startswith("<p>근무지: Taipei, Taiwan</p>"))
 
 
 class Net(unittest.TestCase):

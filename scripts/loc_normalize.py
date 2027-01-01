@@ -172,6 +172,25 @@ OVERSEAS = re.compile(
     r"tatabanya|arabia|멕시코|mexico|베트남|영국|\buk\b",
     re.I)
 
+# 2027-01-01: 해외 공고를 담기 시작하면서 나라 이름을 채웠습니다. 전에는
+# 「Seattle, United States」·「Warsaw, Poland」·「Taipei, Taiwan」이 비워졌습니다.
+# 도시는 그날 실제로 본 것만 적었습니다(쿠팡·몰로코·42dot·베어로보틱스·하이브).
+#
+# 위의 것과 나눈 까닭: 국내 지명이 함께 있으면(「분당·대만 신주」) 전처럼 국내로 두고,
+# 「미표기 (본문에 담당 시장이 대만이라고만 …)」 같은 설명에는 쓰지 않습니다.
+OVERSEAS_MORE = re.compile(
+    r"united states|united kingdom|\bchina\b|taiwan|poland|germany|france|ireland|australia|"
+    r"brazil|thailand|philippines|hungary|netherlands|spain|italy|turkey|switzerland|sweden|"
+    r"대만|폴란드|독일|프랑스|아일랜드|호주|브라질|태국|필리핀|헝가리|네덜란드|스페인|이탈리아|튀르키예|"
+    r"터키|스위스|스웨덴|체코|슬로바키아|싱가포르|홍콩|말레이시아|캐나다|사우디|아랍에미리트|"
+    r"seattle|mountain view|menlo park|sunnyvale|redwood city|riverside|washington dc|new york|"
+    r"taipei|taoyuan|taichung|shanghai|beijing|xiamen|warsaw|dublin|sydney|"
+    r"hanoi|ho chi minh|hai phong|bengaluru|hyderabad|mumbai|osaka|fukuoka|aichi",
+    re.I)
+
+# 요약이 근무지를 못 찾았을 때 적는 말.
+NOT_STATED = re.compile(r"\s*(미표기|미기재|미공개)")
+
 # ── 5. 시·도를 못 정하는 말 — 추측하지 않고 비웁니다 ─────────
 AMBIGUOUS = re.compile(
     r"(gyeongsang|chungcheong|충청|경상|수도권|전국|＊?전국\(다지역\)|글로벌|코리아|"
@@ -278,6 +297,9 @@ def normalize_location(loc):
         return m.group(1) if m.group(1) in METRO else f"{m.group(1)} {m.group(2)}"
 
     if OVERSEAS.search(v):
+        return "해외"
+    if OVERSEAS_MORE.search(v) and not _hits(v) and not NOT_STATED.match(v) \
+            and not re.search(r"한국|국내|korea", v, re.I):
         return "해외"
     # 회사가 「전국」이라고 적은 것은 모르는 것이 아니라 정해진 근무지입니다
     # (2026-12-26). 화면은 12월 16일부터 「전국·복수」로 묶어 보여 주고 있습니다.

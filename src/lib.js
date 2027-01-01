@@ -1288,16 +1288,16 @@ export const SCHEMA_MIN = 150;
  * 목록에는 그대로 나옵니다.
  */
 const COUNTRY = [
-  ['US', /미국|\bUSA?\b|,\s*(CA|TX|AZ|MI|NY|CT)\b|Detroit|New York/],
+  ['US', /미국|United States|\bUSA?\b|,\s*(CA|TX|AZ|MI|NY|CT)\b|Detroit|New York/],
   ['VN', /베트남|viet ?nam|하노이|호치민/i], ['JP', /일본|도쿄|오사카|\bjapan\b|\btokyo\b/i],
   ['CN', /중국|북경|베이징|상해|상하이|광저우|\bchina\b/i], ['HU', /헝가리|hungary/i],
   ['ID', /인도네시아|indonesia/i], ['IN', /인도(?!네시아)|\bindia\b/i],
   ['SG', /싱가포르|singapore/i], ['HK', /홍콩|hong ?kong/i], ['TW', /대만|타이완|타이난|taiwan/i],
-  ['GB', /영국|런던|\bUK\b/], ['MY', /말레이시아|malaysia/i], ['MX', /멕시코|mexico/i],
+  ['GB', /영국|United Kingdom|런던|\bUK\b/], ['MY', /말레이시아|malaysia/i], ['MX', /멕시코|mexico/i],
   ['CA', /캐나다|canada|\(QC\)/i], ['DE', /독일|germany/i], ['PL', /폴란드|poland/i],
   ['CZ', /체코|czech/i], ['SK', /슬로바키아|slovakia/i], ['TH', /태국|thailand/i],
   ['PH', /필리핀|philippines/i], ['FR', /프랑스|france/i], ['TR', /튀르키예|터키|turkey/i],
-  ['BR', /브라질|brazil/i], ['AE', /아랍에미리트|두바이|\bUAE\b/], ['SA', /사우디/],
+  ['IE', /아일랜드|ireland/i], ['BR', /브라질|brazil/i], ['AE', /아랍에미리트|두바이|\bUAE\b/], ['SA', /사우디/],
   ['AU', /호주|australia/i], ['IQ', /이라크/], ['CL', /칠레/],
 ];
 const DOMESTIC = /서울|부산|대구|인천|광주(?!우)|대전|울산|세종|경기|강원|충[북남청]|전[북남라]|경[북남상]|제주|분당|판교|수원|안성|아산|천안|국내|본사|한국|korea|\bKOR\b/i;

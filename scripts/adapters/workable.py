@@ -77,6 +77,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import abroad
 import net
 
 API = "https://apply.workable.com/api/v3/accounts/{}/jobs"
@@ -244,6 +245,11 @@ def fetch(company):
         # 본문이 이미지뿐이면 세부 직무를 읽을 수 없습니다. 원문으로 보냅니다.
         image_only = len(text) < 50 and "<img" in raw.lower()
 
+        loc = _location(x)
+        if not _is_korea(x):
+            full = ", ".join(v for v in (loc, str((x.get("location") or {}).get("country") or "").strip()) if v)
+            raw, loc = abroad.body(full, raw), abroad.place(full)
+
         # 정규직이 아니면 제목에 표시합니다.
         title = (x.get("title") or "").strip()
         emp = EMPLOYMENT.get((x.get("type") or "").lower(), "")
@@ -256,7 +262,7 @@ def fetch(company):
             "company": name,
             "companySlug": slug,
             "title": title,
-            "location": _location(x),
+            "location": loc,
             # Workable 은 신입/경력을 구분해 주지 않습니다. 지어내지 않습니다.
             "career": "무관",
             "postedAt": _date(x.get("published")),
