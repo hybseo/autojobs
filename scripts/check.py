@@ -41,6 +41,8 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+import stale_summaries
+
 ROOT = Path(__file__).resolve().parent.parent
 JOBS = ROOT / "src" / "data" / "jobs.json"
 COMPANIES = ROOT / "src" / "data" / "companies.json"
@@ -315,8 +317,7 @@ def check_pages():
     # 검사 대상에서 뺍니다. 예전 기준(본문 50자 이상)으로 고르면 페이지가 없는
     # 공고를 골라 거짓 실패가 납니다 (2026-11-06 hlcompany-132252).
     try:
-        sums = (json.loads((ROOT / "src" / "data" / "summaries.json")
-                           .read_text(encoding="utf-8")).get("summaries") or {})
+        sums = stale_summaries.read_summaries()
     except Exception:
         sums = {}
 

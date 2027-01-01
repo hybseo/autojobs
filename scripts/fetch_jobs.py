@@ -634,6 +634,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adapters  # noqa: E402
 import net  # noqa: E402
 from loc_normalize import normalize_location, UNSET
+import body_deadline  # noqa: E402
 import slim_body  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1051,6 +1052,10 @@ def main():
             got = [j for j in got if not dropped(j)]
             for j in cut:
                 print(f"      · 제외: {str(j.get('title') or '')[:40]}")
+        # 회사 이름의 띄어쓰기를 맞춥니다. 「HL 디앤아이한라」·「HL디앤아이한라」가
+        # 기업 수에 두 곳으로 세어지고 기업 페이지 이름도 갈렸습니다 (2027-01-01).
+        for j in got:
+            j["company"] = re.sub(r"^HL\s+(?=디앤아이)", "HL", " ".join(str(j.get("company") or "").split()))
         # 근무지 칸에 회사 이름이 들어온 것을 정리합니다.
         fixed = 0
         for j in got:
@@ -1117,6 +1122,9 @@ def main():
         sums = json.loads(
             (ROOT / "src" / "data" / "summaries.json").read_text(encoding="utf-8")
         ).get("summaries") or {}
+        waiting = ROOT / "src" / "data" / "summaries-old.json"      # 새 요약을 기다리는 공고의 옛 요약
+        if waiting.exists():
+            sums = {**(json.loads(waiting.read_text(encoding="utf-8")).get("old") or {}), **sums}
     except Exception as e:                      # 요약 파일이 없어도 수집은 계속합니다
         sums = {}
         print(f"  · 요약 파일을 못 읽어 근무지 보완을 건너뜁니다 ({e})")
@@ -1126,6 +1134,11 @@ def main():
     # 보관 공고까지 합친 다음에 날짜를 찍습니다. 보관 공고도 상세 페이지가
     # 남아 구조화 데이터가 들어가므로 firstSeenAt 이 있어야 합니다.
     jobs = stamp_first_seen(jobs, previous, load_first_seen_seed(), today.isoformat())
+
+    # 마감일 칸이 없는 채용 시스템은 본문에 적힌 마감일을 읽습니다 (2027-01-01 전체 검수).
+    dated = body_deadline.fill(jobs)
+    if dated:
+        print(f"  · 마감일을 본문에서 읽어 채움 {len(dated)}건")
 
     # 고용형태(employment)는 저장하지 않습니다 (2026-11-02 대표님 지시).
     #
@@ -1160,10 +1173,14 @@ def main():
         if str(j.get("location") or "").strip() not in ("", UNSET):
             continue
         raw = (sums.get(j["id"]) or {}).get("loc")
-        if not raw:
-            continue
-        got = normalize_location(raw)
-        if got and got != UNSET:
+        got = normalize_location(raw) if raw else ""
+        got = "" if got == UNSET else got
+        # 요약을 다시 만들면 근무지를 안 적거나 덜 자세히 적을 때가 있습니다 (2027-01-01).
+        # 그때는 지난 회차의 근무지를 그대로 둡니다. 「충남 서산」이 빈칸이 되지 않게 합니다.
+        last = str((prev_by_id.get(j["id"]) or {}).get("location") or "").strip()
+        if last and last != UNSET and (not got or last.startswith(got + " ")):
+            got = last
+        if got:
             j["location"] = got
             from_summary += 1
     if from_summary:

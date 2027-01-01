@@ -4,7 +4,7 @@ import { viewCompanies } from '../../v2/views.js';
 import Base from '../../layouts/Base.astro';
 import {
   companyPages, openJobs, closedJobs, isRecentlyClosed,
-  COLLECTED_AT, industriesOf, industrySlug,
+  COLLECTED_AT, isNewToday, industriesOf, industrySlug,
 } from '../../lib.js';
 
 /*
@@ -31,7 +31,7 @@ const closedBy = {};
 const indBy = {};
 for (const j of open) {
   openBy[j.companySlug] = (openBy[j.companySlug] || 0) + 1;
-  if ((j.firstSeenAt || '').slice(0, 10) === COLLECTED_AT) {
+  if (isNewToday(j)) {
     freshBy[j.companySlug] = (freshBy[j.companySlug] || 0) + 1;
   }
   if (!indBy[j.companySlug]) indBy[j.companySlug] = industriesOf(j);
@@ -98,7 +98,7 @@ const html = viewCompanies(D);
     for (const r of all) {
       const hay = r.dataset.n || '';
       /* 그룹 한 줄로 묶인 계열사도 이름으로 찾습니다. 「이름=한글 이름들」 꼴 (src/v2/data.js afNames). */
-      const own = hit([hay], []);
+      const own = hit([hay], [], '', (r.dataset.ind || '').split('|'));
       const af = own || !r.dataset.af ? '' : (r.dataset.af.split('|').find((x) => hit([x], [])) || '').split('=')[0];
       const ok = (!ind || (r.dataset.ind || '').split('|').includes(ind)) && (own || Boolean(af));
       let note = r.querySelector('.af');

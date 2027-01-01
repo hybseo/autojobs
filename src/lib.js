@@ -1,9 +1,12 @@
-import { MANY, addressRegion, placeLabel, placeOf, regionsOf, spotsOf, stated } from './place.js';
+import { MANY, addressRegion, placeLabel, placeOf, regionsOf, spotsOf, stated, withAbroad } from './place.js';
+import { abroadLabel, abroadOf, abroadWords } from './abroad.js';
 import { searchAlias } from './search.js';
+import { betterOf, dupKeys } from './dup.js';
 export { addressRegion, placeLabel, stated };
 import raw from './data/jobs.json';
 import registry from './data/companies.json';
-import summaryDoc from './data/summaries.json';
+import summaryNow from './data/summaries.json';
+import summaryOld from './data/summaries-old.json';
 import tagDoc from './data/job-tags.json';
 import scanDoc from './data/scans.json';
 import { TAGS, TAG_TOP } from './tags.js';
@@ -20,19 +23,16 @@ export const COLLECTED_AT = raw.collectedAt;
  * ② 요약이 있는 것 ③ 먼저 본 것 순으로 고릅니다. 빠진 번호의 주소는
  * scripts/build_redirects.mjs 가 남은 공고로 넘겨보냅니다(같은 규칙). 원문 주소가
  * 다르면 회사가 따로 올린 공고이므로(토스 「HR Coordinator」 2건 등) 그대로 둡니다.
+ * 카카오 사이트에 한 번 더 걸린 계열사 공고도 여기서 합칩니다. 규칙은 src/dup.js 에 있습니다.
  */
-export const dupKey = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
-const keepRank = (j) => [j.goneAt ? 1 : 0, (summaryDoc.summaries || {})[j.id] ? 0 : 1, j.firstSeenAt || '9999', j.id.length, j.id];
-const better = (a, b) => {
-  const x = keepRank(a); const y = keepRank(b);
-  for (let i = 0; i < x.length; i += 1) if (x[i] !== y[i]) return x[i] < y[i] ? a : b;
-  return a;
-};
+/* 회사가 고친 공고는 요약을 다시 만듭니다. 새 요약이 들어올 때까지 옛 요약을 보여 줍니다 (scripts/stale_summaries.py). */
+const summaryDoc = { summaries: { ...(summaryOld.old || {}), ...(summaryNow.summaries || {}) } };
+const dupKey = dupKeys(raw.jobs);
 const KEEPER = new Map();
 for (const j of raw.jobs) {
   const k = dupKey(j);
   const cur = KEEPER.get(k);
-  KEEPER.set(k, cur ? better(cur, j) : j);
+  KEEPER.set(k, cur ? betterOf(cur, j, (x) => Boolean(summaryDoc.summaries[x.id])) : j);
 }
 export const JOBS = raw.jobs.filter((j) => KEEPER.get(dupKey(j)) === j);
 
@@ -156,6 +156,13 @@ export const isRecentlyClosed = (j) => {
   const gone = (TODAY - parseDate(end)) / day;
   return gone >= (off ? 0 : 1) && gone <= KEEP_DAYS;
 };
+
+/* 서치잡에 처음 들어올 때 이미 회사가 올린 지 30일이 넘은 공고. 새 공고로 치지 않습니다.
+   게시일을 모르는 공고는 그대로 새 공고입니다. (src/v2/data.js 에서 옮겨 왔습니다 · 2027-01-01) */
+export const isOldPost = (j) =>
+  Date.parse((j.firstSeenAt || '').slice(0, 10)) - Date.parse((j.postedAt || '').slice(0, 10)) > 30 * 86400000;
+/* 오늘 신규. 「오늘 +N」·「오늘 신규」는 모두 이것으로 셉니다. */
+export const isNewToday = (j) => (j.firstSeenAt || '').slice(0, 10) === COLLECTED_AT && !isOldPost(j);
 
 /** 남은 일수. 마감일이 없으면 Infinity 입니다. 정렬에 쓸 때 주의하세요. */
 export const daysLeft = (j) =>
@@ -806,7 +813,11 @@ export const hasDetail = (j) => !!summaryOf(j);
  */
 export const jobPlace = (j) => placeOf(j, SUMMARIES[j.id]);
 /* 검색용 동네 이름 — 요약의 근무지 칸에 적힌 지명만 (src/place.js spotsOf). */
-export const jobSpots = (j) => spotsOf(j, SUMMARIES[j.id]);
+export const jobSpots = (j) => [spotsOf(j, SUMMARIES[j.id]), abroadWords(jobAbroad(j))].filter(Boolean).join(' ');
+/* 해외 근무지의 나라·도시 (src/abroad.js). 국내 공고는 빈 배열입니다. */
+export const jobAbroad = (j) => abroadOf(jobPlace(j), stated((SUMMARIES[j.id] || {}).loc), j.title);
+/* 화면에 적는 근무지. 「해외(대만 타이베이)」 */
+export const jobPlaceText = (j) => withAbroad(jobPlace(j), abroadLabel(jobAbroad(j)));
 
 /*
  * 보관만 하는 페이지 (2026-11-02 대표님 지시: 「기존대로 남기고 외부에서는
@@ -1289,19 +1300,6 @@ export const SCHEMA_MIN = 150;
  * 틀린 나라를 보내는 것보다 구인 검색에서 빠지는 편이 낫습니다. 페이지와
  * 목록에는 그대로 나옵니다.
  */
-const COUNTRY = [
-  ['US', /미국|United States|\bUSA?\b|,\s*(CA|TX|AZ|MI|NY|CT)\b|Detroit|New York/],
-  ['VN', /베트남|viet ?nam|하노이|호치민/i], ['JP', /일본|도쿄|오사카|\bjapan\b|\btokyo\b/i],
-  ['CN', /중국|북경|베이징|상해|상하이|광저우|\bchina\b/i], ['HU', /헝가리|hungary/i],
-  ['ID', /인도네시아|indonesia/i], ['IN', /인도(?!네시아)|\bindia\b/i],
-  ['SG', /싱가포르|singapore/i], ['HK', /홍콩|hong ?kong/i], ['TW', /대만|타이완|타이난|taiwan/i],
-  ['GB', /영국|United Kingdom|런던|\bUK\b/], ['MY', /말레이시아|malaysia/i], ['MX', /멕시코|mexico/i],
-  ['CA', /캐나다|canada|\(QC\)/i], ['DE', /독일|germany/i], ['PL', /폴란드|poland/i],
-  ['CZ', /체코|czech/i], ['SK', /슬로바키아|slovakia/i], ['TH', /태국|thailand/i],
-  ['PH', /필리핀|philippines/i], ['FR', /프랑스|france/i], ['TR', /튀르키예|터키|turkey/i],
-  ['IE', /아일랜드|ireland/i], ['BR', /브라질|brazil/i], ['AE', /아랍에미리트|두바이|\bUAE\b/], ['SA', /사우디/],
-  ['AU', /호주|australia/i], ['IQ', /이라크/], ['CL', /칠레/],
-];
 const DOMESTIC = /서울|부산|대구|인천|광주(?!우)|대전|울산|세종|경기|강원|충[북남청]|전[북남라]|경[북남상]|제주|분당|판교|수원|안성|아산|천안|국내|본사|한국|korea|\bKOR\b/i;
 
 /** 국내면 'KR', 해외인데 나라가 하나로 정해지면 그 나라, 아니면 null. */
@@ -1313,7 +1311,7 @@ export const jobCountry = (j) => {
   // 근무지에 나라가 적혀 있으면 그것만 봅니다. 없을 때만 제목을 봅니다.
   for (const text of [raw, j.title || '']) {
     if (text === raw && DOMESTIC.test(raw)) return null;
-    const hit = COUNTRY.filter(([, re]) => re.test(text)).map(([c]) => c);
+    const hit = abroadOf('해외', text, '').map((x) => x.code);
     if (hit.length === 1) return hit[0];
     if (hit.length > 1) return null;
   }

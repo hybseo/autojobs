@@ -45,13 +45,14 @@
  * (딥엑스 2건 Entry-Level · NAVER 신입 대상 · 인터엑스 신입 기술영업).
  */
 import fs from 'fs';
+import { minYears } from '../src/years.js';
 
 const JOBS = 'src/data/jobs.json';
 const SUM = 'src/data/summaries.json';
 
 /* 회사가 「무관」이라고 밝힌 것. 손대지 않습니다.
    이걸 「경력」으로 읽으면 정반대가 됩니다. 2026-11-02 에 120건 확인. */
-const UNTOUCH = /무경력|경력\s*무관|경력\s*불문|경력\s*상관\s*없|연차\s*무관|경력\s*여부\s*무관|역량·?\s*경험\s*무관/;
+const UNTOUCH = /무경력|경력\s*무관|경력\s*불문|경력\s*상관\s*없|연차\s*무관|경력\s*여부\s*무관|역량·?\s*경험\s*무관|경력\s*필수\s*아님|경[력험]이\s*(없어도|많지\s*않아도|적어도)/;
 
 /* 신입만 뽑는다고 밝힌 것.
    `대졸` 과 `인턴` 단독은 넣지 않습니다 — 위 설명 참고. */
@@ -64,10 +65,11 @@ const NEW_OK = /신입\s*(가능|지원|도)|신입\s*(또는|or)|졸업\s*예�
    「경력 무관」·「경력기술서」에 걸립니다. */
 const EXP = /경력\s*\d|\d+\s*년\s*(이상|차)|\d+\s*~\s*\d+\s*년|\d+\s*년\s*↑|경력\s*(사원|직|자)|유관\s*경력|관련\s*경력|실무\s*경력|\bsenior\b|\byears?\s*of\s*experience\b/i;
 
-export function careerFromSummary(career, summary) {
+export function careerFromSummary(career, summary, title = '', body = '') {
   if (String(career || '').trim() !== '무관') return career;
   if (!summary || summary.skip) return career;
-  const hay = [summary.gist, ...(summary.quals || [])].filter(Boolean).join(' | ');
+  const hay = [summary.gist, ...(summary.quals || [])].filter(Boolean).join(' | ')
+    .replace(/경력[^|()]{0,20}우대/g, ' ');   // 「경력 3~8년 우대」는 요구가 아닙니다
   if (!hay || UNTOUCH.test(hay)) return career;
   const exp = EXP.test(hay);
   const only = NEW_ONLY.test(hay);
@@ -76,6 +78,8 @@ export function careerFromSummary(career, summary) {
   if (exp && (only || ok)) return '신입/경력';
   if (ok) return '신입/경력';
   if (exp) return '경력';
+  /* 요약에 연차가 없는 영어 공고는 본문의 「5+ years of experience」를 봅니다 (2027-01-01 몰로코 등) */
+  if (minYears(title, summary, body) > 0) return '경력';
   return career;
 }
 
@@ -83,9 +87,20 @@ const TITLE_BOTH = /신입\s*[/·,&]\s*경력|신입\s*(및|또는)\s*경력|신
 const TITLE_EXP = /경력\s*(직|사원|자|채용|공채|모집)|[(\[*_]\s*경력\s*([)\]*]|$)/;
 const TEXT_BOTH = /(?<!석사\s?)(?<!박사\s?)신입\s*(지원\s*)?가능|신입\s*(또는|및|&|·|\/|,|~|∼)\s*((유관|관련)\s*(업무\s*)?)?경력|신입\s*[~∼]\s*(경력\s*)?\d+\s*년/;
 const TEXT_MAYBE = /석사|박사|학위|검토|증명|고려|보수\s*교육/;
+/* 제목에 못 박은 것 (2027-01-01 전체 검수)
+   「백엔드 개발자(경력 무관)」이 경력, 「Data Manager 모집(전공, 경력 무관)」이 신입이었습니다.
+   「건축시공 신입 채용」은 신입만 뽑는데 본문의 사내 경력 안내 때문에 신입/경력이었습니다. */
+const TITLE_ANY = /(?<!신입[^\n]{0,8})경력\s*무관/;
+const TITLE_NEW = /신입\s*(사원\s*)?(채용|모집|공채)/;
 export function correctCareer(career, title, summary) {
   const c = String(career || '').trim();
   const t = String(title || '');
+  if ((c === '경력' || c === '신입') && TITLE_ANY.test(t)) return '무관';
+  if (c === '신입/경력' && TITLE_NEW.test(t) && !/경력|무관|인턴/.test(t)) return '신입';
+  /* 인턴인데 「경력」. 공고가 연차를 요구하면 그대로 둡니다 */
+  if (c === '경력' && /인턴(?!매니저)/.test(t) && !/경력/.test(t) && !minYears(t, summary)) return /신입/.test(`${(summary || {}).gist || ''} ${((summary || {}).quals || []).join(' ')}`) ? '신입' : '무관';
+  /* 「신입 또는 유관 경력 3년 이하」·「(신입가능) … 경력 2년 이하」 */
+  if (c === '신입' && summary && !summary.skip && /신입\s*(\([^)]*\)\s*)?(또는|~|∼)[^|]{0,40}경력\s*\d|경력\s*\d+\s*년\s*이하/.test([summary.gist, ...(summary.quals || [])].join(' | '))) return '신입/경력';
   if (c !== '신입' && c !== '경력') return career;
   if (TITLE_BOTH.test(t)) return '신입/경력';
   if (c === '신입') return TITLE_EXP.test(t) && !/신입|무관|인턴/.test(t) ? '경력' : career;
@@ -102,7 +117,9 @@ if (direct) {
   let S;
   try {
     doc = read(JOBS);
-    S = read(SUM).summaries || {};
+    let waiting = {};                       // 새 요약을 기다리는 공고의 옛 요약
+    try { waiting = read('src/data/summaries-old.json').old || {}; } catch { /* 없으면 없는 대로 */ }
+    S = { ...waiting, ...(read(SUM).summaries || {}) };
   } catch (e) {
     console.log(`  ! 경력 구분: 파일을 읽지 못했습니다 — ${e.message}`);
     console.log('    jobs.json 은 그대로 둡니다.');
@@ -113,7 +130,7 @@ if (direct) {
   const moved = {};
   let n = 0;
   for (const j of rows) {
-    const got = correctCareer(careerFromSummary(j.career, S[j.id]), j.title, S[j.id]);
+    const got = correctCareer(careerFromSummary(j.career, S[j.id], j.title, j.description), j.title, S[j.id]);
     if (got === j.career) continue;
     moved[`${j.career} → ${got}`] = (moved[`${j.career} → ${got}`] || 0) + 1;
     j.career = got;

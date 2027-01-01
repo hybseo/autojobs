@@ -2,7 +2,7 @@
 import { getData } from '../v2/data.js';
 import { viewRole } from '../v2/views.js';
 import Base from '../layouts/Base.astro';
-import { roles, byRole, byDeadline, isAlways, daysLeft, industriesOf, industrySlug, jobTags, tagInfo, COLLECTED_AT } from '../lib.js';
+import { roles, byRole, byDeadline, isAlways, daysLeft, industriesOf, industrySlug, jobTags, tagInfo, isNewToday } from '../lib.js';
 
 /*
  * 직무별 채용공고 페이지.
@@ -78,7 +78,7 @@ const topInds = [...indCount.entries()]
 /* 머리 숫자 네 개 (2026-11-02) — 건수·기업 수·오늘 신규·급한 것.
    전에는 제목과 목록뿐이라 "이 직무가 지금 어떤 상태인가" 를 말해주지
    않았습니다. 산업 페이지와 같은 구성입니다. */
-const freshN = jobs.filter((j) => (j.firstSeenAt || '').slice(0, 10) === COLLECTED_AT).length;
+const freshN = jobs.filter(isNewToday).length;
 const soonN = jobs.filter((j) => !isAlways(j) && daysLeft(j) <= 3).length;
 
 /* 이 직무가 요구하는 기술. 「태그를 타고 다른 공고로」의 입구입니다. */

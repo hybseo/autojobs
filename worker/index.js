@@ -397,7 +397,7 @@ async function newJobs(env, b) {
       // 저장 검색: 단어가 모두 들어 있고(q), 산업이 맞으면(ind)
       for (const s of searches) {
         if (targets.has(s.user_id)) continue;
-        if (!hitOf(s.q)(cells, roleList, spots)) continue;
+        if (!hitOf(s.q)(cells, roleList, spots, inds)) continue;
         if (s.ind && !inds.includes(s.ind)) continue;
         targets.set(s.user_id, `저장 검색 「${[s.q, s.ind].filter(Boolean).join(' · ')}」`);
       }

@@ -22,9 +22,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import body_deadline  # noqa: E402
 import fetch_jobs as F  # noqa: E402
 import net  # noqa: E402
 import relay_client  # noqa: E402
+import stale_summaries  # noqa: E402
 import watch_collect as W  # noqa: E402
 
 BODY = "<p>" + "담당 업무를 설명하는 본문입니다. " * 10 + "</p>"
@@ -445,6 +447,40 @@ class Watch(unittest.TestCase):
             f.flush()
             got = W.failures_from_log(f.name, {"쿠쿠": "cuckoo", "나인": "nine", "풍산": "poongsan"})
         self.assertEqual(got, {"nine": "차단: Vercel 에 막혔습니다", "poongsan": "오류: HTTP Error 403: Forbidden"})
+
+
+class Audit(unittest.TestCase):
+    """2027-01-01 두 번째 전체 검수에서 고친 것."""
+
+    def test_deadline_from_body(self):
+        read = body_deadline.from_body
+        for body, first, want in [
+            ("<p>서류 마감일은 </p><p>1월 10일 일요일 오후 23시 59분까지</p>", "2026-12-30", "2027-01-10"),
+            ("서류는<br>1월 7일 목요일 오후 23시 59분<br>마감 예정이며, 조기 마감될 수 있어요", "2026-12-25", "2027-01-07"),
+            ("서류 접수 기한: 12/28(월) ~ 1/3(일) 23:59까지", "2026-12-29", "2027-01-03"),
+            ("2026년 11월 22일에 서류접수를 마감해요.", "2026-11-09", "2026-11-22"),
+            ("접수기간 : 2026.05.08(금) ~ 2026.05.17(일) 23:59", "2026-11-13", ""),   # 예전 글을 그대로 둔 것
+            ("접수기간 : 2026.12.21(월) ~ 채용 시 마감", "2026-12-21", ""),
+            ("모집 완료 시 조기 마감될 수 있어요. 2월 1일 입사 예정", "2026-12-30", ""),
+        ]:
+            self.assertEqual(read(body, first), want, body)
+        jobs = [{"id": "a", "closesAt": "2027-02-01", "firstSeenAt": "2026-12-25", "description": "서류 마감일은 1월 10일까지"}]
+        self.assertEqual(body_deadline.fill(jobs), [])      # 칸에 값이 있으면 그 값이 맞습니다
+        self.assertEqual(jobs[0]["closesAt"], "2027-02-01")
+
+    def test_stale_summaries(self):
+        intro = "<p>우리 회사는 사람의 이동을 편하게 만드는 서비스를 만들고 운영하며 함께 성장합니다 복지 제도와 근무 환경도 좋습니다</p>"
+        job = lambda text: {"id": "x", "companySlug": "c", "description": intro + text}  # noqa: E731
+        old = "<p>결제 서버를 개발하고 운영합니다</p><p>경력 7년 이상이신 분</p><p>우대 사항 자바 경험 보유자</p><p>서울 사무실에서 근무하며 전형은 서류와 면접 순서로 진행합니다</p>"
+        summary = {"gist": "결제 서버 개발자", "duties": ["결제 서버 개발·운영"], "quals": ["경력 7년 이상"]}
+        base = stale_summaries.sign(job(old))
+        why = lambda text: stale_summaries.verdict(base, job(text), summary, {})  # noqa: E731
+        self.assertEqual(why(old), "")
+        self.assertEqual(why(old.replace("7년", "4년")), "연차")
+        self.assertEqual(why(old.replace("결제 서버", "정산 시스템")), "지워진 말")
+        self.assertEqual(why(old + "<p>쿠버네티스 환경 배포 자동화 담당</p>"), "새로 들어온 말")
+        self.assertEqual(why(old.replace("서버를", "서버 를")), "")     # 띄어쓰기만 고친 것
+        self.assertEqual(stale_summaries.verdict(base, {"id": "x", "companySlug": "c", "description": ""}, summary, {}), "")  # 본문을 못 받은 날
 
 
 if __name__ == "__main__":

@@ -21,9 +21,11 @@
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
 import { PLACE_FIXED } from '../src/place-fixed.js';
-import { placeOf, spotsOf } from '../src/place.js';
+import { placeOf, spotsOf, stated } from '../src/place.js';
+import { abroadOf, abroadWords } from '../src/abroad.js';
 import { searchAlias } from '../src/search.js';
 import { toolWords } from '../src/tools.js';
+import { dupKeys } from '../src/dup.js';
 
 const dry = process.argv.includes('--dry');
 const URL_BASE = (process.env.NOTIFY_URL || '').replace(/\/$/, '');
@@ -37,7 +39,8 @@ const jobsDoc = JSON.parse(fs.readFileSync('src/data/jobs.json', 'utf8'));
 const registry = JSON.parse(fs.readFileSync('src/data/companies.json', 'utf8'));
 const TAG_BY_JOB = (JSON.parse(fs.readFileSync('src/data/job-tags.json', 'utf8')).tags) || {};
 const SUMMARY = (() => {
-  try { return JSON.parse(fs.readFileSync('src/data/summaries.json', 'utf8')).summaries || {}; } catch { return {}; }
+  const get = (p, k) => { try { return JSON.parse(fs.readFileSync(p, 'utf8'))[k] || {}; } catch { return {}; } };
+  return { ...get('src/data/summaries-old.json', 'old'), ...get('src/data/summaries.json', 'summaries') };
 })();
 // lib.js summaryOf 와 같은 조건 — 안내문(skip)이나 업무가 없는 요약은 쓰지 않습니다.
 const sumOf = (j) => { const s = SUMMARY[j.id]; return s && !s.skip && (s.duties || []).length ? s : null; };
@@ -69,8 +72,8 @@ const coName = Object.fromEntries((registry.companies || []).map((c) => [c.slug,
 
 const ABROAD_CO = new Set((registry.companies || []).filter((c) => c.overseas).map((c) => c.slug));
 const since = new Date(TODAY.getTime() - 2 * DAY).toISOString().slice(0, 10);
-// 같은 회사·제목·원문 주소의 공고가 먼저 들어와 있으면 새 공고가 아닙니다 (src/lib.js dupKey 참고).
-const dupKey = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
+// 같은 회사·제목·원문 주소의 공고가 먼저 들어와 있으면 새 공고가 아닙니다 (src/dup.js).
+const dupKey = dupKeys(jobs);
 const firstByKey = new Map();
 for (const j of jobs) {
   const k = dupKey(j); const cur = firstByKey.get(k);
@@ -93,7 +96,7 @@ let fresh = jobs
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
     loc: ((PLACE_FIXED[j.id] || {}).place || j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
     // 사이트 검색이 함께 보는 동네 이름과 도구 이름 (2027-01-01)
-    lo: spotsOf(j, SUMMARY[j.id]).slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
+    lo: [spotsOf(j, SUMMARY[j.id]), abroadWords(abroadOf(placeOf(j, SUMMARY[j.id]), stated((SUMMARY[j.id] || {}).loc), j.title))].filter(Boolean).join(' ').slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
     // 「내 키워드」 알림의 지역·경력 조건용. 근무지는 사이트의 지역 필터와 같은 규칙(src/place.js).
     place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
   }));

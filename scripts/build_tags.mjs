@@ -73,7 +73,8 @@ const isOpen = (j) => {
 
 const raw = read('src/data/jobs.json');
 const jobs = Array.isArray(raw) ? raw : raw.jobs || [];
-const summaries = read('src/data/summaries.json').summaries || {};
+const waiting = (() => { try { return read('src/data/summaries-old.json').old || {}; } catch { return {}; } })();   // 새 요약을 기다리는 공고의 옛 요약
+const summaries = { ...waiting, ...(read('src/data/summaries.json').summaries || {}) };
 
 /* 1. 공고마다 걸리는 태그를 모읍니다 */
 const hit = new Map();

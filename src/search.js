@@ -10,7 +10,8 @@
  *   3) 같은 뜻의 다른 표기 (SAME)   4) 직무를 가리키는 말이면 그 직무가 본업인 공고 (JOB)
  *      본업은 직무 가운데 첫째입니다. 둘째 직무까지 보면 「마케터」에 개발 공고가 섞였습니다.
  * 영문 세 글자 이하(AI·IT·HR·PM)는 낱말 첫머리에서만 찾습니다. 「AI」에 affairs 가,
- * 「IT」에 security 가 걸렸습니다.
+ * 「IT」에 security 가 걸렸습니다. 두 글자는 낱말 전체가 같아야 합니다(TWO 에 적은 꼬리만 허용).
+ * 「RA」에 RAG·Radar 가, 「PO」에 Pool·Policy 가, 「SK」에 sketchup 이 걸렸습니다 (2027-01-01).
  *
  * 다른 파일을 불러오지 않습니다(워커와 브라우저에서 함께 씁니다).
  *
@@ -20,6 +21,7 @@
  *   · 정식 이름  「서울시」·「부산광역시」·「경상남도」·「수원시」
  *   · 쉼표·빗금  「쿠팡, 물류」·「UX/UI」도 두 낱말로 봅니다.  「삼성전자채용」은 채용을 떼고 찾습니다.
  *   · 다른 낱말에 들어 있는 회사 이름  「테스」에 테스트가, 「토스」에 판토스가 걸리던 것 (INSIDE)
+ *   · 산업 이름  「자동차부품」은 그 산업에 넣은 회사의 공고입니다. 공고에는 그 말이 없어 0건이었습니다.
  *   · 프로그램 이름  「포토샵」·「피그마」·「파이토치」. 공고마다의 목록은 src/tools.js 가 만듭니다.
  */
 /* 게임개발은 뺐습니다 — 그림·효과 직무도 들어 있습니다. 게임 프로그래머는 제목이나 다른 직무로 걸립니다. */
@@ -34,10 +36,21 @@ const JOB = {
   기획자: ['기획·PM'], 기획팀: ['기획·PM'], 영업사원: ['영업'], sales: ['영업'], 세일즈: ['영업'], 연구원: ['연구개발'],
   javascript: ['프론트엔드'], 자바스크립트: ['프론트엔드'],
 };
+/* 낱말 → 산업 이름(companies.json). 공고에 잘 안 적히는 산업 이름만 둡니다. */
+const IND = { 자동차부품: ['자동차부품'], 자동차부품사: ['자동차부품'], 제약바이오: ['제약바이오'], 전기전자: ['전기전자'] };
 /* 낱말 → 같은 뜻으로 함께 찾을 표기 */
+const PART = ['아르바이트', '알바', '파트타임', '파트 타임', '파트타이머', '단시간', 'part-time', 'part time', 'parttime'];
 const SAME = {
+  데이터분석가: ['data analyst', '데이터 분석가', '데이터 애널리스트'], dataanalyst: ['data analyst', '데이터 분석가'],
+  프로덕트매니저: ['product manager', '프로덕트 매니저'], productmanager: ['product manager', '프로덕트 매니저'],
+  프로덕트오너: ['product owner', '프로덕트 오너', '=po'], productowner: ['product owner', '프로덕트 오너', '=po'], po: ['product owner', '프로덕트 오너'],
+  프로젝트매니저: ['project manager', '프로젝트 매니저'], projectmanager: ['project manager', '프로젝트 매니저'],
+  안드로이드: ['android'], android: ['안드로이드'], 데브옵스: ['devops'], devops: ['데브옵스'], k8s: ['kubernetes', '쿠버네티스'], kubernetes: ['쿠버네티스', 'k8s'],
+  인턴: ['intern'], 인턴십: ['intern', '인턴'], intern: ['인턴'], internship: ['intern', '인턴'],
+  알바: PART, 아르바이트: PART, 파트타임: PART, 디스플레이: ['display', '=oled', '=lcd'], display: ['디스플레이'],
+  ra: ['regulatory affairs'], go: ['go·rust', 'golang'], nc소프트: ['=nc'],
   자바: ['java'], 파이썬: ['python'], 스프링: ['spring'], 리액트: ['react'], 코틀린: ['kotlin'], 스위프트: ['swift'], 플러터: ['flutter'],
-  도커: ['docker'], 쿠버네티스: ['kubernetes'], javascript: ['node.js'], 자바스크립트: ['javascript', 'node.js'], 타입스크립트: ['typescript'],
+  도커: ['docker'], 쿠버네티스: ['kubernetes', 'k8s'], javascript: ['node.js'], 자바스크립트: ['javascript', 'node.js'], 타입스크립트: ['typescript'],
   unity: ['유니티'], unreal: ['언리얼'], 오토사: ['autosar'], 인공지능: ['ai'], ml: ['머신러닝'], 엑셀: ['excel'], excel: ['엑셀'],
   소프트웨어: ['sw', 's/w'], sw: ['소프트웨어', 's/w'], 하드웨어: ['hw', 'h/w'], hw: ['하드웨어', 'h/w'],
   인사: ['hr'], hr: ['인사'], 피엠: ['pm'], 엠디: ['md'], 큐에이: ['qa'], 세일즈: ['sales'],
@@ -60,7 +73,17 @@ const CITY = new Set(('수원 성남 용인 고양 화성 부천 남양주 안�
   + '전주 익산 군산 정읍 남원 김제 완주 고창 부안 여수 순천 목포 광양 나주 무안 영암 화순 장성 담양 고흥 해남 영광 포항 구미 경주 경산 안동 김천 영주 영천 상주 문경 칠곡 성주 고령 영덕 울진 '
   + '창원 김해 진주 양산 거제 통영 사천 밀양 함안 창녕 고성 하동 남해 산청 함양 거창 합천 서귀포 기장 달성 울주').split(' '));
 /* 다른 낱말 안에 들어 있어 엉뚱한 공고가 걸리던 이름. 앞이나 뒤에 이 글자가 붙으면 다른 낱말입니다. */
-const INSIDE = { 테스: '테스(?![트터])', 토스: '(?<!판)토스', 노션: '(?<!이)노션', 약사: '(?<!계)약사' };
+const INSIDE = {
+  테스: '테스(?![트터])', 토스: '(?<!판)토스', 노션: '(?<!이)노션', 약사: '(?<!계)약사',
+  라인: '(?<!온|프|드|임|스|이|파이프|헤드|데드|아웃|핫)라인(?!드)', 엑셀: '(?<!하이퍼)엑셀(?!러)', excel: '(?<![a-z])excel(?!l)',
+  intern: '(?<![a-z])intern(?:s|ship)?(?![a-z])', 생산관리: '(?<!mes·)생산\\s?관리', po: '(?<![a-z]|기획·)po(?![a-z])',
+  r: "(?<![a-z&/'’])r(?![a-z]|\\s*&|/)", go: '(?<![a-z-])go(?=\\s*(?:언어|개발|백엔드|서버|backend|server|developer|engineer|[/,)]))',
+};
+/* 두 글자 영문 뒤에 붙어도 같은 뜻인 꼬리 */
+const TWO = {
+  ai: 'x|ops|ot|dd', hr: 'bp|d|m|is|er', sk: 't|c|iet|bp|on|ons', ml: 'ops|e', it: 'sm|o', ui: 'ux', ux: 'ui|r|w', pm: 'o|p', qa: 'e|c', db: 'a|ms|as',
+  rf: 'ic', nc: 'soft|ai', kt: 'ng|ds|h', lg: 'e|es|u|cns|d', cs: 'o|m|v', bi: 'm', ev: 's', pr: '', ip: 's', va: '', md: 's', gs: 'k|eps', ls: 'i',
+};
 /* 회사 이름 앞머리의 한글 표기 → 영문 */
 const HEAD = [['엘지', 'lg'], ['에스케이', 'sk'], ['씨제이', 'cj'], ['케이티', 'kt'], ['엘에스', 'ls'], ['지에스', 'gs'], ['에이치디', 'hd'], ['케이비', 'kb'], ['엔에이치', 'nh']];
 /* 다른 낱말과 함께 쓰면 뜻이 없는 말 */
@@ -91,13 +114,14 @@ function expand(w) {
     own(SAME, m[1]).forEach((x) => text.add(x));
     own(JOB, m[1]).forEach((x) => jobs.add(x));
   }
-  return { text: [...text].map(finder), jobs: [...jobs], spots: spots(w).map((x) => ` ${x} `) };
+  return { text: [...text].map(finder), jobs: [...jobs], inds: own(IND, w), spots: spots(w).map((x) => ` ${x} `) };
 }
 function finder(v) {
   if (own(INSIDE, v).length) { const re = new RegExp(INSIDE[v]); return (hay) => re.test(hay); }
   if (v[0] === '=') { const re = new RegExp(`(?<![a-z])${v.slice(1)}(?![a-z])`); return (hay) => re.test(hay); }
   if (/^[a-z]{1,3}$/.test(v)) {
-    const re = new RegExp(`(?<![a-z])${v}${v.length === 1 ? '(?![a-z])' : ''}`);
+    const tail = own(TWO, v);
+    const re = new RegExp(`(?<![a-z])${v}${v.length === 3 ? '' : tail.length ? `(?:${tail})?(?![a-z])` : '(?![a-z])'}`);
     return (hay) => re.test(hay);
   }
   return v === 'java' ? (hay) => /java(?!script)/.test(hay)
@@ -105,17 +129,18 @@ function finder(v) {
 }
 
 /*
- * matcher(검색어) → (칸들, 직무 이름들, 동네 이름들) => 맞는가
+ * matcher(검색어) → (칸들, 직무 이름들, 동네 이름들, 산업들) => 맞는가
  *   칸들        제목·회사·태그·근무지·경력 같은 글자 배열. 칸을 넘어 이어 붙은 글자에는 걸리지 않습니다.
+ *   산업들      회사의 산업 이름. 없어도 됩니다(마지막 칸).
  *   동네 이름들  근무지에 적힌 지명을 띄어쓰기로 이은 글자 (src/place.js placeWords). 없어도 됩니다.
  */
 export function matcher(q) {
-  const all = split(q).map(trim);
+  const all = split(q).map(trim).map((w) => w.replace(/프런트/g, '프론트'));
   /* 「웹 개발자」처럼 띄어 써도 「웹개발자」와 같게. 두 낱말이 따로 떨어져 있는 공고도 그대로 나옵니다. */
   const pair = new Map();
   for (let i = 0; i + 1 < all.length; i += 1) {
     const one = all[i] + all[i + 1];
-    if (own(JOB, one).length) { pair.set(one, [all[i], all[i + 1]].map(finder)); all.splice(i, 2, one); }
+    if (own(JOB, one).length || own(SAME, one).length || own(IND, one).length) { pair.set(one, [all[i], all[i + 1]].map(finder)); all.splice(i, 2, one); }
   }
   const real = all.filter((w) => !EMPTY.has(w));
   const words = (real.length ? real : all).map((w) => {
@@ -123,12 +148,13 @@ export function matcher(q) {
     if (pair.has(w)) x.text.push((hay, sq) => pair.get(w).every((f) => f(hay, sq)));
     return x;
   });
-  return (cells, roles, places = '') => {
+  return (cells, roles, places = '', inds = []) => {
     if (!words.length) return true;
     const at = places ? ` ${places} ` : '';
     const hay = cells.concat(roles).filter(Boolean).join(' | ').toLowerCase();
     let sq = null;
     return words.every((w) => w.jobs.indexOf(roles[0]) >= 0
+      || w.inds.some((x) => inds.indexOf(x) >= 0)
       || (at && w.spots.some((x) => at.indexOf(x) >= 0))
       || w.text.some((f) => f(hay, sq === null ? (sq = hay.split(' | ').map(tight).join('|')) : sq)));
   };
@@ -136,6 +162,15 @@ export function matcher(q) {
 
 /* 영문으로 적는 회사의 한글 이름. 회사 이름(공고에 적힌 그대로) → 함께 찾을 말. src/lib.js 에서 옮겨 왔습니다. */
 const NAME_ALIAS = {
+  /* 옛 이름·줄임말로 찾으면 0건이던 회사 (2027-01-01) */
+  '컬리': '마켓컬리',
+  '토스': '비바리퍼블리카',
+  '삼성전자 DX부문': '삼전',
+  'LG에너지솔루션': 'LG엔솔 엘지엔솔 엔솔',
+  'LG유플러스': 'LGU+ LG U+ 엘지유플러스 유플러스',
+  'LG CNS': '엘지씨엔에스 LG씨엔에스',
+  '오늘의집': '버킷플레이스',
+  '어플라이드 머티어리얼즈 코리아': 'AMAT 어플라이드머티리얼즈 Applied Materials',
   'NAVER': '네이버',
   'NAVER Cloud': '네이버 네이버클라우드 클라우드',
   'NAVER LABS': '네이버 네이버랩스 랩스',
@@ -155,7 +190,7 @@ const NAME_ALIAS = {
    */
   'SK telecom': '에스케이텔레콤 SK텔레콤 SKT 텔레콤',
   'SK broadband': '에스케이브로드밴드 SK브로드밴드 브로드밴드',
-  'SK hynix': '에스케이하이닉스 SK하이닉스 하이닉스',
+  'SK hynix': '에스케이하이닉스 SK하이닉스 하이닉스 하닉',
   'SK chemicals(GC)': '에스케이케미칼 SK케미칼',
   'SK chemicals(LS)': '에스케이케미칼 SK케미칼',
   'SK energy': '에스케이에너지 SK에너지',
@@ -172,4 +207,5 @@ const NAME_ALIAS = {
   '42dot': '포티투닷',
   'OCI': '오씨아이',
 };
-export const searchAlias = (name) => NAME_ALIAS[name] || '';
+const ALIAS_BY_LOWER = Object.fromEntries(Object.entries(NAME_ALIAS).map(([k, v]) => [k.toLowerCase(), v]));
+export const searchAlias = (name) => ALIAS_BY_LOWER[String(name || '').toLowerCase()] || '';

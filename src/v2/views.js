@@ -14,7 +14,7 @@
  * 함수는 모두 D(데이터 묶음, src/v2/data.js)를 첫 인자로 받습니다.
  */
 
-import { MANY, REGIONS, UNSET, placeLabel, regionOf, regionsOf } from '../place.js';
+import { MANY, REGIONS, UNSET, regionOf, regionsOf, withAbroad } from '../place.js';
 import { matcher } from '../search.js';
 export { UNSET, regionOf };
 
@@ -101,7 +101,7 @@ export function card(D, j, hidden = false, note = '') {
   const ch = [];
   if (j.r[0]) ch.push(`<span>${esc(roleName(D, j.r[0]))}</span>`);
   if (j.k) ch.push(`<span class="k">${esc(j.k)}</span>`);
-  ch.push(`<span>${esc(placeLabel(j.l) || UNSET)}</span>`);
+  ch.push(`<span>${esc(withAbroad(j.l, j.w) || UNSET)}</span>`);
   if (note) ch.push(`<span class="nq">${esc(note)}</span>`);   // 조건 검색: 「연차 미표기」
   /* 카드 다이어트 (2026-11-02 대표님 승인) — 목록에는 한 줄 요약만 둡니다. */
   let sum = '';
@@ -117,7 +117,7 @@ export function card(D, j, hidden = false, note = '') {
      fetch_jobs.py 의 stamp_first_seen() 이 붙이고, 한 번 정해지면 바뀌지 않습니다.
      전에는 마감일이 없을 때만 등록일을 대신 적었습니다. */
   const foot = `<span class="dd${hot(j) ? ' hot' : ''}">${ddText(j)}</span>`
-    + (j.cl ? `<span>${md(j.cl)} 마감</span>` : '')
+    + (j.cl ? `<span>${j.al ? `${j.cl.slice(0, 4)}.` : ''}${md(j.cl)} 마감</span>` : '')
     + (j.f ? `<span>${md(j.f)} 등록</span>` : '')
     + (bare ? '<span class="ext">회사 공고 ↗</span>' : (tg ? `<span class="tg">${tg}</span>` : ''));
   const cn = coLabel(co, j);
@@ -196,6 +196,10 @@ const listN = (m, keys, label) => keys.map((k) => `${esc(label ? label(k) : k)} 
 const CAREER_OF = (k) => (k === '경력' ? '경력' : k === '신입' || k === '생산(신입)' ? '신입'
   : k === '신입/경력' ? '신입/경력' : '무관');
 
+/* 기업 수는 화면 어디서나 이것 하나로 셉니다. 그룹 통합 채용은 계열사를 따로, 이름이 같으면 하나로 셉니다
+   (2027-01-01. 글은 「180개 기업」인데 바로 아래 칸은 182 이던 화면이 112개였습니다). */
+const coCount = (D, arr) => new Set(arr.map((j) => coLabel(coOf(D, j.c, j.n), j))).size;
+
 function overview(D, arr, o) {
   const n = arr.length;
   const at = D.meta.at;
@@ -206,7 +210,7 @@ function overview(D, arr, o) {
     return `<section class="sect"><div class="paper overview">${p.map((s) => `<p>${s}</p>`).join('')}</div></section>`;
   }
   const cos = counts(arr, (j) => (coOf(D, j.c).g && j.n ? j.n : coOf(D, j.c, j.n).n));
-  const coN = Object.keys(cos).length;
+  const coN = coCount(D, arr);
   p.push(o.company
     ? `${ymd(at)} 기준 ${esc(o.name)}의 진행중 공고는 ${num(n)}건입니다.`
       + (coN > 1 ? ` 이 페이지에는 ${num(coN)}곳(계열사·기관)의 공고가 함께 올라와 있습니다.` : '')
@@ -251,6 +255,9 @@ function overview(D, arr, o) {
 const spots = (l) => (String(l || '').endsWith(MANY) ? regionsOf(l) : [regionOf(l)]);
 
 /* 한 회사가 연달아 maxRun 건을 넘기지 않게 흩뜨립니다 (미리보기 주석 그대로). */
+/* 오늘 새 공고. 「최근 7일」과 같은 기준입니다 (2027-01-01. 전에는 회사가 오래전에 올린 공고까지 세어
+   「오늘 신규 22, 최근 7일 2」처럼 어긋났습니다). */
+const isToday = (D, j) => j.f === D.meta.at && !j.od;
 export const isNew = (D, j) => j.f >= D.meta.ago7 && !j.od;
 export function spread(arr, maxRun) {
   const pool = arr.slice();
@@ -476,7 +483,7 @@ export function filtered(D, S, skip = '') {
     if (!TESTS.every((k) => k === skip || TEST[k](j, f, D))) return false;
     if (hit) {
       const co = X.co[j.c];
-      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), j.lo)) return false;
+      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), j.lo, j.i)) return false;
     }
     return true;
   });
@@ -710,7 +717,7 @@ export function viewJob(D, j, opt = {}) {
   const ch = [];
   if (j.r[0]) ch.push(`<span>${esc(roleName(D, j.r[0]))}</span>`);
   if (j.k) ch.push(`<span class="k">${esc(j.k)}</span>`);
-  ch.push(`<span>${esc(placeLabel(j.l) || UNSET)}</span>`);
+  ch.push(`<span>${esc(withAbroad(j.l, j.w) || UNSET)}</span>`);
   const live = !opt.closed && !opt.gone;
   /* 마감일이 지났어도 회사가 공고를 안 내렸으면 링크를 남깁니다 (연장일 수 있음).
      회사가 실제로 내린 공고는 링크를 걸지 않습니다. */
@@ -800,7 +807,7 @@ export function viewJob(D, j, opt = {}) {
     + `<div><dt>마감</dt><dd class="${live && hot(j) ? 'hot' : ''}">${dLabel}`
     + `${opt.gone ? '<small>내려감</small>' : j.cl ? `<small>${md(j.cl)}까지</small>` : ''}</dd></div>`
     + `<div><dt>경력</dt><dd>${esc(j.k || UNSET)}</dd></div>`
-    + `<div><dt>근무지</dt><dd>${esc(placeLabel(j.l) || UNSET)}</dd></div>`
+    + `<div><dt>근무지</dt><dd>${esc(withAbroad(j.l, j.w) || UNSET)}</dd></div>`
     + `<div><dt>직무</dt><dd>${esc(j.r[0] ? roleName(D, j.r[0]) : '-')}</dd></div>`
     + '</dl>'
     + '</div>';
@@ -819,7 +826,7 @@ export function viewJob(D, j, opt = {}) {
   body += block('우대 사항', s.p);
   if (!opt.archived) {
     body += '<div class="paper block"><h2>근무 조건</h2><dl class="cond">'
-      + `<dt>근무지</dt><dd>${esc(placeLabel(j.l) || UNSET)}</dd>`
+      + `<dt>근무지</dt><dd>${esc(withAbroad(j.l, j.w) || UNSET)}</dd>`
       + `<dt>경력</dt><dd>${esc(j.k || UNSET)}</dd>`
       /* 내려간 상시 공고에 「상시 채용 · 마감일 없음」이 보이면 아직 뽑는 것처럼 읽힙니다 (2026-12-16 점검). */
       + `<dt>마감</dt><dd>${j.cl ? `${esc(j.cl)}${live ? ` (${ddText(j)})` : ' (마감)'}`
@@ -850,7 +857,7 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   if (S.ind) cs = cs.filter((c) => (c.i || []).indexOf(S.ind) >= 0);
   if (S.q && S.q.trim()) {
     const hit = matcher(S.q);
-    cs = cs.filter((c) => hit([c.n, c.a, c.b].concat(c.af || []), []));
+    cs = cs.filter((c) => hit([c.n, c.a, c.b].concat(c.af || []), [], '', c.i || []));
   }
   if (S.sort === 'new') cs.sort((a, b) => b.w - a.w || b.o - a.o);
   else if (S.sort === 'ko') cs.sort((a, b) => a.n.localeCompare(b.n, 'ko'));
@@ -917,7 +924,7 @@ export function viewCompany(D, slug, trend = null) {
   const afs = counts(mine, (j) => j.n || '');
   delete afs[''];
   const firsts = mine.map((j) => j.f).filter(Boolean).sort();
-  const fresh = mine.filter((j) => j.f === D.meta.at);
+  const fresh = mine.filter((j) => isToday(D, j));
   const sorted = mine.slice().sort(byDl);
   return '<div class="crumb">'
     + ((c.i || [])[0] ? `<a href="${indHref(D, c.i[0])}">← ${esc(indLabel(c.i[0]))}</a>` : '<a href="/companies/">← 기업</a>')
@@ -946,7 +953,7 @@ export function viewCompany(D, slug, trend = null) {
     + '</section>'
     + '<section class="sect"><div class="sect-h"><h2>점검 이력</h2></div><div class="paper"><div class="hist">'
     + (firsts.length ? `<div><span class="dt">${md(firsts[0])}</span><span>이 회사의 가장 오래된 공고를 처음 확인</span></div>` : '')
-    + `<div><span class="dt">${md(D.meta.at)} ${D.meta.scanTimes[0] || ''}</span><span>확인 · 신규 ${fresh.length}건</span></div>`
+    + `<div><span class="dt">${md(D.meta.at)} ${D.meta.scanTimes[D.meta.scanTimes.length - 1] || ''}</span><span>확인 · 신규 ${fresh.length}건</span></div>`
     + '</div></div></section>';
 }
 
@@ -985,7 +992,7 @@ function scopeView(D, title, sub, arr, extra, ov, kw, within = {}) {
       ? `<a class="chip" href="${esc(jobsHref({ co: s, af, ...within }))}" rel="nofollow">${esc(af)}<span class="n">${cCo[k]}</span></a>`
       : `<a class="chip" ${narrow(cCo[k], coOf(D, s).o, coHref(s), { co: s, ...within })}>${esc(coOf(D, s).n)}<span class="n">${cCo[k]}</span></a>`;
   };
-  const fresh = arr.filter((j) => j.f === D.meta.at).length;
+  const fresh = arr.filter((j) => isToday(D, j)).length;
   const soon = arr.filter((j) => !j.al && j.d <= 3).length;
   const sorted = arr.slice().sort(byDl);
   /* data-kw-* : 이 페이지가 어떤 「내 키워드」에 해당하는지. public/member.js 가 읽어
@@ -994,7 +1001,7 @@ function scopeView(D, title, sub, arr, extra, ov, kw, within = {}) {
   return `<h1 class="h1"${kwAttr}>${esc(title)} <span class="mono">${num(arr.length)}</span></h1>`
     + `<p class="sub">${sub}</p>`
     + '<div class="statrow">'
-    + `<div><span class="n">${num(Object.keys(cCo).length)}</span><span class="l">기업</span></div>`
+    + `<div><span class="n">${num(coCount(D, arr))}</span><span class="l">기업</span></div>`
     + `<div><span class="n">${num(fresh)}</span><span class="l">오늘 신규</span></div>`
     + `<div><span class="n">${num(soon)}</span><span class="l">3일 내 마감</span></div>`
     + '</div>'

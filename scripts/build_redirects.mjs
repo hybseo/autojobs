@@ -43,6 +43,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { dupKeys } from '../src/dup.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REDIRECTS_JSON = path.join(ROOT, 'src/data/job-redirects.json');
@@ -104,7 +105,7 @@ if (!existsSync(path.dirname(DIST_MOVES))) {
 let toTwin = 0;
 {
   const jobs = readJson(path.join(ROOT, 'src/data/jobs.json'), { jobs: [] }).jobs || [];
-  const key = (j) => `${j.companySlug}|${String(j.title || '').replace(/\s+/g, ' ').trim()}|${j.sourceUrl || j.id}`;
+  const key = dupKeys(jobs);
   const hasPage = (id) => existsSync(path.join(ROOT, 'dist/job', id, 'index.html'));
   const live = new Map();
   for (const j of jobs) if (j && j.id && hasPage(j.id)) live.set(key(j), j.id);

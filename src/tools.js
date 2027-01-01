@@ -16,6 +16,7 @@ const TOOLS = [
   ['solidworks', /solid\s*works|솔리드\s*웍스/i], ['autocad', /auto\s*cad|오토\s*캐드/i], ['catia', /catia|카티아/i], ['creo', /\bcreo\b|크레오\b/i], ['nx', /\bNX\b/],
   ['matlab', /matlab|매트랩/i], ['ansys', /\bansys\b|앤시스/i],
   ['php', /\bphp\b/i], ['node.js', /\bnode\.?\s?js\b/i], ['django', /\bdjango\b|장고/i], ['fastapi', /fastapi/i],
+  ['r언어', /R\s*언어|(?<![A-Za-z&/-])R\s*(?:,|\/|·|및|또는|or|and)\s*(?:Python|SQL|SAS|SPSS|파이썬)|(?:Python|SQL|SAS|SPSS|MATLAB|파이썬)\s*(?:,|\/|·|및|또는|or|and)\s*R(?![A-Za-z&/-])/],
   ['c언어', /C\s*언어|\bC\/C\+\+|\bC,\s*C\+\+/i],
   ['kafka', /kafka|카프카/i], ['redis', /\bredis\b|레디스/i], ['mysql', /mysql/i], ['oracle', /\boracle\b|오라클/i], ['terraform', /terraform|테라폼/i],
   ['tableau', /tableau|태블로/i], ['jira', /\bjira\b|지라(?=[\s,·/])/i], ['notion', /\bnotion\b|(?<!이)노션/i],

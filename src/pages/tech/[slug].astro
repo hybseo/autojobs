@@ -4,7 +4,7 @@ import { viewTech } from '../../v2/views.js';
 import Base from '../../layouts/Base.astro';
 import {
   techPages, byTech, tagsWith, byDeadline, isAlways, daysLeft,
-  COLLECTED_AT, industriesOf, objParticle,
+  COLLECTED_AT, isNewToday, industriesOf, objParticle,
 } from '../../lib.js';
 
 /*
@@ -34,7 +34,7 @@ const jobs = [...tech.jobs].sort(byDeadline);
 const alwaysN = jobs.filter(isAlways).length;
 const deadlineN = jobs.length - alwaysN;
 const cos = [...new Set(jobs.map((j) => j.company))];
-const freshN = jobs.filter((j) => (j.firstSeenAt || '').slice(0, 10) === COLLECTED_AT).length;
+const freshN = jobs.filter(isNewToday).length;
 const soonN = jobs.filter((j) => !isAlways(j) && daysLeft(j) <= 3).length;
 
 // 함께 요구되는 기술 — 겹치는 건수가 많은 순으로 여섯 개.

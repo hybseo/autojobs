@@ -7,7 +7,7 @@ import {
   openJobs, isRecentlyClosed, KEEP_DAYS, COLLECTED_AT,
   industriesOf, industrySlug, rolesOf, roleName, hasDetail,
   shown, stated, isUnstated, summaryOf, detailPages, isArchivedPage, isGone,
-  jobTags, tagInfo, doorsOf, jobPlace, placeLabel,
+  jobTags, tagInfo, doorsOf, jobPlaceText,
 } from '../../lib.js';
 
 /*
@@ -114,7 +114,7 @@ const descBits = [
      12층」 같은 전체 주소가 옵니다. 설명문은 구글이 160자쯤에서 자르므로
      주소가 요약 한 줄을 밀어냅니다. 전체 주소는 화면의 근무지 칸에 있습니다.
   */
-  [placeLabel(jobPlace(job)) || null, job.career || null].filter(Boolean).join(' · ') || null,
+  [jobPlaceText(job) || null, job.career || null].filter(Boolean).join(' · ') || null,
   job.closesAt ? `${job.closesAt} 마감` : '상시채용 · 마감일 없음',
 ].filter(Boolean);
 /*

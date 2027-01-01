@@ -5,6 +5,10 @@ import { placeLabel, placeWords, placeFromTitle, placeOf, regionOf, regionsOf } 
 import { PLACE_FIXED } from '../src/place-fixed.js';
 import { rolesOf } from '../src/roles.js';
 import { TAGS, tagHit } from '../src/tags.js';
+import { abroadLabel, abroadOf, abroadWords } from '../src/abroad.js';
+import { isTemp, minYears } from '../src/years.js';
+import { betterOf, dupKeys } from '../src/dup.js';
+import { careerFromSummary, correctCareer } from './career_from_summary.mjs';
 
 const J = {
   be: [['커머스 서버 엔지니어', '무신사', '서울', '경력', 'Java·Spring'], ['백엔드']],
@@ -82,4 +86,43 @@ assert.deepEqual(role('[채용전제형 인턴] 경영기획 담당자'), ['pm']
 assert.ok(!tagged('수율·불량분석', '일정 준수율 관리') && !tagged('게임 이펙트·애니메이션', '엔드이펙터 설계') && !tagged('게임 원화·컨셉아트', '공급사 이원화'));
 assert.ok(tagged('수율·불량분석', '수율 개선') && tagged('게임 원화·컨셉아트', '배경원화 제작'));
 assert.ok(tagged('MES·생산관리 시스템', 'MES 운영') && !tagged('PLC·산업제어', 'MES 운영'));
+/* ── 2027-01-01 두 번째 전체 검수 (대표님 「모두 고쳐서 반영」) ── */
+/* 검색어 */
+const pick = (q, title, { co = '', roles = [], tags = [], inds = [] } = {}) => matcher(q)([title, co, searchAlias(co)].concat(tags), roles, '', inds);
+assert.ok(pick('프런트엔드', '웹 개발', { roles: ['프론트엔드'] }) && pick('데이터분석가', 'Data Analyst') && pick('데이터 분석가', 'Data Analyst') && pick('프로덕트 매니저', 'Senior Product Manager'));
+assert.ok(pick('안드로이드', 'Android 개발') && pick('k8s', '인프라', { tags: ['Kubernetes·Docker'] }) && pick('알바', '[아르바이트] 사무보조') && pick('디스플레이', 'OLED 연구원'));
+assert.ok(pick('인턴', 'Software Engineer Intern') && !pick('인턴', 'Internal Auditor') && !pick('intern', 'International Sales'));
+for (const [q, co] of [['마켓컬리', '컬리'], ['비바리퍼블리카', '토스'], ['하닉', 'SK hynix'], ['LG엔솔', 'LG에너지솔루션'], ['NC소프트', 'NC'], ['LGU+', 'LG유플러스'], ['엘지씨엔에스', 'LG CNS'], ['버킷플레이스', '오늘의집'], ['AMAT', '어플라이드 머티어리얼즈 코리아'], ['네이버클라우드', 'NAVER CLOUD']]) assert.ok(pick(q, '담당자', { co }), q);
+assert.ok(pick('자동차부품', '품질 담당', { inds: ['자동차부품'] }) && pick('자동차 부품', '품질 담당', { inds: ['자동차부품'] }) && !pick('자동차부품', '품질 담당', { inds: ['IT'] }));
+assert.ok(pick('RA', '인허가 RA 담당') && !pick('RA', 'Radar 개발') && !pick('RA', 'AI 엔지니어', { tags: ['RAG·검색증강'] }));
+assert.ok(pick('PO', 'AI 서비스 PO') && !pick('PO', 'Talent Pool') && !pick('PO', '기획', { tags: ['서비스 기획·PO'] }));
+assert.ok(!pick('라인', '온라인 MD') && pick('라인', '생산 라인 관리') && !pick('라인', 'x', { tags: ['데이터 파이프라인'] }));
+assert.ok(!pick('SK', 'SKBU Engineer') && pick('SK', '보안', { co: 'SK쉴더스' }) && pick('SK', 'SK온 채용') && !pick('SK', 'x', { tags: ['sketchup'] }));
+assert.ok(!pick('R', 'R&D 정부과제') && pick('R', '통계 분석', { tags: ['r언어'] }) && pick('R&D', 'R&D 기획'));
+assert.ok(!pick('생산관리', 'MES 개발', { tags: ['MES·생산관리 시스템'] }) && pick('생산관리', '생산 관리 담당') && !pick('엑셀', 'HW 설계', { co: '하이퍼엑셀' }) && pick('하이퍼엑셀', 'HW 설계', { co: '하이퍼엑셀' }));
+assert.ok(pick('Go', '서버', { tags: ['Go·Rust'] }) && !pick('Go', 'Data Governance') && pick('HR', 'HRBP') && pick('PM', 'PMO') && pick('AI', 'AIX 기획'));
+/* 해외 나라·도시 */
+assert.equal(abroadLabel(abroadOf('해외', 'Taipei', '')), '대만 타이베이'); assert.ok(abroadWords(abroadOf('해외', 'Singapore', '')).includes('싱가포르'));
+/* 연차 */
+assert.equal(minYears('Product Lead', {}, '<p>Requirements</p><li>5+ years of experience in SaaS</li>'), 5);
+assert.equal(minYears('Ops', {}, '<p>Knowledge</p><li>7&#43; years of Employee Relations</li>'), 7);
+assert.equal(minYears('Lead', {}, '<p>For over 15 years our company has worked</p><p>Preferred</p><li>3 years of experience</li>'), 0);
+assert.equal(minYears('AE 모집 (신입~경력 2년)', {}), 0); assert.equal(minYears('기획', { gist: '기획자 (경력 3년 이하)' }), 0); assert.equal(minYears('회계', { gist: '회계 담당자 (경력 3~8년 우대)' }), 0);
+assert.equal(minYears('개발', { gist: '개발자 (경력 7년 이상)' }), 7);
+/* 경력 구분 */
+assert.equal(careerFromSummary('무관', { gist: 'GTM Manager' }, 'GTM Manager', '<li>6+ years of experience in marketing</li>'), '경력');
+assert.equal(correctCareer('경력', '백엔드 개발자(경력 무관)', null), '무관'); assert.equal(correctCareer('신입/경력', '건축시공 신입 채용', null), '신입');
+assert.equal(correctCareer('신입', 'BDR', { gist: 'BDR (신입 또는 경력 3년 이하)', quals: [] }), '신입/경력');
+/* 계약직·인턴 제외 */
+for (const t of ['Robotics Intern', '[어시스턴트] 운영 지원', 'IT 어시스턴트 (파트타이머)', 'Project Associate (1 Year Fixed Term)', '회계 담당자(육아휴직 대체)']) assert.ok(isTemp(t, null), t);
+for (const t of ['Internal Auditor', 'Contract Manager', '영업관리 정규직']) assert.ok(!isTemp(t, null), t);
+/* 같은 공고 합치기: 카카오 사이트의 계열사 공고는 본문에 적힌 접수 주소가 같을 때만 */
+const pay = { id: 'greeting-kakaopay-249850', company: '카카오페이', companySlug: 'kakaopay', title: '시스템 엔지니어', sourceUrl: 'a' };
+const ka = { id: 'kakao-S4814', company: '카카오페이', companySlug: 'kakao', title: '[공동체] 카카오페이 시스템 엔지니어', sourceUrl: 'b', description: '접수 https://careers.kakaopay.com/ko/o/249850' };
+const kb2 = { ...ka, id: 'kakao-S1', description: '접수 https://careers.kakaopay.com/ko/o/111' };
+const key = dupKeys([pay, ka, kb2]);
+assert.equal(key(ka), key(pay)); assert.notEqual(key(kb2), key(pay)); assert.equal(betterOf(ka, pay), pay); assert.equal(betterOf(ka, { ...pay, goneAt: '2027-01-01' }), ka);
+/* 태그·직무 */
+assert.ok(tagged('Go·Rust', 'Go, Java 중 하나 이상') && tagged('C#·.NET', 'C# 개발 경험'));
+assert.ok(role('영업본부 회계 담당')[0] !== 'sales');
 console.log('검색어 맞추기: 모두 통과');

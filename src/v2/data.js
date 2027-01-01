@@ -17,8 +17,9 @@ import { PLACE_FIXED } from '../place-fixed.js';
 import {
   COLLECTED_AT, STALE_DAYS, JOBS, openJobs, closedJobs, isRecentlyClosed, isAlways, daysLeft,
   industriesOf, industrySlug, industries, rolesOf, roles, roleName,
-  companyPages, scanRuns, scanStreak, jobTags, summaryOf, noticeReason, hasDetail, searchAlias, jobPlace, jobSpots,
+  isNewToday, isOldPost, companyPages, scanRuns, scanStreak, jobTags, summaryOf, noticeReason, hasDetail, searchAlias, jobAbroad, jobPlace, jobSpots,
 } from '../lib.js';
+import { abroadLabel } from '../abroad.js';
 import registry from '../data/companies.json';
 import introDoc from '../data/company-intro.json';
 import tagDoc from '../data/job-tags.json';
@@ -50,11 +51,6 @@ export const plusDays = (n) =>
  *   s(요약 { g 한 줄, d 업무, q 자격, p 우대, l 근무지 원문 })
  *   h(우리 상세 페이지가 있는가) y(회사가 요구하는 최소 연차) tp(계약직·인턴)
  */
-const isOldPost = (j) => {
-  const seen = Date.parse((j.firstSeenAt || '').slice(0, 10));
-  const post = Date.parse((j.postedAt || '').slice(0, 10));
-  return seen - post > 30 * DAY;   // 날짜가 없으면 NaN 이라 거짓
-};
 export const toRow = (j, full = true) => {
   const s = summaryOf(j);
   const row = {
@@ -76,12 +72,14 @@ export const toRow = (j, full = true) => {
   const alias = searchAlias(j.company);
   if (alias) row.a = alias;
   // 검색용 (화면엔 안 보임, 2027-01-01): lo 근무지에 적힌 동네 이름 · kw 요약에 적힌 프로그램 이름
+  const w = abroadLabel(jobAbroad(j));   // 해외 근무지의 나라·도시
+  if (w) row.w = w;
   const lo = jobSpots(j);
   if (lo) row.lo = lo;
   const kw = toolWords(j.title, s);
   if (kw) row.kw = kw;
   // 조건 검색용 (2026-12-27): y 요구 연차 · tp 계약직·인턴. 없으면 넣지 않아 용량을 아낍니다.
-  const y = minYears(j.title, s);
+  const y = minYears(j.title, s, j.description);
   if (y) row.y = y;
   if (isTemp(j.title, s)) row.tp = 1;
   /* 「새 공고」 기준 (2026-12-27): 서치잡에 처음 들어온 지 7일 이내이고, 들어올 때 이미 회사가 올린 지
@@ -123,7 +121,7 @@ export const getData = () => {
   const closedBy = {};
   for (const j of open) {
     openBy[j.companySlug] = (openBy[j.companySlug] || 0) + 1;
-    if ((j.firstSeenAt || '').slice(0, 10) === TODAY) newBy[j.companySlug] = (newBy[j.companySlug] || 0) + 1;
+    if (isNewToday(j)) newBy[j.companySlug] = (newBy[j.companySlug] || 0) + 1;
   }
   for (const j of closed) closedBy[j.companySlug] = (closedBy[j.companySlug] || 0) + 1;
   /* 등록 기업 전체를 싣습니다 — 「공고 없음」도 정보라는 10/28 결정.
@@ -174,21 +172,28 @@ export const getData = () => {
   /* ── 점검 기록 — 최근 날짜가 앞 ───────────────────── */
   /* 기록(scans.json)은 전체 수집 때만 적힙니다. 한 회사만 따로 다시 수집한 날은 그때 들어온 공고가 빠져
      위의 「오늘 신규」(529)와 아래 그날 줄(114)이 달랐습니다. 그날 처음 들어온 공고가 더 많으면 그 수를 씁니다 (2027-01-01). */
-  const firstOn = {};
-  for (const j of JOBS) { const d = (j.firstSeenAt || '').slice(0, 10); firstOn[d] = (firstOn[d] || 0) + 1; }
-  const scans = scanRuns().slice().reverse().map((r) => ({ day: r.day, t: r.times, n: Math.max(r.new, firstOn[r.day] || 0) }));
+  const todayNew = open.filter(isNewToday).length;
+  const firstOn = {}; const oldOn = {};   // 들어올 때 이미 한 달 넘은 공고는 새 공고로 세지 않습니다 (lib.js isOldPost)
+  for (const j of JOBS) {
+    const d = (j.firstSeenAt || '').slice(0, 10);
+    firstOn[d] = (firstOn[d] || 0) + 1;
+    if (isOldPost(j)) oldOn[d] = (oldOn[d] || 0) + 1;
+  }
+  const scans = scanRuns().slice().reverse().map((r) => ({ day: r.day, t: r.times,
+    n: r.day === TODAY ? todayNew : Math.max(r.new, firstOn[r.day] || 0) - (oldOn[r.day] || 0) }));
   const streak = scanStreak();
   const todayRun = scans.find((s) => s.day === TODAY);
 
   /* ── 산업 · 직무 ──────────────────────────────────── */
+  const nameOf = Object.fromEntries(companies.map((c) => [c.s, c.n]));
   const grp = new Set(companies.filter((c) => c.g).map((c) => c.s));
   const inds = industries().map((x) => ({
     n: x.name,
     s: x.slug,
     c: x.jobs.length,
-    w: x.jobs.filter((j) => (j.firstSeenAt || '').slice(0, 10) === TODAY).length,
+    w: x.jobs.filter(isNewToday).length,
     /* 산업 페이지의 「기업」 숫자와 같은 기준 — 그룹 통합 채용은 계열사를 따로 셉니다(2026-12-17 문구 점검). */
-    k: new Set(x.jobs.map((j) => (grp.has(j.companySlug) && j.company ? `${j.companySlug}\u0001${j.company}` : j.companySlug))).size,
+    k: new Set(x.jobs.map((j) => (grp.has(j.companySlug) && j.company ? j.company : nameOf[j.companySlug] || j.company))).size,
   }));
   const rs = roles().map((r) => ({ code: r.code, n: roleName(r.code), c: r.jobs.length }));
 
@@ -197,7 +202,7 @@ export const getData = () => {
     at: TODAY,
     scanTimes: todayRun ? todayRun.t : [],
     open: open.length,
-    todayNew: open.filter((j) => (j.firstSeenAt || '').slice(0, 10) === TODAY).length,
+    todayNew,
     week: open.filter((j) => (j.firstSeenAt || '').slice(0, 10) >= ago7 && !isOldPost(j)).length,
     ago7,
     todayClose: open.filter((j) => j.closesAt === TODAY).length,

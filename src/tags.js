@@ -130,9 +130,10 @@ export const TAGS = [
     ['Java·Spring', /\bJava\b(?!Script)|\bKotlin\b|\bSpring\b|\bJPA\b/i],
     ['Python', /\bPython\b|파이썬|Django|FastAPI/i],
     ['Node.js·TypeScript', /Node\.?js|TypeScript|NestJS/i],
-    ['Go·Rust', /\bGolang\b|\bGo\s*언어\b|\bRust\b/i],
+    // 2027-01-01: 「Java, Go, Python」처럼 늘어놓은 것 93건이 빠져 있었습니다. 「Go-to-market」은 아래 TAG_GUARD 가 거릅니다
+    ['Go·Rust', /\b[Gg]olang\b|(?<![A-Za-z-])G[oO]\s*언어|\bRust\b|(?<![A-Za-z&-])Go(?![A-Za-z-]|\s*(?:to|To|TO|Live|live|No|Global|Out)\b)/],
     ['C·C++', /\bC\+\+|\bC\s*\/\s*C\+\+|\bC언어\b|\bC\s*,\s*C\+\+/i],
-    ['C#·.NET', /\bC#\b|\.NET\b|ASP\.NET/i],
+    ['C#·.NET', /\bC#|\.NET\b/i],
     ['RDBMS', /PostgreSQL|MySQL|\bOracle\b\s*(DB|데이터베이스)|MariaDB|\bRDBMS\b/i],
     ['NoSQL·캐시', /MongoDB|\bRedis\b|Cassandra|DynamoDB|\bNoSQL\b|Elasticsearch/i],
     ['메시징·스트리밍', /\bKafka\b|RabbitMQ|Pulsar|이벤트\s*스트리밍/i],
@@ -141,8 +142,8 @@ export const TAGS = [
   ['프론트·모바일', [
     ['React·Next.js', /\bReact\b|Next\.?js|Redux/i],
     ['Vue·Nuxt', /\bVue\b|Nuxt/i],
-    ['Android·Kotlin', /\bAndroid\b|안드로이드\s*(개발|앱)/i],
-    ['iOS·Swift', /\b[iI]OS\b\s*(개발|앱)|\bSwift\b|SwiftUI/],
+    ['Android·Kotlin', /\bAndroid\b|안드로이드/i],
+    ['iOS·Swift', /\b[iI]OS\b|\bSwift\b|SwiftUI/],
     ['Flutter·RN', /Flutter|React\s*Native/i],
     ['웹 표준·접근성', /웹\s*접근성|\bWCAG\b|시맨틱\s*마크업|퍼블리싱/i],
   ]],
@@ -528,7 +529,7 @@ export const TAGS = [
     // 그래서 병의원만 적힌 경우는 빼고, 기기·장비가 함께 적힌 경우만 받습니다.
     ['의료기기 영업',
      /의료\s*기기\s*(영업|판매|직판)|병·?의원\s*(영업|방문|판매|대상|관리)[^.]{0,40}(?:기기|장비|디바이스|레이저|임플란트)|(?:기기|장비|디바이스|레이저|임플란트)[^.]{0,40}병·?의원\s*(영업|방문|판매|대상|관리)|임플란트\s*(영업|판매)|치과용\s*(의료장비|CT)|유니트\s*체어|의료\s*장비\s*(영업|판매)|에스테틱\s*(영업|디바이스|병의원)|치과\s*(영업|기자재)|피부과·?성형외과/i],
-    ['고객상담·CS', /고객\s*(상담|응대|문의)|문의\s*(응대|해결|대응)|채팅\s*상담|유선\s*(상담|안내)|아웃바운드|\bCS\b\s*(담당|매니저|업무|응대|프로세스)|\bVOC\b|\bCX\b\s*(담당|매니저|운영)|컨택\s*센터|콜\s*센터|인바운드\s*상담|상담\s*(원|사)\b/i],
+    ['고객상담·CS', /고객\s*(상담|응대|문의)|문의\s*(응대|해결|대응)|채팅\s*상담|유선\s*(상담|안내)|아웃바운드|\bCS\b\s*(담당|매니저|업무|응대|프로세스)|\bVOC\b|\bCX\b\s*(담당|매니저|운영)|컨택\s*센터|콜\s*센터|인바운드\s*상담|상담\s*(원|사)(?![가-힣])|상담\s*(조직|스쿼드|품질|팀(?!장))/i],
     ['영업기획·영업관리', /영업\s*(기획|관리|지원|정책)|세일즈\s*(기획|운영|전략)|\bSales\s*(Admin|Operations?)\b|영업\s*프로세스/i],
     ['어카운트·거래처 관리', /어카운트\s*(매니저|관리)|\bAccount\s*(Manager|Executive|Sales)\b|거래처\s*(관리|개척|발굴)|신규\s*(고객|거래처)\s*(발굴|개척)/i],
     ['광고 운영·세일즈', /광고\s*(운영|세일즈|영업|상품|캠페인)|\bAD\s*Sales\b|광고주|매체\s*(수익|운영)|지면\s*(운영|설계)/i],
@@ -645,6 +646,57 @@ export const TAG_TOP = Object.fromEntries(
  */
 const MED = /의료|의약|제약|식약|MFDS|바이오|임상|화장품|코스메틱|뷰티|건강기능|식품|임플란트|치과|수술|의사|\bFDA\b|\bG?RA\b|\bGMP\b|필러|스킨/i;
 export const TAG_GUARD = {
+  /* 2027-01-01 전체 검수: 공고 260건을 읽어 보니 태그 58건이 틀리거나 빠져 있었습니다. 아래가 그때 더한 것입니다. */
+  'Go·Rust': [{ w: /^Go$/, need: /\bJava\b|Java\/|Python|Rust|Kotlin|C\+\+|Node|Type\s?Script|Java\s?Script|gRPC|언어|백엔드|Backend|서버|Docker|Kubernetes|\bK8s\b|\bC#|\bSQL\b|개발/i, not: /Go\s*(?:&|and)\s*No/i }],
+  'Java·Spring': [{ w: /kotlin/i, not: /Android|안드로이드|\biOS\b|Swift|모바일|Compose/i }],
+  'Android·Kotlin': [{ w: /android|안드로이드/i, not: /Android\s*Auto\b|안드로이드\s*(폰|단말|기기)|기반\s*단말/i }],
+  'iOS·Swift': [{ w: /^ios$/i, not: /네트워크|Cisco|스위치|라우터|기기|단말|치과|구강|스캐너/i }],
+  '중국어': [{ w: /tsc/i, not: /FSC|HARA|TSR|Safety|KPI|협의체/i }],
+  '게임 시나리오·내러티브': [{ w: /내러티브/, not: /투자|경영진|의사결정|고객|데이터|보고|사업|저널리즘|메시지|전략|이해관계자|협업|직군|UI|모델|아티스트|구성 역량/, about: /게임|RPG|시나리오|세계관|콘텐츠|NPC/ }],
+  '패키징·기판': [{ w: /패키징/, not: /빌드|배포|툴체인|프로비저닝|화장품|용기|포장|식품|디자인|SDK|소프트웨어|도커|Docker|라이브러리/i }],
+  '제조품질·QC': [
+    { w: /시정\s*조치/, need: /8D|부적합|NCR|품질|CAPA|불량|원인/i, not: /안전·보건|보건 관계|컴플라이언스|내부통제|윤리|증거|프라이버시|유관팀|반품|소프트웨어 업데이트|성과|배송|물류/ },
+    { w: /품질\s*지표/, not: /SW|소프트웨어|버그|성능 지표|데이터 품질|모델|콘텐츠|검색|서비스 품질/i },
+  ],
+  '물리보안·출입통제': [
+    { w: /차량\s*관제/, not: /자율주행|모빌리티|백엔드|FMS|플랫폼/i },
+    { w: /cctv/i, not: /영상\s*분석\s*(모델|알고리즘)|딥러닝/ },
+  ],
+  '보험 보상·언더라이팅': [{ w: /언더라이팅/, not: /부동산|기업금융|기관투자|개발경제/ }],
+  '고객 성공·온보딩': [{ w: /온보딩/, not: /입사|퇴사|채용|신규\s*(팀원|인력|직원)|임직원|구성원|HR|인사|오퍼|영입|크리에이터|직원|교육 및|셀러|협력사|POS|카탈로그|상품|리드타임|브랜드사/i }],
+  '고객상담·CS': [
+    { w: /아웃바운드/, need: /상담|문의|콜센터|고객센터|연체/ },
+    { w: /문의/, not: /기술\s*(문의|지원)|구성원|지원자|임직원|사내|회계|연동|판매자|사용자\s*문의\s*데이터|개발|콘솔|결제\s*장애|약관|ERP|비용·청구|제품 사용|장비|면접|직원/ },
+    { w: /voc/i, need: /응대|상담|처리|고객센터|\bCS\b|\bCX\b|민원|소비자/i, not: /OEM|금형|상권|사업장|라이더|상점주|현장 VOC|요구사항|우선순위|기획|로드맵|데이터 결합|툴|시스템 설계|이슈를? 조율|구현/ },
+  ],
+  '내장·시트': [{ w: /콕핏/, not: /HMI|3D|Unity|Unreal|\bUX\b|디스플레이|소프트웨어|IVI/i }],
+  '공공사업·제안': [
+    { w: /제안\s*(서|발표)/, need: /공공|정부|입찰|조달|RFP|수주|국책|관공서|지자체|국방|방산|SI\b|공모/i, not: /고객사\s*미팅|광고주/ },
+  ],
+  'AI 에이전트': [{ w: /에이전트|agent/i, not: /멀티\s*에이전트\s*(경로|주행|로봇|드론)|드론|군집|보험\s*에이전트/ }],
+  '투자·M&A': [
+    { w: /ipo|상장/i, not: /준비\s*(기업|회사|실무)|상장사|회사 또는|인사|노무|회계|ITGC|감사/ },
+    { w: /재무\s*분석/, need: /투자|기업\s*가치|Valuation|M&A|심사/i },
+    { w: /m&a/i, not: /세무|법무|PR\b|정보 요청|의사결정 시|아닌 경험|IP 실사/ },
+    { w: /pmi/i, not: /설치|수리|자격|PMP/ },
+  ],
+  '배송·운전': [
+    { w: /택배/, not: /우편|수발신|퀵|등기|총무|업계|업\s*경험|유통|이커머스|시스템|물류\s*전문|발송|KPI|입고|검수/ },
+    { w: /지게차/, not: /기능사|자격|면허|경력|가능자/ },
+    { w: /배송\s*기사/, not: /예측|사고\s*예방|관리 경험/ },
+    { w: /화물\s*운송/, not: /경험|보험/ },
+  ],
+  'HTML·CSS': [{ w: /^css$/i, not: /신용|여신|대안\s*신용|Risk|Consultant|평가\s*모델/i }],
+  '데이터 라벨링': [{ w: /라벨링|label/i, not: /화이트\s*라벨|성분|원료|화장품|인허가|제품안전|규제|법적|배합비|UI 구축/ }],
+  '교육과정 개발': [
+    { w: /lms/i, not: /앱\s*푸시|푸시|채널|카카오|인앱|문자/ },
+    { w: /(상담|코칭|홍보)\s*교사|무료\s*체험|학습\s*코칭/, not: /./ },
+    { w: /이러닝/, need: /기획|개발|제작|운영|저작/ },
+  ],
+  '번역·로컬라이제이션': [{ w: /locali[sz]ation|로컬라이제이션/i, not: /SLAM|측위|로봇|센서|GNSS|Mapping|매핑|자율/i }],
+  '임베디드·펌웨어': [{ w: /임베디드/, not: /임베디드\s*(아티스트|금융|파이낸스|광고|분석|결제)|상주/ }],
+  'SoC·IP 설계': [{ w: /^ip\s*설계$/i, not: /세계관|캐릭터|콘텐츠|지식재산|특허|굿즈/ }],
+  '보험 계리': [{ w: /계리/, not: /단계리|회계리/ }],
   '와이어링 하네스': [{ w: /하네스/, not: /\bAI\b|에이전트|Agent|LLM|루프|바이브|성능 측정|인체|런타임|해킹|프롬프트|es-toolkit|Codex/i }],
   'PLC·산업제어': [
     { w: /plc/i, not: /\bELC\b|ITGC|내부\s*(회계|통제)|업무 프로세스|리뉴얼|제품 수명/i },
@@ -673,14 +725,14 @@ export const TAG_GUARD = {
     { w: /cra/i, not: /GDPR|27001|EU CRA|Cyber/i },
     { w: /kc/i, not: /ISO 10218/i, about: /의료기기|의료 기기|60601/ },
   ],
-  'BMS·배터리': [{ w: /^bms$/i, not: /DCIM|빌딩|건물|기계\/전기|소방/i }],
+  'BMS·배터리': [{ w: /^bms$/i, not: /DCIM|빌딩|건물|기계\/전기|소방|\bTMS\b|\bWMS\b|\bFMCS\b|Business/i }],
   '전력반도체': [
     { w: /sic/i, not: /Quartz|Ceramic|세정|폴리싱|Ingot|Si3N4|챔버/i },
     { w: /gan/i, not: /Diffusion|LLM|생성/i },
   ],
   '드론·UAV': [{ w: /드론|무인기|uav/i, not: /컨시어지|시설관리/ }],
   'EMC·EMI': [{ w: /emc/i, not: /\bDell\b|NetApp|Hitachi|스토리지/i }],
-  '회계사': [{ w: /cpa/i, not: /ROAS|\bCPC\b|\bCPM\b|\bCPL\b|\bCVR\b|\bCAC\b|\bCTR\b/i }],
+  '회계사': [{ w: /cpa/i, not: /ROAS|\bCPC\b|\bCPM\b|\bCPL\b|\bCVR\b|\bCAC\b|\bCTR\b|\bCPI\b|\bLTV\b|광고|매체|캠페인|전환/i }],
   'RF·안테나': [{ w: /cst/i, not: /F['’]?\s*cst/i }],
   '모듈·팩 설계': [{ w: /설계/, need: /배터리|이차전지|2차전지|\bESS\b/i }],
   '전극·조립 공정': [{ w: /스태킹/, not: /\bHBM\b|본딩/i }],
@@ -702,11 +754,9 @@ export const TAG_GUARD = {
   '결제·PG': [
     { w: /가맹점/, not: /직영점|대리점|프랜차이즈 매장|점포/, about: /결제|\bPG\b|페이먼츠|페이(?!지|스|퍼)|토스플레이스/ },
   ],
-  '고객상담·CS': [{ w: /아웃바운드/, need: /상담|문의|콜센터|고객센터|연체/ }],
   '비서·임원지원': [{ w: /의전/, not: /아티스트|엔터테인먼트/ }],
   '정부과제·국책과제': [{ w: /과제\s*관리/, not: /(개선|실행|전략|개발|핵심|Action)\s*과제/, about: /정부|국책|RCMS|이지바로|Ezbaro|IRIS|사업비|연구비|지원\s*사업/i }],
-  '투자·M&A': [{ w: /pmi/i, not: /설치|수리/ }],
-  'CRM 마케팅': [{ w: /리텐션/, not: /인재|\bHR\b/ }],
+  'CRM 마케팅': [{ w: /리텐션/, not: /인재|\bHR\b|라이더|직원|구성원|핵심\s*인력|퇴사|협력사|임직원|보상/ }],
   '콘텐츠 검수·모니터링': [{ w: /큐레이션/, need: /방송|편성|리소스 검수|게시물|콘텐츠/ }],
   '생산·공정관리': [{ w: /capa/i, not: /시정|일탈|\b8D\b|\bOOS\b|변경\s*관리|부적합|\bRCA\b|Root|Anomaly|감사|FMEA|이행|CMC|물류|배송|출고|입출고|센터|Planning|수출|Complaint|공급자 관리|품질 경영|품질 시스템|Quality|MSA|협력업체/i }],
   '시공·현장관리': [

@@ -6,6 +6,7 @@
  * Node 와 브라우저 양쪽에서 불러 쓰므로 파일을 읽는 기능은 넣지 않습니다.
  */
 import { PLACE_FIXED } from './place-fixed.js';
+import { abroadOf } from './abroad.js';
 
 /*
  * 근무지 문자열에서 시도(addressRegion)를 뽑습니다.
@@ -83,7 +84,6 @@ export const stated = (v) => {
    지역을 짐작할 말이 함께 있으면(강남 또는 과천·수도권·재택) 적힌 그대로 보여 줍니다. */
 const LABEL_ONLY = /본사|사옥|공장|사무소|사업장|현장|센터|오피스|한국|korea/i;
 const HINT = /경인|수도권|전라|경상|충청|영남|호남|강남|과천|재택|remote/i;
-const ABROAD = /사우디|리야드|루마니아|파나마|칠레|태국|방콕|베트남|멕시코|폴란드|헝가리|인도네시아|세르비아|미국|독일|중국|일본/;
 
 /*
  * 제목에 적힌 근무지 (2027-01-01 전체 검수)
@@ -102,7 +102,7 @@ const TITLE_CITY = {
   청주: '충북 청주', 오송: '충북 청주', 오창: '충북 청주', 충주: '충북 충주', 진천: '충북 진천', 음성: '충북 음성', 제천: '충북 제천',
   구미: '경북 구미', 포항: '경북 포항', 경산: '경북 경산', 김천: '경북 김천', 창원: '경남 창원', 김해: '경남 김해', 거제: '경남 거제', 양산: '경남 양산',
   전주: '전북 전주', 익산: '전북 익산', 군산: '전북 군산', 광양: '전남 광양', 여수: '전남 여수', 순천: '전남 순천', 원주: '강원 원주', 춘천: '강원 춘천', 강릉: '강원 강릉',
-  송도: '인천', 청라: '인천', 강남: '서울', 강동: '서울', 강서: '서울', 용산: '서울', 여의도: '서울', 마곡: '서울', 성수: '서울', 구로: '서울', 가산: '서울', 잠실: '서울',
+  송탄: '경기 평택', 송도: '인천', 청라: '인천', 청담: '서울', 서초: '서울', 송파: '서울', 강북: '서울', 서대문: '서울', 강남: '서울', 강동: '서울', 강서: '서울', 용산: '서울', 여의도: '서울', 마곡: '서울', 성수: '서울', 구로: '서울', 가산: '서울', 잠실: '서울',
 };
 const WIDE = { 충청: '충청', 영남: '영남', 호남: '호남' };   // 시·도를 정할 수 없는 말
 const SPOT = `(?:공장|지점|사업소|제철소|통합센터|공항|지사|현장|캠퍼스)`;
@@ -120,6 +120,8 @@ export const placeFromTitle = (title, company) => {
   }
   for (const m of t.matchAll(new RegExp(`(?<![가-힣])(${T_SIDO}|${T_CITY})\\s?${SPOT}`, 'g'))) add(m[1]);
   if (!got.length) for (const m of t.matchAll(new RegExp(`(?<![가-힣])(${T_SIDO})(?![가-힣])`, 'g'))) add(m[1]);
+  for (const m of t.matchAll(new RegExp(`(?:러셀|메가)\\s?(${T_CITY})(?:기숙)?학원`, 'g'))) add(m[1]);
+  if (/양지\s?\d?\s?센터/.test(t)) add('용인');
   /* 같은 시·도의 시가 있으면 좁은 쪽만 */
   const fine = got.filter((g) => !got.some((o) => o !== g && o.startsWith(`${g} `)));
   if (!fine.length || fine.every((x) => WIDE[x])) return '';
@@ -137,15 +139,16 @@ export const placeFromTitle = (title, company) => {
  * 글에 적힌 곳만 모읍니다. 「세종대로」·「세종그랑시아」·「인천타워대로」 같은 길·건물 이름과
  * 고객사·담당지역으로 적힌 곳은 근무지가 아니므로 세지 않습니다.
  */
-const WIDE_SIDO = { 수도권: ['서울', '경기', '인천'], 충청: ['충북', '충남'], 전라: ['전북', '전남'], 경상: ['경북', '경남'],
+const WIDE_SIDO = { 수도권: ['서울', '경기', '인천'], 충청: ['충북', '충남'], 전라: ['전북', '전남'], 경상: ['경북', '경남'], 경인: ['경기', '인천'],
   충청권: ['대전', '세종', '충북', '충남'], 호남: ['광주', '전북', '전남'], 영남: ['부산', '대구', '울산', '경북', '경남'] };
 /* 다른 시의 구 이름과 겹치는 곳(강서·강동)과 흔한 낱말(예산·공주·음성)은 뺍니다. */
-const M_CITY = Object.keys(TITLE_CITY).filter((c) => !/^(강서|강동|예산|공주|음성|가산|성수|구로)$/.test(c));
-const M_NAME = new RegExp(`전남광주|${SIDO.join('|')}|${M_CITY.join('|')}|대산|보령(?=[시(])|충청권|충청[남북]도|전라[남북]도|경상[남북]도|수도권|충청|전라|경상|호남|영남`, 'g');
+const M_CITY = Object.keys(TITLE_CITY).filter((c) => !/^(강서|강동|강북|송탄|예산|공주|음성|가산|성수|구로)$/.test(c));
+const M_NAME = new RegExp(`전남광주|${SIDO.join('|')}|${M_CITY.join('|')}|대산|보령(?=[시(])|충청권|경인(?!고속|로|아라)|충청[남북]도|전라[남북]도|경상[남북]도|수도권|충청|전라|경상|호남|영남`, 'g');
 const M_TAIL = /^(?:$|[^가-힣]|특별자치[시도]|특별시|광역시|도(?![가-힣])|시(?![가-힣])|지역|지[사점]|권역?(?![가-힣])|본사|사옥|공장|사[무업][소장]|센터|물류|캠퍼스|연구소|오피스|현장|와(?![가-힣])|과(?![가-힣])|[동서남북]부)/;
 const LONG = { 대산: '충남', 보령: '충남', 충청남도: '충남', 충청북도: '충북', 전라남도: '전남', 전라북도: '전북', 경상남도: '경남', 경상북도: '경북' };
 export const sidosIn = (text) => {
-  const t = String(text || '').replace(/[(（][^()（）]*(?:고객사|담당|자격요건|본사 포함|출장|기숙사|있을 수|이전\s*예정|최초 \d|칸에는[^()（）]*본사)[^()（）]*[)）]/g, ' ')
+  const t = String(text || '').replace(/[(（][^()（）]*(?:고객사|담당|자격요건|본사 포함|출장|기숙사|있을 수|이전\s*(?:예정|가능)|최초 \d|칸에는[^()（）]*본사)[^()（）]*[)）]/g, ' ')
+    .replace(/주\s*\d\s*회\s*본사\s*(?:근무|출근)\s*[(（][^)）]*[)）]/g, ' ')   // 평소 근무지가 아닙니다
     .replace(/비수도권/g, ' ')
     .replace(/시흥(?=[^]*시흥동)/g, ' ');   // 「시흥 플래그십스토어 (서울 금천구 시흥동)」
   const out = [];
@@ -193,6 +196,8 @@ const severalOf = (own, j, sum) => {
   if (!raw) return '';
   const first = own ? addressRegion(own) : '';
   const list = sidosIn(raw);
+  /* 「대전/충청 영업 담당자」 — 재택근무라 근무지 칸에는 회의하러 가는 본사만 있습니다 */
+  if (/^재택/.test(raw)) { const t = sidosIn(j.title); if (t.length) return join(t); }
   if (own && !list.includes(first) && /본사 및/.test(raw)) list.unshift(first);   // 「본사 및 수요기업 현장(부산·울산·경남)」
   /* 대전 지점의 「충청지역」, 광주 지점의 「전라지역」 */
   if (/^(대전|세종)$/.test(first) && list.length && list.every((x) => /^충/.test(x))) list.unshift(first);
@@ -224,13 +229,17 @@ export const placeOf = (j, sum) => {
   if (/[a-z],\s?(?:AZ|TX|CA|OR|NY|WA|ID|MA|MI)\b/.test(j.title || '')) return '해외';
   // 「해외법인관리(해외법인근무)」는 본사에서 교육만 받고 해외에서 일합니다. 근무지 칸의 본사 주소를 쓰지 않습니다.
   if (/\(해외\s*법인\s*근무\)/.test(j.title || '')) return '해외';
+  // 크래프톤의 해외 개발사(언노운월즈·일레븐스아워)는 근무지 칸에 「Remote」만 적습니다. 현지 원격 근무입니다.
+  if (/^greenhouse-(unknownworlds|eleventhhourgames|studiokraftonboard|ludorobotics|tangogameworks)-/.test(j.id) && /^(remote)?$/i.test(own || stated((sum || {}).loc))) return '해외';
   if (own === '해외') {
     const home = homeOfSummary(sum, j.title);
     return home ? severalOf(home, j, sum) || home : own;
   }
   if (!own.endsWith(MANY)) { const many = severalOf(own, j, sum); if (many) return many; }
-  return own || placeOfSummary(sum) || placeFromTitle(j.title, j.company);
+  return own || placeOfSummary(sum) || placeFromTitle(j.title, j.company) || abroadInTitle(j.title);
 };
+/* 「멕시코법인 재무팀」·「인도 물류운영 (현지채용)」 — 근무지 칸과 본문이 모두 빈 공고의 제목 */
+const abroadInTitle = (title) => (/법인|현지\s*채용|주재원/.test(title || '') && abroadOf('해외', '', title).length ? '해외' : '');
 /* 근무지 칸에는 「해외」인데 본문에 국내 근무지가 적힌 공고 (2027-01-01 전체 검수)
    리얼월드 「Location: Teheran-ro, Gangnam-gu, Seoul」, 토스씨엑스 「부산센터」. 요약의 근무지 칸이
    국내 지명으로 시작할 때만 그것을 씁니다. 「수원(본사 교육 후 해외법인 파견)」은 해외 그대로 둡니다. */
@@ -248,7 +257,7 @@ const placeOfSummary = (sum) => {
   const sido = addressRegion(raw);
   if (sido) return sido;
   if (/전국/.test(raw)) return '전국';
-  if (/해외|overseas/i.test(raw) || ABROAD.test(raw)) return '해외';
+  if (/해외|overseas/i.test(raw) || abroadOf('해외', raw, '').length) return '해외';
   if (LABEL_ONLY.test(raw) && !HINT.test(raw)) return '';
   return raw.length <= 20 ? raw : '';
 };
@@ -290,6 +299,11 @@ export const placeLabel = (loc) => {
     return city && i && all[i - 1].split(' ')[0] === sido ? city : x;
   });
   return list.length > 3 ? `${list.slice(0, 3).join('·')} 외 ${list.length - 3}곳` : list.join('·');
+};
+/* 해외면 나라와 도시를 붙입니다. 「해외(대만 타이베이)」 — abroad 는 src/abroad.js abroadLabel */
+export const withAbroad = (loc, abroad) => {
+  const t = placeLabel(loc);
+  return abroad ? t.replace('해외', `해외(${abroad})`) : t;
 };
 
 /*
