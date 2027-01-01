@@ -361,6 +361,9 @@ export function viewHome(D) {
      /scan/ 점검 기록 페이지가 같은 일을 합니다. */
   const todayHref = jobsHref({ day: m.at });
   const freshHref = jobsHref({ when: 'new', sort: 'new' });
+  /* 전에는 조건 없이 /jobs/ 로 보내 「293건 전체」를 눌러도 6,445건이 나왔습니다 (2027-01-01).
+     「3일 안에 마감」(soon)은 오늘 마감까지 세므로, 오늘을 뺀 next 를 따로 둡니다. */
+  const soonHref = jobsHref({ when: 'next' });
   if (today.length) h += '<section class="sect"><div class="sect-h"><h2>오늘 마감 · 아직 지원할 수 있습니다</h2>'
     + `<a class="more" href="${todayHref}">${num(today.length)}건 전체 →</a></div>`
     + `${listOf(D, today, 5, 'link', todayHref)}</section>`;
@@ -369,8 +372,8 @@ export function viewHome(D) {
     + `<a class="more" href="${freshHref}">${num(fresh.length)}건 전체 →</a></div>`
     + `${listOf(D, fresh, 5, 'link', freshHref)}</section>`;
   h += '<section class="sect"><div class="sect-h"><h2>내일부터 3일 안에 마감</h2>'
-    + `<a class="more" href="/jobs/">${num(soon.length)}건 전체 →</a></div>`
-    + `${listOf(D, soon, 5, 'link', '/jobs/')}</section>`;
+    + `<a class="more" href="${soonHref}">${num(soon.length)}건 전체 →</a></div>`
+    + `${listOf(D, soon, 5, 'link', soonHref)}</section>`;
   return h;
 }
 
@@ -387,7 +390,7 @@ export function viewHome(D) {
  * 버튼 숫자(1,380)가 크게 달랐습니다 (2027-01-01 대표님). 알림 조건은 그대로 두었습니다.
  *
  * S.f  ind tag role reg  고른 값들(배열)     car '' | 신입 | 경력     yr 연차 칸 번호들
- *      when  soon(3일 안에 마감) new(최근 7일)  ex  temp(계약직·인턴 빼기) blank(미표기 빼기)
+ *      when  soon(3일 안에 마감) next(내일부터 3일 안 — 홈의 링크에서만) new(최근 7일)  ex  temp(계약직·인턴 빼기) blank(미표기 빼기)
  *      co af day wt      (wt: 함께 요구하는 기술 하나 — tag 와 둘 다 있는 공고만) 다른 쪽 링크에서만 들어오는 값. 목록 위에 ✕ 칩으로 보입니다.
  * S.open  지금 열린 칸.  화면 조작은 src/pages/jobs/index.astro 가 합니다.
  */
@@ -409,7 +412,7 @@ const ROLE_GROUPS = [
 ];
 const YEARS = ['3년 이하', '4~6년', '7~9년', '10년 이상'];
 const yearBin = (y) => (y <= 3 ? '0' : y <= 6 ? '1' : y <= 9 ? '2' : '3');
-const WHEN = { soon: '3일 안에 마감', new: '최근 7일 새 공고' };
+const WHEN = { soon: '3일 안에 마감', next: '내일부터 3일 안에 마감', new: '최근 7일 새 공고' };
 const EX = { temp: '계약직·인턴 공고 빼기', blank: '지역·연차를 안 적은 공고 빼기' };
 const REG_ORDER = [...REGIONS, '해외'];
 /* 지명으로 묶을 수 없는 값은 모르는 것으로 봅니다. */
@@ -435,6 +438,7 @@ const TEST = {
   yr: (j, f) => f.car !== '경력' || !f.yr.length || (j.y ? f.yr.indexOf(yearBin(j.y)) >= 0 : f.ex.indexOf('blank') < 0),
   ind: (j, f) => !f.ind.length || some(j.i, f.ind),
   when: (j, f, D) => !f.when.length || (f.when.indexOf('soon') >= 0 && !j.al && j.d >= 0 && j.d <= 3)
+    || (f.when.indexOf('next') >= 0 && !j.al && j.d >= 1 && j.d <= 3)
     || (f.when.indexOf('new') >= 0 && isNew(D, j)),
   tag: (j, f) => !f.tag.length || some(j.g, f.tag),
   ex: (j, f) => f.ex.indexOf('temp') < 0 || !j.tp,
@@ -458,7 +462,7 @@ export function filtered(D, S, skip = '') {
     if (!TESTS.every((k) => k === skip || TEST[k](j, f, D))) return false;
     if (hit) {
       const co = X.co[j.c];
-      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k].concat(j.g), j.r.map((r) => X.role[r] || r))) return false;
+      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), j.lo)) return false;
     }
     return true;
   });
@@ -475,6 +479,9 @@ function filterBar(D, S, arr) {
   const f = S.f;
   /* 항목 옆 숫자에는 지역 미표기 공고가 없으므로, 섞여 있으면 버튼에 적습니다 (2027-01-01). */
   const mixed = arr.some((j) => noReg(j, f));
+  /* 연차도 같습니다. 「3년 이하 1,549」를 눌렀는데 3,992건이 나와, 섞인 건수를 그대로 적습니다 (2027-01-01). */
+  const noYears = arr.filter((j) => noYr(j, f)).length;
+  const withBlank = mixed && noYears ? '지역·연차 미표기 포함' : mixed ? '미표기 포함' : noYears ? `연차 미표기 ${num(noYears)}건 포함` : '';
   const label = { role: (v) => roleName(D, v), ind: indLabel, yr: (v) => YEARS[v], when: (v) => WHEN[v] };
   const brief = (k, name) => (!f[k].length ? name
     : (label[k] ? label[k](f[k][0]) : f[k][0]) + (f[k].length > 1 ? ` 외 ${f[k].length - 1}` : ''));
@@ -517,7 +524,9 @@ function filterBar(D, S, arr) {
     } else if (k === 'reg') rows = many('reg', REG_ORDER.concat(f.reg.filter((r) => REG_ORDER.indexOf(r) < 0)), tally('reg', regOf));
     else if (k === 'ind') rows = many('ind', D.industries.map((i) => i.n), tally('ind', (j) => j.i), indLabel);
     else if (k === 'when') {
-      rows = many('when', ['soon', 'new'], tally('when', (j) => [!j.al && j.d >= 0 && j.d <= 3 ? 'soon' : '', isNew(D, j) ? 'new' : ''].filter(Boolean)), label.when);
+      const near = (j, from) => !j.al && j.d >= from && j.d <= 3;
+      rows = many('when', f.when.indexOf('next') >= 0 ? ['soon', 'next', 'new'] : ['soon', 'new'],
+        tally('when', (j) => [near(j, 0) ? 'soon' : '', near(j, 1) ? 'next' : '', isNew(D, j) ? 'new' : ''].filter(Boolean)), label.when);
     } else if (k === 'tag') {
       const m = tally('tag', (j) => j.g);
       const ks = topKeys(m, 9999);
@@ -534,7 +543,7 @@ function filterBar(D, S, arr) {
       + `<div class="fp-h"><h2>${name}</h2><button data-close="1" aria-label="닫기">✕</button></div>`
       + (k === 'role' || k === 'tag' ? `<div class="fp-f"><input type="search" data-find="1" placeholder="${name} 찾기" aria-label="${name} 찾기" autocomplete="off"></div>` : '')
       + `<div class="fp-l">${rows || '<p>고를 수 있는 항목이 없습니다.</p>'}<p class="fp-none" hidden>맞는 항목이 없습니다.</p></div>`
-      + `<div class="fp-b"><button data-clear="${k}">초기화</button><button class="go" data-close="1">${num(arr.length)}건 보기${mixed ? ' <small>(미표기 포함)</small>' : ''}</button></div></div>`;
+      + `<div class="fp-b"><button data-clear="${k}">초기화</button><button class="go" data-close="1">${num(arr.length)}건 보기${withBlank ? ` <small>(${withBlank})</small>` : ''}</button></div></div>`;
   }
   return `<div class="fbar"><div class="fpills" role="group" aria-label="조건 검색">${pills}</div>${panel}</div>`;
 }
@@ -828,7 +837,7 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   if (S.ind) cs = cs.filter((c) => (c.i || []).indexOf(S.ind) >= 0);
   if (S.q && S.q.trim()) {
     const hit = matcher(S.q);
-    cs = cs.filter((c) => hit([c.n, c.b], []));
+    cs = cs.filter((c) => hit([c.n, c.a, c.b].concat(c.af || []), []));
   }
   if (S.sort === 'new') cs.sort((a, b) => b.w - a.w || b.o - a.o);
   else if (S.sort === 'ko') cs.sort((a, b) => a.n.localeCompare(b.n, 'ko'));
@@ -837,7 +846,7 @@ export function viewCompanies(D, S = { sort: 'dl', ind: null, q: '', n: 9999 }) 
   const cInd = {};
   D.companies.forEach((c) => { (c.i || []).forEach((i) => { cInd[i] = (cInd[i] || 0) + 1; }); });
 
-  const rows = cs.map((c) => `<a class="row" href="${coHref(c.s)}" data-o="${c.o}" data-w="${c.w}" data-ind="${esc((c.i || []).join('|'))}" data-n="${esc(`${c.n} ${c.b || ''}`.toLowerCase())}">`
+  const rows = cs.map((c) => `<a class="row" href="${coHref(c.s)}" data-o="${c.o}" data-w="${c.w}" data-ind="${esc((c.i || []).join('|'))}" data-n="${esc(`${c.n} ${c.a || ''} ${c.b || ''}`.toLowerCase())}"${(c.af || []).length ? ` data-af="${esc(c.af.join('|'))}"` : ''}>`
     + `<span class="av">${esc(initial(c.n))}</span>`
     + `<span class="nm">${esc(c.n)} <span class="in">${esc(indLabel((c.i || [])[0] || ''))}</span>`
     + `${c.b ? `<span class="bio">${esc(c.b)}</span>` : ''}</span>`
@@ -1048,7 +1057,7 @@ export function viewScan(D) {
     /* 2026-12-17 문구 점검: 고정값 「2회」 대신 오늘 실제로 끝난 회차 수를 보여 줍니다. */
     + `<div><span class="n">${(m.scanTimes || []).length}회</span><span class="l">오늘 확인</span></div>`
     + `<div><span class="n">${num(m.watched)}</span><span class="l">확인 기업</span></div>`
-    + `<div><span class="n">${num(m.todayNew)}</span><span class="l">오늘 신규</span></div>`
+    + `<div><span class="n">${num((D.scans.find((s) => s.day === m.at) || { n: m.todayNew }).n)}</span><span class="l">오늘 신규</span></div>`
     + `<div><span class="n">${num(m.open)}</span><span class="l">지금 지원 가능</span></div>`
     + '</div>'
     + `<section class="sect"><div class="sect-h"><h2>날짜별 기록</h2></div><div class="scans">${rows}</div></section>`

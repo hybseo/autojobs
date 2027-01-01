@@ -20,8 +20,9 @@
  */
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
-import { placeOf } from '../src/place.js';
+import { placeOf, placeWords } from '../src/place.js';
 import { searchAlias } from '../src/search.js';
+import { toolWords } from '../src/tools.js';
 
 const dry = process.argv.includes('--dry');
 const URL_BASE = (process.env.NOTIFY_URL || '').replace(/\/$/, '');
@@ -79,7 +80,9 @@ let fresh = jobs
   .filter((j) => isOpen(j) && j.firstSeenAt && j.firstSeenAt >= since)
   // 2027-01-01 에 해외 공고를 담기 시작하면서 이미 올라와 있던 약 400건이 한꺼번에 들어왔습니다.
   // 새로 나온 공고가 아니므로 이날 처음 담긴 것은 알리지 않습니다. 다음 날부터 새로 뜨는 것은 알립니다.
-  .filter((j) => !(j.firstSeenAt === '2027-01-01' && (j.location === '해외' || !j.location) && ABROAD_CO.has(j.companySlug)))
+  // (같은 날 근무지 표시를 바로잡으면서 「해외」가 국내로 바뀐 것이 있어 근무지는 보지 않습니다.
+  //  이 회사들의 그날 국내 새 공고는 10:28 갱신 뒤 알림에서 이미 처리했습니다.)
+  .filter((j) => !(j.firstSeenAt === '2027-01-01' && ABROAD_CO.has(j.companySlug)))
   .map((j) => ({
     id: String(j.id), title: j.title, co: coName[j.companySlug] || j.company || '',
     slug: j.companySlug, ind: industriesOf(j),
@@ -88,6 +91,8 @@ let fresh = jobs
     role: rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) }).map(roleName), tag: TAG_BY_JOB[j.id] || [],
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
     loc: (j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
+    // 사이트 검색이 함께 보는 동네 이름과 도구 이름 (2027-01-01)
+    lo: placeWords((SUMMARY[j.id] || {}).loc).slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
     // 「내 키워드」 알림의 지역·경력 조건용. 근무지는 사이트의 지역 필터와 같은 규칙(src/place.js).
     place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
   }));

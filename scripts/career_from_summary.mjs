@@ -35,6 +35,12 @@
  *   「신입 가능」        신입도 된다는 뜻입니다. 「신입」이 아니라
  *                       **신입/경력** 으로 봅니다 (42dot·스트라드비전 등)
  *
+ * 2027-01-01 전체 검수에서 더한 것 — 채용 시스템의 값과 공고 글이 서로 다를 때 (correctCareer)
+ *   값이 「신입」인데 제목은 경력직     현대엔지니어링 「…경력직[정규직] 인재영입」 등 12건 → 경력
+ *   값이 「경력」인데 글은 신입도 가능   「신입 또는 경력 3년 이하」·「신입 지원 가능」 → 신입/경력
+ * 회사가 시스템 칸을 잘못 고른 것이라, 글에 분명히 적힌 것만 고칩니다. 「석사 신입」·「실력을 증명하면
+ * 검토」처럼 조건이 붙거나, 제목은 경력직인데 본문만 신입도 된다고 한 것은 값 그대로 둡니다.
+ *
  * 다듬은 결과 신입 판정이 56건 → 4건이 되었고, 그 4건은 전수 확인했습니다
  * (딥엑스 2건 Entry-Level · NAVER 신입 대상 · 인터엑스 신입 기술영업).
  */
@@ -73,6 +79,20 @@ export function careerFromSummary(career, summary) {
   return career;
 }
 
+const TITLE_BOTH = /신입\s*[/·,&]\s*경력|신입\s*(및|또는)\s*경력|신입\s*[~∼]\s*경력|신입\s*\/\s*주니어|신규\s*\/\s*경력/;
+const TITLE_EXP = /경력\s*(직|사원|자|채용|공채|모집)|[(\[*_]\s*경력\s*([)\]*]|$)/;
+const TEXT_BOTH = /(?<!석사\s?)(?<!박사\s?)신입\s*(지원\s*)?가능|신입\s*(또는|및|&|·|\/|,|~|∼)\s*((유관|관련)\s*(업무\s*)?)?경력|신입\s*[~∼]\s*(경력\s*)?\d+\s*년/;
+const TEXT_MAYBE = /석사|박사|학위|검토|증명|고려|보수\s*교육/;
+export function correctCareer(career, title, summary) {
+  const c = String(career || '').trim();
+  const t = String(title || '');
+  if (c !== '신입' && c !== '경력') return career;
+  if (TITLE_BOTH.test(t)) return '신입/경력';
+  if (c === '신입') return TITLE_EXP.test(t) && !/신입|무관|인턴/.test(t) ? '경력' : career;
+  if (/경력/.test(t) || !summary || summary.skip) return career;
+  return [summary.gist, ...(summary.quals || [])].some((x) => TEXT_BOTH.test(x || '') && !TEXT_MAYBE.test(x)) ? '신입/경력' : career;
+}
+
 /* 직접 돌릴 때만 파일을 고칩니다. import 만 하면 아무 일도 일어나지
    않습니다(시험에서 함수만 쓰기 위해). */
 const direct = process.argv[1] && process.argv[1].endsWith('career_from_summary.mjs');
@@ -93,7 +113,7 @@ if (direct) {
   const moved = {};
   let n = 0;
   for (const j of rows) {
-    const got = careerFromSummary(j.career, S[j.id]);
+    const got = correctCareer(careerFromSummary(j.career, S[j.id]), j.title, S[j.id]);
     if (got === j.career) continue;
     moved[`${j.career} → ${got}`] = (moved[`${j.career} → ${got}`] || 0) + 1;
     j.career = got;

@@ -929,8 +929,7 @@
    "Jira·협업툴",
    "ADAS·자율주행",
    "임베디드·펌웨어",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "생산·공정관리"
   ],
   "greeting-stradvision-232668": [
    "ASPICE",
@@ -945,8 +944,7 @@
    "NPU·AI 반도체",
    "SoC·IP 설계",
    "ADAS·자율주행",
-   "임베디드·펌웨어",
-   "장비 셋업·필드"
+   "임베디드·펌웨어"
   ],
   "greeting-stradvision-230278": [
    "레이더",
@@ -1028,8 +1026,8 @@
    "차량통신 CAN·LIN",
    "기능안전 ISO 26262",
    "ADAS·자율주행",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "greeting-stradvision-195478": [
    "레이더",
@@ -1709,8 +1707,8 @@
    "NPU·AI 반도체",
    "기술영업",
    "임베디드·펌웨어",
-   "일본어",
    "장비 셋업·필드",
+   "일본어",
    "C·C++",
    "리눅스·서버 운영",
    "Python",
@@ -1757,10 +1755,10 @@
    "SoC·IP 설계",
    "기술영업",
    "임베디드·펌웨어",
+   "장비 셋업·필드",
    "일본어",
    "생산·공정관리",
-   "제휴·사업개발",
-   "장비 셋업·필드"
+   "제휴·사업개발"
   ],
   "greeting-deepx-219523": [
    "해외영업",
@@ -2278,7 +2276,6 @@
    "RTOS·MCU",
    "NPU·AI 반도체",
    "임베디드·펌웨어",
-   "장비 셋업·필드",
    "리눅스·서버 운영"
   ],
   "greeting-rebellions-200336": [
@@ -2963,7 +2960,6 @@
    "HBM·메모리 설계",
    "고속 인터페이스",
    "임베디드·펌웨어",
-   "장비 셋업·필드",
    "리눅스·서버 운영"
   ],
   "greeting-xcena-248541": [
@@ -3738,7 +3734,6 @@
    "심사·리스크 운영",
    "수출입·통관",
    "영업기획·영업관리",
-   "장비 셋업·필드",
    "영어 업무 가능"
   ],
   "greeting-seojinsystem-223145": [
@@ -3834,8 +3829,8 @@
   "greeting-seojinsystem-223100": [
    "표면처리·도금",
    "클린룸·설비",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "greeting-seojinsystem-223098": [
@@ -4252,7 +4247,6 @@
    "추론 서빙·최적화",
    "RAG·검색증강",
    "데이터 파이프라인",
-   "장비 셋업·필드",
    "Kubernetes·Docker",
    "고객상담·CS",
    "LLM·생성형 AI",
@@ -4481,7 +4475,6 @@
    "수요예측·재고최적화",
    "사무보조·어시스턴트",
    "영업기획·영업관리",
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "greeting-spherecorp-229987": [
@@ -5638,7 +5631,6 @@
    "번역·로컬라이제이션",
    "웹툰·웹소설 편집",
    "CRM 마케팅",
-   "장비 셋업·필드",
    "계약·컴플라이언스",
    "영어 업무 가능"
   ],
@@ -9244,8 +9236,8 @@
    "계측·검사장비",
    "PLC·산업제어",
    "물류·창고 운영",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "SAP·ERP"
   ],
   "angel-69": [
@@ -12091,7 +12083,6 @@
   "ninehire-c7585170-e185-11": [
    "네트워크",
    "보안관제·SOC",
-   "장비 셋업·필드",
    "CI/CD·IaC",
    "AWS",
    "SQL·데이터 추출",
@@ -13213,7 +13204,6 @@
    "LLM·생성형 AI"
   ],
   "kakao-S4785": [
-   "치공구·자동화설비",
    "GraphQL·gRPC",
    "대용량 트래픽·서버",
    "이커머스 운영",
@@ -13344,8 +13334,8 @@
   ],
   "kakao-S4730": [
    "3D 프린팅",
-   "와이어링 하네스",
    "치공구·자동화설비",
+   "와이어링 하네스",
    "정밀가공·용접",
    "SLAM·측위",
    "CATIA·3D CAD",
@@ -13405,7 +13395,6 @@
    "LLM·생성형 AI"
   ],
   "kakao-S4812": [
-   "치공구·자동화설비",
    "운영 지원·오퍼레이션",
    "이커머스 운영",
    "고객상담·CS"
@@ -14138,8 +14127,8 @@
    "SoC·IP 설계",
    "기술영업",
    "임베디드·펌웨어",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "greeting-mobilinthire-156210": [
@@ -15530,7 +15519,6 @@
    "MD·상품기획"
   ],
   "greeting-cmslab-233770": [
-   "치공구·자동화설비",
    "GA·퍼포먼스 마케팅",
    "Adobe 그래픽",
    "MD·상품기획"
@@ -17198,7 +17186,6 @@
    "네트워크 보안·접근통제",
    "보안 자격증",
    "Azure·GCP",
-   "장비 셋업·필드",
    "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
@@ -17569,7 +17556,6 @@
    "서비스 QA·검수",
    "Jira·협업툴",
    "REST API 설계",
-   "장비 셋업·필드",
    "CI/CD·IaC",
    "Kubernetes·Docker",
    "AWS",
@@ -19179,7 +19165,6 @@
   "greeting-linqalpha-226021": [
    "자산운용·트레이딩",
    "RAG·검색증강",
-   "장비 셋업·필드",
    "서비스 기획·PO",
    "LLM·생성형 AI"
   ],
@@ -20508,8 +20493,7 @@
    "제조품질·QC",
    "PMO·프로젝트관리",
    "ADAS·자율주행",
-   "결산·세무",
-   "장비 셋업·필드"
+   "결산·세무"
   ],
   "greeting-gintlab-229015": [
    "BMS·배터리",
@@ -20729,9 +20713,9 @@
   ],
   "greeting-vatechnetworks-236969": [
    "PLC·산업제어",
+   "장비 셋업·필드",
    "결산·세무",
    "생산·공정관리",
-   "장비 셋업·필드",
    "구매·SCM",
    "SAP·ERP",
    "경영기획·전략"
@@ -21552,9 +21536,9 @@
   "workday-amat-AGS-Account-Sales---Semiconductor-Service-Business_R2635527": [
    "정산·수수료",
    "어카운트·거래처 관리",
+   "장비 셋업·필드",
    "공공사업·제안",
-   "제휴·사업개발",
-   "장비 셋업·필드"
+   "제휴·사업개발"
   ],
   "workday-amat-Process-Support-Engineer_R2634055": [
    "전극·조립 공정",
@@ -21637,7 +21621,6 @@
    "기술영업"
   ],
   "workday-amat-Customer-and-Commercial-Operations-Specialist_R2631961": [
-   "장비 셋업·필드",
    "SAP·ERP",
    "영어 업무 가능"
   ],
@@ -21650,8 +21633,8 @@
   "workday-amat-PDC-PROVision--Process-Support-Engineer_R2626746": [
    "확산·이온주입",
    "식각(Etch)",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "workday-amat-Metrology-Algorithm-Developer-for-R-D-TCT_R2625810": [
@@ -21671,13 +21654,13 @@
   ],
   "workday-amat-ETCH-Process-Support-Engineer_R2632688": [
    "식각(Etch)",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "workday-amat-IPC-XCT--XVision--Process-Support-Engineer_R2632686": [
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "workday-amat-Principal--Staff-Engineer--Advanced-Packaging-Process-Integration_R2622505": [
@@ -21733,7 +21716,6 @@
    "장비 셋업·필드"
   ],
   "workday-amat-Order-Management_R2631538": [
-   "장비 셋업·필드",
    "고객상담·CS",
    "SAP·ERP"
   ],
@@ -21765,13 +21747,12 @@
    "장비 셋업·필드"
   ],
   "workday-amat-Senior-Field-Product-Readiness-Engineer_R2626080-1": [
-   "증착(CVD·PVD·ALD)",
    "치공구·자동화설비",
+   "증착(CVD·PVD·ALD)",
    "식각(Etch)",
    "제조품질·QC",
    "애자일·스크럼",
-   "Jira·협업툴",
-   "장비 셋업·필드"
+   "Jira·협업툴"
   ],
   "workday-amat-Strategic-Marketing---Applied-OLED-BU_R2628503": [
    "OLED·LCD 공정",
@@ -21876,8 +21857,7 @@
   ],
   "workday-kla-Technical-Engagement-Manager_2641106-2": [
    "포토·리소그래피",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "생산·공정관리"
   ],
   "workday-kla-Engr--Cust-Supp-1_2644400": [
    "설비보전·정비",
@@ -21928,7 +21908,6 @@
    "보안 자격증",
    "ISMS·인증",
    "임상·인허가",
-   "장비 셋업·필드",
    "계약·컴플라이언스"
   ],
   "workday-kla-RAPID-Product-Development-Engineer_2643244-5": [
@@ -22015,8 +21994,7 @@
   "workday-kla-Division-Applications-Engineer_2642071": [
    "증착(CVD·PVD·ALD)",
    "식각(Etch)",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "생산·공정관리"
   ],
   "workday-kla-Engr--Cust-Supp_2642551-1": [
    "장비 셋업·필드"
@@ -22067,8 +22045,8 @@
   ],
   "workday-kla-SKBU-PCB-ICOS-Technical-Engagement-Manager_2639708-6": [
    "회로설계·PCB",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "workday-kla-Division-Product-Development-System-Engineer_2637775-6": [
    "계측·검사장비",
@@ -22105,8 +22083,7 @@
    "장비 셋업·필드"
   ],
   "workday-kla-Application-Engineer_2109517": [
-   "계측·검사장비",
-   "장비 셋업·필드"
+   "계측·검사장비"
   ],
   "workday-kla-SKBU-Customer-Support-Engineer-NCG_2110030-1": [
    "영어 점수",
@@ -22308,8 +22285,8 @@
   "workday-entegris-XMLNAME--Entegris-Korea--Wet-Etch---Surface-Preparation-Integration---_REQ-14885": [
    "디바이스 드라이버",
    "식각(Etch)",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "영어 업무 가능"
   ],
   "workday-entegris-Senior-Engineer--Control-Systems-Engineering_REQ-14669": [
@@ -22335,7 +22312,6 @@
   "workday-entegris-Plant-Purchasing-Operations-Partner_REQ-14137": [
    "수요예측·재고최적화",
    "제조품질·QC",
-   "장비 셋업·필드",
    "SAP·ERP",
    "경영기획·전략"
   ],
@@ -22371,16 +22347,13 @@
    "생산·공정관리"
   ],
   "workday-valeo-System-Engineer_REQ2026069428": [
-   "열·유동 해석",
-   "장비 셋업·필드"
+   "열·유동 해석"
   ],
   "workday-valeo-System-Engineer_REQ2026069430": [
-   "열·유동 해석",
-   "장비 셋업·필드"
+   "열·유동 해석"
   ],
   "workday-valeo-System-Engineer_REQ2026069431": [
-   "열·유동 해석",
-   "장비 셋업·필드"
+   "열·유동 해석"
   ],
   "workday-valeo-Account-Manager_REQ2026071508": [
    "디바이스 드라이버",
@@ -22425,12 +22398,10 @@
   ],
   "workday-valeo-APU-Quality-Technician_REQ2024032149": [
    "품질검사·QC",
-   "제조품질·QC",
-   "장비 셋업·필드"
+   "제조품질·QC"
   ],
   "workday-valeo-Project-Manager-P1_REQ2023016872": [
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "생산·공정관리"
   ],
   "workday-generalmotors-XMLNAME--GM-IMC-Marketing-Campaign-Manager_JR-202625992": [
    "엑셀 고급",
@@ -22601,8 +22572,8 @@
    "기사 자격",
    "안전·보건 관리",
    "물류·창고 운영",
-   "생산·공정관리",
    "장비 셋업·필드",
+   "생산·공정관리",
    "경영기획·전략",
    "영어 업무 가능"
   ],
@@ -22651,7 +22622,6 @@
   "workday-bdx-Sr-Customer-Quality-Specialist_R-545648-1": [
    "GMP·밸리데이션",
    "기타 외국어",
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "workday-bdx-Sales-Team-Lead--BPS_R-553294": [
@@ -22729,7 +22699,6 @@
    "안전·보건 관리",
    "설비보전·정비",
    "생산·공정관리",
-   "장비 셋업·필드",
    "SAP·ERP"
   ],
   "workday-danaher-Managing-Director--North-Asia---Korea_R1306040": [
@@ -23469,7 +23438,6 @@
   ],
   "ninehire-b35c3570-d338-11": [
    "기타 외국어",
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "ninehire-bd7938f0-ccf8-11": [
@@ -24330,8 +24298,8 @@
    "인사기획·보상"
   ],
   "greeting-hybe-204955": [
-   "일본어",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "일본어"
   ],
   "greeting-hybe-204952": [
    "일본어"
@@ -27513,7 +27481,6 @@
    "보안 자격증",
    "ISMS·인증",
    "BI·대시보드",
-   "장비 셋업·필드",
    "계약·컴플라이언스",
    "SQL·데이터 추출",
    "Python"
@@ -28614,7 +28581,6 @@
    "정부과제·국책과제",
    "BI·대시보드",
    "생산·공정관리",
-   "장비 셋업·필드",
    "SAP·ERP"
   ],
   "workday-airliquidehr-Patient-Support-Consultant_R10107407": [
@@ -28704,8 +28670,8 @@
   "workday-amat-DDP-MDP-Module-Process-Engineer_R2632157": [
    "HBM·메모리 설계",
    "수율·불량분석",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "greeting-hybe-243317": [
    "고객상담·CS"
@@ -29088,8 +29054,8 @@
   ],
   "greeting-kcpartstech1-231147": [
    "클린룸·설비",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "greeting-kakaopay-247651": [
    "운영 지원·오퍼레이션",
@@ -29125,8 +29091,7 @@
    "영어 업무 가능"
   ],
   "workday-kla-Engr--Prod-Install-2_2640625": [
-   "일본어",
-   "장비 셋업·필드"
+   "일본어"
   ],
   "workday-kla-KLAS-BBP-Product-Installation-Engineer_2639039-2": [
    "장비 셋업·필드"
@@ -29342,8 +29307,7 @@
   "workday-danaher-Strategic-Column-Packing-Specialist_R1319462-1": [
    "분석·이화학",
    "GMP·밸리데이션",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "생산·공정관리"
   ],
   "sf-amorepacific-1371645766": [
    "영어 점수",
@@ -29403,7 +29367,6 @@
    "블록체인·가상자산",
    "모니터링·관측",
    "설비보전·정비",
-   "장비 셋업·필드",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
    "AWS"
@@ -30796,10 +30759,10 @@
    "기타 외국어",
    "B2B 영업",
    "중국어",
+   "장비 셋업·필드",
    "일본어",
    "공공사업·제안",
    "제휴·사업개발",
-   "장비 셋업·필드",
    "경영기획·전략"
   ],
   "greeting-carelabs-230781": [
@@ -30884,8 +30847,8 @@
   ],
   "workday-amat-Fusion-GPS-Engineer_R2630712": [
    "설비보전·정비",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "workday-amat-MDP-Account-Sales_R2621719": [
    "정산·수수료",
@@ -32513,8 +32476,8 @@
   "sk-R262547": [
    "BMS·배터리",
    "신재생·ESS",
-   "와이어링 하네스",
    "치공구·자동화설비",
+   "와이어링 하네스",
    "회로설계·PCB",
    "PLC·산업제어",
    "임베디드·펌웨어",
@@ -32672,8 +32635,8 @@
   ],
   "workday-kla-Division-Regional-Development-Applications-Engineer_2643077": [
    "기술영업",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "workday-kla-KLAS-BBP-Product-Installation-Engineer_2639038-7": [
    "장비 셋업·필드"
@@ -33380,7 +33343,6 @@
    "인사기획·보상",
    "중국어",
    "일본어",
-   "장비 셋업·필드",
    "영어 업무 가능"
   ],
   "workday-amat-DDP-Installation-Customer-Engineer_R2628576-1": [
@@ -33493,16 +33455,16 @@
    "품질검사·QC",
    "GMP·밸리데이션",
    "PLC·산업제어",
+   "장비 셋업·필드",
    "공공사업·제안",
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "생산·공정관리"
   ],
   "workday-danaher-BP-Hardware-Field-Application-Specialist_R1318061": [
    "세포·항체",
    "분석·이화학",
    "GMP·밸리데이션",
-   "공공사업·제안",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "공공사업·제안"
   ],
   "workday-danaher-Biacore---Consumables-Sales-Specialist_R1319356": [
    "산업보건·간호",
@@ -33675,8 +33637,8 @@
   "greeting-xcena-147075": [
    "HBM·메모리 설계",
    "기술영업",
-   "제휴·사업개발",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "제휴·사업개발"
   ],
   "greeting-xcena-246958": [
    "고객상담·CS"
@@ -35869,7 +35831,6 @@
    "MD·상품기획"
   ],
   "greeting-musinsa-244708": [
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "greeting-nice-242079": [
@@ -36145,7 +36106,6 @@
    "부동산·임대차",
    "소비자보호·민원",
    "서비스 QA·검수",
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "greeting-meatbox-234717": [
@@ -36365,8 +36325,7 @@
   "ninehire-efbaf360-a851-11": [
    "정부과제·국책과제",
    "Jira·협업툴",
-   "Git·형상관리",
-   "장비 셋업·필드"
+   "Git·형상관리"
   ],
   "ninehire-cebf7560-a850-11": [
    "게임 시나리오·내러티브",
@@ -36442,8 +36401,7 @@
    "고객 성공·온보딩",
    "애자일·스크럼",
    "정부과제·국책과제",
-   "PMO·프로젝트관리",
-   "장비 셋업·필드"
+   "PMO·프로젝트관리"
   ],
   "ninehire-04856ce0-a73e-11": [
    "생산·공정관리",
@@ -37002,8 +36960,7 @@
   ],
   "workday-amat-Customer-Account-Technologist_R2630868": [
    "HBM·메모리 설계",
-   "수율·불량분석",
-   "장비 셋업·필드"
+   "수율·불량분석"
   ],
   "workday-kla-SFS-field-service-manager_2642466": [
    "제조품질·QC",
@@ -37454,7 +37411,6 @@
    "보안관제·SOC",
    "네트워크 보안·접근통제",
    "ISMS·인증",
-   "장비 셋업·필드",
    "AWS"
   ],
   "greeting-finda-243501": [
@@ -37596,7 +37552,6 @@
   ],
   "greeting-hancom-242319": [
    "엑셀 고급",
-   "장비 셋업·필드",
    "고객상담·CS",
    "LLM·생성형 AI",
    "영어 업무 가능"
@@ -38566,8 +38521,8 @@
   ],
   "greeting-mycle-240035": [
    "GA·퍼포먼스 마케팅",
-   "제휴·사업개발",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "제휴·사업개발"
   ],
   "greeting-kcp-199079": [
    "결제·PG"
@@ -39288,7 +39243,6 @@
   ],
   "greeting-makinarocks-208914": [
    "고객 성공·온보딩",
-   "장비 셋업·필드",
    "고객상담·CS",
    "LLM·생성형 AI"
   ],
@@ -39444,7 +39398,6 @@
    "준법감시·내부통제",
    "의학부·학술 MSL",
    "임상·인허가",
-   "장비 셋업·필드",
    "SAP·ERP",
    "경영기획·전략"
   ],
@@ -39455,12 +39408,10 @@
   ],
   "workday-kla-SKBU-Ebeam-Customer-Engagement-Applications-Engineer_2637973-2": [
    "계측·검사장비",
-   "장비 셋업·필드",
    "영어 업무 가능"
   ],
   "workday-kla-SKBU-LS-SWIFT-Customer-Engagement-Applications-Engineer_2637142-2": [
    "생산·공정관리",
-   "장비 셋업·필드",
    "영어 업무 가능"
   ],
   "greeting-hyperaccel-234403": [
@@ -40402,18 +40353,17 @@
   "workday-kla-Engr--Field-Apps-1_2640749": [
    "포토·리소그래피",
    "수율·불량분석",
-   "공공사업·제안",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "공공사업·제안"
   ],
   "workday-kla-SBU-OMD-Customer-Engagement-Applications-Engineer_2641892": [
    "포토·리소그래피",
    "계측·검사장비",
-   "공공사업·제안",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "공공사업·제안"
   ],
   "workday-kla-SBU-LS-SWIFT-Customer-Engagement-Applications-Engineer------_2640168": [
    "계측·검사장비",
-   "장비 셋업·필드",
    "영어 업무 가능"
   ],
   "workday-kla-Field-Apps-Engr-for-BBP_2640171": [
@@ -40635,8 +40585,8 @@
    "장비 셋업·필드"
   ],
   "workday-kla-SKBU-LS-SWIFT-Technical-Engagement-Manager_2642190": [
-   "생산·공정관리",
-   "장비 셋업·필드"
+   "장비 셋업·필드",
+   "생산·공정관리"
   ],
   "workday-danaher-Sales-Representative_R1317882-1": [
    "임상병리·진단검사",
@@ -42507,8 +42457,7 @@
    "Salesforce·CRM",
    "수요예측·재고최적화",
    "설비보전·정비",
-   "Jira·협업툴",
-   "장비 셋업·필드"
+   "Jira·협업툴"
   ],
   "breezy-bear-robotics-308ce43faf3b": [
    "ASPICE",
@@ -42929,7 +42878,6 @@
   ],
   "nhn-4463975433215526703": [
    "결제·PG",
-   "장비 셋업·필드",
    "구매·SCM",
    "SAP·ERP"
   ],
@@ -43362,8 +43310,7 @@
    "Python"
   ],
   "greenhouse-toss-7996948003": [
-   "금융 규제·AML",
-   "장비 셋업·필드"
+   "금융 규제·AML"
   ],
   "greenhouse-toss-8061646003": [
    "보안 자격증",
@@ -43916,11 +43863,9 @@
    "IT 헬프데스크·자산"
   ],
   "greenhouse-toss-8233828003": [
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "greenhouse-toss-7797504003": [
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "greenhouse-toss-8233809003": [
@@ -44883,8 +44828,7 @@
    "영업기획·영업관리"
   ],
   "greenhouse-coupang-8333342": [
-   "급여·노무",
-   "장비 셋업·필드"
+   "급여·노무"
   ],
   "greenhouse-coupang-8465941": [
    "사무보조·어시스턴트",
@@ -45193,7 +45137,6 @@
   "greenhouse-coupang-8510944": [
    "애드테크·광고 플랫폼",
    "광고 운영·세일즈",
-   "장비 셋업·필드",
    "계약·컴플라이언스",
    "SQL·데이터 추출"
   ],
@@ -45289,7 +45232,6 @@
   "greenhouse-coupang-8239072": [
    "데이터 거버넌스",
    "데이터 모델링",
-   "장비 셋업·필드",
    "계약·컴플라이언스",
    "SQL·데이터 추출"
   ],
@@ -45774,7 +45716,6 @@
    "데이터 거버넌스",
    "데이터 모델링",
    "REST API 설계",
-   "장비 셋업·필드",
    "SQL·데이터 추출"
   ],
   "greenhouse-coupang-8273318": [
@@ -46186,7 +46127,6 @@
    "클라우드 보안",
    "보안관제·SOC",
    "Azure·GCP",
-   "장비 셋업·필드",
    "Java·Spring",
    "Python"
   ],
@@ -46461,7 +46401,6 @@
   "greenhouse-coupang-8413602": [
    "네트워크",
    "네트워크 보안·접근통제",
-   "장비 셋업·필드",
    "CI/CD·IaC",
    "리눅스·서버 운영",
    "Python"
@@ -46866,7 +46805,6 @@
   "greenhouse-coupang-8261495": [
    "금융 규제·AML",
    "결제·PG",
-   "장비 셋업·필드",
    "고객상담·CS",
    "SQL·데이터 추출"
   ],
@@ -47516,7 +47454,6 @@
   "greenhouse-coupang-8118859": [
    "모니터링·관측",
    "설비보전·정비",
-   "장비 셋업·필드",
    "Kubernetes·Docker",
    "리눅스·서버 운영"
   ],
@@ -47626,7 +47563,6 @@
    "데이터 파이프라인",
    "일본어",
    "생산·공정관리",
-   "장비 셋업·필드",
    "SQL·데이터 추출",
    "Python",
    "영어 업무 가능"
@@ -47729,7 +47665,6 @@
    "채용·HR 운영"
   ],
   "greenhouse-coupang-8410899": [
-   "장비 셋업·필드",
    "고객상담·CS",
    "SQL·데이터 추출",
    "LLM·생성형 AI"
@@ -48177,7 +48112,6 @@
    "고객 성공·온보딩",
    "어카운트·거래처 관리",
    "중국어",
-   "장비 셋업·필드",
    "계약·컴플라이언스"
   ],
   "ashby-42dot-efbd4971-b841-410f-aa6b-e333c64cfe23": [
@@ -48369,7 +48303,6 @@
    "보안관제·SOC",
    "네트워크 보안·접근통제",
    "Azure·GCP",
-   "장비 셋업·필드",
    "CI/CD·IaC",
    "Kubernetes·Docker",
    "리눅스·서버 운영",
@@ -48378,7 +48311,6 @@
    "Python"
   ],
   "greenhouse-coupang-8276002": [
-   "장비 셋업·필드",
    "고객상담·CS"
   ],
   "ashby-42dot-4e0a3e0c-ad0e-47e2-b937-cdc9633fd52b": [
@@ -48626,7 +48558,6 @@
    "Jira·협업툴",
    "Git·형상관리",
    "임베디드·펌웨어",
-   "장비 셋업·필드",
    "CI/CD·IaC",
    "리눅스·서버 운영"
   ],
@@ -49118,7 +49049,6 @@
    "준법감시·내부통제",
    "금융 규제·AML",
    "BI·대시보드",
-   "장비 셋업·필드",
    "계약·컴플라이언스"
   ],
   "greenhouse-coupang-8222501": [
@@ -49480,7 +49410,6 @@
    "B2B 영업",
    "영업기획·영업관리",
    "GA·퍼포먼스 마케팅",
-   "장비 셋업·필드",
    "MD·상품기획"
   ],
   "greenhouse-toss-7818816003": [
@@ -50665,8 +50594,8 @@
   "greenhouse-krafton-8816093002": [
    "클린룸·설비",
    "수출입·통관",
-   "제휴·사업개발",
    "장비 셋업·필드",
+   "제휴·사업개발",
    "구매·SCM",
    "영어 업무 가능"
   ],
@@ -50800,12 +50729,6 @@
    "count": 386,
    "link": true
   },
-  "장비 셋업·필드": {
-   "slug": "equipment-field-service",
-   "cat": "반도체 세부",
-   "count": 355,
-   "link": true
-  },
   "제휴·사업개발": {
    "slug": "business-development",
    "cat": "영업·사업개발",
@@ -50846,6 +50769,12 @@
    "slug": "azure-gcp",
    "cat": "클라우드·인프라",
    "count": 297,
+   "link": true
+  },
+  "장비 셋업·필드": {
+   "slug": "equipment-field-service",
+   "cat": "반도체 세부",
+   "count": 287,
    "link": true
   },
   "브랜드 마케팅": {
@@ -51808,12 +51737,6 @@
    "count": 47,
    "link": true
   },
-  "치공구·자동화설비": {
-   "slug": "jig-automation",
-   "cat": "기구·생산 세부",
-   "count": 46,
-   "link": true
-  },
   "메모리·스토리지": {
    "slug": "memory-storage",
    "cat": "운영체제·하드웨어",
@@ -51841,6 +51764,12 @@
   "배송·운전": {
    "slug": "delivery-driving",
    "cat": "업무 영역 — 서비스·운영 (2026-11-02 추가)",
+   "count": 43,
+   "link": true
+  },
+  "치공구·자동화설비": {
+   "slug": "jig-automation",
+   "cat": "기구·생산 세부",
    "count": 43,
    "link": true
   },

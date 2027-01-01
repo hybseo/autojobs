@@ -16,12 +16,13 @@
 import {
   COLLECTED_AT, STALE_DAYS, JOBS, openJobs, closedJobs, isRecentlyClosed, isAlways, daysLeft,
   industriesOf, industrySlug, industries, rolesOf, roles, roleName,
-  companyPages, scanRuns, scanStreak, jobTags, summaryOf, noticeReason, hasDetail, searchAlias, jobPlace,
+  companyPages, scanRuns, scanStreak, jobTags, summaryOf, noticeReason, hasDetail, searchAlias, jobPlace, jobSpots,
 } from '../lib.js';
 import registry from '../data/companies.json';
 import introDoc from '../data/company-intro.json';
 import tagDoc from '../data/job-tags.json';
 import { isTemp, minYears } from '../years.js';
+import { toolWords } from '../tools.js';
 
 const INTRO = introDoc.intro || {};
 /* 그룹 통합 채용(삼성·한화 등)은 공고마다 계열사가 달라 그룹 전체 소개 한
@@ -73,6 +74,11 @@ export const toRow = (j, full = true) => {
   // 찾게 합니다(2026-11-26). 별칭이 있는 회사에만 붙여 데이터가 커지지 않게 합니다.
   const alias = searchAlias(j.company);
   if (alias) row.a = alias;
+  // 검색용 (화면엔 안 보임, 2027-01-01): lo 근무지에 적힌 동네 이름 · kw 요약에 적힌 프로그램 이름
+  const lo = jobSpots(j);
+  if (lo) row.lo = lo;
+  const kw = toolWords(j.title, s);
+  if (kw) row.kw = kw;
   // 조건 검색용 (2026-12-27): y 요구 연차 · tp 계약직·인턴. 없으면 넣지 않아 용량을 아낍니다.
   const y = minYears(j.title, s);
   if (y) row.y = y;
@@ -93,6 +99,12 @@ export const toRow = (j, full = true) => {
   }
   row.h = hasDetail(j) ? 1 : 0;
   return row;
+};
+
+const afNames = (r, c) => {
+  const names = new Set([...(r.affiliates || []), ...Object.keys(r.affiliateIndustry || {}), ...c.jobs.map((j) => j.company)]
+    .map((x) => String(x || '').trim()).filter((x) => x && x !== (r.name || c.name)));
+  return [...names].map((x) => { const a = searchAlias(x); return a ? `${x}=${a}` : x; });
 };
 
 let memo = null;
@@ -135,6 +147,10 @@ export const getData = () => {
       /* 그룹 통합 채용(LG·삼성 등) 표시 — 1 이면 공고마다 계열사 이름이 다릅니다.
          카드와 상세는 이 값이 있을 때 공고 자신의 회사명(j.n)을 보여줍니다. */
       g: (r.affiliates || r.affiliateIndustry || r.splitByTitle) ? 1 : 0,
+      /* 기업 메뉴 검색용 (2027-01-01): 한 줄로 묶인 그룹의 계열사 이름과 한글 이름.
+         「LG CNS」·「삼성중공업」으로 찾으면 0개사였습니다. */
+      af: afNames(r, c),
+      a: searchAlias(name),
     };
   }).sort((a, b) => b.o - a.o || a.n.localeCompare(b.n, 'ko'));
 
@@ -155,7 +171,11 @@ export const getData = () => {
   }
 
   /* ── 점검 기록 — 최근 날짜가 앞 ───────────────────── */
-  const scans = scanRuns().slice().reverse().map((r) => ({ day: r.day, t: r.times, n: r.new }));
+  /* 기록(scans.json)은 전체 수집 때만 적힙니다. 한 회사만 따로 다시 수집한 날은 그때 들어온 공고가 빠져
+     위의 「오늘 신규」(529)와 아래 그날 줄(114)이 달랐습니다. 그날 처음 들어온 공고가 더 많으면 그 수를 씁니다 (2027-01-01). */
+  const firstOn = {};
+  for (const j of JOBS) { const d = (j.firstSeenAt || '').slice(0, 10); firstOn[d] = (firstOn[d] || 0) + 1; }
+  const scans = scanRuns().slice().reverse().map((r) => ({ day: r.day, t: r.times, n: Math.max(r.new, firstOn[r.day] || 0) }));
   const streak = scanStreak();
   const todayRun = scans.find((s) => s.day === TODAY);
 

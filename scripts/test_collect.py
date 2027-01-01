@@ -310,6 +310,21 @@ class Place(unittest.TestCase):
         self.assertEqual(abroad.body("Tokyo, Japan", "<p>a</p>"), "<p>근무지: Tokyo, Japan</p>\n<p>a</p>")
         self.assertEqual(abroad.body("Tokyo, Japan", ""), "")
 
+    def test_home_and_abroad(self):
+        """한국과 외국을 함께 적은 공고는 한국 근무지로 (2027-01-01 전체 검수)"""
+        from loc_normalize import normalize_location as norm
+        for raw, want in [
+            ("Poland - Warsaw / Japan - Tokyo / Korea, Republic of - Seoul", "서울"),
+            ("Phoenix,AZ / Hwaseong-Castle,KOR / Jinan,CHN / Austin,TX", "경기 화성"),
+            ("Wemding / Suwon / Seoul / Daegu / Tokyo / Shanghai", "경기·서울·대구 복수 지역"),
+            ("경기·서울·대구 복수 지역", "경기·서울·대구 복수 지역"),
+            ("울산(인도네시아)", "울산"), ("울산, 해외", "울산"), ("서울 본사(미국 출장)", "서울"),
+            ("Anyang, China / Tokyo", "해외"), ("안양(중국)", "해외"), ("광주(중국)", "해외"),
+            ("국내/해외", "해외"), ("해외 (서울 본사)", "해외"), ("베트남 하노이 (본사 서울)", "해외"),
+            ("해외 Taipei, Taiwan", "해외"), ("Singapore", "해외"),
+        ]:
+            self.assertEqual(norm(raw), want, raw)
+
     def test_abroad_greenhouse(self):
         """켠 회사만 해외 공고가 들어오고, 쿠팡의 시험용 공고는 늘 빠집니다."""
         from adapters import greenhouse as g

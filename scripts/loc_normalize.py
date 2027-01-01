@@ -276,6 +276,29 @@ def _hits(v):
     return out
 
 
+# 시·도 여러 곳에서 뽑는 공고의 꼬리말. src/place.js 의 MANY 와 같게 적습니다.
+MANY = " 복수 지역"
+
+
+def _home_places(v):
+    """외국 이름과 함께 적힌 글에서 한국 근무지만 모읍니다.
+
+    여러 곳을 늘어놓은 글은 칸마다 따로 봅니다. 「Anyang, China」처럼 외국 이름이 붙은 칸은
+    버립니다. 중국 안양이 경기 안양으로 읽히면 안 됩니다."""
+    out = []
+    for part in re.split(r"\s*(?:/|\||;|·|\n)\s*", v):
+        # 「울산(인도네시아)」·「울산, 해외」·「서울 본사(미국 출장)」은 앞에 적힌 국내 근무지를 씁니다.
+        # 중국은 안양·광주처럼 국내와 이름이 같은 도시가 있어 빼지 않습니다.
+        if re.search(r"[가-힣]", part) and not re.search(r"중국|china", part, re.I):
+            part = re.sub(r"\([^)]*\)|,?\s*해외\s*$", " ", part)
+        if OVERSEAS.search(part) or OVERSEAS_MORE.search(part):
+            continue
+        for g in _hits(part):
+            if g not in out:
+                out.append(g)
+    return [g for g in out if not any(o != g and o.startswith(g) for o in out)]
+
+
 def normalize_location(loc):
     """근무지 한 칸을 시·도 표기로 맞춥니다. 못 정하면 빈 문자열입니다."""
     v = re.sub(r"\s+", " ", str(loc or "")).strip()
@@ -296,8 +319,20 @@ def normalize_location(loc):
     if m:
         return m.group(1) if m.group(1) in METRO else f"{m.group(1)} {m.group(2)}"
 
+    if v.endswith(MANY):          # 이미 정리한 값
+        return v
     if OVERSEAS.search(v):
-        return "해외"
+        # 한국과 외국 근무지를 함께 적은 공고 (2027-01-01 전체 검수)
+        # 「Poland - Warsaw / … / Korea, Republic of - Seoul」처럼 외국이 하나라도 있으면 「해외」로만
+        # 나가서, 한국에서 일할 수 있는 공고가 서울·경기 필터에서 빠졌습니다. 한국 근무지를 씁니다.
+        # 우리가 「해외」를 붙인 값(abroad.py)과 회사가 「해외」라고 먼저 적은 값은 그대로 둡니다.
+        home = [] if re.match(r"해외|overseas", v, re.I) else _home_places(v)
+        if not home:
+            return "해외"
+        heads = list(dict.fromkeys(g.split()[0] for g in home))
+        if len(heads) > 1:
+            return "·".join(heads[:3]) + MANY
+        return home[0] if len(home) == 1 else heads[0]
     if OVERSEAS_MORE.search(v) and not _hits(v) and not NOT_STATED.match(v) \
             and not re.search(r"한국|국내|korea", v, re.I):
         return "해외"

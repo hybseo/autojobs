@@ -14,7 +14,7 @@ export const ROLE_RULES = [
   ['sw',        '소프트웨어개발',   /프로그래머|\bProgrammer\b|Systems?\s*Engineer(?!ing\s*Manager)|\bSW\s*(개발|엔지니어)|소프트웨어\s*(개발|엔지니어)|Software\s*(Engineer|Development)|개발자|\bDeveloper\b|Platform\s*Engineer|Product\s*Engineer(?!ing)|Forward\s*Deployed\s*Engineer|SW\s*(통합|검증|플랫폼)/i],
   ['ai',        'AI·머신러닝',    /\bML\b\s*(Engineer|Platform|Researcher)|\bAI\s*(솔루션|Solution|Safety|Data|데이터|학습)|Physical\s*AI|\bVLA\b|\bAI\s*(엔지니어|개발|모델|연구|플랫폼|서비스|알고리즘|기술|도입|전환|사업|에이전트|Engineer|Research|Platform|Scientist|Agent|Lab)|인공지능|머신러닝|딥러닝|\bML\s*(엔지니어|파이프라인|Ops)|\bLLM\b|Perception|Computer\s*Vision|Machine\s*Learning|비전\s*알고리즘|\bVSLAM\b|Deep\s*Learning|생성형\s*AI|\bAI\s*\/\s*ML\b/i],
   ['data',      '데이터',        /\bAnalytics\b|데이터\s*(기획|수집|거버넌스)|Data\s*(Collection|Governance)|Ontology|온톨로지|데이터\s*(분석|엔지니어|사이언|플랫폼)|빅데이터|\bDBA\b|Data\s*(Engineer|Scientist|Analyst|Platform)/i],
-  ['devops',    '인프라·DevOps', /IT\s*서비스\s*(운영|관리)|데이터\s*센터|\bIDC\b|\bDevOps\b|인프라|클라우드|\bSRE\b|쿠버네티스|시스템\s*엔지니어|Infrastructure\s*Engineer|Network\s*Engineer|네트워크\s*(엔지니어|운영|관리)|IT\s*(Administrator|기획|운영|자산|인프라)|시스템\s*운영\s*관리|System\s*Admin/i],
+  ['devops',    '인프라·DevOps', /IT\s*서비스\s*(운영|관리)|데이터\s*센터|\bIDC\b|\bDevOps\b|인프라(?!\s*(공무|공사|시공|건설|토목|투자|금융|펀드)|·대체투자)|클라우드|\bVDI\b|\bCloud\s*(Engineer|Architect|Managed\s*Engineer)|\bSRE\b|쿠버네티스|시스템\s*엔지니어|Infrastructure\s*Engineer|Network\s*Engineer|네트워크\s*(엔지니어|운영|관리)|IT\s*(Administrator|기획|운영|자산|인프라)|시스템\s*운영\s*관리|System\s*Admin/i],
   ['security',  '보안',          /정보\s*보호|개인\s*정보|\bPrivacy\b|위협\s*(분석|연구)|보안|시큐리티|Security|취약점|모의해킹/i],
   ['gamedev',   '게임개발',       /던전|(전투|캐릭터|몬스터|레벨|밸런스|퀘스트|스킬|시스템|컨텐츠|콘텐츠)\s*(기획자|디자이너)(?=[\s\S]*(게임|던전|몬스터|전투|RPG|플레이))|게임\s*(개발|클라이언트|서버|기획)|클라이언트\s*개발|\bUnity\b|언리얼|\bRPG\b|Game\s*(Design|Client|Server)/i],
   ['circuit',   '회로·전장설계',   /Hardware\s*System|전장\s*\/|케이블\s*개발|\bPLC\b\s*(엔지니어|제어)|회로\s*설계|아날로그\s*설계|전장\s*(설계|개발)|\bPCB\b|전력\s*변환|\bHW\s*(개발|설계|Engineer)|하드웨어\s*(설계|개발|엔지니어)|Hardware\s*Engineer/i],
@@ -27,7 +27,7 @@ export const ROLE_RULES = [
   ['control',   '제어·로보틱스',   /제어\s*(개발|알고리즘)|로봇\s*제어|모션\s*제어|\bSLAM\b|로보틱스|Control\s*Algorithm/i],
   ['chem',      '화학·소재',      /소재\s*(개발|연구)|화학\s*합성|고분자|촉매|전해질|Formulation/i],
   ['bio',       '바이오·신약',     /신약|후보물질|비임상|전임상|세포\s*배양|항체|\bCMC\b|제형/i],
-  ['clinical',  '임상·인허가',     /임상|\bCRA\b|인허가|허가\s*담당|\bMSL\b|약물감시/i],
+  ['clinical',  '임상·인허가',     /임상|Real-?World\s*Evidence|\bRWE\b|Epidemiolog|역학\s*연구|\bCRA\b|인허가|허가\s*담당|\bMSL\b|약물감시/i],
   ['qa',        '품질·QA',       /시험\s*(엔지니어|담당)|\bTest\s*Engineer|\bV&V\b|SW\s*(검증|테스트)|테스트\s*(엔지니어|담당)|\bCQC\b|\bQA\b|\bQC\b|품질\s*(관리|보증)|신뢰성|\bGMP\b|밸리데이션|품질팀|품질\s*(경영|기획|혁신|담당|엔지니어)|\bLQA\b|테스터|\bTester\b|Quality\s*(Assurance|Engineer|Control|Manager)/i],
   ['prod',      '생산·제조',      /생산\s*\d+\s*(실|팀|파트)|생산\s*(신입|경력|직원|인력|담당)|제조할|생산원|제조원|가공\s*(기술|담당|직|경력)|설비\s*운영|통합\s*보전|예방\s*보전|자동화\s*설계|공무팀|생산\s*설비|주조|자재\s*(관리|부문|담당)|생산\s*(관리|기술|직|기능|계획|운영|팀)|제조\s*(기술|관리|직|공정|자동화)|공정\s*관리|기술직|기능직|설비\s*(엔지니어|관리|보전|유지|기술)|오퍼레이터|현장직|기계\s*보전|테크니션|\bTechnician\b|조립|스마트\s*팩토리|Smart\s*Factory|Manufacturing|Equipment\s*Engineer/i],
   ['safety',    '안전·환경',      /보건\s*관리자|소방|안전\s*(관리|보건)|\bEHS\b|환경\s*안전|산업\s*안전/i],
@@ -36,7 +36,7 @@ export const ROLE_RULES = [
   ['field',     '장비·필드엔지니어', /Service\s*Engineer|Installation\s*Engineer|설치\s*엔지니어|Field\s*Engineer|Field\s*(Service|Application|Support)|Customer\s*(Support\s*)?Engineer|(Technical|Process|Software|Product)\s*Support|필드\s*(엔지니어|서비스)|\bCS\s*엔지니어|\bCE\s*엔지니어|장비\s*(엔지니어|셋업|유지\s*보수|설치)|서비스\s*엔지니어|기술\s*지원|Applications?\s*Engineer|\bFAE\b|A\/?S\s*(기사|기술|엔지니어)|정비사|차량\s*정비/i],
   ['build',     '건설·시공',      /\bConstruction\b|건설\s*견적|시공|현장\s*소장|공무(?!원|팀)|건축|토목|플랜트\s*(설계|공사|건설)|공사\s*(관리|담당|감독)|전기\s*공사|건설\s*(현장|사업|관리)|감리/i],
   ['logis',     '물류·유통운영',   /물류|풀필먼트|Fulfillment|Logistics|\bSCM\b|Supply\s*Chain|입출고|배송\s*(관리|운영|기사)|포워딩|수출입|통관|매장\s*(운영|관리)|Warehouse|\bMFC\b/i],
-  ['md',        '상품기획·MD',    /\b[AV]?MD\b(?!\s*(플랫폼|메디))|상품\s*(기획|소싱|운영)|바잉|\bBuyer\b|바이어|Merchandis/i],
+  ['md',        '상품기획·MD',    /\b[AV]?MD\b(?!\s*(플랫폼|메디|학위|[/,·]\s*(PhD|PharmD|Ph\.D)))(?<!(PhD|PharmD)\s*[/,·]\s*MD)|상품\s*(기획|소싱|운영)|바잉|\bBuyer\b|바이어|Merchandis/i],
   ['cs',        '고객상담·CS',    /고객\s*성공|\bCSM\b|전화\s*상담|상담을?\s*(담당|진행)|고객\s*(상담|센터|응대|지원)|상담(원|사|팀|교사|\s*(직|운영|매니저))|\bC[SX]\b\s*(담당|운영|매니저|기획|전략|관리|Manager|Planning|Risk)|컨시어지|리셉션|Customer\s*(Service|Experience|Success|Care)|\bVOC\b/i],
   ['content',   '콘텐츠·제작',    /\bProducer\b|시나리오|테크니컬\s*라이터|Technical\s*Writer|스토리|콘텐츠\s*(기획|제작|운영|에디터|마케터|매니저)|컨텐츠\s*(기획|제작)|\bPD\b|영상\s*(편집|제작|PD)|에디터|\bA&R\b|웹툰|웹소설|애니메이션|아티스트\s*(매니|운영)|방송|통번역|번역|통역|Linguist|Translator|공연/i],
   ['finance',   '금융·투자',      /리스크\s*관리|Investment|벤처\s*투자|상품\s*개발\s*담당자(?=.*(보험|과장))|투자\s*(심사|운용|관리|전략)|여신|수신\s|심사역|애널리스트|리서치\s*센터|자산\s*운용|파생|펀드|신탁|\bPB\b(?=\s*(\(|경력|채용|영업|\d))|\bAML\b|\bSTR\b|자금\s*세탁|결제\s*(정산|업무)|Settlement|보험\s*(심사|상품|계리)|계리|언더라이|Underwrit|\bFDS\b|신용\s*(평가|리스크)|기업\s*금융|\bIB\b\s*(영업|부문|본부|팀)/i],
@@ -118,9 +118,23 @@ const countOf = (re, text) => {
   return [...text.matchAll(g)].length;
 };
 
+/*
+ * 제목과 요약에서 회사 이름을 지우고 봅니다 (2027-01-01 전체 검수).
+ * 「[메가존클라우드] DELL Inside Sales」의 클라우드를 직무로 읽어 그 회사 공고 124건이 영업·디자인까지
+ * 모두 인프라·DevOps 였습니다. 지우고 나서 아무 직무도 안 나오면 전처럼 제목 그대로 봅니다.
+ */
+const nameOut = (company) => {
+  const n = String(company || '').replace(/㈜|\(주\)|주식회사/g, '').trim();
+  if (n.length < 2 || /건축$/.test(n)) return (x) => x;   // 「해안건축」은 이름이 곧 하는 일입니다
+  const re = new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*'), 'gi');
+  return (x) => String(x || '').replace(re, ' ');
+};
+
 export const rolesOf = (job, ctx = {}) => {
-  const title = job.title || '';
-  const sum = ctx.sum || null;
+  const cut = nameOut(job.company);
+  const whole = job.title || '';
+  const title = cut(whole);
+  const sum = ctx.sum ? { ...ctx.sum, gist: cut(ctx.sum.gist) } : null;
   let from = title;
   let got = ROLE_RULES.filter(([, , re]) => re.test(title)).map(([k]) => k).slice(0, 3);
   if (!got.length && sum && sum.gist) {
@@ -138,6 +152,10 @@ export const rolesOf = (job, ctx = {}) => {
     from = stripTags(job.description).slice(0, 600);
     if (from) got = ROLE_RULES.filter(([, , re]) => re.test(from)).map(([k]) => k).slice(0, 3);
   }
+  if (!got.length && title !== whole) {
+    from = whole;
+    got = ROLE_RULES.filter(([, , re]) => re.test(whole)).map(([k]) => k).slice(0, 3);
+  }
   const p = got.indexOf('process');
   if (p >= 0 && GENERIC_PROCESS.test(from) && !SEMI_WORD.test(from)
       && ctx.inds && !ctx.inds.some((x) => SEMI_IND.has(x))) {
@@ -147,7 +165,7 @@ export const rolesOf = (job, ctx = {}) => {
      본업(첫 번째)은 그대로 둡니다. 글에 게임 이야기가 있을 때만입니다. */
   if (got.length && got.length < 3 && !got.includes('gamedev')
       && (ctx.inds || []).some((x) => x.startsWith('게임')) && GAME_MAKER.has(got[0])
-      && GAME_WORD.test(`${title}\n${sum ? sum.gist || '' : ''}`)) got.push('gamedev');
+      && GAME_WORD.test(`${whole}\n${ctx.sum ? ctx.sum.gist || '' : ''}`)) got.push('gamedev');
   return got;
 };
 

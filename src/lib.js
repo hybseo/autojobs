@@ -1,4 +1,4 @@
-import { addressRegion, placeOf, stated } from './place.js';
+import { MANY, addressRegion, placeOf, placeWords, stated } from './place.js';
 import { searchAlias } from './search.js';
 export { addressRegion, stated };
 import raw from './data/jobs.json';
@@ -805,6 +805,8 @@ export const hasDetail = (j) => !!summaryOf(j);
  * 전국·해외만 알아보고, 그 밖에는 짧은 지명(「음성공장」)만 그대로 씁니다.
  */
 export const jobPlace = (j) => placeOf(j, SUMMARIES[j.id]);
+/* 검색용 동네 이름 — 요약의 근무지 칸에 적힌 지명만 (src/place.js placeWords). */
+export const jobSpots = (j) => placeWords((SUMMARIES[j.id] || {}).loc);
 
 /*
  * 보관만 하는 페이지 (2026-11-02 대표님 지시: 「기존대로 남기고 외부에서는
@@ -1399,7 +1401,7 @@ export const jobPostingSchema = (j, pageUrl) => {
         // stated() 로 걸러 「미표기」 같은 말이 주소로 나가지 않게 합니다.
         // 구글 구조화 데이터에 「미표기」가 근무지로 들어가면 안 됩니다.
         // 「해외」는 지명이 아니라 나라 칸이 대신하므로 뺍니다.
-        addressLocality: (country === 'KR' && jobPlace(j)) || undefined,
+        addressLocality: (country === 'KR' && !jobPlace(j).endsWith(MANY) && jobPlace(j)) || undefined,
         // 알아낼 수 있을 때만 넣습니다. 원본에 없는 주소를 지어내지 않습니다.
         addressRegion: country === 'KR' ? addressRegion(jobPlace(j)) : undefined,
         addressCountry: country,

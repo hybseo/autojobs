@@ -46,7 +46,7 @@ const desc = '기업 공식 채용페이지에 올라온 진행중 공고를 직
     if (p.get('recent') && !S.f.when.length) S.f.when = ['new'];
     S.f.reg = S.f.reg.filter((v) => PLACES.includes(v));
     S.f.yr = S.f.yr.filter((v) => /^[0-3]$/.test(v));
-    S.f.when = S.f.when.filter((v) => v === 'soon' || v === 'new');
+    S.f.when = S.f.when.filter((v) => v === 'soon' || v === 'next' || v === 'new');
     S.f.ex = S.f.ex.filter((v) => v === 'temp' || v === 'blank');
     if (!['신입', '경력'].includes(S.f.car)) S.f.car = '';
     if (S.f.car !== '경력') S.f.yr = [];

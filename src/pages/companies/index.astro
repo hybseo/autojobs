@@ -97,8 +97,15 @@ const html = viewCompanies(D);
     const hit = matcher(q); // 공고 검색과 같은 규칙 (src/search.js)
     for (const r of all) {
       const hay = r.dataset.n || '';
-      const ok = (!ind || (r.dataset.ind || '').split('|').includes(ind))
-        && hit([hay], []);
+      /* 그룹 한 줄로 묶인 계열사도 이름으로 찾습니다. 「이름=한글 이름들」 꼴 (src/v2/data.js afNames). */
+      const own = hit([hay], []);
+      const af = own || !r.dataset.af ? '' : (r.dataset.af.split('|').find((x) => hit([x], [])) || '').split('=')[0];
+      const ok = (!ind || (r.dataset.ind || '').split('|').includes(ind)) && (own || Boolean(af));
+      let note = r.querySelector('.af');
+      if (ok && af) {
+        if (!note) { note = document.createElement('span'); note.className = 'bio af'; r.querySelector('.nm').append(note); }
+        note.textContent = `${af} 공고는 여기에 함께 모읍니다`;
+      } else if (note) note.remove();
       r.hidden = !ok;
       if (ok) n += 1;
     }

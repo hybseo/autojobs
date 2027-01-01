@@ -44,7 +44,7 @@ const CITY_TO_SIDO = {
 
 export const addressRegion = (location) => {
   const s = (location || '').trim();
-  if (!s) return undefined;
+  if (!s || s.endsWith(MANY)) return undefined;
 
   // 여러 지역이 적힌 경우("서울/경기") 문자열에서 먼저 나오는 쪽을 씁니다.
   // 목록 순서로 고르면 "서울/경기" 가 경기로 잡혀 어색해집니다.
@@ -64,6 +64,8 @@ export const addressRegion = (location) => {
 };
 
 // 값이 들어 있으나 사실은 "안 적혀 있다" 는 뜻인 말들.
+/* 시·도 여러 곳에서 뽑는 공고의 꼬리말. 「대구·경북 복수 지역」 — 지역 필터는 「전국·복수」로 봅니다. */
+export const MANY = ' 복수 지역';
 const UNSTATED_WORDS = /^(미표기|미공개|미정|없음|해당\s*없음|협의|추후\s*협의|협의\s*후\s*결정|비공개|-{1,2})$/;
 
 export const stated = (v) => {
@@ -82,11 +84,71 @@ const LABEL_ONLY = /본사|사옥|공장|사무소|사업장|현장|센터|오�
 const HINT = /경인|수도권|전라|경상|충청|영남|호남|강남|과천|재택|remote/i;
 const ABROAD = /사우디|리야드|루마니아|파나마|칠레|태국|방콕|베트남|멕시코|폴란드|헝가리|인도네시아|세르비아|미국|독일|중국|일본/;
 
+/*
+ * 제목에 적힌 근무지 (2027-01-01 전체 검수)
+ * ------------------------------------------------------------
+ * 「현대제철㈜ 간호사 계약직 채용(당진)」·「[경기서부] 영업점 파트타이머」처럼 제목에 근무지가 있는데
+ * 근무지 칸과 본문에 없어 「제공정보 없음」이던 공고가 57건이었습니다. 수집한 근무지와 요약의 근무지가
+ * 모두 비었을 때만 봅니다. 회사가 그 공고에 적은 말이라 「본사로 추측해 채우지 않는다」와 어긋나지 않습니다.
+ *
+ * 「IT 예산 관리」·「부산물 활용」·「강남언니」를 지명으로 읽지 않도록, 괄호 안에 있거나
+ * 바로 뒤에 공장·지점 같은 말이 붙은 것만 봅니다. 시·도 이름은 띄어 쓴 낱말이면 됩니다.
+ */
+const TITLE_CITY = {
+  수원: '경기 수원', 성남: '경기 성남', 판교: '경기 성남', 분당: '경기 성남', 용인: '경기 용인', 기흥: '경기 용인', 화성: '경기 화성', 동탄: '경기 화성', 향남: '경기 화성',
+  평택: '경기 평택', 안산: '경기 안산', 안양: '경기 안양', 안성: '경기 안성', 이천: '경기 이천', 여주: '경기 여주', 시흥: '경기 시흥', 파주: '경기 파주', 김포: '경기 김포', 과천: '경기 과천', 의왕: '경기 의왕', 부천: '경기 부천', 고양: '경기 고양',
+  천안: '충남 천안', 아산: '충남 아산', 당진: '충남 당진', 서산: '충남 서산', 금산: '충남 금산', 공주: '충남 공주', 예산: '충남 예산',
+  청주: '충북 청주', 오송: '충북 청주', 오창: '충북 청주', 충주: '충북 충주', 진천: '충북 진천', 음성: '충북 음성', 제천: '충북 제천',
+  구미: '경북 구미', 포항: '경북 포항', 경산: '경북 경산', 김천: '경북 김천', 창원: '경남 창원', 김해: '경남 김해', 거제: '경남 거제', 양산: '경남 양산',
+  전주: '전북 전주', 익산: '전북 익산', 군산: '전북 군산', 광양: '전남 광양', 여수: '전남 여수', 순천: '전남 순천', 원주: '강원 원주', 춘천: '강원 춘천', 강릉: '강원 강릉',
+  송도: '인천', 청라: '인천', 강남: '서울', 강동: '서울', 강서: '서울', 용산: '서울', 여의도: '서울', 마곡: '서울', 성수: '서울', 구로: '서울', 가산: '서울', 잠실: '서울',
+};
+const WIDE = { 충청: '충청', 영남: '영남', 호남: '호남' };   // 시·도를 정할 수 없는 말
+const SPOT = `(?:공장|지점|사업소|제철소|통합센터|공항|지사|현장|캠퍼스)`;
+const T_SIDO = SIDO.join('|');
+const T_CITY = Object.keys(TITLE_CITY).join('|');
+const T_GLUE = new RegExp(`^(?:${T_SIDO}|${T_CITY}|${Object.keys(WIDE).join('|')}|[동서남북]부)+$`);
+const T_WORD = new RegExp(`${T_SIDO}|${T_CITY}|${Object.keys(WIDE).join('|')}`, 'g');
+export const placeFromTitle = (title, company) => {
+  const co = String(company || '').replace(/㈜|\(주\)|주식회사/g, '').trim();
+  const t = co.length >= 2 ? String(title || '').split(co).join(' ') : String(title || '');
+  const got = [];
+  const add = (w) => { const v = TITLE_CITY[w] || WIDE[w] || w; if (!got.includes(v)) got.push(v); };
+  for (const m of t.matchAll(/[([]([^()[\]]*)[)\]]/g)) {
+    for (const x of m[1].split(/[^가-힣]+/)) if (x && T_GLUE.test(x)) for (const w of x.match(T_WORD) || []) add(w);
+  }
+  for (const m of t.matchAll(new RegExp(`(?<![가-힣])(${T_SIDO}|${T_CITY})\\s?${SPOT}`, 'g'))) add(m[1]);
+  if (!got.length) for (const m of t.matchAll(new RegExp(`(?<![가-힣])(${T_SIDO})(?![가-힣])`, 'g'))) add(m[1]);
+  /* 같은 시·도의 시가 있으면 좁은 쪽만 */
+  const fine = got.filter((g) => !got.some((o) => o !== g && o.startsWith(`${g} `)));
+  if (!fine.length || fine.every((x) => WIDE[x])) return '';
+  if (fine.length === 1) return fine[0];
+  const heads = [...new Set(fine.map((x) => x.split(' ')[0]))];
+  return heads.length === 1 ? heads[0] : `${heads.join('·')}${MANY}`;
+};
+
 /* 공고 하나의 근무지. 수집한 값이 먼저고, 없으면 요약의 근무지 칸에서 시·도만 뽑습니다.
-   까닭은 lib.js jobPlace 위 설명을 보세요. */
+   둘 다 없으면 제목을 봅니다. 까닭은 lib.js jobPlace 위 설명을 보세요. */
 export const placeOf = (j, sum) => {
   const own = stated(j.location);
-  if (own) return own;
+  // 「Field Service Engineer III - N. Phoenix, AZ.」처럼 제목이 미국 한 곳을 못 박은 것은 해외입니다.
+  // 회사가 근무지 칸에 88곳을 함께 걸어 두어 국내로 읽힙니다 (2027-01-01).
+  if (/[a-z],\s?(?:AZ|TX|CA|OR|NY|WA|ID|MA|MI)\b/.test(j.title || '')) return '해외';
+  if (own === '해외') return homeOfSummary(sum, j.title) || own;
+  return own || placeOfSummary(sum) || placeFromTitle(j.title, j.company);
+};
+/* 근무지 칸에는 「해외」인데 본문에 국내 근무지가 적힌 공고 (2027-01-01 전체 검수)
+   리얼월드 「Location: Teheran-ro, Gangnam-gu, Seoul」, 토스씨엑스 「부산센터」. 요약의 근무지 칸이
+   국내 지명으로 시작할 때만 그것을 씁니다. 「수원(본사 교육 후 해외법인 파견)」은 해외 그대로 둡니다. */
+const homeOfSummary = (sum, title) => {
+  const raw = stated((sum || {}).loc).replace(/향후.*$/, '');
+  if (!raw || /파견|주재|법인|연수|교육\s*후/.test(raw) || /주재|법인|해외\s*근무|현지/.test(title || '')) return '';
+  const head = raw.split(/[·,/(（]/)[0].trim().replace(/^(?:대한민국|한국)\s*/, '');
+  const first = new RegExp(`^(?:${SIDO.join('|')}|${Object.keys(CITY_TO_SIDO).join('|')}|분당)`);
+  if (!first.test(head)) return '';
+  return addressRegion(head) || (head.startsWith('분당') ? '경기' : '');
+};
+const placeOfSummary = (sum) => {
   const raw = stated((sum || {}).loc);
   if (!raw) return '';
   const sido = addressRegion(raw);
@@ -105,8 +167,49 @@ export const UNSET = '제공정보 없음';
 export const regionOf = (loc) => {
   const v = (loc || '').trim();
   if (!v || v === UNSET || v === '미표기') return UNSET;
+  if (v.endsWith(MANY)) return '전국·복수';
   for (const s of REGIONS) if (v.indexOf(s) === 0) return s;
   if (/해외|Overseas/i.test(v)) return '해외';
   if (/전국|복수|각지/.test(v)) return '전국·복수';
   return '지명 정리 대기';
+};
+
+/*
+ * 검색용 동네 이름 (2027-01-01 전체 검수)
+ * ------------------------------------------------------------
+ * 화면의 근무지는 시·도와 시까지만 적습니다(2026-11-02). 그래서 「판교」로 검색하면 제목에
+ * 판교를 적은 7건만 나왔습니다. 요약의 근무지 칸에 적힌 주소에서 지명만 골라 검색에 씁니다.
+ * 본문이 아니라 근무지 칸만 보므로, 본문에 스친 지명에는 걸리지 않습니다.
+ *
+ * 건물 이름은 넣지 않습니다. 「미래에셋벤처타워」·「포스코타워」에 있는 다른 회사 공고가
+ * 「미래에셋」·「포스코」 검색에 나오면 안 됩니다. 「삼성동」에서 「삼성」을 떼지 않는 것도 같은 까닭입니다.
+ */
+const AREAS = ['판교', '분당', '정자', '야탑', '동탄', '기흥', '광교', '향남', '평촌', '행신', '위례', '신갈', '수지',
+  '강남', '역삼', '선릉', '논현', '신논현', '청담', '압구정', '양재', '서초', '교대', '수서', '잠실', '송파', '문정', '성수', '뚝섬', '왕십리',
+  '여의도', '영등포', '당산', '문래', '신도림', '구로', '가산', '마곡', '상암', '마포', '공덕', '홍대', '합정', '연남', '용산', '이태원',
+  '을지로', '광화문', '종로', '명동', '충무로', '서대문', '성북', '구의', '건대', '강서', '강동', '관악', '신림',
+  '송도', '청라', '부평', '해운대', '센텀', '오창', '오송', '왜관', '내포', '문막', '마산', '빛가람'];
+/* 길 이름만 적힌 주소에서 동네를 알 수 있는 것. 강남대로처럼 여러 구를 지나는 길은 넣지 않습니다. */
+const ROADS = [[/^(대왕)?판교(역)?로/, '판교'], [/^가산디지털/, '가산'], [/^마곡중앙/, '마곡'], [/^송도(과학|국제|문화|미래)/, '송도'],
+  [/^성수[이일]로/, '성수'], [/^을지로/, '을지로'], [/^여의(대로|도|나루)/, '여의도'], [/^동탄(대로|첨단|기흥|순환|산단)/, '동탄'], [/^광교(로|중앙|산)/, '광교']];
+const NOT_AREA = new Set(['삼성', '현대', '신한', '대한', '한국', '오피스', '사무', '타워', '연구', '부', '이', '상세', '근무', '거리', '서울', '아이', '활']);
+
+export const placeWords = (loc) => {
+  const raw = stated(loc);
+  if (!raw) return '';
+  const out = new Set();
+  for (const t of raw.split(/[^가-힣A-Za-z0-9]+/)) {
+    if (!/^[가-힣]{2}/.test(t)) continue;
+    const m = /^([가-힣]+?)(\d*가|역|동|구|읍|면|리)$/.exec(t);
+    if (m && m[1].length >= 1 && t.length >= 2 && t.length <= 6 && !NOT_AREA.has(m[1])) {
+      out.add(t);
+      if (m[1].length >= 2) out.add(m[1]);
+    } else if (/^삼성동$|^삼성역$/.test(t)) out.add(t);
+    const road = /^([가-힣]{2,}?(?:대로|로))(?:\d.*)?$/.exec(t);
+    if (road && road[1].length <= 6) out.add(road[1]);
+    for (const a of AREAS) if (t === a || (t.startsWith(a) && /^(본사|사옥|사무실|사무소|오피스|지사|지점|센터|캠퍼스|연구소|테크노|에이스|IDC|IT|DMC|일대|야탑|점|단지)/.test(t.slice(a.length)))) out.add(a);
+    if (/^분당야탑/.test(t)) out.add('야탑');
+    for (const [re, a] of ROADS) if (re.test(t)) out.add(a);
+  }
+  return [...out].join(' ');
 };
