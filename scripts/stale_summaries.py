@@ -233,7 +233,8 @@ def plain_gist(gist, company=""):
         # 「쿠팡이 … 담당할 분석가」는 끝을 떼면 앞뒤가 맞지 않아 「쿠팡에서 …」로 바꿉니다
         m = re.match(r"(.{2,24}?)[이가] (?=\S)", cut)
         who = norm(m.group(1)) if m else ""
-        if who and company and (who in norm(company) or norm(company) in who):
+        name = m.group(0)[:-1] if m else ""      # 「쿠팡페이 결제」의 「이」는 조사가 아닙니다
+        if who and company and (who in norm(company) or norm(company) in who) and not re.search(r"(?:페이|플레이|토이|바이|웨이|웹이)$", name):
             cut = f"{m.group(1)}에서 {cut[m.end():]}"
     cut = re.sub(r"(?<=[^는할한된될인 ]) (?:업무|역할)입니다$", "", cut)
     return re.sub(r"(업무|역할)입니다$", r"\1", cut) + tail

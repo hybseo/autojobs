@@ -332,6 +332,7 @@
    "code": "hyundai-autoever",
    "domain": "career.hyundai-autoever.com",
    "industry": [
+    "IT",
     "자동차부품"
    ],
    "affiliateIndustry": {
@@ -489,7 +490,8 @@
    "ats": "greeting",
    "code": "rideflux",
    "industry": [
-    "자동차부품"
+    "자동차부품",
+    "IT"
    ],
    "enabled": true,
    "note": "자율주행 SW. 서울·제주·화성. 확인 시점 14건"
@@ -500,7 +502,8 @@
    "ats": "ashby",
    "code": "42dot",
    "industry": [
-    "자동차부품"
+    "자동차부품",
+    "IT"
    ],
    "enabled": true,
    "note": "현대차그룹 SDV. 판교. 해외·인재풀 제외하고 국내 공고만 / 2027-01-01 대표님 지시로 해외 근무 공고도 담습니다(overseas). 위에 국내만 담는다고 적힌 것은 예전 기준입니다.",
@@ -4421,6 +4424,7 @@
    "ats": "greeting",
    "code": "willog",
    "industry": [
+    "IT",
     "전기전자"
    ],
    "enabled": true,
@@ -4741,7 +4745,7 @@
    "ats": "greeting",
    "code": "cmslab",
    "industry": [
-    "제약바이오"
+    "소비재·식품"
    ],
    "enabled": true,
    "note": "더마 화장품·의료기기. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 6건."
@@ -4962,7 +4966,8 @@
    "ats": "greeting",
    "code": "lululab",
    "industry": [
-    "제약바이오"
+    "제약바이오",
+    "IT"
    ],
    "enabled": true,
    "note": "AI 피부진단 기기. 2026-10-06 그리팅 전수조사로 추가. sitemap 기준 공고 24건."

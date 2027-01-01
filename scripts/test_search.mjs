@@ -232,4 +232,12 @@ for (const [q, title, o] of [['채용 매니저', 'Recruiter', {}], ['의약품 
   ['청라국제도시', 'x', { place: '인천 청라' }], ['ArgoCD', 'x', { quals: ['Argo CD 운영'] }], ['마캐팅', '마케팅 담당', {}], ['UG', '기구설계', { quals: ['NX 활용'] }], ['인재영입', 'Talent Acquisition Partner', {}], ['QM', 'Quality Management', {}]]) assert.ok(at4(q, title, o), `「${q}」에 「${title}」가 나와야 함`);
 for (const [q, title, o] of [['채용 매니저', '프로덕트 매니저', {}], ['검수', 'QA 엔지니어', { tags: ['서비스 QA·검수'] }], ['건축사', '전기 공사', { co: '건축사업본부' }], ['기능사', '생산기능사원', {}], ['구매기획', '상품 기획', { tags: ['구매·SCM'] }], ['부점장', '플래그십스토어 시승매니저', {}], ['firmware', 'AI 기획자', { tags: ['임베디드·펌웨어'] }],
   ['spice', 'PM', { tags: ['ASPICE'] }], ['인재영입', '현장소장 인재영입', {}], ['LLM 연구원', 'LLM 개발자 (전문연구요원 가능)', {}]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+/* 아홉째 점검(새 말 300개) */
+for (const [q, title, o] of [['데이터 사이언스', 'Senior Data Scientist', {}], ['인허가 담당자', 'RA 담당자', {}], ['취약점 진단', '취약점 진단 컨설턴트', {}], ['컨셉 아티스트', 'Concept Artist', {}], ['컨설팅', '보안 컨설턴트', {}], ['비즈니스 분석가', 'Business Analyst', {}], ['빅쿼리', 'x', { quals: ['BigQuery 경험'] }], ['컴공', 'x', { quals: ['컴퓨터공학 전공'] }],
+  ['기계공학과', 'x', { quals: ['기계공학 전공'] }], ['판교 테크노밸리', 'x', { place: '경기 성남 판교' }], ['동탄2신도시', 'x', { place: '경기 화성 동탄' }], ['방학 인턴', '체험형 인턴', {}], ['철강', '회계', { co: '현대제철' }], ['외식', '홀 매니저', { co: 'CJ푸드빌' }], ['반월공단', 'x', { place: '경기 안산' }], ['전기산업기사', 'x', { quals: ['전기기사'] }],
+  ['customer success manager', 'Customer Success Lead', {}], ['반도체 장비 유지보수', '반도체 Customer Engineer', {}], ['세일즈 엔지니어', '기술영업 담당', {}]]) assert.ok(at4(q, title, o) || matcher(q)([title, o.co || '회사', o.co || '회사', '', o.place || '서울', '경력', ''], [], o.place || '', [], 0), `「${q}」에 「${title}」가 나와야 함`);
+for (const [q, title, o] of [['인허가 담당자', 'AI 연구원', { tags: ['임상·인허가'] }], ['scala', 'Scalable System Engineer', {}], ['증평', '인증평가 담당', {}], ['컴파일러 엔지니어', 'NPU 엔지니어', { quals: ['컴파일러 이해'] }], ['compliance', '변호사', { tags: ['계약·컴플라이언스'] }], ['특허 담당자', 'IP 굿즈 MD', {}], ['msl', '해외영업', { tags: ['의학부·학술 MSL'], roles: ['영업'] }]]) assert.ok(!at4(q, title, o), `「${q}」에 「${title}」가 나오면 안 됨`);
+assert.equal(conditionLine('<p>해외 출장 및 근무에 결격 사유가 없는 자</p>', { quals: [] }), '해외 출장·근무에 결격 사유가 없는 분');
+assert.equal(conditionLine('<p>남성은 병역필, 면제자 또는 병역특례 희망자</p>', { quals: [] }), '남성은 병역필·면제자 또는 병역특례 희망자');
+assert.equal(conditionLine('<p>필수 제출서류</p><p>이력서</p><p>포트폴리오 (형식 자유)</p>', { quals: [] }), '포트폴리오 제출 필수');
 console.log('검색어 맞추기: 모두 통과');

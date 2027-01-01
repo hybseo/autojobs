@@ -18,7 +18,7 @@ const linesOf = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').repl
 
 /* 자격 요건에 붙일 한 줄. 없으면 '' */
 export const conditionLine = (html, s) => {
-  if (!/병역|군필|결격|계약|포트폴리오|재직/.test(html || '')) return '';
+  if (!/병역|군필|결격|계약|포트폴리오|재직|제출/.test(html || '')) return '';
   return [who(html, s), trial(html, s), folio(html, s), inGroup(html, s)].filter(Boolean).join(', ');
 };
 const trial = (html, s) => {
@@ -40,6 +40,11 @@ const folio = (html, s) => {
   if (/포트폴리오/.test([(s || {}).gist, ...((s || {}).quals || []), ...((s || {}).prefs || [])].join(' '))) return '';
   /* 「포트폴리오 혹은 경력기술서 제출 필수」·「필수제출: 포트폴리오 또는 상세 프로젝트 기술서」 */
   if (linesOf(html).some((x) => /필수/.test(x) && /포트폴리오\s*(?:혹은|또는)\s*(?:경력\s*기술서|상세\s*프로젝트\s*기술서)/.test(x) && !/일부|선택/.test(x))) return linesOf(html).some((x) => /포트폴리오\s*(?:혹은|또는)\s*경력/.test(x)) ? '포트폴리오 또는 경력기술서 제출 필수' : '포트폴리오 또는 상세 프로젝트 기술서 제출 필수';
+  /* 「필수 제출서류」 머리글 바로 아래에 포트폴리오를 따로 적은 공고 */
+  const rows = linesOf(html); const h = rows.findIndex((x) => /^[\s\[【▶■•·-]*필수\s*제출\s*(?:서류|자료|문서|물)/.test(x) && x.length < 30);
+  if (h >= 0) { const end = rows.findIndex((x, i) => i > h && (/선택|해당|전형|절차|우대|유의/.test(x) || i > h + 6)); const doc = rows.slice(h + 1, end < 0 ? h + 7 : end);
+    if (doc.some((x) => /^[\s•·-]*(?:\d[.)]\s*)?포트폴리오/.test(x) && !/또는|혹은|선택/.test(x.replace(/\([^)]*\)/g, '')))) return '포트폴리오 제출 필수';
+    if (doc.some((x) => /직접\s*작성한\s*문서\s*\d+\s*건/.test(x))) return '직접 작성한 문서 1건 이상 제출 필수'; }
   return linesOf(html).some((x) => FOLIO.test(x) && !/일부\s*포지션|일부\s*직무|선택|또는|혹은|해당\s*(?:직무|시|자)|디자인\s*직|디자이너의?\s*경우|직군|[가-힣]+\s*직무/.test(x)) ? '포트폴리오 제출 필수' : '';
 };
 /* 「CJ계열사(자회사 포함)에 재직 중인 경우 지원이 제한됩니다」 (2027-01-01, 190건) */
@@ -56,10 +61,14 @@ const who = (html, s) => {
   const rows = linesOf(html);
   const mil = !/병역|군필|군\s*복무|전문\s*연구\s*요원|산업\s*기능\s*요원|보충역/.test(has) && !rows.some((x) => SPECIAL.test(x) && !/불가/.test(x))
     && rows.some((x) => MIL.test(x) && !MIL_NOT.test(x));
-  const travel = !/결격|해외\s*여행/.test(has) && rows.some((x) => TRAVEL.test(x));
-  if (mil && travel) return '남성은 병역필 또는 면제자, 해외여행에 결격 사유가 없는 분';
-  if (mil) return '남성은 병역필 또는 면제자';
-  return travel ? '해외여행에 결격 사유가 없는 분' : '';
+  const trip = !/결격|해외\s*여행/.test(has) && rows.find((x) => TRAVEL.test(x));
+  /* 「해외 출장 및 근무에 결격 사유가 없는 자」를 「해외여행」으로 바꿔 적지 않습니다 (2027-01-01) */
+  const goes = trip ? (/해외\s*여행/.test(trip) ? '해외여행' : /출장[^.]{0,8}근무|근무[^.]{0,8}출장/.test(trip) ? '해외 출장·근무' : '해외 출장') : '';
+  const travel = goes ? `${goes}에 결격 사유가 없는 분` : '';
+  /* 「남성은 병역필, 면제자 또는 병역특례 희망자」 */
+  const wish = !/병역|군필/.test(has) && rows.some((x) => /(?:병역|군)\s*(?:을\s*)?필[^.]{0,12}면제[^.]{0,10}병역\s*특례\s*희망/.test(x));
+  const army = wish ? '남성은 병역필·면제자 또는 병역특례 희망자' : mil ? '남성은 병역필 또는 면제자' : '';
+  return [army, travel].filter(Boolean).join(', ');
 };
 /* 요약의 자격 요건 + 위 한 줄 */
 export const qualsOf = (job, s) => {
