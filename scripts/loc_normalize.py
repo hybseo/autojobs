@@ -167,7 +167,7 @@ OVERSEAS = re.compile(
     # (2026-11-02 최종 점검). 나라 이름을 안 밝혔을 뿐 해외인 것은 분명합니다.
     r"해외|overseas|"
     r"viet\s?nam|vina|japan|tokyo|도쿄|일본|중국|광저우|상하이|인도네시아|indonesia|"
-    r"인도\b|india|미국|usa|\bus\b|san\s?jose|austin|los angeles|san francisco|"
+    r"인도\b|india|미국|\busa\b|\bus\b|san\s?jose|austin|los angeles|san francisco|"
     r"singapore|hong\s?kong|malaysia|selangor|portugal|canada|frankfurt|granby|"
     r"tatabanya|arabia|멕시코|mexico|베트남|영국|\buk\b",
     re.I)

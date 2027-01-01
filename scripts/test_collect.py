@@ -304,6 +304,7 @@ class Place(unittest.TestCase):
         for raw in ("", "Remote", "원격"):                      # 나라를 모르면 단정하지 않습니다
             self.assertEqual(norm(abroad.place(raw)), "", raw)
         for raw, want in (("분당·대만 신주", "경기 성남"), ("서울 본사", "서울"), ("Seoul, South Korea", "서울"),
+                          ("Busan", "부산"),                     # 「usa」가 들어 있어 해외로 읽히던 것
                           ("미표기 (본문에 담당 시장이 대만이라고만 적혀 있습니다)", "")):
             self.assertEqual(norm(raw), want, raw)
         self.assertEqual(abroad.body("Tokyo, Japan", "<p>a</p>"), "<p>근무지: Tokyo, Japan</p>\n<p>a</p>")
