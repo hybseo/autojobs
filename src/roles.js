@@ -14,7 +14,7 @@ export const ROLE_RULES = [
   ['sw',        '소프트웨어개발',   /프로그래머|\bProgrammer\b|Systems?\s*Engineer(?!ing\s*Manager)|\bSW\s*(개발|엔지니어)|소프트웨어\s*(개발|엔지니어)|Software\s*(Engineer|Development)|개발자|\bDeveloper\b|Platform\s*Engineer|Product\s*Engineer(?!ing)|Forward\s*Deployed\s*Engineer|\bFDE\b(?!팀)|Full-?\s*Stack|풀\s*스택|SW\s*(통합|검증|플랫폼)|\bS\/W\s*(개발|엔지니어)|소프트웨어(를|\s*플랫폼)|Library\s*Engineer|(?<!Mechanical\s)Engineering\s*Manager|개발\s*리더|\bSAP\b[^\n]{0,12}개발/i],
   ['ai',        'AI·머신러닝',    /\bML\b\s*(Engineer|Platform|Researcher|Performance)|\bAI\s*(자동화|Consult|Transformation|Governance|Evangelist)|\bAI\s*(솔루션|Solution|Safety|Data|데이터|학습)|Physical\s*AI|\bVLA\b|\bAI\s*(엔지니어|개발|모델|연구|플랫폼|서비스|알고리즘|기술|도입|전환|사업|에이전트|Engineer|Research|Platform|Scientist|Agent|Lab)|인공지능|머신러닝|딥러닝|\bML\s*(엔지니어|파이프라인|Ops)|\bLLM\b|Perception|Computer\s*Vision|Machine\s*Learning|비전\s*알고리즘|\bVSLAM\b|Deep\s*Learning|생성형\s*AI|\bAI\s*\/\s*ML\b/i],
   ['data',      '데이터',        /\bAnalytics\b|데이터\s*(기획|수집|거버넌스)|Data\s*(Collection|Governance)|Ontology|온톨로지|데이터\s*(분석|엔지니어|사이언|플랫폼)|빅데이터|\bDBA\b|Data\s*(Engineer|Scientist|Analyst|Platform|Manager|Architect)/i],
-  ['devops',    '인프라·DevOps', /IT\s*서비스\s*(운영|관리)|데이터\s*센터|\bIDC\b|\bDev(Sec)?Ops\b|(?<!배송\s*)(?<!Science\s*)인프라(?!\s*(공무|공사|시공|건설|토목|투자|금융|펀드)|·대체투자)|(Solutions?|Technical|Application)\s*Architect|솔루션\s*아키텍트|\b(AWS|Azure)\s*SA\b|클라우드|\bVDI\b|\bCloud\s*(Engineer|Architect|Managed\s*Engineer)|\bSRE\b|쿠버네티스|시스템\s*엔지니어|Infrastructure\s*Engineer|Network\s*Engineer|네트워크\s*(엔지니어|운영|관리|설계)|\bIT\s*(Manager|Admin|Operations|Support|Assistant|Planning)|영업\s*전산|IT\s*(Administrator|기획|운영|자산|인프라)|시스템\s*운영\s*관리|System\s*Admin/i],
+  ['devops',    '인프라·DevOps', /IT\s*서비스\s*(운영|관리)|데이터\s*센터|\bIDC\b|\bDev(Sec)?Ops\b|(?<!배송\s*)(?<!Science\s*)인프라(?!\s*(법규|관련|공무|공사|시공|건설|토목|투자|금융|펀드)|·대체투자)|(Solutions?|Technical|Application)\s*Architect|솔루션\s*아키텍트|\b(AWS|Azure)\s*SA\b|클라우드|\bVDI\b|\bCloud\s*(Engineer|Architect|Managed\s*Engineer)|\bSRE\b|쿠버네티스|시스템\s*엔지니어|Infrastructure\s*Engineer|Network\s*Engineer|네트워크\s*(엔지니어|운영|관리|설계)|\bIT\s*(Manager|Admin|Operations|Support|Assistant|Planning)|영업\s*전산|IT\s*(Administrator|기획|운영|자산|인프라)|시스템\s*운영\s*관리|System\s*Admin/i],
   ['security',  '보안',          /정보\s*보호|개인\s*정보|\bPrivacy\b|위협\s*(분석|연구)|보안|시큐리티|Security|취약점|모의해킹|DevSecOps/i],
   ['gamedev',   '게임개발',       /던전|(전투|몬스터|레벨|밸런스|퀘스트|파밍|성장\/파밍)\s*기획|(전투|캐릭터|몬스터|레벨|밸런스|퀘스트|스킬|시스템|컨텐츠|콘텐츠)\s*(기획자|디자이너)(?=[\s\S]*(게임|던전|몬스터|전투|RPG|플레이))|게임\s*(개발|클라이언트|서버|기획)|클라이언트\s*개발|\bUnity\b|언리얼|\bRPG\b|Game\s*(Design|Client|Server)/i],
   ['circuit',   '회로·전장설계',   /Hardware\s*System|전장\s*\/|케이블\s*개발|\bPLC\b\s*(엔지니어|제어)|회로\s*설계|아날로그\s*설계|전장\s*(설계|개발)|제어\s*회로도|전기\s*설계\s*담당|\bPCB\b|전력\s*변환|\bHW\s*(개발|설계|Engineer)|하드웨어\s*(설계|개발|엔지니어)|Hardware\s*Engineer/i],
@@ -26,24 +26,24 @@ export const ROLE_RULES = [
   ['mech',      '기구설계',       /기구\s*메커니즘|로봇\s*설계|(열|구조|응력|Thermal|Mechanical)\s*해석|기구를\s*설계|광학\s*(설계|측정)|기구\s*(설계|개발)|금형|구조\s*해석|\bCAE\b|선행\s*설계|(2D\/3D|3D\/2D)\s*(도면|승인도)/i],
   ['control',   '제어·로보틱스',   /제어\s*(개발|알고리즘|엔지니어)|로봇\s*측위|로봇\s*제어|모션\s*제어|\bSLAM\b|로보틱스|Control\s*Algorithm|Path\s*Planning|경로\s*계획|\bRobot\s*(Engineer|Behavior|Planning|Perception)|\bRobotics\s*(Software\s*|S\/W\s*|Systems\s*)?(Engineer|Architect)/i],
   ['chem',      '화학·소재',      /소재\s*(개발|연구)|화학\s*합성|고분자|촉매|전해질|Formulation/i],
-  ['bio',       '바이오·신약',     /신약|후보물질|비임상|전임상|세포\s*배양|항체|\bCMC\b|제형/i],
+  ['bio',       '바이오·신약',     /신약|후보물질|비임상|전임상|세포\s*배양|항체|\bCMC\b|(?<!전)제형/i],
   ['clinical',  '임상·인허가',     /임상(?!\s*(진단\s*사업|기반))|Real-?World\s*Evidence|\bRWE\b|Epidemiolog|역학\s*연구|\bCRA\b|인허가|허가\s*담당|\bMSL\b|약물감시/i],
   ['qa',        '품질·QA',       /시험\s*(엔지니어|담당)|\bTest\s*Engineer|\bV&V\b|SW\s*(검증|테스트)|테스트\s*(엔지니어|담당)|\bCQC\b|\bQA\b|\bQC\b|품질\s*(관리|보증)|신뢰성|\bGMP\b|밸리데이션|품질팀|품질\s*(경영|기획|혁신|담당|엔지니어)|\bLQA\b|테스터|\bTester\b|Vehicle\s*Validation|품질\s*(고문|체계)|Quality\s*(Assurance|Engineer|Control|Manager)/i],
   ['prod',      '생산·제조',      /생산\s*\d+\s*(실|팀|파트)|생산\s*(신입|경력|직원|인력|담당)|제조할|생산원|제조원|가공\s*(기술|담당|직|경력)|설비\s*운영|통합\s*보전|예방\s*보전|자동화\s*설계|공무팀|생산\s*설비|주조|자재\s*(관리|부문|담당)|생산\s*(관리|기술|직|기능|계획|운영|팀)|제조\s*(기술|관리|직|공정|자동화)|공정\s*관리|기술직|기능직|설비\s*(엔지니어|관리|보전|유지|기술)|오퍼레이터|현장직|기계\s*보전|테크니션|\bTechnician\b|조립|스마트\s*팩토리|Smart\s*Factory|Manufacturing|Equipment\s*Engineer|\b(CNC|MCT)\b|생산\s*(기획|인턴|\()|(?<!Animation\s)Production\s*(Manager|Operator|Planner)/i],
   ['safety',    '안전·환경',      /보건\s*관리자|소방|안전\s*(관리|보건)|\bEHS\b|환경\s*안전|산업\s*안전/i],
   // 2026-12-26 새 직무 일곱 가지. 직무가 비어 있던 공고 1,284건을 읽어 보고, 우리 공고에
   // 실제로 많은데 담을 칸이 없던 일을 넣었습니다.
-  ['field',     '장비·필드엔지니어', /Service\s*Engineer|Installation\s*Engineer|설치\s*엔지니어|Field\s*Engineer|Field\s*(Service|Application|Support)|Customer\s*(Support\s*)?Engineer|(Technical|Process|Software|Product)\s*Support|필드\s*(엔지니어|서비스)|\bCS\s*엔지니어|\bCE\s*엔지니어|장비\s*(엔지니어|셋업|유지\s*보수|설치)|서비스\s*엔지니어|기술\s*지원|Applications?\s*Engineer|\bFAE\b|A\/?S\s*(기사|기술|엔지니어)|고객\s*지원\s*엔지니어|보호\s*필름\s*장착|정비사|차량\s*정비/i],
+  ['field',     '장비·필드엔지니어', /Service\s*Engineer|Installation\s*Engineer|설치\s*엔지니어|Field\s*Engineer|Field\s*(Service|Application|Support)|Customer\s*(Support\s*)?Engineer|(Technical|Process|Software|Product)\s*Support|필드\s*(엔지니어|서비스)|\bCS\s*엔지니어|\bCE\s*엔지니어|장비\s*(엔지니어|셋업|유지\s*보수|설치)|서비스\s*엔지니어|기술\s*지원|Applications?\s*Engineer|\bFAE\b|A\/?S\s*(내근\s*)?(기사|기술|엔지니어|수리)|고객\s*지원\s*엔지니어|보호\s*필름\s*장착|정비사|차량\s*정비/i],
   ['build',     '건설·시공',      /\bConstruction\b|건설\s*견적|시공(?!하고\s*차량)|현장\s*소장|공무(?!원|팀)|건축|토목|플랜트\s*(전기\s*|기계\s*|배관\s*)?(설계|공사|건설)|공사\s*(관리|담당|감독)|전기\s*공사|건설\s*(현장|사업|관리)|감리/i],
   ['logis',     '물류·유통운영',   /물류|풀필먼트|Fulfillment|Logistics|\bSCM\b|Supply\s*Chain|입출고|배송\s*(관리|운영|기사|품질|인프라)|Last\s*Mile|S&OP|공급망\s*(관리|계획|운영|담당)|재고\s*(가용성|운영)|홀\/주방|포워딩|수출입|통관|매장\s*(운영|관리|매니저)|Warehouse|\bMFC\b/i],
-  ['md',        '상품기획·MD',    /\b[AV]?MD\b(?!\s*(플랫폼|메디|학위|[/,·]\s*(PhD|PharmD|Ph\.D)))(?<!(PhD|PharmD)\s*[/,·]\s*MD)|상품\s*(기획|소싱|운영)|바잉|\bBuyer\b|바이어|Merchandis/i],
+  ['md',        '상품기획·MD',    /\b[AV]?MD\b(?!\s*(플랫폼|메디|학위|[/,·]\s*(PhD|PharmD|Ph\.D)))(?<!(PhD|PharmD)\s*[/,·]\s*MD)|(?<!(여신|파생|금융|수신)\s*)상품\s*(기획|소싱|운영)|바잉|\bBuyer\b|바이어|Merchandis/i],
   ['cs',        '고객상담·CS',    /고객\s*성공|Customer\s*Hero|소비자\s*상담|\bCSM\b|전화\s*상담|상담을?\s*(담당|진행)|고객\s*(상담|센터|응대|지원)(?!\s*엔지니어)|시승(?!\s*차량)|상담(원|사|팀|교사|\s*(직|운영|매니저))|\bC[SX]\b\s*(담당|운영|매니저|기획|전략|관리|Manager|Planning|Risk)|컨시어지|리셉션|Customer\s*(Service|Experience|Success|Care)|\bVOC\b/i],
-  ['content',   '콘텐츠·제작',    /\bProducer\b|(?<!(사용자|미션|테스트|검증|실습|운영|시험|주행|고장|공격)\s*)시나리오(?!\s*(기반|검증|에\s*따라|편집|테스트|·))|테크니컬\s*라이터|Technical\s*Writer|(?<!히)스토리(?!지)|사운드\s*엔지니어|포토그래퍼|\bPhotographer\b|아티스트\s*의전|연습생|퍼포먼스\s*디렉터|(AI|영상|드라마)\s*크리에이터|콘텐츠\s*(기획|제작|운영|에디터|마케터|매니저)|컨텐츠\s*(기획|제작)|\bPD\b|영상\s*(편집|제작|PD)|에디터|\bA&R\b|웹툰|웹소설|애니메이션|아티스트\s*(매니|운영)|방송|통번역|번역|통역|Linguist|Translator|공연/i],
+  ['content',   '콘텐츠·제작',    /\bProducer\b|(?<!(사용자|미션|테스트|검증|실습|운영|시험|주행|고장|공격)\s*)시나리오(?!\s*(기반|검증|에\s*따라|편집|테스트|·))|테크니컬\s*라이터|Technical\s*Writer|(?<!히|메이플)스토리(?!지)|사운드\s*엔지니어|포토그래퍼|\bPhotographer\b|아티스트\s*의전|연습생|퍼포먼스\s*디렉터|(AI|영상|드라마)\s*크리에이터|콘텐츠\s*(기획|제작|운영|에디터|마케터|매니저)|컨텐츠\s*(기획|제작)|\bPD\b|영상\s*(편집|제작|PD)|에디터|\bA&R\b|웹툰|웹소설|애니메이션|아티스트\s*(매니|운영)|방송|통번역|번역|통역|Linguist|Translator|공연/i],
   ['finance',   '금융·투자',      /리스크\s*관리|Investment|벤처\s*투자|상품\s*개발\s*담당자(?=.*(보험|과장))|투자\s*(심사|운용|관리|전략|분석)|전략\s*투자|지분\s*투자|M&A|\bETF\b|외환\s*(운용|관리|리스크)|금융\s*사기|이상\s*거래|여신|수신\s|심사역|(증권|리서치|투자|주식|채권|퀀트)[^\n]{0,12}애널리스트|리서치\s*센터|자산\s*운용|파생|펀드|신탁|\bPB\b(?=\s*(\(|경력|채용|영업|\d))|\bAML\b|\bSTR\b|자금\s*세탁|결제\s*(정산|업무)|Settlement|보험\s*(심사|상품|계리)|계리|언더라이|Underwrit|\bFDS\b|신용\s*(평가|리스크)|기업\s*금융|\bIB\b\s*(영업|부문|본부|팀)/i],
   ['sales',     '영업',          /영업(?!\s*전산)|세일즈|\bSales\b|사업\s*개발|Account\s*(Manager|Management|Executive)|Business\s*Development|제휴|사업\s*(담당|실장|부장|총괄|운영)|Commercial\s*(Director|Solutions)|수주|판매/i],
-  ['marketing', '마케팅',        /브랜딩|\bBranding\b|\bIMC\b|\bGrowth\b|그로스|광고\s*(운영|기획|집행)|\bAd\s*(Operation|Measurement|Ops)|마케팅|마케터|브랜드\s*(매니저|전략|기획|담당)|홍보|\bPR\b|Communications?\s*Manager|\bMarketing\b|\bMarketer\b|Brand\s*(Manager|Operations)|프로모션(?!\s*엔진)|커뮤니케이션팀(?!\s*소비자)|(Strategic|Corporate)\s*Communications|크리에이터\s*(운영|프로그램|커머스|파트너)/i],
-  ['pm',        '기획·PM',       /(?<!시승)서비스\s*운영|운영\s*(리더|정책)|Strategy|Strategic\s*Planning|Business\s*Operations|Product\s*Operations|서비스\s*기획|프로덕트|\bPM\b|\bPO\b|사업\s*기획|전략\s*기획|Product\s*(Manager|Owner|Management)|제품\s*(전략|매니저)|정부\s*(지원\s*)?(과제|사업)|국책\s*과제|Program\s*(Manager|Management)|Project\s*Manager|경영\s*기획|사업\s*전략|전략\s*사업|전략\s*(담당|팀|수립)|Corporate\s*(Strategy|Planning)|(컨텐츠|콘텐츠|시스템)\s*기획자|기획\s*담당|업무\s*개발/i],
-  ['design',    '디자인',        /애니메이터|\bAnimator\b|스타일\s*디렉|원화(?!\s*[·\/,]?\s*(외화|자금|대출|환율|예금|입출금))|디자인(?!\s*(검증|을\s*통합))|디자이너|\bUX\b|유저\s*리서|User\s*Research|그래픽|아트(?!\s*(센터|홀))|아티스트(?!\s*(매니|운영|관리|의|와|음악|별|를|을|가|에게|에\s*맞|곡|계약|육성|케어|IP|스케줄|활동|지원|사업))|(?<!AI\s*)모델러|일러스트|\bDesigner\b|\bArtist\b|\bVFX\b/i],
+  ['marketing', '마케팅',        /브랜딩|\bBranding\b|\bIMC\b|\bGrowth\b|(?<!로켓)그로스|광고\s*(운영|기획|집행)|\bAd\s*(Operation|Measurement|Ops)|마케팅|마케터|브랜드\s*(매니저|전략|기획|담당)|홍보|\bPR\b|Communications?\s*Manager|\bMarketing\b|\bMarketer\b|Brand\s*(Manager|Operations)|프로모션(?!\s*엔진)|커뮤니케이션팀(?!\s*소비자)|(Strategic|Corporate)\s*Communications|크리에이터\s*(운영|프로그램|커머스|파트너)/i],
+  ['pm',        '기획·PM',       /(?<!시승|\[한국)서비스\s*운영|운영\s*(리더|정책)|Strategy|Strategic\s*Planning|Business\s*Operations|Product\s*Operations|서비스\s*기획|프로덕트(?!\s*본부)|\bPM\b|\bPO\b|사업\s*기획|전략\s*기획|Product\s*(Manager|Owner|Management)|제품\s*(전략|매니저)|정부\s*(지원\s*)?(과제|사업)|국책\s*과제|Program\s*(Manager|Management)|Project\s*Manager|경영\s*기획|사업\s*전략|전략\s*사업|전략\s*(담당|팀|수립)|Corporate\s*(Strategy|Planning)|(컨텐츠|콘텐츠|시스템)\s*기획자|기획\s*담당|업무\s*개발/i],
+  ['design',    '디자인',        /애니메이터|\bAnimator\b|스타일\s*디렉|(?<![이자단])원화(?!\s*[·\/,]?\s*(외화|자금|대출|환율|예금|입출금))|디자인(?!\s*(검증|을\s*통합))|디자이너|\bUX\b|유저\s*리서|User\s*Research|그래픽|아트(?!\s*(센터|홀))|아티스트(?!\s*(매니|운영|관리|의|와|음악|별|를|을|가|에게|에\s*맞|곡|계약|육성|케어|IP|스케줄|활동|지원|사업))|(?<!AI\s*)모델러|일러스트|\bDesigner\b|\bArtist\b|\bVFX\b/i],
   // 2026-11-04 추가, 같은 날 수정. 변호사는 국내/해외 변호사 자격이
   // 서로 다른 채용 시장이라 하나로 묶으면 안 됩니다. "변호사" 단독
   // (자격 불명시)은 대표님 지시로 국내로 간주합니다 — 해외/영미권/
@@ -65,7 +65,7 @@ export const ROLE_RULES = [
   ['patent_attorney', '변리사',      /변리사/],
   ['legal_scrivener', '법무사',      /법무사/],
   ['hr',        '경영지원',       /(?<!통합\s)(?<!공동)(?<!재)구매(?!\s*(전환|고객|여정|자|로))|통합\s*구매|Sourcing\s*Manager|소싱\s*(경력|담당|업무)|자금\s*(담당|운영|관리)|\bFinance\b|Treasury|정산\s*담당|조직\s*문화|\bAudit|시설\s*(관리|담당)|\bFM\s*매니저|Real\s*Estate|임대차(?!\s*계약\s*중개)|원가\s*관리|부동산\s*(자산|관리|개발)|\bERM\b|인사(?!이트)|\bHR(BP)?\b|Talent\s*Acquisition|Payroll|Total\s*Rewards|(평가|성과)\s*보상|보상\s*(담당|제도)|재무|회계|세무(?!\s*사)|\bTax\b|총무|법무|\bIR\b|구매\s*담당|재경|감사(?!합니다)|변리사|Procurement|Purchasing|Accounting|Accountant|Recruit|Sourcer|채용\s*(담당|업무|전략|면접)|채용지원|비서|Executive\s*Assistant|준법|컴플라이언스|(?<!호환성·)Compliance|대관|대외\s*협력|Financial\s*Planning|FP&A|노무|급여|Legal|\bCounsel\b|경영\s*(지원|관리)|사무\s*(보조|지원)/i],
-  ['research',  '연구개발',       /연구팀|Research\s*(Engineer|Scientist)|연구원|연구소|\bR&D\b|연구\s*개발|선행\s*연구/i],
+  ['research',  '연구개발',       /연구팀|연구직(?!군)|Research\s*(Engineer|Scientist)|연구원|연구소|\bR&D\b|연구\s*개발|선행\s*연구/i],
 ];
 
 const ROLE_NAME = Object.fromEntries(ROLE_RULES.map(([k, label]) => [k, label]));
@@ -141,10 +141,12 @@ const countOf = (re, text) => {
  * 「[메가존클라우드] DELL Inside Sales」의 클라우드를 직무로 읽어 그 회사 공고 124건이 영업·디자인까지
  * 모두 인프라·DevOps 였습니다. 지우고 나서 아무 직무도 안 나오면 전처럼 제목 그대로 봅니다.
  */
+/* 공고의 회사명 칸과 제목 앞 [회사]의 적는 법이 다른 곳 */
+const TITLE_NAME = { 'NAVER WEBTOON': '\\[네이버웹툰\\]', 쿠팡: '\\[쿠팡풀필먼트서비스\\]' };
 const nameOut = (company) => {
   const n = String(company || '').replace(/㈜|\(주\)|주식회사/g, '').trim();
   if (n.length < 2 || /건축$/.test(n)) return (x) => x;   // 「해안건축」은 이름이 곧 하는 일입니다
-  const re = new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*'), 'gi');
+  const re = new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*') + (TITLE_NAME[n] ? `|${TITLE_NAME[n]}` : ''), 'gi');
   return (x) => String(x || '').replace(re, ' ');
 };
 

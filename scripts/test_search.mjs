@@ -67,5 +67,9 @@ assert.deepEqual(role('Full-Stack Engineer').slice(0, 2).sort(), ['backend', 'fr
 assert.ok(!tagged('와이어링 하네스', 'CTF 대회 수상자\nAI 에이전트 하네스 엔지니어링')); assert.ok(tagged('와이어링 하네스', '와이어링 하네스 설계'));
 assert.ok(!tagged('MD·상품기획', 'DBA 담당자 채용', 'CJ올리브영')); assert.ok(tagged('MD·상품기획', '뷰티 카테고리 MD 채용'));
 assert.ok(!tagged('MD·상품기획', 'FPGA design (AMD Vivado, Intel Quartus)'));
+/* 낱말 한가운데서 걸리던 것: 채용전제형(제형)·부산물자원화(원화)·준수율(수율)·엔드이펙터(이펙터) */
+assert.deepEqual(role('[채용전제형 인턴] 경영기획 담당자'), ['pm']); assert.ok(!role('연구직 채용 (부산물자원화)').includes('design'));
+assert.ok(!tagged('수율·불량분석', '일정 준수율 관리') && !tagged('게임 이펙트·애니메이션', '엔드이펙터 설계') && !tagged('게임 원화·컨셉아트', '공급사 이원화'));
+assert.ok(tagged('수율·불량분석', '수율 개선') && tagged('게임 원화·컨셉아트', '배경원화 제작'));
 assert.ok(tagged('MES·생산관리 시스템', 'MES 운영') && !tagged('PLC·산업제어', 'MES 운영'));
 console.log('검색어 맞추기: 모두 통과');
