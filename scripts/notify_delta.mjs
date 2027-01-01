@@ -21,11 +21,12 @@
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
 import { PLACE_FIXED } from '../src/place-fixed.js';
-import { placeOf, spotsOf, stated } from '../src/place.js';
+import { locText, placeOf, spotsOf } from '../src/place.js';
 import { abroadOf, abroadWords } from '../src/abroad.js';
 import { searchAlias } from '../src/search.js';
 import { toolWords } from '../src/tools.js';
 import { dupKeys } from '../src/dup.js';
+import { withReview } from '../src/reviewed.js';
 
 const dry = process.argv.includes('--dry');
 const URL_BASE = (process.env.NOTIFY_URL || '').replace(/\/$/, '');
@@ -44,7 +45,9 @@ const SUMMARY = (() => {
 })();
 // lib.js summaryOf 와 같은 조건 — 안내문(skip)이나 업무가 없는 요약은 쓰지 않습니다.
 const sumOf = (j) => { const s = SUMMARY[j.id]; return s && !s.skip && (s.duties || []).length ? s : null; };
-const jobs = jobsDoc.jobs;
+const rawJobs = jobsDoc.jobs;
+// 본문과 대조해 확인한 값을 얹습니다 (src/reviewed.js). 사이트 화면과 같은 값으로 알립니다.
+const jobs = withReview(rawJobs, (() => { try { return JSON.parse(fs.readFileSync('src/data/reviewed.json', 'utf8')); } catch { return {}; } })());
 
 // ── lib.js 와 같은 규칙 ──
 const parseDate = (s) => new Date(s + 'T00:00:00+09:00');
@@ -73,14 +76,15 @@ const coName = Object.fromEntries((registry.companies || []).map((c) => [c.slug,
 const ABROAD_CO = new Set((registry.companies || []).filter((c) => c.overseas).map((c) => c.slug));
 const since = new Date(TODAY.getTime() - 2 * DAY).toISOString().slice(0, 10);
 // 같은 회사·제목·원문 주소의 공고가 먼저 들어와 있으면 새 공고가 아닙니다 (src/dup.js).
-const dupKey = dupKeys(jobs);
+const dupKey = dupKeys(rawJobs);
+const keyOf = new Map(rawJobs.map((j) => [j.id, dupKey(j)]));   // 합치기는 수집한 그대로의 값으로 (src/lib.js 와 같음)
 const firstByKey = new Map();
 for (const j of jobs) {
-  const k = dupKey(j); const cur = firstByKey.get(k);
+  const k = keyOf.get(j.id); const cur = firstByKey.get(k);
   if (!cur || (j.firstSeenAt || '9999') < (cur.firstSeenAt || '9999')) firstByKey.set(k, j);
 }
 let fresh = jobs
-  .filter((j) => firstByKey.get(dupKey(j)) === j)
+  .filter((j) => firstByKey.get(keyOf.get(j.id)) === j)
   .filter((j) => isOpen(j) && j.firstSeenAt && j.firstSeenAt >= since)
   // 2027-01-01 에 해외 공고를 담기 시작하면서 이미 올라와 있던 약 400건이 한꺼번에 들어왔습니다.
   // 새로 나온 공고가 아니므로 이날 처음 담긴 것은 알리지 않습니다. 다음 날부터 새로 뜨는 것은 알립니다.
@@ -92,11 +96,11 @@ let fresh = jobs
     slug: j.companySlug, ind: industriesOf(j),
     name: j.company || '', alias: searchAlias(j.company),   // 저장 검색용: 계열사 이름과 한글 이름
     // 「내 키워드」 알림용: 직무 이름과 기술·역량 태그 (사이트의 직무·태그와 같은 규칙)
-    role: rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) }).map(roleName), tag: TAG_BY_JOB[j.id] || [],
+    role: (j.rv?.r || rolesOf(j, { sum: sumOf(j), inds: industriesOf(j) })).map(roleName), tag: TAG_BY_JOB[j.id] || [],
     // 저장 검색이 근무지 낱말(「서울」)로도 맞도록. 비어 있으면 요약의 근무지 원문.
-    loc: ((PLACE_FIXED[j.id] || {}).place || j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
+    loc: ((PLACE_FIXED[j.id] || {}).place || j.rv?.l || j.location || (SUMMARY[j.id] || {}).loc || '').slice(0, 80),
     // 사이트 검색이 함께 보는 동네 이름과 도구 이름 (2027-01-01)
-    lo: [spotsOf(j, SUMMARY[j.id]), abroadWords(abroadOf(placeOf(j, SUMMARY[j.id]), stated((SUMMARY[j.id] || {}).loc), j.title))].filter(Boolean).join(' ').slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
+    lo: [spotsOf(j, SUMMARY[j.id]), abroadWords(abroadOf(placeOf(j, SUMMARY[j.id]), locText(j, SUMMARY[j.id]), j.title))].filter(Boolean).join(' ').slice(0, 200), kw: toolWords(j.title, sumOf(j)).slice(0, 200),
     // 「내 키워드」 알림의 지역·경력 조건용. 근무지는 사이트의 지역 필터와 같은 규칙(src/place.js).
     place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
   }));

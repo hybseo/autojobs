@@ -60,5 +60,12 @@ export function minYears(title, s, body = '') {
 /* 2027-01-01: 영문 제목의 Intern·Contract, 파트타임·촉탁·위촉·휴직 대체도 함께 봅니다.
    「계약직·인턴 제외」를 켜도 45건이 남아 있었습니다. */
 const TEMP = /계약직|인턴|기간제|파견(?!\s*(?:주재|근무\s*가능))|체험형|촉탁|위촉|휴직\s*대체|대체\s*(?:인력|근무)|파트\s*타이?머?|타이머|단시간|프리랜서|시간제|일용직|어시스턴트|\bInterns?\b|\bInternship\b|\bContract(?:or)?\b(?!\s*(?:Manage|Specialist|Admin|Lawyer|Counsel|Research|Develop|Manufactur|Negotiat))|\bPart[-\s]?time\b|\bFixed[-\s]?term\b|\bTemporary\b|\bFreelance/i;
-export const isTemp = (title, s) => TEMP.test(String(title || '').replace(/정규직\s*전환|단기간|인턴\s*(?:제외|경험)/g, '')) || /단기|아르바이트|알바/.test(title || '')
-  || /계약직|인턴|기간제|파견직|위촉직|촉탁/.test((s || {}).gist || '');
+/* 2027-01-01 공고 6,395건을 읽고: 「차단기」·「단기임대」의 단기는 계약 기간이 아니고, 「연봉계약직」·「1년 단위 계약」·
+   「인턴 3개월 후 전환」·「PJT 계약」은 자격이나 업무 칸에만 적혀 있었습니다. */
+const TEMP_TITLE = /(?<![가-힣])단기(?!간|임대)|아르바이트|알바|\bPJT직|PJT\s*채용|[([]\s*계약\s*[)\]]|계약\s*사원|실습생|임시직|외주\)|업무\s*보조|\bFellowship\b|\bVIE\b/;
+const TEMP_LINE = /연봉\s*계약직|(?:고용|근무)\s*형태\s*[:：]?\s*(?:계약직|인턴)|계약직\s*\(?\s*\d+\s*(?:개월|년)|(?:\d+\s*(?:년|개월)\s*단위\s*|기간제\s*|프로젝트\s*)계약(?!\s*(?:금액|규모|건|체결|협상|검토|관리|경험|이력|서))|계약\s*(?:기간\s*)?[:：(]?\s*\d+\s*(?:년|개월)|기간의\s*정함이\s*있는|(?:인턴|인턴십)\s*\(?\d+\s*개월|\d+\s*개월\s*(?:인턴|기간제|계약직)|육아\s*휴직\s*대체|근무\s*기간\s*\d+\s*년|재계약/;
+/* 「정규직 (전환 평가기간 3개월은 계약직)」·「계약직(수습 3개월) 후 정규직」은 수습이 있는 정규직으로 봅니다 */
+const PROBATION = /(수습|평가\s*기간|시용)|3개월[^/]{0,20}(전환|정규직)|신입은\s|경력은\s*정규직|정규직\s*[,(]|정규직은|중\s*근무\s*평가/;
+export const isTemp = (title, s) => TEMP.test(String(title || '').replace(/정규직\s*전환|단기간|인턴\s*(?:제외|경험)/g, '')) || TEMP_TITLE.test(title || '')
+  || /계약직|인턴(?!\s*(?:십\s*검증|등\s))|기간제|파견직|위촉직|촉탁|프리랜서(?!와|를|\s*관리)|외주\s*(?:아티스트|배경|작업|작가)|임시직|단기\s*계약|\d+\s*개월\s*계약/.test((s || {}).gist || '')
+  || [(s || {}).gist, ...((s || {}).quals || [])].some((x) => TEMP_LINE.test(x || '') && !PROBATION.test(x || ''));

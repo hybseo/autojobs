@@ -482,6 +482,18 @@ class Audit(unittest.TestCase):
         self.assertEqual(why(old.replace("서버를", "서버 를")), "")     # 띄어쓰기만 고친 것
         self.assertEqual(stale_summaries.verdict(base, {"id": "x", "companySlug": "c", "description": ""}, summary, {}), "")  # 본문을 못 받은 날
 
+    def test_reviewed_dropped(self):
+        """읽고 적은 값은 그때의 본문·제목에만 맞습니다. 바뀌면 지우고, 회사 이름만 남깁니다."""
+        mark = stale_summaries.title_mark
+        jobs = [{"id": "a", "title": "서버 개발자"}, {"id": "b", "title": "회계 담당자"}, {"id": "c", "title": "새 제목"}]
+        make = lambda: {"a": {"r": ["backend"], "h": mark("서버  개발자")}, "b": {"co": "바텍", "k": "경력", "h": mark("회계 담당자")},  # noqa: E731
+                        "c": {"xt": ["ERP"], "h": mark("옛 제목")}, "gone": {"k": "신입"}}
+        r = make()
+        self.assertEqual(stale_summaries.drop_reviewed(r, jobs, {"b"}, {"a", "b", "c"}), 3)
+        self.assertEqual(r, {"a": {"r": ["backend"], "h": mark("서버 개발자")}, "b": {"co": "바텍"}})
+        r = {"a": make()["a"]}
+        self.assertEqual(stale_summaries.drop_reviewed(r, jobs, set(), {"a"}), 0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

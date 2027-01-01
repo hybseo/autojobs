@@ -8,6 +8,8 @@ import { TAGS, tagHit } from '../src/tags.js';
 import { abroadLabel, abroadOf, abroadWords } from '../src/abroad.js';
 import { isTemp, minYears } from '../src/years.js';
 import { betterOf, dupKeys } from '../src/dup.js';
+import { withReview, reviewTags } from '../src/reviewed.js';
+import { affiliateOf } from '../src/affiliates.js';
 import { careerFromSummary, correctCareer } from './career_from_summary.mjs';
 
 const J = {
@@ -125,4 +127,17 @@ assert.equal(key(ka), key(pay)); assert.notEqual(key(kb2), key(pay)); assert.equ
 /* 태그·직무 */
 assert.ok(tagged('Go·Rust', 'Go, Java 중 하나 이상') && tagged('C#·.NET', 'C# 개발 경험'));
 assert.ok(role('영업본부 회계 담당')[0] !== 'sales');
+/* 한 건씩 읽고 적은 값 (src/reviewed.js) */
+const raw = { id: 'z', title: '담당자 채용', company: '하이브', companySlug: 'x', career: '무관', closesAt: '2027-01-13' };
+const seen = withReview([raw], { jobs: { z: { co: '빅히트 뮤직', k: '경력', cl: ['2027-01-13', '2026-12-20'] } } })[0];
+assert.equal(seen.company, '빅히트 뮤직'); assert.equal(seen.site, '하이브'); assert.equal(seen.career, '경력'); assert.equal(seen.closesAt, '2026-12-20');
+assert.equal(withReview([{ ...raw, closesAt: '2027-02-01' }], { jobs: { z: { cl: ['2027-01-13', '2026-12-20'] } } })[0].closesAt, '2027-02-01');   // 회사가 마감을 바꾸면 회사 값
+assert.deepEqual(reviewTags(['A', 'B'], { xt: ['A'], at: ['C'] }), ['B', 'C']);
+/* 2027-01-01 공고 6,395건을 읽고 더한 규칙 */
+for (const t of ['차단기 개발', '단기임대 서비스 운영', '재계약 상담 매니저 모집 (정규직)']) assert.ok(!isTemp(t, null), t);
+assert.ok(isTemp('안전관리자', { gist: '안전관리자', quals: ['고용형태: 계약직'] }) && isTemp('상담', { gist: 'x', quals: ['계약직 (1년)'] }) && isTemp('신재생 PJT 안전관리자', { quals: ['공사기간 조정 시 재계약'] }));
+assert.ok(!isTemp('PM', { gist: 'PM', quals: ['정규직 (정규직 전환 평가기간 3개월은 계약직)'] }));
+assert.equal(correctCareer('경력', '시승매니저', { gist: '시승매니저', quals: ['운전경력 2년 이상'] }), '무관');
+assert.equal(correctCareer('신입', 'Engineer', { gist: 'x', quals: ['학사 신입 ~ 2년 경력'] }), '신입/경력');
+assert.equal(correctCareer('경력', 'Engineer', { gist: '엔지니어 (경력 0~4년)', quals: [] }), '신입/경력');
 console.log('검색어 맞추기: 모두 통과');

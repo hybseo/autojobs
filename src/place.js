@@ -223,6 +223,7 @@ const severalOf = (own, j, sum) => {
    둘 다 없으면 제목을 봅니다. 까닭은 lib.js jobPlace 위 설명을 보세요. */
 export const placeOf = (j, sum) => {
   if (PLACE_FIXED[j.id]) return PLACE_FIXED[j.id].place;   // 사람이 보고 정한 것이 먼저
+  if (j.rv?.l) return j.rv.l;   // 본문과 대조해 확인한 것 (src/reviewed.js)
   const own = stated(j.location);
   // 「Field Service Engineer III - N. Phoenix, AZ.」처럼 제목이 미국 한 곳을 못 박은 것은 해외입니다.
   // 회사가 근무지 칸에 88곳을 함께 걸어 두어 국내로 읽힙니다 (2027-01-01).
@@ -284,7 +285,7 @@ export const regionsOf = (loc) => {
   const one = regionOf(v);
   if (one === UNSET || one === '지명 정리 대기') return [];
   if (v.endsWith(MANY)) {
-    const list = [...new Set(v.slice(0, -MANY.length).split('·').flatMap((x) => WIDE_SIDO[x] || [x.split(' ')[0]]))].filter((x) => REGIONS.includes(x) || x === '해외');
+    const list = [...new Set(v.slice(0, -MANY.length).split('·').flatMap((x) => (x === '전국' ? REGIONS : WIDE_SIDO[x] || [x.split(' ')[0]])))].filter((x) => REGIONS.includes(x) || x === '해외');
     if (list.length) return list;
   }
   return one === '전국·복수' ? [...REGIONS] : [one];
@@ -347,4 +348,13 @@ export const placeWords = (loc) => {
 };
 
 /* 공고 하나를 찾을 때 함께 볼 동네 이름 */
-export const spotsOf = (j, sum) => (PLACE_FIXED[j.id] ? PLACE_FIXED[j.id].words : placeWords((sum || {}).loc));
+export const spotsOf = (j, sum) => {
+  if (PLACE_FIXED[j.id]) return PLACE_FIXED[j.id].words;
+  const own = (sum || {}).loc;
+  if (!j.rv?.l) return placeWords(own);
+  /* 확인한 근무지가 요약의 근무지와 다른 시·도면 요약의 동네 이름은 쓰지 않습니다 */
+  const ok = regionsOf(j.rv.l);
+  return [placeWords(j.rv.lt), sidosIn(own).every((x) => ok.includes(x)) ? placeWords(own) : ''].filter(Boolean).join(' ');
+};
+/* 근무지를 적은 글. 해외 나라를 읽고 상세 화면에 보여 줄 때 씁니다. */
+export const locText = (j, sum) => j.rv?.lt || stated((sum || {}).loc);

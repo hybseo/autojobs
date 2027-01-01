@@ -79,19 +79,20 @@ export const toRow = (j, full = true) => {
   const kw = toolWords(j.title, s);
   if (kw) row.kw = kw;
   // 조건 검색용 (2026-12-27): y 요구 연차 · tp 계약직·인턴. 없으면 넣지 않아 용량을 아낍니다.
-  const y = minYears(j.title, s, j.description);
+  /* 신입도 뽑는 공고의 「3년 이상」은 경력 지원자에게만 해당하는 연차입니다 (2027-01-01 공고 6,395건을 읽고) */
+  const y = j.rv?.y ?? (/신입|무관/.test(j.career || '') ? 0 : minYears(j.title, s, j.description));
   if (y) row.y = y;
-  if (isTemp(j.title, s)) row.tp = 1;
+  if (j.rv?.tp !== undefined ? j.rv.tp : isTemp(j.title, s)) row.tp = 1;
   /* 「새 공고」 기준 (2026-12-27): 서치잡에 처음 들어온 지 7일 이내이고, 들어올 때 이미 회사가 올린 지
      30일이 넘은 공고(od)는 새 공고로 치지 않습니다. 게시일을 모르는 공고는 그대로 새 공고입니다. */
   if (isOldPost(j)) row.od = 1;
   if (isAlways(j)) row.al = 1;
   else row.d = daysLeft(j);
-  const abio = AFFILIATE_INTRO[j.company];
+  const abio = AFFILIATE_INTRO[j.company] || (j.site ? `${(REG_BY_SLUG[j.companySlug] || {}).name || j.site} 채용 사이트에 올라온 ${j.company} 공고입니다.` : '');
   if (abio) row.ab = abio;
   if (s) {
     row.s = full
-      ? { g: s.gist || '', d: s.duties || [], q: s.quals || [], p: s.prefs || [], l: (PLACE_FIXED[j.id] || {}).place || s.loc || '' }
+      ? { g: s.gist || '', d: s.duties || [], q: s.quals || [], p: s.prefs || [], l: (PLACE_FIXED[j.id] || {}).place || j.rv?.lt || s.loc || '' }
       : { g: s.gist || (s.duties || [])[0] || '' };
   } else if (noticeReason(j)) {
     row.sk = 1;
@@ -145,7 +146,7 @@ export const getData = () => {
       b: INTRO[name] || '',
       /* 그룹 통합 채용(LG·삼성 등) 표시 — 1 이면 공고마다 계열사 이름이 다릅니다.
          카드와 상세는 이 값이 있을 때 공고 자신의 회사명(j.n)을 보여줍니다. */
-      g: (r.affiliates || r.affiliateIndustry || r.splitByTitle) ? 1 : 0,
+      g: (r.affiliates || r.affiliateIndustry || r.splitByTitle || c.jobs.some((j) => j.site)) ? 1 : 0,
       /* 기업 메뉴 검색용 (2027-01-01): 한 줄로 묶인 그룹의 계열사 이름과 한글 이름.
          「LG CNS」·「삼성중공업」으로 찾으면 0개사였습니다. */
       af: afNames(r, c),

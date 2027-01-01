@@ -48,6 +48,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 const { TAGS, tagHit } = await import(path.join(ROOT, 'src/tags.js'));
+const { reviewTags } = await import(path.join(ROOT, 'src/reviewed.js'));
+const REVIEWED = (() => { try { return read('src/data/reviewed.json').jobs || {}; } catch { return {}; } })();   // 본문과 대조해 확인한 태그
 const SLUG = read('src/data/tag-slug.json').slug;
 
 /* 사전을 평평하게 폅니다. 분류는 그대로 들고 갑니다. */
@@ -84,10 +86,14 @@ for (const j of jobs) {
   if (!isOpen(j)) continue;
   open++;
   const s = summaries[j.id];
-  if (!s || s.skip) continue;
+  const v = REVIEWED[j.id];
+  if (!s || s.skip) {
+    if (v && v.at) { hit.set(j.id, v.at); for (const n of v.at) count.set(n, (count.get(n) || 0) + 1); }
+    continue;
+  }
   withSum++;
   const lines = [j.title, s.gist, ...(s.duties || []), ...(s.quals || []), ...(s.prefs || [])].filter(Boolean);
-  const names = [...new Set(dict.filter((d) => tagHit(d.name, d.re, lines, j.company)).map((d) => d.name))];
+  const names = reviewTags([...new Set(dict.filter((d) => tagHit(d.name, d.re, lines, j.company)).map((d) => d.name))], v);
   hit.set(j.id, names);
   for (const n of names) count.set(n, (count.get(n) || 0) + 1);
 }

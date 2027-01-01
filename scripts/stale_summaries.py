@@ -28,6 +28,10 @@ summaries.json 에서 summaries-old.json 으로 옮깁니다. 그러면
 조사·기호·띄어쓰기를 고쳤거나 요약에 안 쓴 문장을 지운 정도는 그대로 둡니다.
 한 번에 MAX 건까지만 옮깁니다. 연차가 바뀐 것이 먼저이고, 넘치면 다음 회차로 미룹니다.
 
+읽고 적어 둔 값(src/data/reviewed.json)도 같이 봅니다. 공고를 한 건씩 읽고 적은 직무·태그·경력은 그때의
+본문에만 맞습니다. 본문이 위 기준만큼 달라졌거나 제목이 바뀌면 그 줄을 지워, 다시 규칙이 정하게 합니다.
+회사 이름(co)은 본문을 고쳐도 그대로이므로 남깁니다. 내린 공고의 줄은 모두 지웁니다.
+
 실행
   python scripts/stale_summaries.py            수집 뒤에 돕니다
   python scripts/stale_summaries.py --dry-run  무엇을 옮길지 보기만 합니다
@@ -143,6 +147,52 @@ def verdict(base, job, summary, common):
     return ""
 
 
+def title_mark(t):
+    """제목의 지문. 띄어쓰기만 고친 것은 같은 제목입니다."""
+    return hashlib.md5(re.sub(r"\s+", "", t or "").encode()).hexdigest()[:6]
+
+
+def body_changed(base, job, common):
+    """요약이 없는 공고의 본문이 달라졌나."""
+    now = sign(job)
+    if not base or base == now:
+        return False
+    (y0, w0), (y1, w1) = parse(base), parse(now)
+    if len(w1) < 25 or len(w1) * 4 < len(w0):
+        return False
+    return y0 != y1 or len(own_words(job, common) - w0) >= NEW
+
+
+def drop_reviewed(R, jobs, changed, all_ids):
+    """본문이나 제목이 바뀐 공고의 읽고 적은 값을 지웁니다. 지운 수를 돌려줍니다."""
+    titles = {j["id"]: j.get("title") for j in jobs}
+    n = 0
+    for i in list(R):
+        v = R[i]
+        if i not in all_ids:
+            del R[i]
+        elif i in changed or (i in titles and v.get("h") and v["h"] != title_mark(titles[i])):
+            if set(v) <= {"co"}:
+                continue
+            R.pop(i)
+            if v.get("co"):
+                R[i] = {"co": v["co"]}
+        else:
+            continue
+        n += 1
+    return n
+
+
+def save_reviewed(doc):
+    """한 공고를 한 줄로 적습니다. 무엇이 지워졌는지 저장소에서 바로 보이게 하려는 것입니다."""
+    rows = [json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+            for k, v in doc["jobs"].items()]
+    head = ",\n".join(json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False)
+                      for k, v in doc.items() if k != "jobs")
+    (DATA / "reviewed.json").write_text(
+        "{\n" + head + ',\n"jobs": {\n' + ",\n".join(rows) + "\n}\n}\n", encoding="utf-8")
+
+
 def load(name, default):
     p = DATA / name
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -162,14 +212,19 @@ def main():
     B = base["base"]
     old = load("summaries-old.json", {"old": {}})
     O = old["old"]
+    rev = load("reviewed.json", {"jobs": {}})
+    R = rev["jobs"]
 
     common = common_lines(jobs)
     all_ids = {j["id"] for j in raw["jobs"]}
     moves = []
+    changed = set()
     for j in jobs:
         i = j["id"]
         now = sign(j)
         if i not in S:
+            if i in R and body_changed(B.get(i), j, common):
+                changed.add(i)
             B[i] = now          # 다음 요약은 이 본문으로 만듭니다
             continue
         if i not in B:
@@ -177,6 +232,7 @@ def main():
             continue
         why = verdict(B[i], j, S[i], common)
         if why:
+            changed.add(i)
             moves.append((0 if why == "연차" else 1, i, why, now))
     moves.sort()
     for _, i, why, now in moves[:MAX]:
@@ -188,14 +244,20 @@ def main():
     for i in [i for i in B if i not in all_ids]:
         del B[i]
 
+    gone = drop_reviewed(R, jobs, changed, all_ids)
+
     n = min(len(moves), MAX)
     print(f"  · 회사가 고친 공고의 요약 {n}건을 다시 만들게 합니다"
           + (f" (다음 회차로 미룬 것 {len(moves) - n}건)" if len(moves) > n else "")
           + f" · 새 요약을 기다리는 공고 {len(O)}건")
     for _, i, why, _ in moves[:MAX][:10]:
         print(f"      {why}  {i}")
+    if gone:
+        print(f"  · 본문이나 제목이 바뀌었거나 내린 공고의 읽고 적은 값 {gone}건을 지웁니다")
     if dry:
         return
+    if gone:
+        save_reviewed(rev)
     save("summaries-old.json", old, indent=1)
     save("summary-base.json", base, indent=0)
     if n:

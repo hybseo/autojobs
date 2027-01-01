@@ -105,7 +105,7 @@ const SEMI_WORD = /반도체|웨이퍼|식각|에칭|\bEtch\b|증착|\bC?VD\b|\b
 const SEMI_IND = new Set(['반도체', '전기전자']);
 
 const LICENSE = new Set(['lawyer_kr', 'lawyer_intl', 'cpa', 'tax_accountant', 'labor_attorney', 'patent_attorney', 'legal_scrivener']);
-const GAME_MAKER = new Set(['sw', 'backend', 'frontend', 'mobile', 'pm', 'design', 'content', 'qa']);
+const GAME_MAKER = new Set(['sw', 'backend', 'frontend', 'mobile', 'pm', 'design', 'content']);
 const GAME_WORD = /게임|\bM{0,2}O?RPG\b|던전|슈터|언리얼|\bUnity\b|몬스터|플레이어/i;
 
 /*
@@ -211,6 +211,41 @@ const moreRoles = (raw, sum) => {
   return t.length || !sum || /부터[^\n]*까지|학력·전공|최종\s*합격|여러\s*분야/.test(sum.gist || '') ? t : find(sum.gist || '', 1);
 };
 
+/*
+ * 낱말로 고른 직무를 한 번 더 다듬습니다 (2027-01-01 공고 6,395건을 한 건씩 읽고 더한 것).
+ * 제목에 낱말이 여럿이면 「하는 일」이 아닌 것까지 붙었습니다. 「보안 솔루션 영업」이 보안, 「AI 서비스 기획자」가
+ * AI·머신러닝, 게임 회사의 원화가가 디자인, DBA 가 데이터 분석이었습니다.
+ */
+const GAME_CO = /게임즈|Games\b|네오플|딜로퀘스트|데브캣|민트로켓|컨트롤나인|마상소프트|넥슨|엔씨|^NC\b|넷마블|크래프톤|PUBG|Tango Gameworks|Unknown Worlds|Eleventh Hour|OliveTree|시프트업|스마일게이트|네오위즈|웹젠|펄어비스|컴투스|데브시스터즈|드림에이지|이스트게임즈|에피드게임즈|111퍼센트|슈퍼센트|그라비티|위메이드|카카오게임즈/;
+const GAME_ART = /원화|컨셉|콘셉|コンセプト|Concept|모델(러|링)|애니메이[터션]|アニメ|이펙트|이펙터|\bFX\b|\bVFX\b|리깅|리거|リギング|아티스트|アーティスト|\bArtist|아트\s*(디렉터|리더|팀|어시스턴트)|Art\s*Director|배경|캐릭터|환경|エンバイロメント|Environment|Environnement|라이팅|컷신|시네마틱|테크니컬\s*아트|\bTA\b|3D|2D|일러스트|도트|픽셀/i;
+const GAME_PLAN = /(컨텐츠|콘텐츠|시스템|전투|밸런스|레벨|시나리오|스토리|경제|유료화|캐릭터|몬스터|게임|퀘스트|내러티브|월드|라이브\s*서비스)[^\n]{0,8}(기획|디자이너)|레벨\s*디자이너|Level\s*Designer|Concepteur|Game\s*(Designer|Producer)|\bProducer\b/i;
+const polish = (got, title, gist, company) => {
+  if (!got.length) return got;
+  const both = `${title}\n${gist}`;
+  const only = (...x) => x;
+  const first = (k) => [k, ...got.filter((x) => x !== k)];
+  if ((GAME_CO.test(company) || GAME_WORD.test(both)) && !/마케[팅터]|영업|사업|인사|채용|재무|법무|UA\b|광고|QA|테스터|번역|현지화|Localiz|커뮤니티|백엔드|웹\s*개발|서버|보안|데이터|상품\s*기획|굿즈|MD|홍보|브랜드|공간|총무|챗봇|웹툰/i.test(title)) {
+    if (/\bUX|\bUI/i.test(title) && got.includes('design')) return got.includes('gamedev') ? only('design', 'gamedev') : got;
+    if (GAME_PLAN.test(title)) return only('gamedev');
+    if (GAME_ART.test(title)) return only('gamedev', 'design');   // 원화·모델링·애니메이션·이펙트는 두 직무에서 모두 찾을 수 있게
+  }
+  if (got.includes('sales') && /(영업|세일즈|\bSales\b|Pre-?Sales|프리세일즈)[^\n]{0,24}$/i.test(title) && !/지원|시스템|개발자|엔지니어|기획|전략|플랫폼|마케팅|관리\s*시스템|정산|디자이너|교육/i.test(title)) return only('sales');
+  if (/(서비스|웹|앱|플랫폼|제품|솔루션|프로덕트|프로세스|사업)\s*기획자?\s*($|[([])|프로덕트\s*(오너|매니저)|\bProduct\s*(Owner|Manager)\b|\bPO\b/i.test(title) && !/마케팅|디자이너|개발자|엔지니어|상품\s*기획|QA|Marketing/i.test(title)) return only('pm');
+  if (/\bDBA\b|데이터베이스\s*(운영|관리|담당|엔지니어)|Database\s*(Administrator|Engineer)/i.test(title)) return only('devops');
+  if (got.includes('security') && got.includes('devops') && !/인프라\s*엔지니어\s*\(|SRE/.test(title)) return first('security');
+  if (/Server\s*Developer|서버\s*(개발|프로그래머|엔지니어)/i.test(title) && got.includes('sw')) return [...new Set(got.map((x) => (x === 'sw' ? 'backend' : x)))];
+  if (got.length === 1 && got[0] === 'sw' && /백엔드|서버(를|\s*개발)/.test(gist) && !/프론트|풀스택|앱|임베디드|로봇/.test(gist)) return only('backend');
+  if (got.includes('backend') && got.includes('sw') && !/풀\s*스택|Full/i.test(title)) return got.filter((x) => x !== 'sw');
+  if (got.includes('sw') && /Machine\s*Learning|머신러닝|딥러닝|Deep\s*Learning|\bLLM\b|컴퓨터\s*비전/i.test(title)) return first('ai');
+  if (/물류\s*센터|풀필먼트센터/.test(title) && /공정|운영/.test(title) && got.includes('logis') && !/IT|설비|보전|시스템|개발/.test(title)) return only('logis');
+  if (/Medical\s*Equipment\s*Technician|Customer\s*Support\s*Technician|Robotics\s*Technician/i.test(title)) return only('field');
+  if (/(ERP|SAP|인사\s*시스템|HR\s*시스템|HRIS|회계\s*시스템|구매\s*시스템)[^\n]{0,12}(개발|운영|구축|Architect)/i.test(title) && !/영업|재무\s*담당/.test(title)) return only('sw');
+  if (/자재\s*(관리|담당|\()/.test(title) && !/구매|조달/.test(title)) return only('logis');
+  if (got.includes('marketing') && got.includes('design') && /(디자이너|디자인)[^\n]{0,10}$/.test(title)) return only('design');
+  if (got.includes('marketing') && got.includes('design') && /(마케터|마케팅|마케팅\s*담당자?)[^\n]{0,10}$/.test(title)) return only('marketing');
+  return got;
+};
+
 export const rolesOf = (job, ctx = {}) => {
   const cut = nameOut(job.company);
   const whole = job.title || '';
@@ -264,7 +299,7 @@ export const rolesOf = (job, ctx = {}) => {
   if (got.length && got.length < 3 && !got.includes('gamedev')
       && (ctx.inds || []).some((x) => x.startsWith('게임')) && GAME_MAKER.has(got[0])
       && GAME_WORD.test(`${whole}\n${ctx.sum ? ctx.sum.gist || '' : ''}`)) got.push('gamedev');
-  return got;
+  return polish(got, title, (sum && sum.gist) || '', job.company || '');
 };
 
 export const roleName = (code) => ROLE_NAME[code] || code;

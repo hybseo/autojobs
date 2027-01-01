@@ -92,9 +92,20 @@ const TEXT_MAYBE = /석사|박사|학위|검토|증명|고려|보수\s*교육/;
    「건축시공 신입 채용」은 신입만 뽑는데 본문의 사내 경력 안내 때문에 신입/경력이었습니다. */
 const TITLE_ANY = /(?<!신입[^\n]{0,8})경력\s*무관/;
 const TITLE_NEW = /신입\s*(사원\s*)?(채용|모집|공채)/;
+/* 2027-01-01 공고 6,395건을 읽고 더한 것
+   「경력 0~4년」·「신입~2년」·「신입~시니어」·「(신입·경력)」 → 신입/경력, 「운전경력 2년 이상」만 있는 자리와
+   「경력 무관」이라고 적은 자리 → 무관, 「신입 지원 불가」 → 경력 */
+const TEXT_ZERO = /경력\s*:?\s*0\s*[~∼-]\s*\d|신입\s*[~∼]\s*(경력|시니어|주니어|초기|\d)|신입\s*[·/,]\s*경력\s*(모두|\)|\/)|경력\s*[~∼]\s*[1-3]\s*년/;
+const TEXT_ANY = /(?<!신입[^|]{0,8})(경력|연차)\s*(은|는)?\s*(무관|관계\s*없|불문)/;
+const ONLY_DRIVE = (xs) => xs.some((x) => /운전\s*경력/.test(x)) && !xs.some((x) => /(?<!운전\s?)경력\s*\d|(?<!운전\s?)경력자|실무\s*경[력험]/.test(x));
 export function correctCareer(career, title, summary) {
   const c = String(career || '').trim();
   const t = String(title || '');
+  const xs = summary && !summary.skip ? [summary.gist, ...(summary.quals || [])].map((x) => String(x || '')) : [];
+  if (/신입\s*(지원\s*)?불가/.test(xs.join(' | '))) return '경력';
+  if ((c === '경력' || c === '신입') && xs.some((x) => TEXT_ZERO.test(x))) return '신입/경력';
+  if (c === '경력' && !minYears(t, summary) && xs.some((x) => TEXT_ANY.test(x))) return '무관';
+  if (c === '경력' && !/경력/.test(t) && ONLY_DRIVE(xs)) return '무관';
   if ((c === '경력' || c === '신입') && TITLE_ANY.test(t)) return '무관';
   if (c === '신입/경력' && TITLE_NEW.test(t) && !/경력|무관|인턴/.test(t)) return '신입';
   /* 인턴인데 「경력」. 공고가 연차를 요구하면 그대로 둡니다 */

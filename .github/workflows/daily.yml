@@ -274,7 +274,7 @@ jobs:
           # 지운 공고의 넘겨보내기 기록인데, 여기 빠져 있어서 11월 중순부터
           # 지운 공고 주소가 전부 404 가 됐습니다(대표님 승인 후 수정).
           git add src/data/jobs.json src/data/job-tags.json src/data/scans.json src/data/job-redirects.json \
-                  src/data/summaries.json src/data/summaries-old.json src/data/summary-base.json
+                  src/data/summaries.json src/data/summaries-old.json src/data/summary-base.json src/data/reviewed.json
           # 2026-12-17: 회사별 수집 점검 결과도 함께 저장합니다. 점검이 실패해
           # 파일이 없어도 저장이 멈추지 않게 따로 add 합니다.
           git add src/data/collect-watch.json 2>/dev/null || true
@@ -325,7 +325,7 @@ jobs:
               dst.write_text("\n".join(old + more) + "\n", encoding="utf-8")
           PY
             git add src/data/jobs.json src/data/job-tags.json src/data/scans.json src/data/job-redirects.json \
-                    src/data/summaries.json src/data/summaries-old.json src/data/summary-base.json
+                    src/data/summaries.json src/data/summaries-old.json src/data/summary-base.json src/data/reviewed.json
             git add src/data/collect-watch.json 2>/dev/null || true
             git add history 2>/dev/null || true
             if git diff --cached --quiet; then

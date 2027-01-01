@@ -1,7 +1,8 @@
-import { MANY, addressRegion, placeLabel, placeOf, regionsOf, spotsOf, stated, withAbroad } from './place.js';
+import { MANY, addressRegion, locText, placeLabel, placeOf, regionsOf, spotsOf, stated, withAbroad } from './place.js';
 import { abroadLabel, abroadOf, abroadWords } from './abroad.js';
 import { searchAlias } from './search.js';
 import { betterOf, dupKeys } from './dup.js';
+import { withReview } from './reviewed.js';
 export { addressRegion, placeLabel, stated };
 import raw from './data/jobs.json';
 import registry from './data/companies.json';
@@ -9,6 +10,7 @@ import summaryNow from './data/summaries.json';
 import summaryOld from './data/summaries-old.json';
 import tagDoc from './data/job-tags.json';
 import scanDoc from './data/scans.json';
+import reviewDoc from './data/reviewed.json';
 import { TAGS, TAG_TOP } from './tags.js';
 import { ROLE_RULES, stripTags, rolesOf as rolesByRule, roleName } from './roles.js';
 export { roleName };
@@ -34,7 +36,8 @@ for (const j of raw.jobs) {
   const cur = KEEPER.get(k);
   KEEPER.set(k, cur ? betterOf(cur, j, (x) => Boolean(summaryDoc.summaries[x.id])) : j);
 }
-export const JOBS = raw.jobs.filter((j) => KEEPER.get(dupKey(j)) === j);
+/* 본문과 대조해 확인한 값을 얹습니다 (src/reviewed.js). 합치기는 수집한 그대로의 값으로 먼저 끝냅니다. */
+export const JOBS = withReview(raw.jobs.filter((j) => KEEPER.get(dupKey(j)) === j), reviewDoc);
 
 /*
  * 오늘 기준 시각. 빌드 시점 날짜를 쓰되, 검증용으로 고정값을 허용합니다.
@@ -475,7 +478,7 @@ const roleMemo = new WeakMap();
 export const rolesOf = (job) => {
   let got = roleMemo.get(job);
   if (!got) {
-    got = rolesByRule(job, { sum: summaryOf(job), inds: industriesOf(job) });
+    got = job.rv?.r || rolesByRule(job, { sum: summaryOf(job), inds: industriesOf(job) });
     roleMemo.set(job, got);
   }
   return got;
@@ -815,7 +818,7 @@ export const jobPlace = (j) => placeOf(j, SUMMARIES[j.id]);
 /* 검색용 동네 이름 — 요약의 근무지 칸에 적힌 지명만 (src/place.js spotsOf). */
 export const jobSpots = (j) => [spotsOf(j, SUMMARIES[j.id]), abroadWords(jobAbroad(j))].filter(Boolean).join(' ');
 /* 해외 근무지의 나라·도시 (src/abroad.js). 국내 공고는 빈 배열입니다. */
-export const jobAbroad = (j) => abroadOf(jobPlace(j), stated((SUMMARIES[j.id] || {}).loc), j.title);
+export const jobAbroad = (j) => abroadOf(jobPlace(j), locText(j, SUMMARIES[j.id]), j.title);
 /* 화면에 적는 근무지. 「해외(대만 타이베이)」 */
 export const jobPlaceText = (j) => withAbroad(jobPlace(j), abroadLabel(jobAbroad(j)));
 
