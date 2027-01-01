@@ -849,6 +849,14 @@ async function notFound(req, env, url) {
 
 /* dist/404.html 을 404 상태로 돌려줍니다. 정적 파일에서는 /404 주소로 열립니다. */
 async function notFoundPage(req, env, url) {
+  /*
+   * 화면 파일(/_astro/)은 404 화면을 주지 않고, 브라우저가 기억하지 않게 합니다 (2027-01-01).
+   * 새 버전을 올리는 순간 파일이 잠깐 없을 수 있는데, 아래의 max-age=300 이 붙으면
+   * 브라우저가 「없음」을 5분 동안 기억해 그동안 검색과 필터가 멈췄습니다.
+   */
+  if (url.pathname.startsWith('/_astro/')) {
+    return new Response('Not Found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
   try {
     for (const p of ['/404', '/404.html']) {
       const r = await env.ASSETS.fetch(new Request(new URL(p, url).toString()));
