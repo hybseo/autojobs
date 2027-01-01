@@ -728,6 +728,7 @@ body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-
 .fp-b{flex:none;display:flex;gap:9px;padding:10px 14px;border-top:1px solid var(--line)}
 .fp-b button{min-height:42px;padding:0 18px;border:1px solid #A9B0AC;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
 .fp-b .go{flex:1;background:var(--steel);border-color:var(--steel);color:#fff}
+.fp-b .go small{display:inline-block;font-size:.87em;font-weight:500}
 .card .ch .nq{border-style:dashed}
 @media(max-width:719px){
   html.fopen,html.fopen body{overflow:hidden}

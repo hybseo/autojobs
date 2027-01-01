@@ -383,6 +383,8 @@ export function viewHome(D) {
  *
  * 지역이나 연차를 안 적은 공고는 빼지 않고 목록 뒤쪽에 둡니다. 「제외」에서 뺄 수 있습니다.
  * 「전국」 공고는 어느 지역을 골라도 나옵니다. 알림 조건(worker/prefs.js)과 같은 규칙입니다.
+ * 다만 「해외」만 고르면 해외 공고만 나옵니다. 전국·미표기 공고가 함께 나와 항목 옆 숫자(584)와
+ * 버튼 숫자(1,380)가 크게 달랐습니다 (2027-01-01 대표님). 알림 조건은 그대로 두었습니다.
  *
  * S.f  ind tag role reg  고른 값들(배열)     car '' | 신입 | 경력     yr 연차 칸 번호들
  *      when  soon(3일 안에 마감) new(최근 7일)  ex  temp(계약직·인턴 빼기) blank(미표기 빼기)
@@ -415,6 +417,9 @@ const regOf = (j) => { const r = regionOf(j.l); return r === UNSET || r === '지
 const NOT_NEW = new Set(['경력', '기간제(경력)']);
 const NOT_EXP = new Set(['신입', '인턴', '산학장학생']);
 
+/* 지역에서 「해외」만 골랐는가 */
+const onlyAbroad = (f) => f.reg.length > 0 && f.reg.every((r) => r === '해외');
+
 const some = (a, b) => a.some((x) => b.indexOf(x) >= 0);
 
 /* 칸마다 하나씩. true 면 통과입니다. */
@@ -423,6 +428,7 @@ const TEST = {
   reg: (j, f) => {
     if (!f.reg.length) return true;
     const r = regOf(j);
+    if (onlyAbroad(f)) return r === '해외';
     return r ? r === '전국·복수' || f.reg.indexOf(r) >= 0 : f.ex.indexOf('blank') < 0;
   },
   car: (j, f) => !f.car || !(f.car === '신입' ? NOT_NEW : NOT_EXP).has(j.k),
@@ -437,7 +443,9 @@ const TEST = {
 };
 const TESTS = Object.keys(TEST);
 /* 고른 조건에 대해 회사가 안 적은 것이 몇 가지인가 (0 이면 확실히 맞음) */
-const blanks = (j, f) => (f.reg.length && !regOf(j) ? 1 : 0) + (f.car === '경력' && f.yr.length && !j.y ? 1 : 0);
+const noReg = (j, f) => f.reg.length > 0 && !regOf(j);
+const noYr = (j, f) => f.car === '경력' && f.yr.length > 0 && !j.y;
+const blanks = (j, f) => (noReg(j, f) ? 1 : 0) + (noYr(j, f) ? 1 : 0);
 
 /* skip: 그 칸만 빼고 거릅니다 — 목록의 항목마다 몇 건인지 셀 때 씁니다. */
 export function filtered(D, S, skip = '') {
@@ -463,8 +471,10 @@ function tabs(tab, dn, an) {
 }
 
 /* 버튼 한 줄 + 열린 목록 하나 */
-function filterBar(D, S, total) {
+function filterBar(D, S, arr) {
   const f = S.f;
+  /* 항목 옆 숫자에는 지역 미표기 공고가 없으므로, 섞여 있으면 버튼에 적습니다 (2027-01-01). */
+  const mixed = arr.some((j) => noReg(j, f));
   const label = { role: (v) => roleName(D, v), ind: indLabel, yr: (v) => YEARS[v], when: (v) => WHEN[v] };
   const brief = (k, name) => (!f[k].length ? name
     : (label[k] ? label[k](f[k][0]) : f[k][0]) + (f[k].length > 1 ? ` 외 ${f[k].length - 1}` : ''));
@@ -524,7 +534,7 @@ function filterBar(D, S, total) {
       + `<div class="fp-h"><h2>${name}</h2><button data-close="1" aria-label="닫기">✕</button></div>`
       + (k === 'role' || k === 'tag' ? `<div class="fp-f"><input type="search" data-find="1" placeholder="${name} 찾기" aria-label="${name} 찾기" autocomplete="off"></div>` : '')
       + `<div class="fp-l">${rows || '<p>고를 수 있는 항목이 없습니다.</p>'}<p class="fp-none" hidden>맞는 항목이 없습니다.</p></div>`
-      + `<div class="fp-b"><button data-clear="${k}">초기화</button><button class="go" data-close="1">${num(total)}건 보기</button></div></div>`;
+      + `<div class="fp-b"><button data-clear="${k}">초기화</button><button class="go" data-close="1">${num(arr.length)}건 보기${mixed ? ' <small>(미표기 포함)</small>' : ''}</button></div></div>`;
   }
   return `<div class="fbar"><div class="fpills" role="group" aria-label="조건 검색">${pills}</div>${panel}</div>`;
 }
@@ -566,7 +576,7 @@ export function viewJobs(D, S) {
       + `<button data-tab="상시">상시채용 <b>${num(always.length)}건</b></button></p>` : '';
   const vague = arr.filter((j) => blanks(j, f)).length;
   const sub = !narrowed ? `${num(D.meta.watched)}개사 공식 채용페이지 · ${esc(D.meta.at)} 기준`
-    : vague ? `${[f.reg.length && '지역', f.car === '경력' && f.yr.length && '연차'].filter(Boolean).join('·')} 미표기 ${num(vague)}건 포함 (목록 뒤쪽)` : '';
+    : vague ? `${[arr.some((j) => noReg(j, f)) && '지역', arr.some((j) => noYr(j, f)) && '연차'].filter(Boolean).join('·')} 미표기 ${num(vague)}건 포함 (목록 뒤쪽)` : '';
   /* 다른 쪽에서 링크로 들어온 조건(회사·계열사·마감일·함께 요구하는 기술)만 ✕ 칩으로 보여 줍니다. */
   const extra = [f.af || (f.co && coOf(D, f.co).n), f.day && `${ymd(f.day)} 마감`, f.wt && `${f.wt}도 요구`]
     .map((t, i) => (t ? `<button class="chip" aria-pressed="true" data-drop="${['co', 'day', 'wt'][i]}">${esc(t)} ✕</button>` : '')).join('');
@@ -596,7 +606,7 @@ export function viewJobs(D, S) {
         + `<button data-sort="new" aria-pressed="${S.sort === 'new'}">최근 등록순</button>`)
     + `</span></div>${none || listOf(D, pool, S.n, 'state', '/jobs/', (j) => (f.car === '경력' && f.yr.length && !j.y ? '연차 미표기' : ''))}`;
 
-  return `${filterBar(D, S, arr.length)}${head}<div style="margin-top:16px">${main}</div>`;
+  return `${filterBar(D, S, arr)}${head}<div style="margin-top:16px">${main}</div>`;
 }
 
 /* ── 공고 상세 ─────────────────────────────────────── */
@@ -709,8 +719,8 @@ export function viewJob(D, j, opt = {}) {
   });
   const reg = regionOf(j.l);
   if (reg !== UNSET && reg !== '지명 정리 대기') {
-    /* 숫자와 눌렀을 때 건수가 같게: 「전국」 공고를 함께 세고, 근무지를 안 적은 공고는 뺀 목록으로 보냅니다 (2026-12-27). */
-    const n3 = D.jobs.filter((x) => { const r = regionOf(x.l); return r === reg || r === '전국·복수'; }).length;
+    /* 숫자와 눌렀을 때 건수가 같게: 「전국」 공고를 함께 세고(「해외」는 해외만), 근무지를 안 적은 공고는 뺀 목록으로 보냅니다 (2026-12-27). */
+    const n3 = D.jobs.filter((x) => { const r = regionOf(x.l); return r === reg || (r === '전국·복수' && reg !== '해외'); }).length;
     if (n3) doors.push([jobsHref({ reg, ex: 'blank' }), `${reg} 공고`, n3]);
   }
   doors.sort((a, b) => a[2] - b[2]);
