@@ -66,6 +66,8 @@ for (const [id, x] of Object.entries(PLACE_FIXED)) assert.ok(regionsOf(x.place).
 assert.equal(regionsOf('해외·서울 복수 지역').join(), '해외,서울');
 assert.equal(placeLabel('경기 평촌·경기 김포·서울 논현 복수 지역'), '경기 평촌·김포·서울 논현'); assert.equal(placeLabel('서울·경기 과천 복수 지역'), '서울·경기 과천');
 
+assert.equal(placeOf({ id: 'x', title: '해외법인관리(해외법인근무)', location: '경기 수원' }, null), '해외');
+
 /* 직무·기술 태그가 엉뚱하게 붙던 것 */
 const role = (title, inds = [], gist = '') => rolesOf({ title, company: '' }, { inds, sum: gist ? { gist, duties: [] } : null });
 const RE = Object.fromEntries(TAGS.flatMap(([, list]) => list));

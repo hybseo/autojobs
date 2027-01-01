@@ -335,7 +335,10 @@ def _location(v, company="", title=""):
             continue
         n = place_region(x.get("placeName"), x.get("addressName"), company, title)
         for p in (n[:-len(MANY)].split("·") if n.endswith(MANY) else [n]):
-            p = normalize_location(p) or p      # 「경기 성남시」→「경기 성남」, 「서울 강남구」→「서울」
+            # 「경기 성남시」→「경기 성남」, 「서울 강남구」→「서울」. 이미 「충남 예산」으로 읽은 것은 건드리지
+            # 않습니다. 다시 넣으면 「충남」만 남습니다 (2027-01-01 14:37 갱신에서 8건이 그랬습니다).
+            if re.search(r"[시군구]$", p):
+                p = normalize_location(p) or p
             if p and p not in names:
                 names.append(p)
     if "전국" in names:

@@ -222,6 +222,8 @@ export const placeOf = (j, sum) => {
   // 「Field Service Engineer III - N. Phoenix, AZ.」처럼 제목이 미국 한 곳을 못 박은 것은 해외입니다.
   // 회사가 근무지 칸에 88곳을 함께 걸어 두어 국내로 읽힙니다 (2027-01-01).
   if (/[a-z],\s?(?:AZ|TX|CA|OR|NY|WA|ID|MA|MI)\b/.test(j.title || '')) return '해외';
+  // 「해외법인관리(해외법인근무)」는 본사에서 교육만 받고 해외에서 일합니다. 근무지 칸의 본사 주소를 쓰지 않습니다.
+  if (/\(해외\s*법인\s*근무\)/.test(j.title || '')) return '해외';
   if (own === '해외') {
     const home = homeOfSummary(sum, j.title);
     return home ? severalOf(home, j, sum) || home : own;

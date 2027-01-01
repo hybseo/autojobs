@@ -56,6 +56,7 @@ import urllib.error
 import urllib.request
 
 import net
+from loc_normalize import UNSET, normalize_location
 from datetime import datetime, timedelta, timezone
 
 LIST_URL = ("https://recruit.hd.com/api/v1/jobda/getRecruitNoticeList"
@@ -128,7 +129,19 @@ def _companies(row):
     return out
 
 
+# 회사 이름 끝의 근무지: 「HD현대중공업(울산)」
+_CO_AREA = re.compile(r"\((서울|부산|대구|인천|광주|대전|울산|세종|분당|판교|영암|군산|대산)\)\s*$")
+
+
 def _areas(row):
+    # 「외국인 통번역사 채용」은 분야(area) 칸에 근무지가 아니라 모집 국가(베트남·스리랑카·인도네시아)를
+    # 적었습니다. 공고 본문의 근무지는 울산이고, 회사 이름에 「(울산)」이 붙어 있습니다 (2027-01-01).
+    # 칸이 모두 외국이고 회사 이름에 국내 근무지가 붙어 있으면 그것을 씁니다.
+    vals = [(s.get("area") or "").strip() for s in _sectors(row)]
+    side = next((m.group(1) for c in _companies(row) for m in [_CO_AREA.search(c)] if m), "")
+    got = [normalize_location(v) for v in vals if v]
+    if side and "해외" in got and all(g in ("해외", "", UNSET) for g in got):
+        return side
     out = []
     for s in _sectors(row):
         a = (s.get("area") or "").strip()

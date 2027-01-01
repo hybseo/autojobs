@@ -301,11 +301,22 @@ class Place(unittest.TestCase):
         self.assertEqual(at(seoul, gwa), "서울·경기 과천 복수 지역")
         self.assertEqual(normalize_location(at(seoul, gwa)), "서울·경기 과천 복수 지역")
         self.assertEqual(at(seoul, ("서울 오피스", "")), "서울")
+        self.assertEqual(at(("예산캠퍼스", "충남 예산군 응봉면 충서로 254")), "충남 예산")
+        self.assertEqual(at(("청호나이스 제조본부", "충청북도 진천군 이월면 진광로 486")), "충북 진천")
         self.assertEqual(at(gwa), normalize_location("경기도 과천시"))
         self.assertEqual(at(seoul, ("전국 현장", "")), "전국")
         self.assertEqual(at(("항저우 오피스", "중국 저장 성 항저우 시"), seoul), "해외·서울 복수 지역")
         self.assertEqual(at(("판교", "경기도 성남시 분당구 1"), seoul, ("평촌", "경기도 안양시 동안구 2")),
                          "경기 성남·경기 안양·서울 복수 지역")
+
+    def test_hd_nation_is_not_place(self):
+        """HD현대: 분야 칸에 모집 국가가 적힌 공고는 회사 이름에 붙은 근무지를 씁니다 (2027-01-01)."""
+        from adapters.hd import _areas
+        row = lambda *a: {"recruitSectorList": [{"companyName": c, "area": v} for c, v in a]}
+        self.assertEqual(_areas(row(("HD현대중공업(울산)", "베트남"), ("HD현대중공업(울산)", "스리랑카"),
+                                    ("HD현대중공업", "인도네시아"))), "울산")
+        self.assertEqual(_areas(row(("HD현대중공업", "울산"))), "울산")
+        self.assertEqual(_areas(row(("HD현대중공업", "베트남"))), "베트남")
 
     def test_abroad(self):
         """해외 근무 공고의 근무지 (2027-01-01)."""

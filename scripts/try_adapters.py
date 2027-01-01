@@ -177,7 +177,12 @@ def main():
     dumps = [args[i + 1] for i, a in enumerate(args) if a == "--dump"]
     via_relay = "--relay" in args
     for d in dumps:
-        if d.startswith("PLACES "):
+        if d == "HDAREAS":              # HD현대 목록의 근무지 칸 (목록 한 번만 받습니다)
+            hd = adapters.load("hd")
+            for x in hd.list_open():
+                print("AREAJSON " + json.dumps({"id": str(x.get("recruitNoticeSn") or x.get("recruitNoticeId")), "title": x.get("recruitNoticeName"),
+                      "sectors": [[s.get("companyName"), s.get("area")] for s in hd._sectors(x)]}, ensure_ascii=False))
+        elif d.startswith("PLACES "):
             places(d[7:])
         else:
             dump(d, via_relay=via_relay)
