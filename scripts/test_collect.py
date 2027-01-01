@@ -293,6 +293,9 @@ class Place(unittest.TestCase):
         ):
             self.assertEqual(final(*args), want, args)
         self.assertEqual(normalize_location("경기 광주"), "경기 광주")
+        for v in ("강원 춘천", "전북 군산", "경기 고양", "경북 칠곡", "충남 예산"):   # 정리한 값을 다시 넣어도 그대로
+            self.assertEqual(normalize_location(v), v)
+        self.assertEqual(normalize_location("경기 본사"), "경기")
 
     def test_ninehire_many_places(self):
         """나인하이어: 근무지를 여러 곳 걸어 둔 공고는 모두 적습니다 (2027-01-01)."""
