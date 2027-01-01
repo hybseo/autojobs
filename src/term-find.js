@@ -115,6 +115,7 @@ export const FIND = {
   현미경: /현미경|microscop|\bSEM\b(?=[^\n]{0,20}(?:TEM|분석|측정|장비|EDS|XRD))/i,
   전기안전: /전기\s*안전\s*(?:관리|담당)|전기\s*안전관리자/,
   비자지원: /비자\s*(?:지원|스폰서?십?)\s*(?:이|을|도)?\s*(?:가능|제공|해|합니다|드)|visa\s*(?:sponsorship|support)\s*(?:can\s*be|is\s*(?:available|provided)|available|provided)|E-7\s*비자\s*(?:취득|전환)?\s*지원/i,
+  정수기: /정수기|water\s*purifier/i,
 };
 const plain = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<(?:br|\/p|\/li|\/div|\/h\d|\/tr)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ');
 const HEAD = /^[^\n]{0,24}(?:담당\s*업무|주요\s*업무|업무\s*(?:내용|소개)|수행\s*업무|하게\s*(?:될|되)|이런\s*(?:일|업무)|담당할|합류하(?:면|시면)|모집\s*(?:부문|분야|직무)|직무\s*(?:내용|소개|상세)|자격\s*(?:요건|조건)|지원\s*자격|필요\s*(?:역량|경험)|responsibilit|requirement|qualification|what\s*you|key\s*(?:role|dut)|your\s*(?:role|impact)|job\s*(?:desc|dut)|the\s*role|role\s*(?:desc|over))/im;

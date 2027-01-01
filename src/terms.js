@@ -123,6 +123,7 @@ export const TERMS = {
   경량화: '경량화|모델 경량화|양자화|모델 최적화|quantization|model compression|ai 경량화|모델 압축|pruning',
   현미경: '현미경|microscope|전자현미경|sem',
   전기안전: '전기안전|전기 안전|전기안전관리자|전기 안전관리자|전기안전관리|전기안전 관리',
+  정수기: '정수기|정수기 회사|water purifier|정수기 개발',
 };
 /* 용어 → 글자 하나. 공고 자료와 이 파일은 늘 함께 올라가므로 차례가 바뀌어도 됩니다 */
 export const CODE = Object.fromEntries(Object.keys(TERMS).map((n, i) => [n, String.fromCharCode(0xE000 + i)]));
