@@ -76,14 +76,20 @@ year 는 1900 을 더해야 하고(126 → 2026), month 는 0부터 셉니다(8 
 
 본문에 대하여
 ------------
-상세 페이지도 자바스크립트로 그려집니다. 본문을 가져올 수 없어 원문 링크로
-보냅니다. 삼성·한화·NC 어댑터와 같은 방침입니다.
+2027-01-02 까지는 「상세도 자바스크립트로 그려져 가져올 수 없다」고 보고 본문을 비워 두었습니다.
+실제로는 상세 화면의 HTML 에 들어 있습니다. 화면은 그것을 iframe 에 옮겨 그릴 뿐입니다.
+
+    <textarea id="jobnoticeContents" name="contents" style="display:none;"> 본문 HTML </textarea>
+
+광동제약 276530 에서 확인했습니다 (담당업무·자격요건·근무지역 표). 공고마다 한 번씩, 차례로
+받습니다. 그림 한 장뿐인 공고는 recruiter.py 와 같이 multiRole 로 표시하고 비워 둡니다.
 
 계열사에 대하여
 --------------
 효성·JW 처럼 그룹 통합이면 계열사 공고가 섞여 옵니다. 회사 구분 필드가 없고
 제목 앞 대괄호로만 표시되므로([JW생명과학] ...) 회사명은 name 을 그대로 씁니다.
 """
+import html
 import json
 import re
 import time
@@ -228,6 +234,32 @@ def _affiliate(title, fallback):
     return _r._affiliate(title, fallback)
 
 
+BODY = re.compile(r'(?is)<textarea[^>]*\bid\s*=\s*["\']jobnoticeContents["\'][^>]*>(.*?)</textarea>')
+
+
+def body_of(page):
+    """상세 화면의 HTML 에서 본문만. 없으면 빈 글자."""
+    m = BODY.search(page or "")
+    if not m:
+        return ""
+    raw = m.group(1).strip()
+    if "<" not in raw and "&lt;" in raw:   # 글자로 바꿔 넣는 서버도 있을 수 있습니다
+        raw = html.unescape(raw)
+    return raw
+
+
+def _detail(url):
+    req = urllib.request.Request(url, headers={
+        "Accept": "text/html", "Accept-Language": "ko-KR,ko;q=0.9", "User-Agent": UA})
+    try:
+        with net.urlopen(req, timeout=20, conn=True) as r:
+            return body_of(r.read().decode("utf-8", "replace"))
+    except Exception as e:
+        # 본문을 못 받아도 공고는 담습니다. 전에 받아 둔 본문은 fetch_jobs.py 가 이어 씁니다.
+        print(f"    ! 본문을 받지 못했습니다: {url} — {type(e).__name__}")
+        return ""
+
+
 def fetch(company):
     """companies.json 항목 하나를 받아 공고 리스트를 돌려줍니다."""
     name = company["name"]
@@ -243,6 +275,12 @@ def fetch(company):
         if not sn:
             continue
         kind = str(x.get("systemKindCode") or "").strip()
+        url = (f"{base}/app/jobnotice/view"
+               f"?systemKindCode={urllib.parse.quote(kind)}&jobnoticeSn={sn}")
+        raw = _detail(url)
+        time.sleep(0.3)
+        from . import recruiter as _r
+        image_only = len(_r.strip_html(raw)) < 50 and "<img" in raw.lower()
 
         jobs.append({
             "id": f"recruiterv1-{slug}-{sn}",
@@ -260,13 +298,10 @@ def fetch(company):
             "postedAt": _date(x.get("applyStartDate")),
             "closesAt": _date(x.get("applyEndDate")),
             "dday": _dday(x.get("deadlineCount")),
-            "multiRole": False,
+            "multiRole": image_only,
             "sourceTitle": "",
-            "sourceUrl": (f"{base}/app/jobnotice/view"
-                          f"?systemKindCode={urllib.parse.quote(kind)}"
-                          f"&jobnoticeSn={sn}"),
-            # 상세도 자바스크립트로 그려집니다. 원문으로 보냅니다.
-            "description": "",
+            "sourceUrl": url,
+            "description": "" if image_only else raw,
         })
 
     return jobs

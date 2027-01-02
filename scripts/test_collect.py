@@ -207,6 +207,14 @@ class Collect(unittest.TestCase):
         doc, log = self.run_main(cos, [], {"recruiter": f, "recruiter_v1": f, "other": lambda c: []})
         self.assertNotIn("동시에", log)
 
+    def test_recruiter_v1_body(self):
+        """구버전 리크루터 상세의 본문은 숨은 textarea 안에 있습니다 (2027-01-02)."""
+        from adapters import recruiter_v1 as v1
+        page = '<td><iframe id="ifrmJobnoticeContents"></iframe>\n<textarea id="jobnoticeContents" name="contents" style="display:none;"><p>담당업무</p></textarea></td>'
+        self.assertEqual(v1.body_of(page), "<p>담당업무</p>")
+        self.assertEqual(v1.body_of('<textarea id="jobnoticeContents">&lt;p&gt;가&lt;/p&gt;</textarea>'), "<p>가</p>")
+        self.assertEqual(v1.body_of("<p>없음</p>"), "")
+
     def test_dead_process_keeps_previous_jobs(self):
         cos = self.cos(("a", "x"), ("b", "y"))
         doc, log = self.run_main(cos, [job("a", 1), job("b", 1)],
