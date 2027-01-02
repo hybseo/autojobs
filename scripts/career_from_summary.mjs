@@ -52,7 +52,12 @@ const SUM = 'src/data/summaries.json';
 
 /* 회사가 「무관」이라고 밝힌 것. 손대지 않습니다.
    이걸 「경력」으로 읽으면 정반대가 됩니다. 2026-11-02 에 120건 확인. */
-const UNTOUCH = /무경력|경력\s*무관|경력\s*불문|경력\s*상관\s*없|연차\s*무관|경력\s*여부\s*무관|역량·?\s*경험\s*무관|경력\s*필수\s*아님|경[력험]이\s*(없어도|많지\s*않아도|적어도)/;
+const UNTOUCH = /무경력|경력\s*무관|경력\s*불문|경력\s*상관\s*없|연차\s*무관|경력\s*여부\s*무관|역량·?\s*경험\s*무관|경력\s*필수\s*아님|경력이\s*(없어도|많지\s*않아도|적어도)/;
+/* 「경험이 없어도」는 무엇의 경험인지 함께 적힌 것이 많습니다. 「광고 경험이 없어도 유통사 MD 경험이면 가능」(5년 이상)을
+   경력 무관으로 읽었습니다 (2027-01-02 쿠팡 미디어 플래너). 연차를 요구한 공고에는 쓰지 않습니다. */
+const UNTOUCH_SOFT = /경험이\s*(없어도|많지\s*않아도|적어도)/;
+/* 「경력 3년 미만 지원자는 성적증명서 제출」은 경력을 요구한 것이 아니라 신입도 받는 공고입니다 (딥엑스 Entry-level) */
+const UNDER = /경력\s*\d+\s*년\s*(?:미만|이하)/;
 
 /* 신입만 뽑는다고 밝힌 것.
    `대졸` 과 `인턴` 단독은 넣지 않습니다 — 위 설명 참고. */
@@ -72,7 +77,9 @@ export function careerFromSummary(career, summary, title = '', body = '') {
     .replace(/경력[^|()]{0,20}우대/g, ' ');   // 「경력 3~8년 우대」는 요구가 아닙니다
   if (!hay || UNTOUCH.test(hay)) return career;
   const exp = EXP.test(hay);
-  const only = NEW_ONLY.test(hay);
+  if (!exp && UNTOUCH_SOFT.test(hay)) return career;
+  const only = NEW_ONLY.test(hay) || /entry[-\s]?level/i.test(title);
+  if (only && UNDER.test(hay) && !EXP.test(hay.replace(UNDER, ' '))) return '신입/경력';
   const ok = NEW_OK.test(hay);
   if (only && !exp) return '신입';
   if (exp && (only || ok)) return '신입/경력';
