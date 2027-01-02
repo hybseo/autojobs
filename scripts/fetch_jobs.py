@@ -122,12 +122,18 @@ BLOCKED = "[차단] "
 #
 #   기본 10분     평소 가장 오래 걸리는 회사가 7분 남짓입니다
 #                 (토스·파마리서치·CJ올리브영·메가존클라우드, 12월 실측).
-#   잡알리오 3분  평소 70~95초입니다.
+#   잡알리오 6분  평소 70~95초인데 아침 9시대에는 사이트가 느려 3분을 넘겼습니다
+#                 (2027-01-01·02). 그래도 못 받으면 다른 줄을 마친 뒤 한 번 더 엽니다.
 #
 # 이 시간을 넘긴 회사가 매 회차 같다면, 수집할 공고가 늘어난 것인지
 # 로그의 「시간 상한」 줄로 확인하고 아래 숫자를 올리세요.
 COMPANY_TIME_LIMIT = 600
-ATS_TIME_LIMIT = {"alio": 180}
+ATS_TIME_LIMIT = {"alio": 360}
+
+# 못 받았을 때 다른 줄을 모두 마친 뒤 한 번 더 여는 채용 시스템 (2027-01-02 「이어서 고치기」).
+# 처음 실패하고 적어도 LATER_WAIT 초가 지난 뒤에 엽니다. 접속을 거절당한(403·429) 곳은 다시 열지 않습니다.
+LATER_ATS = {"alio"}
+LATER_WAIT = 1200
 
 
 class CollectTimeout(BaseException):
@@ -243,6 +249,14 @@ def collect_one(company):
     return got, msg, out.getvalue(), time.monotonic() - started
 
 
+def try_later(lane, idx, res):
+    """못 받은 회사를 이번 회차 끝에 한 번 더 열지. 거절당한 곳은 열지 않습니다."""
+    msg = res[1]
+    if msg is None or msg.startswith(BLOCKED) or REFUSED.search(msg):
+        return False
+    return dict(lane)[idx]["ats"] in LATER_ATS
+
+
 def _lane_worker(lanes, results):
     """남은 줄을 하나씩 가져와 그 줄의 회사를 차례로 수집합니다."""
     while True:
@@ -250,8 +264,22 @@ def _lane_worker(lanes, results):
             lane = lanes.get(timeout=10)
         except queue.Empty:
             return
-        for item in collect_lane(lane):
-            results.put(item)
+        since, lane = lane if isinstance(lane, tuple) else (None, lane)
+        if since is not None:
+            # 뒤로 미룬 줄입니다. 다른 줄이 남았으면 그것부터 합니다
+            if not lanes.empty() and time.time() < since + LATER_WAIT:
+                lanes.put((since, lane))
+                time.sleep(1)
+                continue
+            time.sleep(max(0, since + LATER_WAIT - time.time()))
+        later = []
+        for idx, res in collect_lane(lane):
+            if since is None and try_later(lane, idx, res):
+                later.append(idx)
+            else:
+                results.put((idx, res))
+        if later:
+            lanes.put((time.time(), [x for x in lane if x[0] in later]))
 
 
 def collect_all(companies, workers, first=()):

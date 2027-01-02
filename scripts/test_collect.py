@@ -551,6 +551,61 @@ class Audit(unittest.TestCase):
         self.assertEqual(rests, [60, 60, 240])
         self.assertIn("이번 회차는 열지 않았습니다", got[5][1][1])
 
+    def _later(self, ats, answers):
+        """답을 차례로 주는 가짜 회사 둘을 모읍니다. (결과, 연 횟수)"""
+        import fetch_jobs
+        import queue as q
+        lanes, results, asked = q.Queue(), q.Queue(), []
+        lanes.put([(0, {"slug": "a", "ats": ats}), (1, {"slug": "b", "ats": ats})])
+
+        def one(c):
+            asked.append(c["slug"])
+            return ([], answers[c["slug"]].pop(0), "", 0.0)
+        with mock.patch.object(fetch_jobs, "collect_one", side_effect=one), \
+                mock.patch.object(fetch_jobs, "LATER_WAIT", 0), \
+                mock.patch.object(lanes, "get", side_effect=lambda timeout: q.Queue.get(lanes, block=False)):
+            fetch_jobs._lane_worker(lanes, results)
+        return sorted((results.get() for _ in range(results.qsize())), key=lambda x: x[0]), asked
+
+    def test_alio_opens_once_more(self):
+        """잡알리오는 못 받으면 끝에 한 번만 더 열고, 회사마다 결과는 하나만 내놓습니다."""
+        got, asked = self._later("alio", {"a": ["시간 상한 6분을 넘겨", None], "b": [None]})
+        self.assertEqual(asked, ["a", "b", "a"])
+        self.assertEqual([(i, r[1]) for i, r in got], [(0, None), (1, None)])
+        got, asked = self._later("alio", {"a": ["시간 상한", "또 실패"], "b": [None]})
+        self.assertEqual(asked, ["a", "b", "a"])
+        self.assertEqual([(i, r[1]) for i, r in got], [(0, "또 실패"), (1, None)])
+
+    def test_refused_not_opened_again(self):
+        """거절당한 곳과 다른 채용 시스템은 다시 열지 않습니다."""
+        got, asked = self._later("alio", {"a": ["HTTP Error 403: Forbidden"], "b": [None]})
+        self.assertEqual((len(got), asked), (2, ["a", "b"]))
+        got, asked = self._later("greeting", {"a": ["시간 상한"], "b": [None]})
+        self.assertEqual((len(got), asked), (2, ["a", "b"]))
+
+    def test_alio_half_list_is_failure(self):
+        """기관 몇 곳의 목록을 끝내 못 받으면 실패로 돌려 지난 공고를 지킵니다."""
+        from adapters import alio
+        row = {"idx": "1", "title": "t", "org": "o", "location": "", "type": "정규직", "posted": "", "closes": "", "state": ""}
+        page = ({"고용형태": "정규직"}, "")
+        for fails, ok in ((1, True), (2, False)):
+            n = {"B": 0}
+
+            def lst(org, today):
+                if org == "B":
+                    n["B"] += 1
+                    if n["B"] <= fails:
+                        raise OSError("timeout")
+                return [dict(row, idx=org)]
+            with mock.patch.object(alio, "_list_org", side_effect=lst), \
+                    mock.patch.object(alio, "_detail", return_value=page), \
+                    mock.patch.object(alio.time, "sleep"):
+                if ok:
+                    self.assertEqual({j["id"] for j in alio.fetch({"slug": "x", "code": "A,B"})}, {"alio-A", "alio-B"})
+                else:
+                    with self.assertRaises(RuntimeError):
+                        alio.fetch({"slug": "x", "code": "A,B"})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

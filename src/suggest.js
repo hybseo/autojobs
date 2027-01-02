@@ -42,7 +42,7 @@ const cellsOf = (D) => {
   const co = Object.fromEntries(D.companies.map((c) => [c.s, c]));
   const role = Object.fromEntries(D.roles.map((r) => [r.code, r.n]));
   return D.jobs.map((j) => [[j.t, co[j.c] ? co[j.c].n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => role[r] || r),
-    `${j.lo || ''} ${slugWords(j.c)}`, j.i, j.y || 0]);
+    `${j.lo || ''} ${slugWords(j.c)}`, j.i, j.y || 0, (j.s && j.s.g) || '']);
 };
 
 /*

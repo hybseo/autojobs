@@ -204,13 +204,24 @@ def fetch(company):
             continue
         rows.extend(got)
         time.sleep(0.3)
+    # 못 연 기관은 한 번 더 엽니다. 그래도 안 되면 이번 회차를 실패로 돌려 지난 공고를
+    # 그대로 둡니다. 전에는 그 기관 공고만 조용히 빠졌습니다 (2027-01-02).
+    if failed:
+        again, failed = [x.split("(")[0] for x in failed], []
+        for org in again:
+            try:
+                rows.extend(_list_org(org, today))
+            except Exception as e:
+                failed.append(f"{org}({type(e).__name__})")
+            time.sleep(0.3)
+        if failed:
+            raise RuntimeError(f"기관 {len(orgs)}곳 중 {len(failed)}곳의 목록을 못 받았습니다: {', '.join(failed[:5])}")
     total = len(rows)
     # 목록 칸은 여러 형태면 "비정규직 외 1" 처럼 줄여 보여 줍니다.
     # 그런 줄은 남겨 두고 상세 페이지의 고용형태(전부 적혀 있음)로 다시 봅니다.
     rows = [x for x in rows if _is_regular(x["type"]) or "외" in x["type"]]
     print(f"  · alio: 기관 {len(orgs)}곳에서 진행중 정규직 {len(rows)}건 "
-          f"(받은 {total}건 중 정규직 아닌 {total - len(rows)}건 제외)"
-          + (f" · 실패 {', '.join(failed)}" if failed else ""))
+          f"(받은 {total}건 중 정규직 아닌 {total - len(rows)}건 제외)")
 
     jobs = []
     for x in rows:

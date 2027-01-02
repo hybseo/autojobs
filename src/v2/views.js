@@ -486,7 +486,7 @@ function keeper(D, S, skip = '') {
     if (!TESTS.every((k) => k === skip || TEST[k](j, f, D))) return false;
     if (hit) {
       const co = X.co[j.c];
-      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), `${j.lo || ''} ${slugWords(j.c)}`, j.i, j.y || 0)) return false;
+      if (!hit([j.t, co ? co.n : j.n, j.n, j.a, j.l, j.k, j.kw].concat(j.g), j.r.map((r) => X.role[r] || r), `${j.lo || ''} ${slugWords(j.c)}`, j.i, j.y || 0, (j.s && j.s.g) || '')) return false;
     }
     return true;
   };
