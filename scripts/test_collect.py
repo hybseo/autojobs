@@ -55,10 +55,11 @@ class Collect(unittest.TestCase):
         (root / "src/data").mkdir(parents=True)
         d = root / "src/data"
         self.saved = {k: getattr(F, k) for k in
-                      ("ROOT", "OUT", "SCANS", "REDIRECTS", "REGISTRY", "SEED", "HISTORY", "adapters")}
+                      ("ROOT", "OUT", "SCANS", "REDIRECTS", "REGISTRY", "SEED", "HISTORY", "REFUSE_REST", "adapters")}
         F.ROOT, F.OUT, F.SCANS = root, d / "jobs.json", d / "scans.json"
         F.REDIRECTS, F.REGISTRY, F.SEED = d / "job-redirects.json", d / "companies.json", d / "first-seen.json"
         F.HISTORY = root / "history"
+        F.REFUSE_REST = (0, 0)   # 시험에서는 쉬지 않습니다
         self.d = d
         self.waits, net.WAITS = net.WAITS, (0, 0)
 
@@ -525,6 +526,30 @@ class Audit(unittest.TestCase):
         self.assertEqual(r, {"a": {"r": ["backend"], "h": mark("서버 개발자")}, "b": {"co": "바텍"}})
         r = {"a": make()["a"]}
         self.assertEqual(stale_summaries.drop_reviewed(r, jobs, set(), {"a"}), 0)
+
+    def test_victek_date(self):
+        """빅텍은 접수기한을 「20240620」 으로도 적습니다. 못 읽으면 2024년 공고가 진행중으로 남습니다."""
+        from adapters import victek
+        row = ("<tr><td>{0}</td><td><a href='?page=b_view&amp;aq_id={0}'>사원 모집</a></td>"
+               "<td>신입/경력</td><td>{1}</td><td>1</td></tr>")
+        page = row.format(29, "20240620") + row.format(28, "2024-01-23") + row.format(40, "2999-01-01")
+        with mock.patch.object(victek, "_get", return_value=page):
+            got = victek.fetch({"name": "빅텍", "slug": "victek"})
+        self.assertEqual([j["id"] for j in got], ["victek-40"])
+        self.assertTrue(got[0]["sourceUrl"].endswith("/07_rec/job.html?page=b_view&aq_id=40"))
+
+    def test_refused_lane_rests(self):
+        """접속을 거절당하면 쉬었다 다음 회사를 열고, 세 번 이어지면 그 줄은 멈춥니다."""
+        import fetch_jobs
+        lane = [(i, {"slug": str(i)}) for i in range(6)]
+        answers = iter(["HTTP Error 403: Forbidden", None, "HTTP Error 403: Forbidden",
+                        "HTTP Error 403: Forbidden", "HTTP Error 403: Forbidden"])
+        rests = []
+        with mock.patch.object(fetch_jobs, "collect_one", side_effect=lambda c: ([], next(answers), "", 0.0)), \
+                mock.patch.object(fetch_jobs.time, "sleep", side_effect=rests.append):
+            got = list(fetch_jobs.collect_lane(lane))
+        self.assertEqual(rests, [60, 60, 240])
+        self.assertIn("이번 회차는 열지 않았습니다", got[5][1][1])
 
 
 if __name__ == "__main__":

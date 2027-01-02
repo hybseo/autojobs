@@ -183,6 +183,7 @@ SAME_HOST = {"greeting_link": "greeting", "recruiter_v1": "recruiter", "krafton"
 # 다음 회차에는 못 연 회사부터 엽니다. 그래야 늘 뒤쪽 회사만 빠지는 일이 없습니다.
 # 회사 한 곳만 늘 거절하는 경우(풍산)는 연달아가 아니라서 걸리지 않습니다.
 REFUSE_LIMIT = 3
+REFUSE_REST = (60, 240)   # 첫 번째·두 번째 거절 뒤에 쉬는 초
 REFUSED = re.compile(r"\b(?:HTTP Error|HTTP|status)\s*:?\s*(?:403|429)\b", re.I)
 
 
@@ -200,6 +201,11 @@ def collect_lane(lane):
         elif REFUSED.search(msg):
             row += 1
             stopped = row >= REFUSE_LIMIT
+            # 거절당한 뒤 6초 만에 다음 회사를 열면 셋이 내리 막혀 남은 회사까지 못 엽니다
+            # (2026-12-29·2027-01-02 그리팅, 56~73분째 맨 끝 10여 곳). 잠깐 쉬었다 엽니다.
+            # 여는 횟수는 그대로이고 간격만 벌어집니다.
+            if not stopped and len(lane) > REFUSE_LIMIT:
+                time.sleep(REFUSE_REST[row - 1])
         yield idx, res
 
 

@@ -3,7 +3,7 @@
 빅텍(victek.co.kr) 채용 수집기.
 
 목록  GET https://www.victek.co.kr/07_rec/job.html
-상세  GET https://www.victek.co.kr/07_rec/job_view.html?idx={번호}
+상세  목록의 링크(?page=b_view&aq_id=…)를 그대로 씁니다
 
 방산 전자부품(피아식별장치·전원공급장치)을 만드는 회사입니다.
 자체 게시판을 씁니다.
@@ -45,7 +45,6 @@ from datetime import date
 
 BASE = "https://www.victek.co.kr"
 LIST = BASE + "/07_rec/job.html"
-VIEW = BASE + "/07_rec/job_view.html?idx={}"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 "
@@ -54,7 +53,10 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
 TD = re.compile(r"<td[^>]*>(.*?)</td>", re.S | re.I)
 IDX = re.compile(r"goView\(\s*['\"](\d+)['\"]\s*\)", re.I)
-YMD = re.compile(r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})")
+# 「2024-06-20」 말고 「20240620」 으로 적은 줄도 있습니다. 못 읽으면 기한이 없는 것으로 보아
+# 2024년 공고가 진행중으로 남습니다 (2027-01-02).
+YMD = re.compile(r"(20\d{2})\s*[-./]?\s*(\d{1,2})\s*[-./]?\s*(\d{1,2})(?!\d)")
+HREF = re.compile(r"""href=["'](\?page=b_view[^"']+)["']""", re.I)
 
 
 def _get(url):
@@ -132,7 +134,10 @@ def list_open(code=""):
             continue
 
         seen.add(no)
-        rows.append({"id": no, "title": title, "kind": kind, "end": end})
+        # 지금은 목록의 링크가 「?page=b_view…」 입니다. 번호로 만든 예전 주소는 다른 공고를 엽니다 (2027-01-02).
+        h = HREF.search(chunk)
+        rows.append({"id": no, "title": title, "kind": kind, "end": end,
+                     "url": LIST + html.unescape(h.group(1)) if h else LIST})
 
     if not rows:
         print(f"  ! 빅텍: 접수중 공고가 없습니다. (기한이 지난 것 {closed}건)")
@@ -164,7 +169,7 @@ def fetch(company):
             "dday": None,
             "multiRole": False,
             "sourceTitle": "",
-            "sourceUrl": VIEW.format(x["id"]),
+            "sourceUrl": x["url"],
             # 목록에 본문이 없습니다. 원문으로 보냅니다.
             "description": "",
         })
