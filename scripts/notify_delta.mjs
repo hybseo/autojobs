@@ -18,6 +18,7 @@
  *
  * 사용: node scripts/notify_delta.mjs [--dry]   (--dry 는 보내지 않고 요약만 출력)
  */
+import { notJob } from '../src/not-jobs.js';
 import fs from 'node:fs';
 import { rolesOf, roleName } from '../src/roles.js';
 import { PLACE_FIXED } from '../src/place-fixed.js';
@@ -86,7 +87,7 @@ for (const j of jobs) {
   if (!cur || (j.firstSeenAt || '9999') < (cur.firstSeenAt || '9999')) firstByKey.set(k, j);
 }
 let fresh = jobs
-  .filter((j) => firstByKey.get(keyOf.get(j.id)) === j)
+  .filter((j) => firstByKey.get(keyOf.get(j.id)) === j && !notJob(j, SUMMARY[j.id]))
   .filter((j) => isOpen(j) && j.firstSeenAt && j.firstSeenAt >= since)
   // 2027-01-01 에 해외 공고를 담기 시작하면서 이미 올라와 있던 약 400건이 한꺼번에 들어왔습니다.
   // 새로 나온 공고가 아니므로 이날 처음 담긴 것은 알리지 않습니다. 다음 날부터 새로 뜨는 것은 알립니다.
@@ -108,7 +109,7 @@ let fresh = jobs
     place: placeOf(j, SUMMARY[j.id]).slice(0, 80), car: j.career || '',
   }));
 let closing = jobs
-  .filter((j) => isOpen(j) && j.closesAt && daysLeft(j) >= 0 && daysLeft(j) <= 3)
+  .filter((j) => !notJob(j, SUMMARY[j.id]) && isOpen(j) && j.closesAt && daysLeft(j) >= 0 && daysLeft(j) <= 3)
   .map((j) => ({ id: String(j.id), title: j.title, co: coName[j.companySlug] || j.company || '', days: daysLeft(j) }));
 
 // --test: 실제 공고 대신 시험용 새 공고만 보냅니다(알림이 폰·PC 로 오는지 확인용).

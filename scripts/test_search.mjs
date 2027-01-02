@@ -1,6 +1,6 @@
 /* 검색어 맞추기(src/search.js) 확인. node scripts/test_search.mjs */
 import { termWords, FIND as termFind } from '../src/term-find.js';
-import { TERMS, CODE, STRICT } from '../src/terms.js';
+import { TERMS, CODE, STRICT, SIMPLE } from '../src/terms.js';
 import assert from 'node:assert/strict';
 import { matcher, searchAlias, slugWords } from '../src/search.js';
 import { placeLabel, placeWords, spotsOf, placeFromTitle, placeOf, regionOf, regionsOf } from '../src/place.js';
@@ -266,7 +266,7 @@ for (const x of ['전문연구요원 편입 및 전직은 불가해요', '산업
   /* 열두째 점검 */
   for (const [q, text] of [['레이다', 'Radar 신호 처리'], ['액츄에이터', '로봇 액추에이터 설계'], ['actuator', '엑추에이터 개발'], ['와이어하네스', 'Wire Harness 설계'], ['서보모터', '서보 드라이브 제어'], ['고객품질', 'Customer Quality 대응'], ['센서퓨전', 'Sensor Fusion 알고리즘'], ['GNSS', 'GNSS/INS 항법'], ['SiC', 'SiC 전력 소자'], ['로봇팔', '매니퓰레이터 제어'], ['아트웍', 'PCB Artwork 설계'], ['감속기', '하모닉 감속기 설계'], ['파운드리', 'Foundry 대응'], ['전고체', '전고체 배터리 개발'], ['2차전지', '이차전지 공정'], ['전장', '전장 부품 개발'], ['전장 설계', '전장 회로 설계'], ['PMIC', 'PMIC 설계'], ['차량용 이더넷', 'Automotive Ethernet'], ['메카트로닉스', '메카트로닉스 전공'], ['포워더', '포워딩 업체 관리'], ['전산회계', '전산세무 2급 우대'], ['외국인 채용', '외국인의 경우 비자 지원이 가능합니다'], ['데이터 입력', '데이터 입력 및 정리'], ['배차', '차량 배차 관리'], ['ISMS', 'ISMS-P 인증 심사'], ['OTA', '차량 OTA 업데이트'], ['비즈니스 영어', '영어 비즈니스 커뮤니케이션']]) assert.ok(has11(q, text), `「${q}」에 본문 「${text}」가 나와야 함`);
   for (const [q, text] of [['ISMS', 'reporting mechanisms'], ['수율', '약속시간 준수율 관리'], ['공조', '공공조달 영업'], ['제동', '경제동향 리서치'], ['OTA', '호텔 OTA 채널 판매'], ['광학', 'From electron and photon optics to machine learning'], ['도금', '선도금융 업무'], ['PLM', '제품 기획(PdM)'], ['차량용 이더넷', '데이터센터 Ethernet 스위치'], ['전장', '현장 사전장비 점검'], ['인버터', 'DC-DC 컨버터'], ['변속기', '감속기 설계'], ['전고체', '리튬이온 배터리']]) assert.ok(!has11(q, text), `「${q}」에 본문 「${text}」가 나오면 안 됨`);
-  for (const n of Object.keys(TERMS)) assert.ok(CODE[n] && termFind[n] instanceof RegExp, `용어 ${n} 의 찾는 모양`);
+  for (const n of Object.keys(TERMS)) assert.ok(CODE[n] && (termFind[n] instanceof RegExp || SIMPLE[n] || n === '계약직표시'), `용어 ${n} 의 찾는 모양`);
   assert.deepEqual(Object.keys(termFind).filter((n) => !TERMS[n]), []); for (const n of STRICT) assert.ok(TERMS[n], n);
   const at5 = (q, title, o = {}) => matcher(q)([title, '회사', '회사', '', '서울', '무관', ''].concat(o.tags || []), o.roles || [], '', [], 0);
   for (const [q, title, o] of [['네트웍 엔지니어', '네트워크 엔지니어'], ['어플 개발', '앱 개발자'], ['세무사', '세무 담당자'], ['내부감사', '경영진단팀'], ['강사', '상담교사'], ['품질관리', '품질보증팀(QA) 팀장'], ['광고기획', '광고 AE'], ['QA 테스터', 'QA 엔지니어'], ['제품디자인', '산업디자이너'], ['UX 디자이너', 'UX Researcher'], ['개발자', 'DevOps Engineer'], ['리스크관리', 'Risk Manager'], ['아날로그 IC', 'Analog Circuit Design Engineer'], ['테스트 엔지니어', 'SW Test Engineer'], ['무역 사무원', '수출입 사무', { tags: ['수출입·통관'] }], ['레스토랑 매니저', 'VIPS 홀/주방 매니저'], ['단기 알바', '[아르바이트] 사무보조'], ['IB', '투자금융 담당 RM'], ['영어 통역', '한영 통번역사'], ['영어 강사', '사내 영어강사'], ['매장 판매직', '백화점 매장 판매사원'], ['고객 응대', '고객안내요원'], ['financial analyst', 'FP&A Manager'], ['임배디드', '임베디드 SW 개발'], ['supply chain manager', 'SCM Manager'], ['메디컬 마케팅', '의료기기 마케팅 PM'], ['content creator', '영상 크리에이터'], ['교육 운영', 'KDT 교육 담당자']]) assert.ok(at5(q, title, o), `「${q}」에 「${title}」가 나와야 함`);

@@ -66,6 +66,12 @@ const TEMP_TITLE = /(?<![가-힣])단기(?!간|임대)|아르바이트|알바|\b
 const TEMP_LINE = /독립\s*계약자|연봉\s*계약직|(?:고용|근무)\s*형태\s*[:：]?\s*(?:계약직|인턴)|계약직\s*\(?\s*\d+\s*(?:개월|년)|(?:\d+\s*(?:년|개월)\s*단위\s*|기간제\s*|프로젝트\s*)계약(?!\s*(?:금액|규모|건|체결|협상|검토|관리|경험|이력|서))|계약\s*(?:기간\s*)?[:：(]?\s*\d+\s*(?:년|개월)|기간의\s*정함이\s*있는|(?:인턴|인턴십)\s*\(?\d+\s*개월|\d+\s*개월\s*(?:인턴|기간제|계약직)|육아\s*휴직\s*대체|근무\s*기간\s*\d+\s*년|재계약/;
 /* 「정규직 (전환 평가기간 3개월은 계약직)」·「계약직(수습 3개월) 후 정규직」은 수습이 있는 정규직으로 봅니다 */
 const PROBATION = /(수습|평가\s*기간|시용)|3개월[^/]{0,20}(전환|정규직)|신입은\s|경력은\s*정규직|정규직\s*[,(]|정규직은|중\s*근무\s*평가/;
-export const isTemp = (title, s) => TEMP.test(String(title || '').replace(/정규직\s*전환|단기간|인턴\s*(?:제외|경험)/g, '')) || TEMP_TITLE.test(title || '')
+export const isTemp = (title, s) => TEMP.test(String(title || '').replace(/정규직\s*전환|단기간|인턴\s*(?:제외|경험)|인턴매니저(?=[^\n]*정규직)/g, '')) || TEMP_TITLE.test(title || '')
   || /계약직|인턴(?!\s*(?:십\s*검증|등\s))|기간제|파견직|위촉직|촉탁|프리랜서(?!와|를|\s*관리)|외주\s*(?:아티스트|배경|작업|작가)|임시직|단기\s*계약|\d+\s*개월\s*계약/.test((s || {}).gist || '')
   || [(s || {}).gist, ...((s || {}).quals || [])].some((x) => TEMP_LINE.test(x || '') && !PROBATION.test(x || ''));
+
+/* 계약직으로 뽑는 공고인가 (2027-01-02). isTemp 는 인턴·파트타임도 함께 봐서 「계약직」 검색에 쓸 수 없습니다.
+   「무기계약직」은 기간이 없는 자리이고, 「수습은 계약직」은 정규직입니다. */
+const CONTRACT = /(?<!무기\s?|비)계약직|기간제|촉탁|계약\s*사원|[([]\s*계약\s*[)\]]|단기\s*계약|\d+\s*(?:년|개월)\s*(?:단위\s*)?계약(?!\s*(?:금액|규모|건|체결))|휴직\s*대체|\bfixed[-\s]?term\b|\bcontract\s*(?:position|role|worker|employee)\b/i;
+export const isContract = (title, s) => CONTRACT.test(title || '') || CONTRACT.test(String((s || {}).gist || '').replace(/정규직\s*[,(][^)]*/g, ' '))
+  || ((s || {}).quals || []).some((x) => TEMP_LINE.test(x || '') && !/인턴|독립|연봉/.test(x || '') && !PROBATION.test(x || ''));

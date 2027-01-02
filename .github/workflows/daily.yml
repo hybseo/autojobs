@@ -239,6 +239,16 @@ jobs:
         continue-on-error: true
         run: python scripts/watch_collect.py --log /tmp/fetch.log
 
+      # 검색 시험 (2027-01-02 대표님 「모두 고치기」)
+      # 새로 들어온 공고까지 모두 제목으로 검색해 보고, 모아 둔 검색어로 맞는 공고가 나오는지 봅니다.
+      # 안 나오는 것이 있어도 공고 갱신은 계속합니다. 기록에 「!」 로 남습니다. 20초쯤 걸립니다.
+      - name: 검색 시험
+        if: steps.gate.outputs.skip != 'true' && !inputs.ats
+        continue-on-error: true
+        run: |
+          node scripts/test_words.mjs
+          node scripts/test_titles.mjs
+
       # push 가 거부되면 다시 얹어서 재시도합니다 (2026-10-07)
       # ------------------------------------------------------
       # 2026-10-07 에 예약 실행 두 번(#181, #188)이 이 단계에서 실패했습니다.

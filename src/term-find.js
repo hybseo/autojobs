@@ -2,7 +2,8 @@
  * 공고 본문에서 전문 용어 찾기 (2027-01-01). 이름과 검색어는 src/terms.js 에 있습니다. 쓰는 곳: src/v2/data.js · scripts/notify_delta.mjs
  * 회사 소개·복지·전형 안내에만 나온 말은 넣지 않으려고 본문은 하는 일·자격요건 쪽만 봅니다(coreText).
  */
-import { CODE } from './terms.js';
+import { BODY, CODE, SIMPLE } from './terms.js';
+import { isContract } from './years.js';
 
 export const FIND = {
   기능안전: /기능\s*안전|functional\s*safety|26262|\bASIL\b/i,
@@ -117,6 +118,21 @@ export const FIND = {
   비자지원: /비자\s*(?:지원|스폰서?십?)\s*(?:이|을|도)?\s*(?:가능|제공|해|합니다|드)|visa\s*(?:sponsorship|support)\s*(?:can\s*be|is\s*(?:available|provided)|available|provided)|E-7\s*비자\s*(?:취득|전환)?\s*지원/i,
   정수기: /정수기|water\s*purifier/i,
 };
+/* SIMPLE(src/terms.js) 은 적어 둔 말에서 바로 모양을 만듭니다. 다른 낱말 속에 들어가거나 뜻이 여럿인 말만 여기 적습니다 */
+const NOT_IN = {
+  '@유지보수': ['as'], '@앱': ['app'], '@안전': ['안전점검'], '@세미나': [], 전원회로: [], 수리: ['수리'], 조리: ['주방', '요리'],
+  공시: ['dart'], 동물실험: ['마우스'], ipo: ['상장'], 부적합: ['capa'], ai에이전트: ['agent'], 프롬프트: ['prompt'], pos시스템: ['pos'], 계약서검토: ['계약서 작성'], pop디자인: ['pop'], 계측: ['계측'], 용해: ['합금'], 온보딩: [], 단백질: ['protein'], 리텐션: ['retention'], 스토리지: ['san', 'nas', 'storage'], 아마존셀러: ['amazon'], 뮤직비디오: ['mv'], 보일러: [], tms: [],
+};
+/* 아무 공고의 자격요건에나 적히는 말. 하는 일이나 제목에 있을 때만 봅니다 */
+const DUTY_ONLY = new Set(['보행', '블로그', '시니어케어', '크롤링', '무균', 'iaas', '홈페이지', '본인확인', '분석장비', '퍼스널케어', '신규영업', 'rpg용어', '아이콘', '국제중재', '서비스메시', 'usgaap', '방산용어', '수익성', '투자유치', '관리회계', '고주파', '정비사업', '자산관리용어', '전선', '개인화', '랭킹', '온프레미스', '마이그레이션', '스트리밍', '오픈소스', '백오피스', '장애대응', '기획전', '가맹점', '해외법인', '현지화', '원자재', '직매입', '멤버십', '쿠폰', '배선', '챗봇', '식음', '조리', '골프', '숙박', '수출입용어', '데이터품질', '이벤트기획', '기술문서', '시공관리', '상업화', '수리', '법률자문', '내부통제', 'sdk', '인증인가', '위성', '국가과제', '사업계획', '예산', '경쟁사분석', '시장조사', '전시회', '전표', '노사', '사무실관리', '부자재', '색조', '필러', '자사몰', '결제시스템', '폐기물', '일탈', '손익관리', '견적', '재고관리용어', '행사운영', '온보딩', '논문', '제안서', '입점', '발주', '납기', '도면', '대시보드', '스프레드시트', '자료조사', '실사', '성과관리', '약관', '소송', '비품', '원료', '포장', '조립', '조명', '방송', '음원', 'voc', '수주', '총판', '입찰', '신뢰성시험', '시제품', '이사회', '온보딩', '복리후생', '근태', '라이브운영', '사용성테스트', '체험단', '상세페이지', '인테리어', '가구', '위생', '의료진', '계약서검토', '숏폼', '단백질', '피부미용', '스킨케어', '생산계획']);
+const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const simpleRe = (n, ws) => new RegExp(ws.split('|').filter((w) => !(NOT_IN[n] || []).includes(w)).map((w) => {
+  const body = w.split(/[\s-]+/).map(esc).join('[\\s-]*');
+  return /^[a-z0-9]/i.test(w) ? `(?<![A-Za-z0-9])${body}(?![A-Za-z0-9])` : `(?<![가-힣])${body}`;
+}).join('|'), 'i');
+const SIMPLE_RE = Object.entries(SIMPLE).map(([n, ws]) => [n, simpleRe(n, ws)]);
+/* BODY 는 두 낱말 이상으로 찾을 때만 쓰는 흔한 말이라 제목·한 줄·하는 일에서만 찾습니다 */
+const BODY_RE = Object.entries(BODY).map(([n, ws]) => [n, simpleRe(n, ws)]);
 const plain = (html) => String(html || '').replace(/&nbsp;|&#160;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<(?:br|\/p|\/li|\/div|\/h\d|\/tr)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ');
 const HEAD = /^[^\n]{0,24}(?:담당\s*업무|주요\s*업무|업무\s*(?:내용|소개)|수행\s*업무|하게\s*(?:될|되)|이런\s*(?:일|업무)|담당할|합류하(?:면|시면)|모집\s*(?:부문|분야|직무)|직무\s*(?:내용|소개|상세)|자격\s*(?:요건|조건)|지원\s*자격|필요\s*(?:역량|경험)|responsibilit|requirement|qualification|what\s*you|key\s*(?:role|dut)|your\s*(?:role|impact)|job\s*(?:desc|dut)|the\s*role|role\s*(?:desc|over))/im;
 const TAIL = /\n[^\n]{0,20}(?:복리\s*후생|복지|혜택|benefits?\b|전형\s*(?:절차|방법|과정)|채용\s*(?:절차|프로세스|전형)|유의\s*사항|기타\s*(?:안내|사항)|접수\s*(?:방법|기간)|제출\s*서류|hiring\s*process|equal\s*opportunity|about\s*(?:us|kla))[^\n]{0,30}\n/i;
@@ -132,5 +148,9 @@ export const termWords = (title, s, html) => {
   const x = s || {};
   const text = [title, x.gist, ...(x.duties || []), ...(x.quals || []), ...(x.prefs || []), coreText(html)].filter(Boolean).join('\n');
   const all = `${text}\n${plain(html)}`;
-  return Object.entries(FIND).filter(([n, re]) => re.test(ANYWHERE.has(n) ? all : text)).map(([n]) => CODE[n]).join('');
+  /* SIMPLE 은 요약(한 줄·하는 일·자격요건)에서만 봅니다. 요약이 없으면 본문의 하는 일·자격요건에서 */
+  const core = s && !s.skip ? [title, x.gist, ...(x.duties || []), ...(x.quals || [])].filter(Boolean).join('\n') : text;
+  const duty = s && !s.skip ? [title, x.gist, ...(x.duties || [])].filter(Boolean).join('\n') : text;
+  return Object.entries(FIND).filter(([n, re]) => re.test(ANYWHERE.has(n) ? all : text))
+    .concat(SIMPLE_RE.filter(([n, re]) => re.test(DUTY_ONLY.has(n) ? duty : core)), BODY_RE.filter(([, re]) => re.test(duty))).map(([n]) => CODE[n]).join('') + (isContract(title, s) ? CODE.계약직표시 : '');
 };

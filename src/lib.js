@@ -3,6 +3,7 @@ import { abroadLabel, abroadOf, abroadWords } from './abroad.js';
 import { searchAlias } from './search.js';
 import { betterOf, dupKeys } from './dup.js';
 import { withReview } from './reviewed.js';
+import { notJob } from './not-jobs.js';
 export { addressRegion, placeLabel, stated };
 import raw from './data/jobs.json';
 import registry from './data/companies.json';
@@ -38,7 +39,8 @@ for (const j of raw.jobs) {
   KEEPER.set(k, cur ? betterOf(cur, j, (x) => Boolean(summaryDoc.summaries[x.id])) : j);
 }
 /* 본문과 대조해 확인한 값을 얹습니다 (src/reviewed.js). 합치기는 수집한 그대로의 값으로 먼저 끝냅니다. */
-export const JOBS = withReview(raw.jobs.filter((j) => KEEPER.get(dupKey(j)) === j), reviewDoc);
+/* 커피챗 신청처럼 채용이 아닌 글은 뺍니다 (src/not-jobs.js). */
+export const JOBS = withReview(raw.jobs.filter((j) => KEEPER.get(dupKey(j)) === j && !notJob(j, summaryDoc.summaries[j.id])), reviewDoc);
 
 /*
  * 오늘 기준 시각. 빌드 시점 날짜를 쓰되, 검증용으로 고정값을 허용합니다.
