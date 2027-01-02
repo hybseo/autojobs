@@ -50,7 +50,7 @@ const PART = ['아르바이트', '알바', '파트타임', '파트 타임', '파
 const SAME = {
   /* 새 검색어로 다시 재면서 더한 것 (2027-01-02). 왼쪽을 치면 오른쪽도 찾습니다 */
   중화권: ['중국', 'china', '대만', 'taiwan', '홍콩', 'hong kong'], 아이돌: ['아티스트', '엔터테인먼트'], 배달앱: ['배달', '쿠팡이츠', '요기요', '배달의민족'], 온라인몰: ['이커머스', '자사몰', '온라인 몰', 'e-commerce', 'ecommerce'], 더프레시: ['gs the fresh', 'the fresh'], gs더프레시: ['gs the fresh'], gs슈퍼: ['gs the fresh'],
-  기술지원: ['field application engineer', 'application engineer'], 프리세일즈: ['solution engineer', 'solutions engineer', '솔루션 엔지니어', 'solutions architect', '기술영업'],
+  기술지원: ['field application engineer', '=fae'], 프리세일즈: ['solution engineer', 'solutions engineer', '솔루션 엔지니어', 'solutions architect', '기술영업'],
   고객관리: ['crm', '고객 관리', '고객성공', 'customer success', 'account manager', '고객상담'], 자금관리: ['자금', 'treasury'], 보건관리자: ['산업보건', '보건관리', '보건 관리'], 물류기획: ['물류 기획', '물류 pm', '물류 program management', '물류 프로세스'], 물류설비: ['공정물류', '물류 자동화', '물류자동화', '물류 설비'],
   서버개발: ['서버 프로그래머', '서버 엔지니어', 'server engineer', 'server developer'], 
   개발자: ['프로그래머', 'programmer'], 디자이너: ['designer', 'デザイナー'], uxdesigner: ['product designer', '프로덕트 디자이너'], ux디자이너: ['product designer', '프로덕트 디자이너'], 웹디자인: ['웹디자이너', '웹 디자이너', '상세페이지'],
