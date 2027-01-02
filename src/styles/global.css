@@ -75,6 +75,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .gnav a:first-child{margin-left:-9px}
 }
 
+/* 폰과 태블릿 사이 폭에서 로그인·마이페이지 단추가 다음 줄로 밀리던 것 (2027-01-02) */
+@media(min-width:521px) and (max-width:700px){
+  .top>.wrap{flex-wrap:nowrap}
+  .brand{flex-direction:column;gap:3px}
+  .search{min-width:0}
+  .login-link{flex:none}
+}
+
 /* ── 점검 상태 띠 ─────────────────────────────────── */
 .scanbar{background:var(--paper);border-bottom:1px solid var(--line)}
 .scanbar .wrap{padding-block:9px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
@@ -752,3 +760,6 @@ body>.mem-nudge{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-
   .fo{min-height:44px;font-size:15px}
   .fp-b button{min-height:48px;font-size:15px}
 }
+
+/* /my/#kw 로 왔을 때 머리줄에 가리지 않게 (2027-01-02) */
+#kw{scroll-margin-top:150px}

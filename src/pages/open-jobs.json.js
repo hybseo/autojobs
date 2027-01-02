@@ -6,7 +6,10 @@
 import { openJobs } from '../lib.js';
 
 export async function GET() {
-  const body = { ids: openJobs().map((j) => j.id) };
+  const open = openJobs();
+  /* dl: 마감일이 있는 공고만 번호 → 'YYYY-MM-DD'. 「찜한 공고」에 마감일을 보여 줍니다 (2027-01-02). */
+  const dl = Object.fromEntries(open.filter((j) => /^\d{4}-\d{2}-\d{2}/.test(j.closesAt || '')).map((j) => [j.id, j.closesAt.slice(0, 10)]));
+  const body = { ids: open.map((j) => j.id), dl };
   return new Response(JSON.stringify(body), {
     headers: { 'content-type': 'application/json; charset=utf-8' },
   });

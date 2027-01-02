@@ -67,7 +67,7 @@ import Base from '../layouts/Base.astro';
     </section>
     <div class="start">
       <div class="lv-startbtns"><button type="button" class="primary" id="startBtn">진단 시작하기</button><button type="button" id="sampleBtn">결과지 샘플 보기</button></div>
-      <span class="small muted">SNS 간편로그인 후 시작합니다 · 약 5~10분 걸립니다</span>
+      <span class="small muted" id="lvStartNote">SNS 간편로그인 후 시작합니다 · 약 5~10분 걸립니다</span>
     </div>
   </div>
 
@@ -121,7 +121,7 @@ import Base from '../layouts/Base.astro';
           </label>
           <label class="lv-f" id="engScoreWrap" hidden>점수<input type="number" id="engScore" inputmode="numeric" min="0" max="990" placeholder="예: 860"></label>
           <label class="lv-f" id="opicWrap" hidden>등급
-            <select id="opic"><option value="AL">AL</option><option value="IH">IH</option><option value="IM3">IM3</option><option value="IM2">IM2</option><option value="IM1">IM1</option><option value="IL">IL 이하</option></select>
+            <select id="opic"><option value="">선택해 주세요</option><option value="AL">AL</option><option value="IH">IH</option><option value="IM3">IM3</option><option value="IM2">IM2</option><option value="IM1">IM1</option><option value="IL">IL 이하</option></select>
           </label>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">

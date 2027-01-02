@@ -199,15 +199,16 @@
         ? (on ? '✓ 받는 중' : '＋ 알림 받기')
         : (on ? '✓ ' + o.name + ' 새 공고 알림 받는 중' : '＋ ' + o.name + ' 새 공고 알림 받기');
       b.classList.toggle('on', on);
-      d.textContent = on ? o.descOn : o.desc + (flagged() ? '' : mob ? ' 간편로그인 10초' : ' SNS 간편로그인 10초 · 이메일·전화번호는 받지 않습니다.');
+      d.textContent = on ? onText(o.descOn) : o.desc + (flagged() ? '' : mob ? ' 간편로그인 10초' : ' SNS 간편로그인 10초 · 이메일·전화번호는 받지 않습니다.');
     }
     paint();
+    document.addEventListener('sj-push', paint);
     function go() {
       o.send(!on).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
         on = !on; paint();
-        toast(on ? o.doneToast : o.offToast);
+        if (on) savedToast(o.doneToast, '저장했습니다.'); else toast(o.offToast);
       });
     }
     b.addEventListener('click', function () {
@@ -234,6 +235,8 @@
     wrap.appendChild(b);
     h1.insertAdjacentElement('afterend', wrap);
     var on = false;
+    // 마감일이 있는 공고만 마감 전에 알립니다(scripts/notify_delta.mjs closing). 상시 공고에는 그렇게 말하지 않습니다 (2027-01-02).
+    var dated = h1.hasAttribute('data-closes');
     // 폰: 아래 고정 줄의 ♡ 도 같은 찜 버튼입니다 (2026-12-02 시안).
     var mstar = document.querySelector('.mbar .mstar');
     if (mstar) mstar.addEventListener('click', function () { b.click(); });
@@ -253,12 +256,14 @@
     });
     b.addEventListener('click', function () {
       if (!flagged()) { setPending({ t: 'bookmark', id: id }); return toLogin(); }
-      if (!on) nudgePush();
+      if (!on && dated) nudgePush();
       api('/api/bookmark', { id: id, title: title, company: company, on: !on }).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
         on = !on; paint();
-        toast(on ? '찜했습니다. 마감이 가까워지면 알려 드립니다.' : '찜을 해제했습니다.');
+        if (!on) toast('찜을 해제했습니다.');
+        else if (dated) savedToast('찜했습니다. 마감이 가까워지면 알려 드립니다.', '찜했습니다.');
+        else toast('찜했습니다. 마감일이 없는 공고라 마감 알림은 없고, 마이페이지에서 다시 볼 수 있습니다.');
       });
     });
   }
@@ -277,7 +282,7 @@
     var t = el('p', { class: 'mem-cta-t' }, name + ' 새 공고 알림 받기');
     var mobQ = window.matchMedia && window.matchMedia('(max-width:1039px)').matches;
     function desc(isOn) {
-      if (isOn) return '새 공고가 올라오면 알려 드립니다. 누르면 알림을 끕니다.';
+      if (isOn) return onText('새 공고가 올라오면 알려 드립니다. 누르면 알림을 끕니다.');
       return mobQ ? '새 공고가 올라오면 바로 알려 드립니다' + (flagged() ? '' : ' · 간편로그인 10초')
         : '이 회사 공식 채용페이지에 새 공고가 올라오면 알려 드립니다.' + (flagged() ? '' : ' · SNS 간편로그인 10초');
     }
@@ -301,13 +306,14 @@
       b.classList.toggle('on', on);
       d.textContent = desc(on);
     }
+    document.addEventListener('sj-push', paint);
     function go(auto) {
       api('/api/follow', { slug: slug, name: name, on: !on }).then(function (r) {
         if (r.status === 401) return toLogin();
         if (!r.ok) return toast((r.data && r.data.error) || '저장하지 못했습니다.');
         on = !on; paint();
         if (auto) track('cta_follow_done', { company: slug, after_login: true });
-        toast(on ? name + ' 새 공고가 올라오면 알려 드립니다.' : name + ' 알림을 껐습니다.');
+        if (on) savedToast(name + ' 새 공고가 올라오면 알려 드립니다.', '저장했습니다.'); else toast(name + ' 알림을 껐습니다.');
       });
     }
     b.addEventListener('click', function () {
@@ -396,7 +402,7 @@
         if (on) saved = saved.filter(function (s) { return !(s.q === c.q && s.ind === c.ind); });
         else saved.push({ q: c.q, ind: c.ind });
         paint();
-        toast(on ? '검색 알림을 해제했습니다.' : '저장했습니다. 맞는 새 공고가 올라오면 알려 드립니다.');
+        if (on) toast('검색 알림을 해제했습니다.'); else savedToast('저장했습니다. 맞는 새 공고가 올라오면 알려 드립니다.', '저장했습니다.');
       });
     });
   }
@@ -440,7 +446,7 @@
      찜·팔로우·키워드·검색 알림을 켜는 바로 그 순간(누른 손가락 그대로) 브라우저의 「알림 허용」 창을 띄웁니다.
      휴대폰·브라우저 규칙상 본인이 「허용」을 한 번 눌러야 하며, 사이트가 몰래 켤 수는 없습니다.
      · 이미 켜져 있거나, 마이페이지에서 일부러 끈 사람(sj_push_off), 허용을 거절한 사람에게는 다시 묻지 않습니다.
-     · 아이폰 사파리(홈 화면에 추가 안 함)는 알림 자체가 안 되므로 설치 방법 안내만 띄웁니다(7일에 한 번). */
+     · 아이폰 사파리(홈 화면에 추가 안 함)는 알림 자체가 안 되므로 설치 방법 안내만 띄웁니다. */
   var PUSH_OFF = 'sj_push_off';
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
@@ -448,33 +454,76 @@
   function standalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   function pushOn(s) { return !!(s && s.pushDevices > 0 && pushSupported() && Notification.permission === 'granted'); }
 
-  function iosHint() {
-    var last = Number(lsGet('sj_ios_hint') || 0);
-    if (Date.now() - last < 7 * 86400000) return;
-    lsSet('sj_ios_hint', String(Date.now()));
-    var bar = el('div', { class: 'mem-nudge', role: 'status' });
-    bar.appendChild(el('p', null, '아이폰은 사파리에서 「홈 화면에 추가」로 설치한 뒤 그 아이콘으로 열어야 새 공고 알림을 받을 수 있습니다.'));
-    var a = el('a', { href: '/app/', class: 'mem-btn on' }, '설치 방법 보기');
+  /* ── 저장한 뒤의 안내 (2027-01-02) ──
+     전에는 알림이 꺼져 있어도 「알려 드립니다」라고만 해서, 휴대폰으로 올 줄 알고 기다리게 됐습니다.
+     이 계정으로 알림을 받는 기기가 하나라도 있으면 전처럼 「알려 드립니다」라고 하고,
+     하나도 없으면 저장된 것과 어디서 보는지만 말하고 켜는 방법을 띄웁니다. */
+  var INBOX = '마이페이지 「새 소식」';
+  function accountPush() { return !!(state && state.pushDevices > 0); }
+  function pushUsable() { return !!(state && state.push && state.vapid); }
+  function savedToast(msg, saved) {
+    if (accountPush()) return toast(msg);
+    var told = false;
+    function off() { if (told) return; told = true; if (!accountPush()) offNotice(saved); }
+    if (!nudging) { told = true; return offNotice(saved); }
+    toast(saved);                       // 「알림 허용」 창이 떠 있는 동안
+    nudging.then(off);                  // 허용하면 nudgePush 가 「켰습니다」를 띄웁니다
+    setTimeout(off, 8000);              // 창에 답하지 않으면 그래도 안내합니다
+  }
+  function offNotice(saved) {
+    if (path === '/my/' || path === '/my') return toast(saved + ' 휴대폰으로도 받으시려면 맨 위의 「알림 켜기」를 눌러 주세요.');
+    toast(saved + ' 알림이 꺼져 있어 ' + INBOX + '에만 모입니다.');
+    // 마이페이지에서 일부러 끈 사람에게는 켜라는 띠를 띄우지 않습니다
+    if (!pushUsable() || lsGet(PUSH_OFF) === '1' || document.querySelector('.mem-off-note')) return;
+    try { if (sessionStorage.getItem('sj_off_note') === '1') return; sessionStorage.setItem('sj_off_note', '1'); } catch (e) { /* 무시 */ }
+    var ios = isIOS() && !standalone();
+    var blocked = pushSupported() && Notification.permission === 'denied';
+    var bar = el('div', { class: 'mem-nudge mem-off-note', role: 'status' });
+    var a = null;
+    if (ios) {
+      bar.appendChild(el('p', null, '휴대폰 알림이 꺼져 있습니다. 아이폰은 사파리에서 「홈 화면에 추가」로 설치한 뒤 그 아이콘으로 열어야 알림을 켤 수 있습니다.'));
+      a = el('a', { href: '/app/', class: 'mem-btn on' }, '설치 방법 보기');
+    } else if (blocked) {
+      bar.appendChild(el('p', null, '이 브라우저에서 서치잡 알림이 차단되어 있습니다. 브라우저의 사이트 설정에서 알림을 「허용」으로 바꾸면 켤 수 있습니다.'));
+      a = el('a', { href: '/my/', class: 'mem-btn on' }, '마이페이지에서 보기');
+    } else if (!pushSupported()) {
+      bar.appendChild(el('p', null, '이 브라우저는 알림을 받을 수 없습니다. 새 소식은 ' + INBOX + '에서 볼 수 있습니다.'));
+      a = el('a', { href: '/my/', class: 'mem-btn on' }, '마이페이지에서 보기');
+    } else {
+      bar.appendChild(el('p', null, '휴대폰·PC 알림이 꺼져 있습니다. 켜 두시면 새 소식이 있을 때 바로 알려 드립니다.'));
+      a = el('button', { type: 'button', class: 'mem-btn on' }, '🔔 알림 켜기');
+      a.addEventListener('click', function () {
+        enablePush(state.vapid).then(function (r) {
+          if (!(r && r.ok)) return toast('알림을 켜지 못했습니다. 마이페이지에서 다시 시도해 주세요.');
+          pushTurnedOn(); lsSet(PUSH_OFF, null); bar.remove();
+          toast('알림을 켰습니다. 새 소식이 있으면 바로 알려 드립니다.');
+        }).catch(function () { toast('알림을 켜지 못했습니다. 브라우저의 알림 허용 창에서 「허용」을 눌러 주세요.'); });
+      });
+    }
     var x = el('button', { type: 'button', class: 'mem-btn' }, '닫기');
     x.addEventListener('click', function () { bar.remove(); });
     bar.appendChild(a); bar.appendChild(x);
     document.body.appendChild(bar);
-    track('push_nudge_ios');
+    track('push_off_notice');
   }
+  /* 알림을 켜 둔 단추 밑 설명. 알림이 꺼져 있으면 「알려 드립니다」 대신 어디에 모이는지 적습니다. */
+  function onText(msg) { return !state || accountPush() ? msg : '새 공고가 올라오면 ' + INBOX + '에 모아 둡니다. 휴대폰 알림은 꺼져 있습니다. 단추를 누르면 그만 받습니다.'; }
+  function pushTurnedOn() { state.pushDevices = 1; document.dispatchEvent(new Event('sj-push')); } // 단추 밑 설명도 바로 바꿉니다
 
+  var nudging = null; // 지금 떠 있는 「알림 허용」 창의 결과
   /* 설정을 켜는 클릭 안에서 부릅니다(허용 창은 클릭 직후에만 뜰 수 있어서 서버 응답을 기다리지 않습니다). */
   function nudgePush() {
     var s = state;
     if (!s || !s.push || !s.vapid || pushOn(s) || lsGet(PUSH_OFF) === '1') return;
-    if (!pushSupported()) { if (isIOS() && !standalone()) iosHint(); return; }
+    if (!pushSupported()) return; // 아이폰 설치 안내는 저장한 뒤 offNotice 가 띄웁니다
     if (Notification.permission === 'denied') return;
     track('push_nudge_prompt');
-    enablePush(s.vapid).then(function (r) {
+    nudging = enablePush(s.vapid).then(function (r) {
       if (r && r.ok) {
-        s.pushDevices = 1;
+        pushTurnedOn();
         setTimeout(function () { toast('알림을 켰습니다. 맞는 새 공고가 올라오면 바로 알려 드립니다.'); }, 2800);
       }
-    }).catch(function () { /* 거절·실패 — 알림함에는 그대로 쌓입니다 */ });
+    }).catch(function () { /* 거절·실패 — 알림함에는 그대로 쌓입니다 */ }).then(function () { nudging = null; });
   }
 
   /* 알림을 안 켠 회원에게, 쌓인 새 소식 수와 함께 「알림 켜기」를 하루 한 번 보여 줍니다(마이페이지 제외). */
@@ -556,7 +605,7 @@
     var why = el('ul', { class: 'mem-promo-list' });
     ['관심기업을 팔로우하면 그 회사에 새 공고가 올라올 때 알려 드립니다',
       '산업·직무·기술 키워드(최대 3개)로 내 조건에 맞는 공고만 받습니다',
-      '찜한 공고는 마감이 가까워지면 다시 한 번 알려 드립니다'].forEach(function (t) { why.appendChild(el('li', null, t)); });
+      '찜한 공고에 마감일이 있으면 마감이 가까워질 때 다시 한 번 알려 드립니다'].forEach(function (t) { why.appendChild(el('li', null, t)); });
     root.appendChild(why);
     if (err && ERR[err]) root.appendChild(el('p', { class: 'mem-err' }, ERR[err]));
     // 2026-11-23 앱 안 브라우저(링크드인·인스타·카카오톡 등)면 바깥 브라우저로 안내 — public/inapp.js
@@ -788,6 +837,7 @@
     var KW_LABEL = { ind: '산업', role: '직무', tag: '기술' };
     var kws = (s.keywords || []).slice();
     var sk = section(root, '내 키워드');
+    sk.id = 'kw'; // 공고 목록의 「내 키워드로 새 공고 알림 받기」(/my/#kw) 가 여기로 옵니다
     var kwTitle = sk.querySelector('h2');
     var kwLede = el('p', { class: 'mem-lede' }, '관심 있는 산업·직무·기술을 3개까지 골라 두세요. 그중 하나라도 맞는 새 공고가 올라오면 알려 드립니다.');
     var kwChips = el('div', { class: 'mem-kw-sel' });
@@ -806,6 +856,7 @@
         if (on) kws.push({ kind: kind, value: value });
         else kws = kws.filter(function (k) { return !(k.kind === kind && k.value === value); });
         paintKw();
+        if (on && pushUsable() && !accountPush()) savedToast('', '저장했습니다.');
       });
     }
     function paintKw() {
@@ -943,7 +994,7 @@
 
     // 팔로우
     var sf = section(root, '팔로우한 기업 ' + s.follows.length);
-    if (!s.follows.length) sf.appendChild(el('p', { class: 'mem-empty' }, '기업 페이지에서 「새 공고 알림 받기」를 누르면 여기에 모입니다.'));
+    if (!s.follows.length) sf.appendChild(el('p', { class: 'mem-empty' }, '기업 페이지에서 「알림 받기」 단추를 누르면 여기에 모입니다.'));
     s.follows.forEach(function (f) {
       listRow(sf, f.name || f.slug, '/company/' + encodeURIComponent(f.slug) + '/', '', function (row) {
         api('/api/follow', { slug: f.slug, on: false }).then(function (r) { if (r.ok) { row.remove(); dropCount(sf); } });
@@ -956,9 +1007,17 @@
     if (!s.bookmarks.length) sb.appendChild(el('p', { class: 'mem-empty' }, '공고 페이지에서 「찜」을 누르면 여기에 모입니다.'));
     var bkBox = el('div', { class: 'mem-bk' });
     sb.appendChild(bkBox);
-    function paintBookmarks(openSet) {
+    /* 마감일과 남은 날 (2027-01-02). 날짜는 /open-jobs.json 의 dl 에서 오고, 남은 날은 한국시간 오늘로 셉니다. */
+    function dayNo(ymd) { var p = String(ymd).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+    function todayNo() { return Math.floor((Date.now() + 9 * 3600000) / 86400000); }
+    function dueText(ymd) {
+      if (!ymd) return '상시 채용 · 마감일 없음';
+      var p = ymd.split('-'), n = dayNo(ymd) - todayNo();
+      return (+p[1]) + '월 ' + (+p[2]) + '일 마감 · ' + (n === 0 ? '오늘 마감' : 'D-' + n);
+    }
+    function paintBookmarks(openSet, due) {
       bkBox.textContent = '';
-      var list = s.bookmarks.map(function (b) { return { b: b, closed: !!openSet && !openSet[b.id] }; });
+      var list = s.bookmarks.map(function (b) { return { b: b, closed: !!openSet && (!openSet[b.id] || !!(due && due[b.id] && dayNo(due[b.id]) < todayNo())) }; });
       if (openSet) list.sort(function (x, y) { return (x.closed ? 1 : 0) - (y.closed ? 1 : 0); }); // 진행 중인 공고가 먼저
       list.forEach(function (x) {
         var b = x.b;
@@ -967,7 +1026,7 @@
           api('/api/bookmark', { id: b.id, on: false }).then(function (r) { if (r.ok) { row.remove(); s.bookmarks = s.bookmarks.filter(function (z) { return z.id !== b.id; }); dropCount(sb); } });
         };
         if (x.closed) listRow(bkBox, text, null, '(마감된 공고입니다.)', remove);
-        else listRow(bkBox, text, '/job/' + encodeURIComponent(b.id) + '/', openSet ? '' : '마감이 지났거나 내려간 공고는 열리지 않을 수 있습니다', remove);
+        else listRow(bkBox, text, '/job/' + encodeURIComponent(b.id) + '/', !openSet ? '마감이 지났거나 내려간 공고는 열리지 않을 수 있습니다' : due ? dueText(due[b.id]) : '', remove);
       });
     }
     paintBookmarks(null);
@@ -975,13 +1034,13 @@
       fetch('/open-jobs.json').then(function (r) { return r.json(); }).then(function (d) {
         var set = {};
         (d.ids || []).forEach(function (id) { set[id] = true; });
-        paintBookmarks(set);
+        paintBookmarks(set, d.dl);
       }).catch(function () { /* 목록을 못 받으면 예전처럼 링크로 둡니다 */ });
     }
 
     // 저장 검색
     var ss = section(root, '알림 받는 검색 ' + s.searches.length);
-    if (!s.searches.length) ss.appendChild(el('p', { class: 'mem-empty' }, '공고 목록(공고 메뉴)에서 검색한 뒤, 결과 제목 오른쪽 위의 「🔔 이 검색 알림 받기」를 누르면 여기에 모입니다.'));
+    if (!s.searches.length) ss.appendChild(el('p', { class: 'mem-empty' }, '공고 메뉴에서 검색한 뒤 「🔔 이 검색 알림 받기」를 누르면 여기에 모입니다.'));
     s.searches.forEach(function (x) {
       var href = '/jobs/?' + new URLSearchParams(Object.assign({}, x.q ? { q: x.q } : {}, x.ind ? { ind: x.ind } : {})).toString();
       listRow(ss, [x.q, x.ind].filter(Boolean).join(' · '), href, '', function (row) {
@@ -1016,7 +1075,8 @@
             if (!window.confirm('레벨 진단 기록과 결과 받는 이메일을 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?')) return;
             api('/api/level/delete', {}).then(function (x) { if (x.ok) paintLevel(); else toast('지우지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); });
           });
-          acts.appendChild(again); acts.appendChild(wipe);
+          if (hist.length) acts.appendChild(again); // 기록이 없으면 위의 「진단 하러 가기」만
+          acts.appendChild(wipe);
           lv.appendChild(acts);
         }
       });
@@ -1052,6 +1112,7 @@
       if (!s.user) return renderLogin(root, s);
       if (!s.user.consented) return renderConsent(root, s);
       renderHome(root, s);
+      if (location.hash === '#kw') { var k = document.getElementById('kw'); if (k) k.scrollIntoView(); } // 화면을 나중에 그려 브라우저가 스스로 찾아가지 못합니다
     });
   }
 

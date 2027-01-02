@@ -33,8 +33,13 @@ const initial = (n) => (n || '?').trim().charAt(0);
 
 /* 을/를 — 한글이 아니면 붙이지 않습니다 (lib.js objParticle 주석 참고). */
 const particle = (word) => {
-  const ch = String(word || '').trim().slice(-1);
+  const w = String(word || '').trim();
+  const ch = w.slice(-1);
   const code = ch.charCodeAt(0);
+  /* 영문·숫자로 끝나는 이름: 전에는 모두 「를」이라 「Python를」이었습니다 (2027-01-02). 약어는 글자 이름으로 읽습니다. */
+  if (/[0-9]/.test(ch)) return '013678'.includes(ch) ? '을' : '를';
+  if (/(^|[^A-Z])[A-Z]{2,5}$/.test(w)) return 'LMNR'.includes(ch) ? '을' : '를';
+  if (/[A-Za-z]/.test(ch)) return /(ng|m|n|l)$/i.test(w) ? '을' : '를';
   if (!(code >= 0xac00 && code <= 0xd7a3)) return '';
   return (code - 0xac00) % 28 === 0 ? '를' : '을';
 };
@@ -794,7 +799,7 @@ export function viewJob(D, j, opt = {}) {
         : `<b>마감된 공고입니다 (${esc(j.cl)}).</b><span>회사 채용페이지에 아직 올라와 있으면 연장되었을 수 있습니다. 회사 공고에서 확인하세요.</span>`)
       + '</div>';
   }
-  body += `<div class="paper jhead"><h1>${esc(j.t)}</h1><div class="ch">${ch.join('')}</div>`
+  body += `<div class="paper jhead"><h1${live && j.cl ? ` data-closes="${esc(j.cl)}"` : ''}>${esc(j.t)}</h1><div class="ch">${ch.join('')}</div>`
     + `<div class="coline"><span class="av">${esc(initial(coLabel(co, j)))}</span><div>`
     + `<div class="nm"><a href="${coHref(j.c)}">${esc(coLabel(co, j))}</a></div>`
     /* 그룹 통합 채용은 공고 자신의 계열사 소개(j.ab)를 우선 보여주고,
@@ -1065,7 +1070,7 @@ export function viewTech(D, t) {
   return `<div class="crumb"><a href="/tech/">← 기술 전체</a>${meta.c ? ` · ${esc(meta.c)}` : ''}</div>`
     + scopeView(D, `${t} 채용공고`, '이 기술을 요구하는 진행중 공고', arr, extra,
       overview(D, arr, { name: `${t}${particle(t) || '를'} 요구하는`, roles: true, inds: true }),
-      { kind: 'tag', value: t, label: `${t}${particle(t) || '를'} 요구하는 공고` }, { tag: t });
+      { kind: 'tag', value: t, label: `${t}${particle(t) || '를'} 요구하는` }, { tag: t });
 }
 
 /* ── 점검 기록 ─────────────────────────────────────── */

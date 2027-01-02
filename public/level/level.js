@@ -12,7 +12,9 @@
  *   - /level/?run=번호 — 지난 진단 한 회차의 결과 화면을 다시 엶(결과 메일·마이페이지 기록에서 연결)
  * 기준 데이터: /level/duty_data.json(직무별 기술·자격증), /level/univ.json(대학 구분)
  */
-const NOW={y:2026,m:11};
+/* 오늘이 몇 년 몇 월인지(한국시간). 전에는 2026년 11월로 박혀 있어 12월 뒤에 입사·졸업한 사람이
+   「오늘 이후입니다」로 막히고 재직 기간도 11월까지만 셌습니다 (2027-01-02). */
+const NOW=(()=>{const k=new Date(Date.now()+9*3600e3);return {y:k.getUTCFullYear(),m:k.getUTCMonth()+1}})();
 const TYPES=[
   ['big10','대기업 상위 (10대 그룹 계열)',10,5],['big','대기업 (상호출자제한 집단)',9,5],['bigsub','대기업 하위 (공시대상 집단)',8,5],
   ['listed','상장사',6,3],['unicorn','유니콘',6,3],['public','공공기관·공기업·연구기관',6,3],['foreign','외국계 (한국 법인·지사)',6,3],
@@ -207,7 +209,7 @@ function loadSample(){
   renderSkills(); $('#sampleNote').hidden=false;
 }
 $('#clearBtn').addEventListener('click',()=>{skillState={};licState={};$('#edus').innerHTML='';addEdu({});$('#careers').innerHTML='';addCareer({});
-  $('#engTest').value='';$('#engTest').dispatchEvent(new Event('change'));$('#engScore').value='';$('#natlic').checked=false;renderSkills();renderLics();$('#sampleNote').hidden=true});
+  $('#engTest').value='';$('#engTest').dispatchEvent(new Event('change'));$('#engScore').value='';$('#opic').value='';$('#natlic').checked=false;renderSkills();renderLics();$('#sampleNote').hidden=true});
 
 /* ---------- 계산 ---------- */
 function parseYM(s){s=String(s||'').trim(); if(!s) return null;
@@ -224,12 +226,25 @@ document.addEventListener('focusout',e=>{const el=e.target; if(!el.matches||!el.
   const v=parseYM(el.value); if(v==null){el.style.borderColor='';return}
   if(Number.isNaN(v)){el.style.borderColor='var(--warn)';return}
   el.style.borderColor=''; el.value=fmtYM(v)});
-const nowM=NOW.y*12+(NOW.m-1);
+const TODAY_M=NOW.y*12+(NOW.m-1);
+let nowM=TODAY_M; // 지난 진단을 다시 열 때만 그 진단을 한 달로 바꿉니다(viewRun)
+/* 지난 진단 결과는 진단한 달 기준으로 다시 그립니다. 그래야 그때 본 레벨 그대로 나옵니다.
+   2027-01-02 전의 진단은 모두 2026년 11월 기준으로 계산됐습니다. */
+const FIXED_NOW_UNTIL=Date.UTC(2027,0,2,5,45)/1000;
+const monthOf=sec=>{if(sec<FIXED_NOW_UNTIL)return 2026*12+10;const k=new Date((sec+9*3600)*1000);return k.getUTCFullYear()*12+k.getUTCMonth()};
+/* 영어 공인 점수의 범위 — 벗어나면 안내하고 점수로 치지 않습니다 (2027-01-02) */
+const ENG_RANGE={toeic:['TOEIC',10,990,550],ts:['TOEIC Speaking',0,200,120]};
 function engGrade(t,s,o){
+  const g=ENG_RANGE[t]; if(g&&!(s>=g[1]&&s<=g[2]))return null;
   if(t==='toeic')return s>=945?'원어민':s>=850?'비즈니스':s>=550?'일상':null;
   if(t==='ts')return s>=180?'원어민':s>=160?'비즈니스':s>=120?'일상':null;
   if(t==='opic')return {AL:'원어민',IH:'비즈니스',IM3:'일상',IM2:'일상',IM1:'일상'}[o]||null;
   return null;
+}
+/* 시험은 봤지만 인정 기준에 못 미칠 때 결과 화면에 적을 말. 전에는 점수를 넣어도 「영어 공인 점수 없음」이었습니다. */
+function engNote(t,raw,o){
+  const g=ENG_RANGE[t]; if(g)return raw===''||!(+raw>=g[1]&&+raw<=g[2])?'':`${g[0]} ${+raw}점 · ${g[3]}점부터 반영`;
+  return t==='opic'&&o==='IL'?'OPIc IL 이하 · IM1부터 반영':'';
 }
 function collect(){
   const edus=[...document.querySelectorAll('[data-eid]')].map(el=>{const id=el.dataset.eid;const school=$('#en'+id).value.trim();
@@ -239,7 +254,8 @@ function collect(){
       s:ym($('#cs'+id).value),e:$('#cc'+id).checked?nowM:ym($('#cf'+id).value),cur:$('#cc'+id).checked}});
   const t=$('#engTest').value;
   return {duty:$('#duty').value,edus,careers,skills:JSON.parse(JSON.stringify(skillState)),subs:[...subState],eng:engGrade(t,+$('#engScore').value,$('#opic').value),
-    lic:Object.values(licState).some(Boolean),licNames:Object.keys(licState).filter(k=>licState[k]),natlic:$('#natlic').checked};
+    lic:Object.values(licState).some(Boolean),licNames:Object.keys(licState).filter(k=>licState[k]),natlic:$('#natlic').checked,
+    engNote:engNote(t,$('#engScore').value.trim(),$('#opic').value)};
 }
 /* 학력 → 학교 점수, 학위 가산 단계 */
 function schoolScore(e){
@@ -329,7 +345,7 @@ function evaluate(c){
   const ty=P?P.type:{deg:'기본',eng:'기본',lic:'기본'}; out.ty=ty;
   const gate=[];
   if(ty.deg==='관문'&&!(E.adv&&E.adv.st==='졸업'))gate.push('석사 이상 학위');
-  if(ty.eng==='관문'&&!c.eng)gate.push('영어 공인 점수');
+  if(ty.eng==='관문'&&!c.eng)gate.push(`영어 공인 점수(${ENG_TARGET.일상})`);
   if(ty.lic==='관문'&&!c.lic&&P.licenses.length&&!(P.lic_req&&P.lic_req.length))gate.push('직무 자격증'); // 직무 자체가 면허인 경우(변호사 등)는 관문 대상 아님
   out.gate=gate;
   const bd=[];let b=0;
@@ -369,14 +385,20 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const fmtNow=m=>fmtYM(m);
 const hasBatchim=w=>{w=String(w).replace(/\s*\([^)]*\)\s*$/,'').trim();const ch=w.charCodeAt(w.length-1);
   if(ch>=0xAC00&&ch<=0xD7A3)return (ch-0xAC00)%28!==0;
-  const l=w[w.length-1];if(/[0-9]/.test(l))return '0136789'.includes(l);
-  if(/[A-Z]/.test(l)&&/[A-Z]{2,}$/.test(w))return 'LMNR'.includes(l); // 약어는 알파벳 이름으로 읽음
+  const l=w[w.length-1];if(/[0-9]/.test(l))return '013678'.includes(l);
+  if(/[A-Z]/.test(l)&&/(^|[^A-Z])[A-Z]{2,5}$/.test(w))return 'LMNR'.includes(l); // 약어는 알파벳 이름으로 읽음
   return /(ng|m|n|l)$/i.test(w)};
 const josa=(w,a,b)=>hasBatchim(w)?a:b; // 조사만 반환, 받침 있으면 a
 const roEuro=w=>{const ch=w.charCodeAt(w.length-1);if(ch<0xAC00||ch>0xD7A3)return '로';const j=(ch-0xAC00)%28;return (j===0||j===8)?'로':'으로'};
 function gapTo(r,target){if(!LV_KEY[target])return null;const[k,thr]=LV_KEY[target];return Math.max(0,thr-Math.min(100,r.prof[k]+r.bonus))}
 const dotTxt=v=>v==null?'-':'●'.repeat(Math.round(v/2))+'○'.repeat(5-Math.round(v/2));
 const EL_NAME={school:'학교',co:'회사 경력',ten:'평균 근속',tech:'기술 일치도',exp:'실무 경험',spec:'영어·자격'};
+/* 년수는 내려서 적습니다. 반올림하면 2.9년이 「3년」으로 보이면서 「3년 미만」 안내와 어긋납니다 (2027-01-02). */
+const y1=y=>(Math.floor(y*10+1e-6)/10).toFixed(1);
+/* 점수(0~10)를 화면에 보이는 다섯 칸으로. 글에서도 화면과 같은 말을 씁니다. */
+const cells=v=>Math.round(v/2);
+/* 아직 더할 수 있는 추가 반영 항목 */
+const addable=c=>[c.eng==='원어민'?'':'영어',c.lic&&c.natlic?'':'자격'].filter(Boolean).join('·');
 const ADD_NAME={eng:p=>p.title.replace(' 공인 점수',''),lic:()=>'직무 자격증',nat:()=>'국가기술자격',deg:()=>'석사 학위'};
 function effectTxt(r,p){
   const r2=p.r2, parts=[];
@@ -405,7 +427,7 @@ function pointsConclusion(c,r,pts,cc){
   if(stay) return head+`지금 회사에서 근속이 쌓이면 ${nm}에 닿습니다(커리어 코칭 참고).`;
   if(r.rank==='신입') return `${nm}까지는 위 포인트를 모두 채워도 거리가 남습니다. 신입은 학교 비중이 커서, 실무 경험과 영어·자격을 가능한 한 높게 채우는 것이 현실적인 방법입니다.`;
   const it=r.items; const fixed=it.school!=null&&it.school<8&&(it.co==null||it.co>=8)&&(it.tech==null||it.tech>=8);
-  return head+(fixed?`${nm}까지 남은 차이는 주로 <b>학교</b> 요소에서 옵니다. 바꿀 수 없는 요소라, 영어·자격 같은 추가 반영 항목과 근속을 함께 쌓아 메우는 것이 현실적인 방법입니다.`
+  return head+(fixed?`${nm}까지 남은 차이는 주로 <b>학교</b> 요소에서 옵니다. 바꿀 수 없는 요소라, ${addable(c)?`${addable(c)} 같은 추가 반영 항목과 근속을 함께 쌓아`:'근속을 쌓아'} 메우는 것이 현실적인 방법입니다.`
                    :`${nm}${roEuro(LV[t][0])} 가려면 지금 바꿀 수 있는 요소 외에 시간이 쌓이며 오르는 요소(근속·회사 경력)가 함께 필요합니다.`);
 }
 function groupOfItem(P,sub,t){const g=P.subs[sub]?.groups||{};for(const k of ['업무 역량','도구·시스템','기술·방법론'])if((g[k]||[]).includes(t))return k;return '업무 역량'}
@@ -430,25 +452,28 @@ function opinion(c,r,type){
   if(it.co!=null){if(it.co>=8)strong.push('회사 경력');else if(it.co<6)weak.push('회사 이력')}
   if(it.exp!=null){if(it.exp>=8)strong.push('실무 경험(인턴)');else if(it.exp<6)weak.push('실무 경험')}
   if(it.spec!=null){if(it.spec>=8)strong.push('영어·자격');else if(it.spec<6)weak.push('영어·자격')}
-  if(it.ten!=null){if(it.ten>=8)strong.push(`안정적인 근속(평균 ${r.tenY.toFixed(1)}년)`);else if(it.ten<6)weak.push(`평균 근속(${r.tenY.toFixed(1)}년)`)}
+  if(it.ten!=null){if(it.ten>=8)strong.push(`안정적인 근속(평균 ${y1(r.tenY)}년)`);else if(it.ten<6)weak.push(`평균 근속(${y1(r.tenY)}년)`)}
   if(tech){if(it.tech>=8)strong.push(`${sub} 실무 역량`);else if(it.tech<6)weak.push(`${sub} 핵심 기술의 깊이`)}
   if(strong.length) out.push(`강점은 ${strong.join(', ')}입니다.`);
+  // 강한 쪽만 말합니다. 전에는 회사만 강해도 「학교·회사 이력은 강점」이라고 한 뒤 「학교 이력을 보강」하라고 했습니다.
+  const bg=(it.school>=8&&it.co>=8)?'학교·회사 이력':it.school>=8?'학교 이력':'회사 이력';
   const T={
-    early: r.rank==='신입'?`신입 서류에서는 학교 다음으로 실무 경험(인턴)과 영어·자격이 당락을 가릅니다. 학교는 바꿀 수 없으니, 나머지 세 가지 중 비어 있는 것부터 채우는 것이 가장 빠른 길입니다.`:`직무 연차가 3년 미만이라 지금은 이력보다 앞으로 무엇을 쌓느냐가 다음 단계를 좌우합니다. 핵심 기술을 혼자 수행하는 수준(3단계) 이상으로 다지는 것이 우선입니다.${(()=>{const cu=c.careers.find(x=>x.cur&&x.emp!=='인턴');return cu&&cu.e-cu.s+1<24?' 지금 회사에서 2년 이상 근속을 만드는 것도 중요합니다.':''})()}`,
+    early: r.rank==='신입'?`신입 서류에서는 학교 다음으로 실무 경험(인턴)과 영어·자격이 당락을 가릅니다. 학교는 바꿀 수 없으니, 나머지 세 가지 중 비어 있는 것부터 채우는 것이 가장 빠른 길입니다.`:`직무 연차가 3년 미만이라 지금은 이력보다 앞으로 무엇을 쌓느냐가 다음 단계를 좌우합니다. ${tech&&it.tech<8?'핵심 기술을 혼자 수행하는 수준(3단계) 이상으로 다지는 것이 우선입니다.':'맡은 일의 범위와 결과를 숫자로 남겨 두는 것이 우선입니다.'}${(()=>{const cu=c.careers.find(x=>x.cur&&x.emp!=='인턴');return cu&&cu.e-cu.s+1<24?' 지금 회사에서 2년 이상 근속을 만드는 것도 중요합니다.':''})()}`,
 
-    mover:`평균 근속이 ${r.tenY!=null?r.tenY.toFixed(1):'-'}년으로 짧아, 서류에서는 다른 강점보다 잦은 이동이 먼저 눈에 띕니다. 다음 이동은 오래 머물 수 있는 곳인지를 가장 먼저 따져야 합니다.`,
-    all:`학교·회사 이력과 실무 역량을 함께 갖춰, 한 단계 위 회사에 지원할 기반이 있습니다. 남은 차이는 영어·자격 같은 추가 반영 항목과 지원 전략으로 좁힐 수 있습니다.`,
-    record: tech?`서류에서 먼저 보이는 학교·회사 이력은 강점이지만, ${sub} 핵심 기술의 깊이는 보강 여지가 있습니다. 면접에서는 이력보다 실무 깊이를 확인하므로, 핵심 기술을 기대 수준(${r.exp}단계)까지 채우는 것이 가장 효과적입니다.`
-                :`서류에서 먼저 보이는 학교·회사 이력은 강점입니다. ${SALES_G.includes(r.g)?'이 직무는 기술보다 실적으로 평가받으므로, 담당 매출·고객·성과를 숫자로 정리해 두는 것이 다음 단계에서 가장 효과적입니다.':NOTECH_TXT}`,
-    skill:`다만 학교·회사 이력이 이 실무 역량을 서류에서 충분히 드러내지 못하고 있습니다. 실력을 이력으로 바꾸는 것, 즉 한 단계 위 회사로의 이동과 영어·자격 같은 서류 보완이 레벨을 올리는 길입니다.`,
-    base: tech?`아직 뚜렷하게 앞서는 항목은 없지만, 효과가 큰 한두 가지에 집중하면 레벨이 움직입니다. 특히 ${sub} 핵심 기술은 지금 회사에서 바로 키울 수 있어 가장 먼저 손댈 만합니다.`
-              :`아직 뚜렷하게 앞서는 항목은 없지만, 효과가 큰 한두 가지에 집중하면 레벨이 움직입니다. ${SALES_G.includes(r.g)?'이 직무는 실적이 곧 경쟁력이므로 성과를 숫자로 남기는 습관부터 만드는 것이 좋습니다.':NOTECH_TXT}`};
+    mover:`평균 근속이 ${r.tenY!=null?y1(r.tenY):'-'}년으로 짧아, 서류에서는 다른 강점보다 잦은 이동이 먼저 눈에 띕니다. 다음 이동은 오래 머물 수 있는 곳인지를 가장 먼저 따져야 합니다.`,
+    all:r.level>=6?`${bg}과 실무 역량을 함께 갖춘 가장 높은 레벨입니다. 이제는 성과와 맡은 범위를 숫자로 정리해, 어느 자리에 지원할지를 고르는 것이 중요합니다.`
+      :`${bg}과 실무 역량을 함께 갖춰, 한 단계 위 회사에 지원할 기반이 있습니다. 남은 차이는 ${addable(c)?`${addable(c)} 같은 추가 반영 항목과 `:''}지원 전략으로 좁힐 수 있습니다.`,
+    record: tech?`서류에서 먼저 보이는 ${bg}은 강점이지만, ${sub} 핵심 기술의 깊이는 보강 여지가 있습니다. 면접에서는 이력보다 실무 깊이를 확인하므로, 핵심 기술을 기대 수준(${r.exp}단계)까지 채우는 것이 가장 효과적입니다.`
+                :`서류에서 먼저 보이는 ${bg}은 강점입니다. ${SALES_G.includes(r.g)?'이 직무는 기술보다 실적으로 평가받으므로, 담당 매출·고객·성과를 숫자로 정리해 두는 것이 다음 단계에서 가장 효과적입니다.':NOTECH_TXT}`,
+    skill:`다만 학교·회사 이력이 이 실무 역량을 서류에서 충분히 드러내지 못하고 있습니다. 실력을 이력으로 바꾸는 것, 즉 한 단계 위 회사로의 이동${addable(c)?`과 ${addable(c)} 같은 서류 보완`:''}이 레벨을 올리는 길입니다.`,
+    base: tech?`${strong.length?'이 강점에 더해':'아직 뚜렷하게 앞서는 항목은 없지만'}, 효과가 큰 한두 가지에 집중하면 레벨이 움직입니다. 특히 ${sub} 핵심 기술은 지금 회사에서 바로 키울 수 있어 가장 먼저 손댈 만합니다.`
+              :`${strong.length?'이 강점에 더해':'아직 뚜렷하게 앞서는 항목은 없지만'}, 효과가 큰 한두 가지에 집중하면 레벨이 움직입니다. ${SALES_G.includes(r.g)?'이 직무는 실적이 곧 경쟁력이므로 성과를 숫자로 남기는 습관부터 만드는 것이 좋습니다.':NOTECH_TXT}`};
   out.push(T[type]);
   if(P&&P.lic_hint&&!c.lic) out.push(P.lic_hint);
   // 회사 경력 흐름: 과거에 더 높은 회사가 있었는데 지금은 낮은 경우
   const parts=(r.coParts||[]).slice().sort((a,b)=>a.x.s-b.x.s); const curP=parts.find(p=>p.x.cur);
   const best=parts.reduce((m,p)=>!m||p.score>m.score?p:m,null);
-  if(curP&&best&&best.score>=curP.score+3) out.push(`${CO_SHORT[best.x.type]||'이전 회사'} 경력이 있지만 최근 경력이 ${CO_SHORT[curP.x.type]||'현재 회사'}${josa(CO_SHORT[curP.x.type]||'현재 회사','이라','라')} 회사 점수는 ${it.co}점으로 반영됐습니다. 상위 회사에 지원할 때는 옮긴 이유와 지금 회사에서 맡고 있는 범위를 분명히 설명할 수 있어야 합니다.`);
+  if(curP&&best&&best.score>=curP.score+3) out.push(`${CO_SHORT[best.x.type]||'이전 회사'} 경력이 있지만 최근 경력이 ${CO_SHORT[curP.x.type]||'현재 회사'}${josa(CO_SHORT[curP.x.type]||'현재 회사','이라','라')} 회사 경력은 5칸 중 ${cells(it.co)}칸으로 반영됐습니다. 상위 회사에 지원할 때는 옮긴 이유와 지금 회사에서 맡고 있는 범위를 분명히 설명할 수 있어야 합니다.`);
   else if(weak.length) out.push(`보강이 필요한 부분은 ${weak.join(', ')}입니다.`);
   return out.join(' ');
 }
@@ -505,11 +530,11 @@ function careerCoach(c,r){
   const tenScore=y=>junior?(y>=3?10:y>=2?8:y>=1?5:2):(y>=5?10:y>=3?8:y>=2?6:y>=1?4:2); const THR=junior?[1,2,3]:[1,2,3,5]; const floorY=y=>[...THR].reverse().find(t=>y>=t)||0;
   if(reg.length&&r.tenY!=null){
     const sum=reg.reduce((a,x)=>a+mon(x),0)/12, n=reg.length, thr=floorY(r.tenY);
-    if(cur&&cur.emp==='정규'&&mon(cur)<24){const left=24-mon(cur);out.push(`<b>이직 시점</b> · 현재 회사 근속이 ${(mon(cur)/12).toFixed(1)}년입니다. 2년을 채우는 ${fmtNow(nowM+left)} 이후에 옮기면 짧은 근속 이력을 남기지 않습니다.`)}
+    if(cur&&cur.emp==='정규'&&mon(cur)<24){const left=24-mon(cur);out.push(`<b>이직 시점</b> · 현재 회사 근속이 ${y1(mon(cur)/12)}년입니다. 2년을 채우는 ${fmtNow(nowM+left)} 이후에 옮기면 짧은 근속 이력을 남기지 않습니다.`)}
     const nextThr=THR.find(t=>t>r.tenY);
-    if(cur&&cur.emp==='정규'&&nextThr&&tenScore(nextThr)>r.items.ten){const m=Math.ceil((nextThr*n-sum)*12);if(m>0&&m<=24)out.push(`<b>근속 점수</b> · 지금 회사에 ${fmtNow(nowM+m)}까지 다니면 평균 근속이 ${nextThr}년이 되어 근속 점수가 ${r.items.ten} → ${tenScore(nextThr)}점으로 오릅니다.`)}
-    if(r.tenY<2){const nt=THR.find(x=>x>r.tenY);const need=Math.ceil((nt*(n+1)-sum)*2)/2;out.push(`<b>다음 회사</b> · 지금은 평균 근속이 ${r.tenY.toFixed(1)}년입니다. 다음 회사에서 ${need}년 이상 다녀야 평균이 ${nt}년이 되어 근속 점수가 ${r.items.ten} → ${tenScore(nt)}점으로 오릅니다. 이번 이동은 오래 머물 수 있는 곳인지를 가장 먼저 보세요.`)}
-    else if(thr>0){const need=Math.max(0,thr*(n+1)-sum);out.push(need<1?`<b>다음 회사</b> · 평균 근속에 여유가 있어 다음 회사를 짧게 다녀도 근속 점수(${r.items.ten}점)는 유지됩니다. 다만 1~2년 만의 이동은 서류에서 그 자체로 질문을 받으니, 다음 회사도 2년 이상을 기준으로 고르는 것이 좋습니다.`:`<b>다음 회사</b> · 다음 회사에서는 최소 ${Math.ceil(need*2)/2}년 이상 근무해야 지금의 근속 점수(${r.items.ten}점, 평균 ${thr}년 이상)가 유지됩니다.`)}
+    if(cur&&cur.emp==='정규'&&nextThr&&tenScore(nextThr)>r.items.ten){const m=Math.ceil((nextThr*n-sum)*12);if(m>0&&m<=24)out.push(`<b>평균 근속</b> · 지금 회사에 ${fmtNow(nowM+m)}까지 다니면 평균 근속이 ${nextThr}년이 되어 근속 평가가 5칸 중 ${cells(r.items.ten)}칸에서 ${cells(tenScore(nextThr))}칸으로 오릅니다.`)}
+    if(r.tenY<2){const nt=THR.find(x=>x>r.tenY);const need=Math.ceil((nt*(n+1)-sum)*2)/2;out.push(`<b>다음 회사</b> · 지금은 평균 근속이 ${y1(r.tenY)}년입니다. 다음 회사에서 ${need}년 이상 다녀야 평균이 ${nt}년이 되어 근속 평가가 5칸 중 ${cells(r.items.ten)}칸에서 ${cells(tenScore(nt))}칸으로 오릅니다. 이번 이동은 오래 머물 수 있는 곳인지를 가장 먼저 보세요.`)}
+    else if(thr>0){const need=Math.max(0,thr*(n+1)-sum);out.push(need<1?`<b>다음 회사</b> · 평균 근속에 여유가 있어 다음 회사를 짧게 다녀도 지금의 근속 평가(5칸 중 ${cells(r.items.ten)}칸)는 유지됩니다. 다만 1~2년 만의 이동은 서류에서 그 자체로 질문을 받으니, 다음 회사도 2년 이상을 기준으로 고르는 것이 좋습니다.`:`<b>다음 회사</b> · 다음 회사에서는 최소 ${Math.ceil(need*2)/2}년 이상 근무해야 지금의 근속 평가(5칸 중 ${cells(r.items.ten)}칸, 평균 ${thr}년 이상)가 유지됩니다.`)}
   }
   // 3년 뒤 시나리오: 그대로 다닐 때 / 지금 옮길 때(회사 급별)
   const shift=(x,mth)=>{x.careers.forEach(k=>{if(k.s!=null)k.s-=mth;if(k.e!=null&&!k.cur)k.e-=mth})};
@@ -533,6 +558,38 @@ function seniorNote(r){
   if(y>=20) return `<div class="lv-senior"><p class="small"><b>경력 20년이 넘으면</b> 채용 시장의 문이 달라집니다. 공개 채용 공고는 주로 실무 책임자 자리를 뽑고, 그 위 자리는 공고 없이 추천이나 헤드헌팅으로 채우는 경우가 많습니다. 지원서를 많이 내는 것보다 아래 세 가지가 더 효과적입니다.</p><ul class="il small"><li>헤드헌터와 꾸준히 연락을 이어 두기</li><li>업계 사람들에게 지금 하는 일과 강점을 알려 두기</li><li>이력서를 맡았던 조직 규모와 성과 중심으로 다듬기</li></ul></div>`;
   return '';
 }
+/* 진단한 직무의 공고로 바로 가는 주소 (2027-01-02). 전에는 누구나 홈으로 갔습니다.
+   진단의 직무 이름과 공고 목록의 직무·검색어가 달라 표로 이어 둡니다. 적지 않은 직무는 직무 이름으로 검색하고,
+   DUTY_ALL 은 지금 서치잡에 그 직무 공고가 없어 전체 공고로 보냅니다. 시험: node scripts/test_level.mjs */
+const DUTY_JOBS={
+  '경영·비즈니스기획':'q=경영기획','웹기획':'q=서비스기획','PL·PM·PO':'q=PM','AI사업전략':'q=AI기획자',
+  '사무담당자':'q=사무','법무담당자':'q=법무','법무사':'q=법무','노무사':'q=노무','AI윤리전문가':'q=AI윤리',
+  '인사담당자':'q=인사','HRD·HRM':'q=인사','노무관리자':'q=노무','헤드헌터':'q=리크루터',
+  '회계담당자':'q=회계','세무담당자':'q=세무','재무담당자':'q=재무','IR·공시':'q=IR',
+  'AE(광고기획자)':'q=광고기획','설문·리서치':'q=시장조사','크리에이티브디렉터':'q=크리에이티브','채널관리자':'role=md','그로스해커':'q=그로스','온라인마케터':'role=marketing',
+  '블록체인개발자':'q=블록체인','웹퍼블리셔':'role=frontend','IT컨설팅':'q=컨설턴트','데이터라벨러':'q=데이터라벨링','AI보안전문가':'q=AI보안',
+  '광고디자이너':'role=design','편집디자이너':'role=design','환경디자이너':'role=design','아트디렉터':'role=design','실내디자이너':'q=인테리어','공간디자이너':'q=인테리어',
+  '구매관리자':'q=구매','자재관리자':'q=자재','유통관리자':'role=logis','무역사무원':'q=무역',
+  '납품·배송기사':'q=운전','배달기사':'q=운전','수행·운전기사':'q=운전','화물·중장비기사':'q=운전','버스기사':'q=운전','택시기사':'q=운전','조종·기관사':'q=승선',
+  '제품영업':'role=sales','금융영업':'role=sales&ind=금융','IT·기술영업':'q=기술영업',
+  '인바운드상담원':'q=상담원','아웃바운드상담원':'q=상담원','고객센터관리자':'q=고객센터',
+  '금융사무':'role=finance','애널리스트':'role=finance','보험설계사':'q=보험','손해사정사':'q=손해사정','은행원·텔러':'q=은행','계리사':'q=계리',
+  '요리사':'q=조리','제과제빵사':'q=제과','셰프·주방장':'q=조리','주방보조':'q=조리','영양사':'q=조리','카페·레스토랑매니저':'q=홀서빙','홀서버':'q=홀서빙','소믈리에·바텐더':'q=홀서빙',
+  '설치·수리기사':'q=정비','정비기사':'q=정비','호텔종사자':'q=호텔','여행에이전트':'q=여행','안내데스크·리셉셔니스트':'q=리셉션','경호·경비':'q=경비','운영보조·매니저':'q=운영지원','이벤트·웨딩플래너':'q=이벤트',
+  '전기·전자엔지니어':'q=전기엔지니어','기계엔지니어':'q=기계설계','설계엔지니어':'role=mech,circuit','화학엔지니어':'role=chem','통신엔지니어':'q=통신','RF엔지니어':'q=RF','R&D·연구원':'q=연구원','AI로봇엔지니어':'q=로봇엔지니어',
+  '생산직종사자':'q=생산직','생산·공정관리자':'q=생산관리','품질관리자':'q=품질관리','포장·가공담당자':'q=포장','공장관리자':'q=공장관리','용접사':'q=용접',
+  '유치원·보육교사':'q=교사','학교·특수학교교사':'q=교사','학습지·방문교사':'q=교사','대학교수·강사':'q=강사','학원강사':'q=강사','외국어강사':'q=강사','기술·전문강사':'q=강사','학원상담·운영':'q=학원','교재개발·교수설계':'q=교재','AI교육컨설턴트':'q=교육',
+  '건축가':'q=건축설계','도시·조경설계':'q=건축설계','건축기사':'q=건축','시공기사':'q=시공','현장보조':'q=시공','감리원':'q=시공','토목기사':'q=토목','현장관리자':'q=현장관리','안전관리자':'q=안전관리','소방설비':'q=소방','환경기사':'q=환경','비파괴검사원':'q=비파괴','공인중개사':'q=부동산','감정평가사':'q=부동산','분양매니저':'q=부동산',
+  '간호조무사':'q=간호사','약사·한약사':'q=약사','바이오·제약연구원':'q=바이오연구원','임상연구원':'q=임상',
+  'PD·감독':'q=PD','영상편집자':'q=영상편집','사운드엔지니어':'q=사운드','스태프':'role=content','배급·제작자':'role=content','출판·편집':'q=편집','콘텐츠에디터':'q=에디터','기자':'q=에디터','통번역사':'q=통번역','AI콘텐츠크리에이터':'q=크리에이터','음반기획':'q=음반'};
+const DUTY_ALL=new Set(['CEO·COO·CTO','잡매니저','직업상담사','푸드스타일리스트','뷰티·미용사','애견미용·훈련','주차·주유원','장례지도사','가사도우미','승무원','플로리스트','교직원·조교',
+  '한의사','의료기사','수의사','수의테크니션','병원코디네이터','원무행정','기타의료종사자','의료·약무보조','아나운서','리포터·성우','MC·쇼호스트','모델','연예인·매니저','인플루언서','큐레이터','스포츠강사',
+  '사회복지사','요양보호사','환경미화원','사서','자원봉사자','방역·방재기사']);
+function jobsHref(duty){
+  if(DUTY_ALL.has(duty)) return '/jobs/';
+  return '/jobs/?'+(DUTY_JOBS[duty]||'q='+duty).split('&').map(p=>{const i=p.indexOf('=');return p.slice(0,i+1)+encodeURIComponent(p.slice(i+1)).replace(/%2C/g,',')}).join('&');
+}
+const jobsLink=duty=>`<a href="${esc(jobsHref(duty))}" target="_blank" rel="noopener">${DUTY_ALL.has(duty)?'서치잡에서 전체 공고 보기':`서치잡에서 ${esc(duty)} 관련 공고 보기`}</a>`;
 function coachHTML(c,r){
   const type=typeOf(c,r), pts=growthPoints(c,r), lp=learningPlan(c,r,pts), cc=careerCoach(c,r), rg=RANGE[r.level];
   const link=t=>{const sl=D.slugs[t];return sl?` <a class="small" href="https://searchjob.co.kr/tech/${sl}/" target="_blank" rel="noopener">공고 보기</a>`:''};
@@ -554,6 +611,7 @@ function coachHTML(c,r){
     <div class="road">${lp.road.map(s=>`<div class="rs"><div class="rsl"><b>${s.label}</b><span class="small muted">기술 일치도 <span class="lv-dt">${dotTxt(s.r2.items.tech)}</span> · 레벨 ${s.r2.level}</span></div><ul class="small">${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>유지</li>'}</ul></div>`).join('')}</div>
     ${lp.road.length&&lp.road[lp.road.length-1].r2.level===r.level&&r.items.tech<10?`<p class="small"><b>학습만으로는 레벨이 바뀌지 않습니다.</b> 기술은 오르지만 레벨을 가르는 것은 다른 요소입니다. 아래 커리어 코칭의 회사 이동 시나리오와 함께 보세요.</p>`:''}
     <p class="small muted">로드맵의 결과는 학습 효과만 반영했습니다. 각 구간이 끝나면 다시 진단해 실제 수준을 확인해 보세요.</p>`
+    :r.core.length&&r.core.every(([t])=>effLv(c.skills[t])>=5)?'<p class="small">핵심 기술이 모두 가장 높은 5단계입니다. 사내 강의나 기준 문서처럼 5단계를 보여 주는 결과물을 이력서에 남겨 두세요.</p>'
     :'<p class="small">핵심 기술이 모두 기대 수준에 닿아 있습니다. 5단계(기준을 만든다)로 넓혀 가면 상위 포지션에서 강점이 됩니다.</p>'}
   </section>`:''}
   <section class="lv-card"><h2>커리어 코칭</h2>
@@ -561,12 +619,12 @@ function coachHTML(c,r){
     ${seniorNote(r)}
     ${cc.scen.length?`<div><p class="small muted">3년 뒤 모습 (기술·영어는 지금과 같다고 가정)</p>
       <table class="lv-sc"><thead><tr><th>경로</th><th>회사 경력</th><th>평균 근속</th><th>레벨</th></tr></thead><tbody>
-      ${cc.scen.map(([lab,x])=>`<tr><td>${esc(lab)}</td><td><span class="lv-dt">${dotTxt(x.items.co)}</span></td><td>${x.tenY!=null?x.tenY.toFixed(1)+'년':'-'}</td><td><b>${x.level}</b> ${LV[x.level][0]}</td></tr>`).join('')}</tbody></table></div>`:''}
+      ${cc.scen.map(([lab,x])=>`<tr><td>${esc(lab)}</td><td><span class="lv-dt">${dotTxt(x.items.co)}</span></td><td>${x.tenY!=null?y1(x.tenY)+'년':'-'}</td><td><b>${x.level}</b> ${LV[x.level][0]}</td></tr>`).join('')}</tbody></table></div>`:''}
   </section>
   <section class="lv-card"><h2>지금 지원하기 좋은 범위</h2>
     <div class="rg"><div><span class="small muted">안정권</span><b>${rg[0]}</b></div><div><span class="small muted">도전권</span><b>${rg[1]}</b></div><div><span class="small muted">준비 후 도전</span><b>${rg[2]}</b></div></div>
     ${(r.totalY||0)>=25?'<p class="small">경력 25년 이상은 공고 지원보다 추천·헤드헌팅으로 자리를 옮기는 경우가 많습니다. 공고와 함께 이 경로도 꼭 활용하세요.</p>':''}
-    <p class="small muted">회사 급은 채용시장의 평균적인 평가 기준이며, 직무·포지션에 따라 달라질 수 있습니다. <a href="https://searchjob.co.kr/" target="_blank" rel="noopener">서치잡에서 공고 보기</a></p>
+    <p class="small muted">회사 급은 채용시장의 평균적인 평가 기준이며, 직무·포지션에 따라 달라질 수 있습니다. ${jobsLink(c.duty)}</p>
   </section>
 `;
 }
@@ -583,11 +641,11 @@ function render(c,r){
     ['학교',r.items.school,`${esc(r.edu.label)} · ${esc(r.edu.basis)} 기준`],
     ['실무 경험',r.items.exp,(()=>{const v=c.careers.filter(x=>x.s!=null&&x.e!=null);return v.length?v.map(x=>`${esc(x.name||'이름 없음')}(${esc(CO_SHORT[x.type]||'유형 미입력')}, ${x.emp==='인턴'?'인턴':x.emp==='계약'?'계약직':'정규직'} ${x.e-x.s+1}개월)`).join(' · '):'인턴·실무 경험 없음'})()],
     techRow,
-    ['영어·자격',r.items.spec,[c.eng?`영어 ${c.eng}${c.eng==='원어민'?'':'회화'} 수준`:'영어 공인 점수 없음',c.lic?'직무 자격증':'',c.natlic?'국가기술자격':''].filter(Boolean).join(' · ')]]
+    ['영어·자격',r.items.spec,[c.eng?`영어 ${c.eng}${c.eng==='원어민'?'':'회화'} 수준`:c.engNote||'영어 공인 점수 없음',c.lic?'직무 자격증':'',c.natlic?'국가기술자격':''].filter(Boolean).join(' · ')]]
   :[
     ['학교',r.items.school,`${esc(r.edu.label)} · ${esc(r.edu.basis)} 기준`],
     ['회사 경력',r.items.co,r.items.co==null?'평가 대상 경력 없음':(r.coParts.length>1?`${r.coParts.slice().sort((a,b)=>b.share-a.share).map(p=>`${esc(p.x.name||'이름 없음')}(${esc(CO_SHORT[p.x.type]||p.label)}) ${Math.round(p.share*100)}%`).join(' · ')}${r.coBasis==='현재 회사'?' · 최근 이직한 현재 회사 기준 적용':''}`:`${esc(r.cur?.name||'이름 없음')} · ${esc(r.coLabel)}`)],
-    ['평균 근속',r.items.ten,r.tenY!=null?`정규직 평균 ${r.tenY.toFixed(1)}년`:(r.totalY<3?'총 경력 3년 미만이라 평가하지 않음':'정규직 경력 없음')],
+    ['평균 근속',r.items.ten,r.tenY!=null?`정규직 평균 ${y1(r.tenY)}년`:(r.totalY<3?'총 경력 3년 미만이라 평가하지 않음':'정규직 경력 없음')],
     ['기술 일치도',r.items.tech,P&&P.tech?`${r.sub&&r.sub!=='직무 전체'?esc(r.sub)+' 분야 ':''}핵심 기술 ${r.core.length}개 중 잘하는 ${r.K}개로 평가 · 기대 수준(${r.exp}단계) 이상 ${owned}개`:'이 직무는 기술 일치도를 적용하지 않음']];
   const strengths=elem.filter(e=>e[1]!=null&&e[1]>=8).map(e=>e[0]);
   const advTag=r.edu.adv?`<span class="tag">✓ ${r.edu.adv.deg} ${r.edu.adv.st}</span>`:'<span class="tag">석사·박사 없음</span>';
@@ -597,7 +655,7 @@ function render(c,r){
     <div id="lvChange" hidden></div>
     <div class="levelhead"><div class="lvnum">${r.level}</div>
       <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="lvname">${L[0]}</div>
-        <div class="tags"><span class="tag">${esc(c.duty)}</span><span class="tag">${r.rank}${r.rank!=='신입'?` (경력 ${r.rankRange})`:''} 기준</span><span class="tag">직무 연차 ${r.jobY.toFixed(0)}년</span><span class="tag">2026년 기준</span></div></div></div>
+        <div class="tags"><span class="tag">${esc(c.duty)}</span><span class="tag">${r.rank}${r.rank!=='신입'?` (경력 ${r.rankRange})`:''} 기준</span><span class="tag">직무 연차 ${y1(r.jobY).replace(/\.0$/,'')}년</span><span class="tag">2026년 기준</span></div></div></div>
     <div><div class="gauge">${[1,2,3,4,5,6].map(i=>`<div class="${i<=r.level?'on':''}"></div>`).join('')}</div>
     <div class="gauge-l"><span>성장</span><span>중소 핵심</span><span>중견 도전</span><span>중견 핵심</span><span>대기업 도전</span><span>대기업 핵심</span></div></div>
     <p>${L[1]}</p>${strengths.length?`<p class="small"><b>강점</b> · ${strengths.join(', ')}</p>`:''}
@@ -605,7 +663,7 @@ function render(c,r){
   <section class="lv-card"><h2>요소별 현황</h2>
     <div class="lv-rows">${elem.map(e=>{const s=state(e[1]);return `<div class="er"><b>${e[0]}</b><span>${e[1]==null?'<span class="muted small">-</span>':dots(Math.round(e[1]/2))} <span class="state ${s[0]}">${s[1]}</span></span><span class="note small muted">${e[2]}</span></div>`}).join('')}</div>
     ${r.rank==='신입'?`<div class="bonus"><span class="small"><b>추가 반영 항목</b> · 석사·박사 학위는 있으면 레벨에 더해집니다. 영어·자격은 신입에서 위의 정식 항목으로 봅니다.</span><div class="tags">${advTag}</div></div>`:`<div class="bonus"><span class="small"><b>추가 반영 항목</b> · 석사·박사, 영어, 자격증은 있으면 레벨에 더해집니다(없어도 깎이지 않습니다).</span>
-      <div class="tags">${advTag}${c.eng?`<span class="tag">✓ 영어 ${c.eng}${c.eng==='원어민'?'':'회화'} 수준</span>`:'<span class="tag">영어 공인 점수 없음</span>'}${c.lic?'<span class="tag">✓ 직무 자격증</span>':''}${c.natlic?'<span class="tag">✓ 국가기술자격</span>':''}</div></div>`}
+      <div class="tags">${advTag}${c.eng?`<span class="tag">✓ 영어 ${c.eng}${c.eng==='원어민'?'':'회화'} 수준</span>`:`<span class="tag">${esc(c.engNote||'영어 공인 점수 없음')}</span>`}${c.lic?'<span class="tag">✓ 직무 자격증</span>':''}${c.natlic?'<span class="tag">✓ 국가기술자격</span>':''}</div></div>`}
   </section>
   ${coachHTML(c,r)}
   <p class="disc"><b>평가 항목이 제한적입니다.</b> 학력·회사·근속·직무 기술 등 정해진 몇 가지 항목만으로 평가하며, 실제 업무 성과·프로젝트 경험·리더십·대인 역량은 반영하지 못합니다. 결과는 참고로만 활용해 주세요.<br>이 레벨은 같은 직무 안에서 평균적인 기준으로 본 시장 가치이며, 연봉이나 특정 회사의 합격 여부를 뜻하지 않습니다. 입력하신 내용이 정확해야 결과도 정확합니다. 결과는 본인만 볼 수 있습니다.</p>
@@ -615,8 +673,8 @@ function render(c,r){
   $('#back').onclick=showForm; $('#lvPrint').onclick=()=>window.print();
 }
 $('#startBtn').addEventListener('click',()=>gateStart());
-function showForm(){$('#result').hidden=true;$('#form').hidden=false;$('#ttl').textContent='내 경력 레벨 진단';window.scrollTo(0,0)}
-$('#form').addEventListener('submit',e=>{e.preventDefault();
+function showForm(){nowM=TODAY_M;$('#result').hidden=true;$('#form').hidden=false;$('#ttl').textContent='내 경력 레벨 진단';window.scrollTo(0,0)}
+$('#form').addEventListener('submit',e=>{e.preventDefault(); nowM=TODAY_M;
   const c=collect(),err=$('#formErr');
   if(!D.duty[c.duty]){err.textContent='주력 직무를 목록에서 골라 주세요.';err.hidden=false;return}
   const badJob=c.careers.filter(x=>!D.duty[x.job]);
@@ -626,10 +684,30 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
   const dErr=dateCheck(c); if(dErr){err.textContent=dErr;err.hidden=false;return}
   if(!c.edus.length){err.textContent='학력을 하나 이상 입력해 주세요.';err.hidden=false;return}
   if(unknown.length){err.textContent=`학교 이름을 목록에서 골라 주세요: ${unknown.map(x=>x.school).join(', ')}`;err.hidden=false;return}
+  const iErr=inputCheck(c); if(iErr){err.textContent=iErr;err.hidden=false;return}
   err.hidden=true; sortEntries(c); const r=evaluate(c);render(c,r);
   $('#form').hidden=true;$('#result').hidden=false;$('#ttl').textContent='레벨 진단 결과';window.scrollTo(0,0);
   afterResult(c,r);
 });
+/* 학교·기술·영어 칸 검사 (2027-01-02). 전에는 범위를 벗어난 점수·년수와 빈칸을 안내 없이 받았습니다. */
+function inputCheck(c){
+  const noSchool=c.edus.find(e=>['학사','석사','박사'].includes(e.deg)&&e.st==='졸업'&&!e.school);
+  if(noSchool) return `${noSchool.deg}의 학교 이름을 목록에서 골라 주세요.`;
+  for(const row of document.querySelectorAll('#skills .skill')){
+    const sel=row.querySelector('select'), yr=row.querySelector('input[type=number]'); if(!sel||!yr) continue;
+    const name=row.querySelector('label').textContent.replace('★','').trim(), bad=yr.validity&&yr.validity.badInput;
+    if(bad||(yr.value!==''&&!(+yr.value>=0&&+yr.value<=40))) return `「${name}」의 기술 사용 년수는 0~40 사이의 숫자로 입력해 주세요.`;
+    if(+yr.value>0&&!sel.value) return `「${name}」의 기술 수준(1~5)도 골라 주세요. 가지고 있지 않은 기술이면 년수를 지워 주세요.`;
+  }
+  const t=$('#engTest').value, g=ENG_RANGE[t];
+  if(g){
+    const el=$('#engScore'), v=el.value.trim(), bad=el.validity&&el.validity.badInput;
+    if(v===''&&!bad) return `영어 점수를 입력해 주세요. ${g[0]} 점수가 없으면 영어 공인 시험을 「없음」으로 골라 주세요.`;
+    if(bad||!Number.isInteger(+v)||+v<g[1]||+v>g[2]) return `영어 점수를 확인해 주세요. ${g[0]} 점수는 ${g[1]}~${g[2]}점입니다.`;
+  }
+  if(t==='opic'&&!$('#opic').value) return '영어 OPIc 등급을 골라 주세요. 등급이 없으면 영어 공인 시험을 「없음」으로 골라 주세요.';
+  return null;
+}
 /* 날짜 검사: 입력 순서는 자유, 날짜가 맞지 않을 때만 오류 */
 function dateCheck(c){
   const F='2019.03처럼 연도 네 자리와 월로 입력해 주세요.';
@@ -672,7 +750,8 @@ Promise.all([fetch('/level/duty_data.json').then(r=>r.json()),fetch('/level/univ
   $('#tagList').innerHTML=D.alltags.map(t=>`<option value="${esc(t)}"></option>`).join('');
   fillGroups();
   setDuty(D.groups[Object.keys(D.groups)[0]][0]); $('#clearBtn').click(); $('#loading').hidden=true; $('#intro').hidden=false; boot();
-  window.__lv={evaluate,collect,nextPaths,snapshot,restore};
+  window.__lv={evaluate,collect,nextPaths,snapshot,restore,jobsHref};
+  try{if(localStorage.getItem('sj_member')==='1'&&$('#lvStartNote'))$('#lvStartNote').textContent='약 5~10분 걸립니다'}catch(e){} // 이미 로그인한 회원에게는 로그인 안내를 뺍니다
 }).catch(()=>{$('#loading').textContent='기준 데이터를 불러오지 못했습니다. 새로고침해 주세요.'});
 
 /* ---------- 회원 연결 ---------- */
@@ -708,6 +787,7 @@ async function viewRun(id){
   if(!x.ok||!x.data.snap){showGate('norun');return}
   try{restore(x.data.snap)}catch(e){console.error(e);showGate('norun');return}
   openForm.done=true;
+  nowM=monthOf(x.data.at);
   const c=collect(); sortEntries(c); const res=evaluate(c); render(c,res);
   $('#lvGate').hidden=true;$('#form').hidden=true;$('#result').hidden=false;$('#ttl').textContent='레벨 진단 결과';
   renderWho(); lastRunId=x.data.id;
@@ -772,7 +852,7 @@ function snapshot(){
   return {v:1,duty:$('#duty').value,subs:[...subState],skills:JSON.parse(JSON.stringify(skillState)),lics:{...licState},
     edus:[...document.querySelectorAll('[data-eid]')].map(el=>{const id=el.dataset.eid;return {deg:$('#ed'+id).value,st:$('#es'+id).value,grad:$('#eg'+id).value.trim(),school:$('#en'+id).value.trim(),major:$('#em'+id).value.trim(),oname:$('#eon'+id).value.trim(),orank:$('#eor'+id).value}}),
     careers:[...document.querySelectorAll('.career[data-id]')].map(el=>{const id=el.dataset.id;return {name:$('#cn'+id).value.trim(),type:$('#ct'+id).value,job:$('#cj'+id).value,emp:$('#ce'+id).value,start:$('#cs'+id).value.trim(),end:$('#cf'+id).value.trim(),cur:$('#cc'+id).checked}}),
-    engTest:$('#engTest').value,engScore:$('#engScore').value,opic:$('#opic').value,natlic:$('#natlic').checked};
+    engTest:$('#engTest').value,engScore:$('#engScore').value,opic:$('#engTest').value==='opic'?$('#opic').value:'',natlic:$('#natlic').checked};
 }
 function restore(s){
   if(!s||!D.duty[s.duty])return;
@@ -783,7 +863,7 @@ function restore(s){
   licState={}; (P.licenses||[]).forEach(n=>{if(s.lics&&s.lics[n])licState[n]=true}); renderLics();
   $('#edus').innerHTML=''; (s.edus&&s.edus.length?s.edus:[{}]).forEach(e=>{addEdu(e);const id=eid;if(e.orank)$('#eor'+id).value=e.orank;$('#en'+id).dispatchEvent(new Event('input'))});
   $('#careers').innerHTML=''; (s.careers&&s.careers.length?s.careers:[{}]).forEach(c=>addCareer({...c,job:D.duty[c.job]?c.job:undefined}));
-  $('#engTest').value=s.engTest||''; $('#engTest').dispatchEvent(new Event('change')); $('#engScore').value=s.engScore||''; if(s.opic)$('#opic').value=s.opic;
+  $('#engTest').value=s.engTest||''; $('#engTest').dispatchEvent(new Event('change')); $('#engScore').value=s.engScore||''; $('#opic').value=s.engTest==='opic'&&s.opic?s.opic:'';
   $('#natlic').checked=!!s.natlic;
 }
 /* 결과 메일용 한 줄 요약. 화면의 「1번만 해도 …」는 바로 아래 성장 포인트 목록을 가리키지만
@@ -873,7 +953,7 @@ function renderMail(){
 /* 입력 오류 단계 기록 — 오류 문구가 뜰 때 어느 항목인지만 보냅니다(2026-11-25) */
 (function(){
   const err=document.getElementById('formErr'); if(!err||!window.MutationObserver) return;
-  const kind=t=>/주력 직무/.test(t)?'duty':/경력의 직무/.test(t)?'career_job':/회사 유형/.test(t)?'career_type':/학교 이름/.test(t)?'school':/학력을 하나/.test(t)?'edu_none':/년월|연도|월로|입사|퇴사|졸업/.test(t)?'date':'other';
+  const kind=t=>/^영어/.test(t)?'eng':/기술 (사용 년수|수준)/.test(t)?'skill':/주력 직무/.test(t)?'duty':/경력의 직무/.test(t)?'career_job':/회사 유형/.test(t)?'career_type':/학교 이름/.test(t)?'school':/학력을 하나/.test(t)?'edu_none':/년월|연도|월로|입사|퇴사|졸업/.test(t)?'date':'other';
   let last='';
   new MutationObserver(()=>{ if(err.hidden){last='';return} const k=kind(err.textContent||''); const key=k+'|'+err.textContent; if(key===last) return; last=key; lvTrack('level_form_error',{field:k}); })
     .observe(err,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
