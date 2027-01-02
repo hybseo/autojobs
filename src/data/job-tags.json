@@ -13,8 +13,8 @@
   "본문이 이미지뿐이라 요약이 없는 공고는 여기에 없습니다.",
   "요약이 들어오면 scripts/build_tags.mjs 를 다시 돌리면 됩니다.",
   "",
-  "만든 날 2027-01-01 · 진행중 9511건 중 요약 있는 8827건을 훑어",
-  "9132건에 태그가 붙었습니다 (103.5%)."
+  "만든 날 2027-01-02 · 진행중 9507건 중 요약 있는 8823건을 훑어",
+  "9128건에 태그가 붙었습니다 (103.5%)."
  ],
  "tags": {
   "mobis-138451": [
@@ -3199,8 +3199,7 @@
   "recruiterv1-koreazinc-74418": [
    "생산직·제조 현장",
    "기사 자격",
-   "안전·보건 관리",
-   "물류·창고 운영"
+   "안전·보건 관리"
   ],
   "greeting-deepx-250421": [
    "DFT·테스트",
@@ -6608,8 +6607,8 @@
    "LLM·생성형 AI"
   ],
   "greeting-crowdworks-158970": [
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "영어 업무 가능"
   ],
   "greeting-crowdworks-237598": [
@@ -7680,8 +7679,8 @@
   ],
   "greenhouse-studiokraftonboard-8935875002": [
    "게임 기획·레벨",
-   "3D 그래픽 툴",
    "기타 외국어",
+   "3D 그래픽 툴",
    "언리얼 엔진",
    "영어 업무 가능"
   ],
@@ -8290,8 +8289,8 @@
   ],
   "nhn-4490149294133064316": [
    "RAG·검색증강",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "LLM·생성형 AI"
   ],
   "nhn-4490146582096097701": [
@@ -8451,8 +8450,8 @@
   ],
   "nhn-4377940565037744767": [
    "결제·PG",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "영어 업무 가능"
   ],
   "nhn-4380789081860362477": [
@@ -9089,7 +9088,8 @@
   ],
   "neowiz-d22e3150-23da-4320-bdff-d42c040ab40c": [
    "게임 이펙트·애니메이션",
-   "3D 그래픽 툴"
+   "3D 그래픽 툴",
+   "영상·모션"
   ],
   "neowiz-be698c95-ee92-4849-aeb3-5b88b81979c8": [
    "게임 시나리오·내러티브",
@@ -9108,6 +9108,7 @@
    "콘텐츠·SNS 운영"
   ],
   "neowiz-905b13a3-4d12-43ad-833f-3cd641be2968": [
+   "게임 원화·컨셉아트",
    "3D 그래픽 툴",
    "언리얼 엔진"
   ],
@@ -9128,6 +9129,8 @@
    "유니티"
   ],
   "neowiz-7de35c5d-137c-4c03-9453-5f93228899f7": [
+   "게임 시나리오·내러티브",
+   "게임 원화·컨셉아트",
    "3D 그래픽 툴",
    "유니티",
    "Adobe 그래픽"
@@ -18524,8 +18527,8 @@
   "greeting-mobidoo-246196": [
    "문서 도구",
    "조직문화·사내소통",
-   "정부과제·국책과제",
    "인사기획·보상",
+   "정부과제·국책과제",
    "총무·사무환경",
    "채용·HR 운영",
    "LLM·생성형 AI"
@@ -19138,8 +19141,8 @@
    "서비스 기획·PO"
   ],
   "greeting-travel-wallet-238748": [
-   "일본어",
-   "서비스 기획·PO"
+   "서비스 기획·PO",
+   "일본어"
   ],
   "greeting-travel-wallet-238245": [
    "제휴·사업개발",
@@ -19888,8 +19891,8 @@
   ],
   "greeting-lawcompany-240109": [
    "급여·노무",
-   "정부과제·국책과제",
    "인사기획·보상",
+   "정부과제·국책과제",
    "채용·HR 운영",
    "결산·세무",
    "LLM·생성형 AI"
@@ -22880,8 +22883,8 @@
   "greeting-realworld-195928": [
    "산업기능요원·병역특례",
    "중국어",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "영어 업무 가능"
   ],
   "greeting-realworld-168017": [
@@ -23094,8 +23097,8 @@
    "REST API 설계",
    "머신러닝",
    "중국어",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "LLM·생성형 AI",
    "영어 업무 가능"
   ],
@@ -27913,8 +27916,8 @@
    "애자일·스크럼",
    "Jira·협업툴",
    "이커머스 운영",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "SQL·데이터 추출"
   ],
   "greeting-hybe-243562": [
@@ -28004,8 +28007,8 @@
    "서비스 QA·검수",
    "ISMS·인증",
    "Figma·UI 툴",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "영어 업무 가능"
   ],
   "greeting-hybe-240688": [
@@ -29059,8 +29062,8 @@
    "Jira·협업툴",
    "Figma·UI 툴",
    "중국어",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "영어 업무 가능"
   ],
   "greeting-sment-249155": [
@@ -30803,8 +30806,8 @@
   "greeting-oliveyoung-211284": [
    "그로스·A/B 테스트",
    "중국어",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "BI·대시보드",
    "SQL·데이터 추출",
    "영어 업무 가능"
@@ -31191,14 +31194,10 @@
   ],
   "greeting-dalba-246427": [
    "임상·인허가",
-   "해외영업",
    "B2B 영업",
    "영어 업무 가능"
   ],
   "greeting-dalba-246426": [
-   "리테일·매장운영",
-   "해외영업",
-   "B2B 영업",
    "영어 업무 가능"
   ],
   "greeting-dalba-245830": [
@@ -31245,13 +31244,13 @@
    "영어 업무 가능"
   ],
   "greeting-dalba-227676": [
-   "GA·퍼포먼스 마케팅",
    "이커머스 운영",
    "브랜드 마케팅",
    "콘텐츠·SNS 운영",
    "영어 업무 가능"
   ],
   "greeting-dalba-227470": [
+   "광고 운영·세일즈",
    "이커머스 운영",
    "MD·상품기획",
    "영어 업무 가능"
@@ -31869,13 +31868,13 @@
   "greenhouse-coupang-8248535": [
    "설비보전·정비"
   ],
-  "greenhouse-coupang-8508371": [
+  "greenhouse-coupang-8440541": [
    "영업기획·영업관리",
    "어카운트·거래처 관리",
    "제휴·사업개발",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8440541": [
+  "greenhouse-coupang-8508371": [
    "영업기획·영업관리",
    "어카운트·거래처 관리",
    "제휴·사업개발",
@@ -32019,7 +32018,7 @@
    "물류·창고 운영",
    "경영기획·전략"
   ],
-  "greenhouse-coupang-8348658": [
+  "greenhouse-coupang-8348656": [
    "시설관리·FM",
    "영어 업무 가능"
   ],
@@ -32027,7 +32026,7 @@
    "시설관리·FM",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8348656": [
+  "greenhouse-coupang-8348658": [
    "시설관리·FM",
    "영어 업무 가능"
   ],
@@ -33193,13 +33192,6 @@
    "LLM·생성형 AI",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8040821": [
-   "TMS·배송",
-   "PMO·프로젝트관리",
-   "BI·대시보드",
-   "SQL·데이터 추출",
-   "Python"
-  ],
   "greenhouse-coupang-8440128": [
    "TMS·배송",
    "중국어",
@@ -33207,6 +33199,13 @@
    "SQL·데이터 추출",
    "Python",
    "영어 업무 가능"
+  ],
+  "greenhouse-coupang-8040821": [
+   "TMS·배송",
+   "PMO·프로젝트관리",
+   "BI·대시보드",
+   "SQL·데이터 추출",
+   "Python"
   ],
   "greenhouse-coupang-8508706": [
    "회계사",
@@ -33387,14 +33386,14 @@
    "MD·상품기획",
    "구매·SCM"
   ],
-  "greenhouse-coupang-8222251": [
+  "greenhouse-coupang-8176507": [
    "재무·자금",
    "중국어",
    "BI·대시보드",
    "SQL·데이터 추출",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8176507": [
+  "greenhouse-coupang-8222251": [
    "재무·자금",
    "중국어",
    "BI·대시보드",
@@ -33903,11 +33902,11 @@
    "계약·컴플라이언스",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8344979": [
+  "greenhouse-coupang-8375920": [
    "PR·홍보",
    "콘텐츠·SNS 운영"
   ],
-  "greenhouse-coupang-8375920": [
+  "greenhouse-coupang-8344979": [
    "PR·홍보",
    "콘텐츠·SNS 운영"
   ],
@@ -34067,13 +34066,13 @@
    "중국어",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8497298": [
+  "greenhouse-coupang-8497245": [
    "BI·대시보드",
    "SQL·데이터 추출",
    "LLM·생성형 AI",
    "Python"
   ],
-  "greenhouse-coupang-8497245": [
+  "greenhouse-coupang-8497298": [
    "BI·대시보드",
    "SQL·데이터 추출",
    "LLM·생성형 AI",
@@ -34119,7 +34118,7 @@
    "LLM·생성형 AI",
    "Python"
   ],
-  "greenhouse-coupang-7962133": [
+  "greenhouse-coupang-7438944": [
    "Go·Rust",
    "Git·형상관리",
    "Azure·GCP",
@@ -34129,7 +34128,7 @@
    "AWS",
    "Python"
   ],
-  "greenhouse-coupang-7438944": [
+  "greenhouse-coupang-7962133": [
    "Go·Rust",
    "Git·형상관리",
    "Azure·GCP",
@@ -34603,24 +34602,6 @@
    "LLM·생성형 AI",
    "Python"
   ],
-  "greenhouse-coupang-8070738": [
-   "GraphQL·gRPC",
-   "데이터 거버넌스",
-   "개발 리더십·테크리드",
-   "MLOps",
-   "모니터링·관측",
-   "MSA·아키텍처",
-   "메시징·스트리밍",
-   "Go·Rust",
-   "NoSQL·캐시",
-   "REST API 설계",
-   "머신러닝",
-   "Azure·GCP",
-   "Java·Spring",
-   "Kubernetes·Docker",
-   "AWS",
-   "Python"
-  ],
   "greenhouse-coupang-8445746": [
    "개발 리더십·테크리드",
    "MSA·아키텍처",
@@ -34641,6 +34622,24 @@
    "리눅스·서버 운영",
    "Java·Spring",
    "CI/CD·IaC",
+   "Kubernetes·Docker",
+   "AWS",
+   "Python"
+  ],
+  "greenhouse-coupang-8070738": [
+   "GraphQL·gRPC",
+   "데이터 거버넌스",
+   "개발 리더십·테크리드",
+   "MLOps",
+   "모니터링·관측",
+   "MSA·아키텍처",
+   "메시징·스트리밍",
+   "Go·Rust",
+   "NoSQL·캐시",
+   "REST API 설계",
+   "머신러닝",
+   "Azure·GCP",
+   "Java·Spring",
    "Kubernetes·Docker",
    "AWS",
    "Python"
@@ -34836,13 +34835,6 @@
    "Python",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8063701": [
-   "객체 스토리지",
-   "데이터 모델링",
-   "데이터 파이프라인",
-   "SQL·데이터 추출",
-   "Python"
-  ],
   "greenhouse-coupang-8440712": [
    "실시간 처리",
    "데이터 거버넌스",
@@ -34850,6 +34842,13 @@
    "데이터 파이프라인",
    "BI·대시보드",
    "SQL·데이터 추출"
+  ],
+  "greenhouse-coupang-8063701": [
+   "객체 스토리지",
+   "데이터 모델링",
+   "데이터 파이프라인",
+   "SQL·데이터 추출",
+   "Python"
   ],
   "greenhouse-coupang-8416629": [
    "데이터 거버넌스",
@@ -34925,6 +34924,16 @@
    "리눅스·서버 운영",
    "Python"
   ],
+  "greenhouse-coupang-8338334": [
+   "Go·Rust",
+   "Git·형상관리",
+   "Azure·GCP",
+   "리눅스·서버 운영",
+   "CI/CD·IaC",
+   "Kubernetes·Docker",
+   "AWS",
+   "Python"
+  ],
   "greenhouse-coupang-8338332": [
    "Go·Rust",
    "Git·형상관리",
@@ -34936,16 +34945,6 @@
    "Python"
   ],
   "greenhouse-coupang-8338330": [
-   "Go·Rust",
-   "Git·형상관리",
-   "Azure·GCP",
-   "리눅스·서버 운영",
-   "CI/CD·IaC",
-   "Kubernetes·Docker",
-   "AWS",
-   "Python"
-  ],
-  "greenhouse-coupang-8338334": [
    "Go·Rust",
    "Git·형상관리",
    "Azure·GCP",
@@ -35276,14 +35275,14 @@
    "Python",
    "영어 업무 가능"
   ],
-  "greenhouse-coupang-8458480": [
+  "greenhouse-coupang-8417787": [
    "Go·Rust",
    "Java·Spring",
    "C·C++",
    "AWS",
    "Python"
   ],
-  "greenhouse-coupang-8417787": [
+  "greenhouse-coupang-8458480": [
    "Go·Rust",
    "Java·Spring",
    "C·C++",
@@ -36102,10 +36101,6 @@
    "TMS·배송",
    "영업기획·영업관리"
   ],
-  "greeting-skshieldus-248906": [
-   "보안 자격증",
-   "네트워크 보안·접근통제"
-  ],
   "sk-R260015": [
    "간호사",
    "산업보건·간호",
@@ -36359,10 +36354,6 @@
    "LLM·생성형 AI",
    "Python"
   ],
-  "kakao-S4802": [
-   "보험 계리",
-   "서비스 기획·PO"
-  ],
   "kakao-S4782": [
    "프롬프트 엔지니어링",
    "고객상담·CS",
@@ -36414,10 +36405,6 @@
    "콘텐츠·SNS 운영",
    "LLM·생성형 AI",
    "영어 업무 가능"
-  ],
-  "workday-samyang------_R1455": [
-   "클린룸·설비",
-   "GMP·밸리데이션"
   ],
   "workday-amat-Advanced-Packaging-Process-Support-Engineer_R2622669": [
    "생산·공정관리",
@@ -37480,8 +37467,8 @@
   "greeting-hybe-243547": [
    "Jira·협업툴",
    "PMO·프로젝트관리",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "BI·대시보드"
   ],
   "greeting-hybe-234805": [
@@ -38505,8 +38492,8 @@
   "greeting-hecto-239809": [
    "Figma·UI 툴",
    "이커머스 운영",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "경영기획·전략",
    "영어 업무 가능"
   ],
@@ -38523,14 +38510,6 @@
    "Adobe 그래픽",
    "SQL·데이터 추출",
    "LLM·생성형 AI"
-  ],
-  "daewoong-ec182b27d9211001f7b4e221b7020000": [
-   "인사기획·보상",
-   "기타 외국어",
-   "사무보조·어시스턴트",
-   "총무·사무환경",
-   "결산·세무",
-   "구매·SCM"
   ],
   "greeting-lutronic-236186": [
    "임상병리·진단검사",
@@ -42513,8 +42492,8 @@
   "greeting-111percent-244105": [
    "Slack·사내 협업",
    "급여·노무",
-   "정부과제·국책과제",
    "인사기획·보상",
+   "정부과제·국책과제",
    "채용·HR 운영",
    "SAP·ERP"
   ],
@@ -44103,8 +44082,8 @@
    "결제·PG",
    "MD·상품기획",
    "중국어",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "영어 업무 가능"
   ],
   "greeting-kcp-136747": [
@@ -47096,8 +47075,8 @@
   "greeting-estfamily-223681": [
    "RAG·검색증강",
    "제휴·사업개발",
-   "일본어",
    "서비스 기획·PO",
+   "일본어",
    "경영기획·전략",
    "LLM·생성형 AI"
   ],
@@ -53923,7 +53902,7 @@
   "서비스 기획·PO": {
    "slug": "po",
    "cat": "업무 영역 — 제품·서비스",
-   "count": 369,
+   "count": 368,
    "link": true
   },
   "일본어": {
@@ -53959,7 +53938,7 @@
   "구매·SCM": {
    "slug": "scm",
    "cat": "인사·구매·운영",
-   "count": 319,
+   "count": 318,
    "link": true
   },
   "PMO·프로젝트관리": {
@@ -54001,7 +53980,7 @@
   "B2B 영업": {
    "slug": "b2b-sales",
    "cat": "영업·사업개발",
-   "count": 302,
+   "count": 301,
    "link": true
   },
   "Adobe 그래픽": {
@@ -54037,7 +54016,7 @@
   "결산·세무": {
    "slug": "accounting-closing",
    "cat": "재무·회계·법무",
-   "count": 260,
+   "count": 259,
    "link": true
   },
   "RDBMS": {
@@ -54097,24 +54076,24 @@
   "광고 운영·세일즈": {
    "slug": "ad-operations",
    "cat": "업무 영역 — 영업·고객",
-   "count": 223,
+   "count": 224,
    "link": true
   },
   "물류·창고 운영": {
    "slug": "warehouse-logistics",
    "cat": "업무 영역 — 생산·품질·설비",
-   "count": 218,
-   "link": true
-  },
-  "GA·퍼포먼스 마케팅": {
-   "slug": "performance-marketing",
-   "cat": "업무 시스템",
-   "count": 218,
+   "count": 217,
    "link": true
   },
   "NoSQL·캐시": {
    "slug": "nosql",
    "cat": "백엔드·언어",
+   "count": 217,
+   "link": true
+  },
+  "GA·퍼포먼스 마케팅": {
+   "slug": "performance-marketing",
+   "cat": "업무 시스템",
    "count": 217,
    "link": true
   },
@@ -54163,7 +54142,7 @@
   "네트워크 보안·접근통제": {
    "slug": "network-security",
    "cat": "업무 영역 — IT 운영·보안 (2026-11-02 추가)",
-   "count": 178,
+   "count": 177,
    "link": true
   },
   "MSA·아키텍처": {
@@ -54199,19 +54178,19 @@
   "총무·사무환경": {
    "slug": "general-affairs",
    "cat": "업무 영역 — 운영·지원",
-   "count": 170,
-   "link": true
-  },
-  "해외영업": {
-   "slug": "overseas-sales",
-   "cat": "영업·사업개발",
-   "count": 168,
+   "count": 169,
    "link": true
   },
   "모니터링·관측": {
    "slug": "monitoring-observability",
    "cat": "클라우드·인프라",
    "count": 168,
+   "link": true
+  },
+  "해외영업": {
+   "slug": "overseas-sales",
+   "cat": "영업·사업개발",
+   "count": 166,
    "link": true
   },
   "추론 서빙·최적화": {
@@ -54223,7 +54202,7 @@
   "영상·모션": {
    "slug": "video-motion",
    "cat": "디자인·툴",
-   "count": 162,
+   "count": 163,
    "link": true
   },
   "정산·수수료": {
@@ -54235,7 +54214,7 @@
   "보안 자격증": {
    "slug": "security-certification",
    "cat": "보안",
-   "count": 160,
+   "count": 159,
    "link": true
   },
   "NPU·AI 반도체": {
@@ -54322,12 +54301,6 @@
    "count": 126,
    "link": true
   },
-  "사무보조·어시스턴트": {
-   "slug": "office-assistant",
-   "cat": "업무 영역 — 운영·지원",
-   "count": 123,
-   "link": true
-  },
   "투자·M&A": {
    "slug": "m-a",
    "cat": "업무 영역 — 인사·경영",
@@ -54340,9 +54313,9 @@
    "count": 122,
    "link": true
   },
-  "기타 외국어": {
-   "slug": "other-languages",
-   "cat": "어학",
+  "사무보조·어시스턴트": {
+   "slug": "office-assistant",
+   "cat": "업무 영역 — 운영·지원",
    "count": 122,
    "link": true
   },
@@ -54356,6 +54329,12 @@
    "slug": "3d-graphics",
    "cat": "게임",
    "count": 122,
+   "link": true
+  },
+  "기타 외국어": {
+   "slug": "other-languages",
+   "cat": "어학",
+   "count": 121,
    "link": true
   },
   "임상·인허가": {
@@ -54436,14 +54415,14 @@
    "count": 111,
    "link": true
   },
-  "인사기획·보상": {
-   "slug": "hr-compensation",
-   "cat": "업무 영역 — 인사·경영",
-   "count": 110,
-   "link": true
-  },
   "정부과제·국책과제": {
    "slug": "government-rnd-project",
+   "cat": "업무 영역 — 인사·경영",
+   "count": 109,
+   "link": true
+  },
+  "인사기획·보상": {
+   "slug": "hr-compensation",
    "cat": "업무 영역 — 인사·경영",
    "count": 109,
    "link": true
@@ -54601,7 +54580,7 @@
   "GMP·밸리데이션": {
    "slug": "gmp",
    "cat": "품질·안전·인증",
-   "count": 92,
+   "count": 91,
    "link": true
   },
   "Slack·사내 협업": {
@@ -54712,12 +54691,6 @@
    "count": 69,
    "link": true
   },
-  "리테일·매장운영": {
-   "slug": "retail-operations",
-   "cat": "영업·사업개발",
-   "count": 69,
-   "link": true
-  },
   "제조품질·QC": {
    "slug": "manufacturing-quality",
    "cat": "업무 영역 — 생산·품질 (2026-11-02 추가)",
@@ -54748,6 +54721,12 @@
    "count": 68,
    "link": true
   },
+  "리테일·매장운영": {
+   "slug": "retail-operations",
+   "cat": "영업·사업개발",
+   "count": 68,
+   "link": true
+  },
   "심사·리스크 운영": {
    "slug": "credit-risk-operations",
    "cat": "업무 영역 — 금융 운영",
@@ -54760,6 +54739,12 @@
    "count": 67,
    "link": true
   },
+  "게임 원화·컨셉아트": {
+   "slug": "game-concept-art",
+   "cat": "업무 영역 — 게임 제작",
+   "count": 64,
+   "link": true
+  },
   "번역·로컬라이제이션": {
    "slug": "translation-localization",
    "cat": "업무 영역 — 콘텐츠·언어",
@@ -54769,12 +54754,6 @@
   "iOS·Swift": {
    "slug": "ios-swift",
    "cat": "프론트·모바일",
-   "count": 62,
-   "link": true
-  },
-  "게임 원화·컨셉아트": {
-   "slug": "game-concept-art",
-   "cat": "업무 영역 — 게임 제작",
    "count": 62,
    "link": true
   },
@@ -55027,7 +55006,7 @@
   "클린룸·설비": {
    "slug": "cleanroom-facility",
    "cat": "반도체 공정·장비",
-   "count": 38,
+   "count": 37,
    "link": true
   },
   "CAE·구조해석": {
@@ -55093,7 +55072,7 @@
   "게임 시나리오·내러티브": {
    "slug": "game-narrative",
    "cat": "업무 영역 — 게임 제작",
-   "count": 31,
+   "count": 32,
    "link": true
   },
   "모터 설계·제어": {
@@ -55564,12 +55543,6 @@
    "count": 7,
    "link": true
   },
-  "보험 계리": {
-   "slug": "actuarial",
-   "cat": "금융·핀테크",
-   "count": 7,
-   "link": true
-  },
   "상용차·특장": {
    "slug": "commercial-vehicle",
    "cat": "자동차 부품·시스템 (추가)",
@@ -55591,6 +55564,12 @@
   "화성·검사 공정": {
    "slug": "formation-inspection",
    "cat": "배터리 세부",
+   "count": 6,
+   "link": true
+  },
+  "보험 계리": {
+   "slug": "actuarial",
+   "cat": "금융·핀테크",
    "count": 6,
    "link": true
   },
